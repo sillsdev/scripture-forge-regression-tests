@@ -1,32 +1,68 @@
 using System;
+using System.Collections.Generic;
+using System.IO;
 using System.Threading;
 
 using Microsoft.Playwright;
+using Newtonsoft.Json;
 using NUnit.Framework;
 
 namespace SFTests
 {
     public class SFTests
     {
-        public static string UrlBase = "http://localhost:5000";
-        private IPage m_OwnerPage;
+        public static string UrlBase;
+        public static string ProjectName;
+        public static Dictionary<string, string>? Settings;
+
         private IBrowserContext m_Context;
-        private IPlaywright m_Playwright;
-        public const string ProjectName = "Scripture Forge Test Project1";
-        private User m_Owner;
+
+        // Our "user"
+        private IPage m_Page;
+        private User m_User;
+        private Task m_Task;
+
         private bool m_TracingActive;
 
         public SFTests()
         {
+            // Get the location of the .DLL
+            string td = TestContext.CurrentContext.TestDirectory;
+            Console.Write("Test Context: " + td);
+
+            // ... so we can get the location of the setup file
+            string setupPath = td + "/../../../../TestSetup.json";
+            Console.Write("Setup Path: " + setupPath);
+
+            //Decode the test setup file
+            try
+            {
+                string json = File.ReadAllText(setupPath);
+                Settings = JsonConvert.DeserializeObject<Dictionary<string, string>>(json);
+            }
+            catch
+            {
+                throw;
+            }
+            // Quit if we cannot get our settings
+            if (Settings == null)
+            {
+                throw new Exception($"Cannot decode {setupPath}");
+            }
+
+            UrlBase = Settings["UrlBase"];
+            ProjectName = Settings["ProjectName"];
+
             // Get the browser
-            m_Playwright = Playwright.CreateAsync().Result;
+            IPlaywright playwright = Playwright.CreateAsync().Result;
             var options = new BrowserTypeLaunchPersistentContextOptions
                     { Headless = false, 
                     SlowMo = 1000, 
                     Channel="chrome"};
 
-            m_Context = m_Playwright.Chromium.LaunchPersistentContextAsync(
-                "/home/vagrant/.config/google-chrome",
+            // Get the context, which is needed for the "Tracing" capability
+            m_Context = playwright.Chromium.LaunchPersistentContextAsync(
+                Settings["ChromeConfig"],
                 options).Result;
             
             // Start the tracing capability
@@ -39,11 +75,10 @@ namespace SFTests
 
             m_TracingActive = false;
 
-            // Get a browser page for the Owner
-            m_OwnerPage = m_Context.NewPageAsync().Result;
-            
-            // Give the page to the owner            
-            m_Owner = new User(m_OwnerPage);
+            // Set up the Admin user
+            m_Page = m_Context.NewPageAsync().Result;
+            m_User = new User(m_Page);
+            m_Task = new Task(m_User);
             
         }
 
@@ -53,8 +88,6 @@ namespace SFTests
             // Start new trace for setup:
             m_Context.Tracing.StartChunkAsync().Wait();
             m_TracingActive = true;
-
-            m_Owner.LogsIn();
 
             // Save the setup trace
             if (m_TracingActive)
@@ -84,8 +117,6 @@ namespace SFTests
             m_Context.Tracing.StartChunkAsync().Wait();
             m_TracingActive = true;
 
-            m_Owner.LogsOut();
-
             // Save the teardown trace
             if (m_TracingActive)
             {
@@ -96,8 +127,8 @@ namespace SFTests
                 m_TracingActive = false;
             }
 
-            // Close the browser page we've been using
-            m_OwnerPage.CloseAsync().Wait();
+            // Close the browser pages we've been using
+            m_Page.CloseAsync().Wait();
         }
 
         [SetUp]
@@ -106,25 +137,20 @@ namespace SFTests
             // Start new trace for this test case:
             m_Context.Tracing.StartChunkAsync().Wait();
             m_TracingActive = true;
-
-            // If we don't have a project open, we will be on the ProjectsPage.
-            if (false == m_Owner.CurrentUrl.EndsWith(ProjectsPage.UrlSuffix))
-            {
-                // Delete the current project
-                m_Owner.DeleteCurrentProject();
-                m_Owner.WaitsForUrl( ProjectsPage.UrlSuffix );
-            }
-
-            // Reconnect to our project
-            m_Owner.ConnectToProject(ProjectName);
-
         }
 
         [TearDown]
         public void TeardownAfterEachTest()
         {
-            // Delete the current project
-            m_Owner.DeleteCurrentProject();
+            // If we aren't already logged out...
+            if (m_User.CurrentUrl != UrlBase)
+            {
+                // Delete the current project
+                m_Task.DeleteCurrentProject();
+
+                // Log out current user so the next test can log in the user it wants to use
+                m_Task.LogsOut();
+            }
 
             // Save the trace for this test case
             if (m_TracingActive)
@@ -139,99 +165,177 @@ namespace SFTests
         }
 
         [Test]
+        public void TC001_AddProjectToCheckerUser()
+        {
+
+            // #Setup
+            // 1.  Launch the chrome browser.
+            // 2.  Navigate to the https://qa.scriptureforge.org/ 
+            // Above is done in [OneTimeSetup]
+
+            // 3.  Click the Login button on the “landing” page.
+            // 4.  Click the “Log In With Paratext” button.
+            // 5.  Enter the project admin credentials. 
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            // 6.  Select the project which already has a community checker task and transcelelator import dialog.
+            m_Task.SetUpTestCase(true);
+
+            // 7.  Go to the Overview page.
+            m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
+
+            // 8.  Add two questions by clicking on the “Import” button.
+            string questionOneText = "The first question?";
+            string questionTwoText = "The second question?";
+            m_Task.AddQuestion("MAT 2:10", "MAT 2:10", questionOneText);
+            m_Task.AddQuestion("MAT 2:12", "MAT 2:13", questionTwoText);
+
+            // 9.  Go to the “Settings” page.
+            m_User.ClicksOn(PageCommon.Settings);
+
+            // 10.  Check the “Allow users to invite others to the project” option and check the “Anyone with a link”.
+            // There are two sets of these checkboxes, so make sure all four are checked:
+            
+            // The two under "Translation Settings":
+            m_User.SetCheckedState(SettingsPage.TranslateShareCheckbox, true);
+            m_User.SetCheckedState(SettingsPage.TranslateAnyoneRadioButton, true);
+
+            // The two under "Community Checking Settings":
+            m_User.SetCheckedState(SettingsPage.CommunityShareCheckbox, true);
+            m_User.SetCheckedState(SettingsPage.CommunityAnyoneRadioButton, true);
+
+            // 11.  Go to the user’s page.
+            m_User.ClicksOn(PageCommon.Users);
+
+            // 12.  Copy the share URL by clicking the “Copy Link” button.
+            string link = m_User.GetsInputValueOf(UsersPage.ShareLinkInput);
+            Console.WriteLine("Link: " + link);
+
+            // 13.  Logout from Project administrator
+            m_Task.LogsOut();
+
+            // Action steps
+            // 1.  Paste project URL in the address bar and press enter key.
+            m_User.GoesToUrl(link);
+
+            // 2.  Verify the navigation takes you to the sign or login page.
+            // 3.  Login as a checker user.
+            m_Task.LogsIn(Settings["CheckerEmail"], Settings["CheckerName"]);
+
+            // 4.  Verify the project added to the checker user.
+            m_Task.SetUpTestCase(false);
+
+            // 5.  Verify the community checking task appears.
+            Assert.That(m_User.AsksIsVisible(PageCommon.CommunityCheckingOverview),
+                "The community checking task appears");
+
+            // 6.  Verify the book appears in the navigation drawer. 
+            Assert.That(m_User.AsksIsVisible(PageCommon.CommunityCheckingBook("Matthew")),
+                "The book appears in the navigation drawer");
+
+            // 7.  Select a book in the navigation drawer under community checking.
+            m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
+
+            // 8.  Verify some questions appear in the questions pane.
+            string questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(1));
+            Assert.That(questionFromSf, Is.EqualTo(questionOneText), "Question matches what was set.");
+            questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(2));
+            Assert.That(questionFromSf, Is.EqualTo(questionTwoText), "Question matches what was set.");
+
+            m_Task.LogsOut();
+
+            // Cleanup steps:
+            // 1.  Launch the chrome browser.
+            // 2.  Navigate to the https://qa.scriptureforge.org/ 
+            // 3.  Login as a project admin user. 
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            // 4.  Go to the user page.
+            m_User.ClicksOn(PageCommon.Users);
+
+            // 5.  Remove the checker user by clicking the “X” button.
+            m_User.ClicksOn(UsersPage.RemoveUserButton(2));
+            m_User.ClicksOn(UsersPage.ConfirmRemoveUserButton);
+        }
+
+        [Test]
         public void TC031_AddTextQuestionOnBookPage()
         {
             // #Setup
             // 1. Launch the chrome browser.
             // 2. Navigate to the https://qa.scriptureforge.org/ 
+            // Above is done in [OneTimeSetup]
+
             // 3. Click the Login button on the “landing” page.
             // 4. Click the “Log In With Paratext” button.
             // 5. Enter the project admin credentials.
-            // Above is done in [OneTimeSetup]
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
             
             // 6. Select the project which already has a community checker task and transcelelator import dialog.
-            // This is done is [Setup]
+            m_Task.SetUpTestCase(true);
 
             // Action Steps:
             // 1. Navigate to the Overview page.
-            // I need to expand both the Translate and Community Checking for the Locators to work correctly
-            // (It looks like it wasn't immediately ready to be checked or clicked on, so do a Sleep.)
-            m_Owner.WaitsForVisible(PageCommon.TranslateIcon);
-            Thread.Sleep(TimeSpan.FromMilliseconds(500));
-            
-            string twistState = m_Owner.GetsTextOf(PageCommon.TranslateIcon);
-            if (twistState.Contains("right"))
-            {
-                m_Owner.ClicksOn(PageCommon.TranslateIcon);
-            }
-            
-            twistState = m_Owner.GetsTextOf(PageCommon.CommunityCheckingIcon);
-            if (twistState.Contains("right"))
-            {
-                m_Owner.ClicksOn(PageCommon.CommunityCheckingIcon);
-            }
-            
-            // Now, I can navigate to the Community Checking Overview page
-            m_Owner.ClicksOn(PageCommon.CommunityCheckingOverview);
+            m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
 
             // 2. Click on the Add Question Button
-            m_Owner.ClicksOn(CheckingPage.AddQuestionButton);
+            m_User.ClicksOn(CheckingPage.AddQuestionButton);
 
             // 3. Select the Scripture reference dropdown listbox
-            m_Owner.ClicksOn(AddQuestionDialog.StartReferenceDropdown);
+            m_User.ClicksOn(AddQuestionDialog.StartReferenceDropdown);
 
             // 4. Choose Book, Chapter and Verse
-            m_Owner.SetsTextOfTo(AddQuestionDialog.StartReferenceDropdown, "MAT 1:1");
+            m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceDropdown, "MAT 1:1");
             
             // 5. Choose “End Verse”
-            m_Owner.ClicksOn(AddQuestionDialog.EndReferenceDropdown);
-            m_Owner.SetsTextOfTo(AddQuestionDialog.EndReferenceDropdown, "MAT 1:2");
+            m_User.ClicksOn(AddQuestionDialog.EndReferenceDropdown);
+            m_User.SetsTextOfTo(AddQuestionDialog.EndReferenceDropdown, "MAT 1:2");
             
             // 6. Enter the Question Text in Question field
             string desiredQuestionText = "This is my question.";
-            m_Owner.SetsTextOfTo(AddQuestionDialog.QuestionText, desiredQuestionText);
+            m_User.SetsTextOfTo(AddQuestionDialog.QuestionText, desiredQuestionText);
             
             // 7. Click on the Save button
-            m_Owner.ClicksOn(AddQuestionDialog.SaveButton);
+            m_User.ClicksOn(AddQuestionDialog.SaveButton);
 
             // 8. Verify the Question is added with text in the overview page without any issues
-            twistState = m_Owner.GetsTextOf(CheckingOverviewPage.BookIcon);
+            string twistState = m_User.GetsTextOf(CheckingOverviewPage.BookIcon);
             if (twistState.Contains("right"))
             {
-                m_Owner.ClicksOn(CheckingOverviewPage.BookIcon);
+                m_User.ClicksOn(CheckingOverviewPage.BookIcon);
             }
 
-            twistState = m_Owner.GetsTextOf(CheckingOverviewPage.ChapterIcon);
+            twistState = m_User.GetsTextOf(CheckingOverviewPage.ChapterIcon);
             if (twistState.Contains("right"))
             {
-                m_Owner.ClicksOn(CheckingOverviewPage.ChapterIcon);
+                m_User.ClicksOn(CheckingOverviewPage.ChapterIcon);
             }
 
-            string questionFromSf = m_Owner.GetsTextOf(CheckingOverviewPage.QuestionText);
+            string questionFromSf = m_User.GetsTextOf(CheckingOverviewPage.QuestionText);
             Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
 
             // 9. Navigate to the Book page.
-            m_Owner.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
+            m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
 
             // 10. Click on the Add Question Button
-            m_Owner.ClicksOn(CheckingBookPage.AddQuestionButton);
+            m_User.ClicksOn(CheckingBookPage.AddQuestionButton);
 
             // 11. Select the Scripture reference dropdown listbox
             // 12. Choose Book, Chapter and Verse
-            m_Owner.SetsTextOfTo(AddQuestionDialog.StartReferenceDropdown, "MAT 1:3");
+            m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceDropdown, "MAT 1:3");
 
             // 13. Choose “End Verse”
-            m_Owner.SetsTextOfTo(AddQuestionDialog.EndReferenceDropdown, "MAT 1:3");
+            m_User.SetsTextOfTo(AddQuestionDialog.EndReferenceDropdown, "MAT 1:3");
 
             // 14. Enter the Question Text in Question field
             desiredQuestionText = "This is my other question.";
-            m_Owner.SetsTextOfTo(AddQuestionDialog.QuestionText, desiredQuestionText);
+            m_User.SetsTextOfTo(AddQuestionDialog.QuestionText, desiredQuestionText);
             
             // 15. Click on the Save button
-            m_Owner.ClicksOn(AddQuestionDialog.SaveButton);
+            m_User.ClicksOn(AddQuestionDialog.SaveButton);
 
             // 16. Verify the Question is added with text in the Book page without any issues
-            questionFromSf = m_Owner.GetsTextOf(CheckingBookPage.QuestionText(2));
+            questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(2));
             Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
 
             // Cleanup steps
@@ -243,13 +347,13 @@ namespace SFTests
  
         }
 
-        [Test]
+        // [Test]
         public void PassingTest()
         {
             Assert.That(true, "Passing Test");
         }
 
-        [Test]
+        // [Test]
         public void FailingTest()
         {
             Assert.That(false, "Failing Test");

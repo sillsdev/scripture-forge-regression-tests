@@ -31,6 +31,10 @@ This model has a class for each "page" in the application.
 Typically, a method is created for each interaction with the page.
 In SFTests, the class merely holds strings for Playwright to use to locate each item on the page.
 
+There is a User class that implements a "screenplay" model for interacting with the application.
+
+There is a Task class that implements sets of interactions to perform activities that occur frequently that require multiple interactions with the application.
+
 ### SendMail
 
 SendMail reads a .JSON file that contains the information for sending the email.
@@ -50,15 +54,11 @@ I had previously used the [screenplay](https://q2ebanking.github.io/boa-constric
 Therefore, I added a "user" class, which can perform various actions on the page, using the locator strings.
 
 A Playwright example: `await page.GetByXpath(LoginPage.LoginButton).ClickAsync();`
+I think the `await`, `GetByXpath`, and `Async` just clutter the code and make it harder to see what the test is doing.
 
 In SFTests this looks like: `user.ClicksOn(LoginPage.LoginButton);`
 
 I think the approach used in SFTests is much more readable and writeable.
-
-The User class also has some methods that contain multiple interactions for some repeated sets of actions.
-
-A number of test cases require two users, each using their own browser instance.
-This is supported in SFTests by having two instances of the User class.
 
 # Implementation
 
@@ -176,3 +176,14 @@ The test runner generates an XML document that contains a lot of easily parsed i
 There is a command line option to tell the MS test runner to save an XML file, but it did not have any useful information.
 
 When you update the Scripture Forge source from Git, follow the Cleanup instruction on the SF github [page](https://github.com/sillsdev/web-xforge#cleaning).
+
+Scripture Forge uses a non-standard way of opening a local file, for example when opening a .CSV file for bulk importing questions.
+The standard way is to have an HTML "input" of type "file", which will have a browse button to open a file explorer.
+Playwright knows how to intercept this and provide the filename to the HTML "input".
+Playwright is not able to do this when the file explorer is opened by a button.
+Since the file explorer is an OS function and not a browser function, Playwright cannot give the filename to it.
+There is no place in Scripture Forge to type in the filename.
+Therefore, the tests cannot use the bulk import of questions; we need to use the manual one-by-one method.
+
+I tried having two instances a a browser running, each with a different user.
+Either Chrome or Playwright or something got confused, so I went to having users log out and log in when I need to switch users.

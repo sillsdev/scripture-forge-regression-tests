@@ -15,8 +15,8 @@ namespace SFTests
 
         // The User menu items:
         private const string UserMenuScope = "//mdc-menu[@id='user-menu']/mdc-list-group";
-        static public string LoggedInAs = "xpath={UserMenuScope}//strong";
-        static public string ProjectHomeButton = "xpath={UserMenuScope}//mdc-list-item[text()='Project home']";
+        static public string LoggedInAs = $"xpath={UserMenuScope}//strong";
+        static public string ProjectHomeButton = $"xpath={UserMenuScope}//mdc-list-item[text()='Project home']";
         static public string LogoutButton = $"xpath={UserMenuScope}//mdc-list-item[@name='logout']";
 
         // The items along the left edge

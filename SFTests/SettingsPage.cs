@@ -7,16 +7,16 @@ namespace SFTests
 
         // The items under "Translate"
         public static string TranslationSuggestionsCheckbox = "//input[@id='checkbox-translation-suggestions-input']";
-        public static string TranslateShareCheckbox = "//input[@id='checkbox-translate-share-input']";
-        public static string TranslateAnyoneRadioButton = "//input[@id='radio-translateShareLevel-anyone-input']";
-        public static string TranslateSpecificRadioButton = "//input[@id='radio-translateShareLevel-anyone-input']";
+        public static string TranslateShareCheckbox = "//label[@for='checkbox-translate-share-input']"; //"//input[@id='checkbox-translate-share-input']";
+        public static string TranslateAnyoneRadioButton = "//label[@for='radio-translateShareLevel-anyone-input']"; //"//input[@id='radio-translateShareLevel-anyone-input']";
+        public static string TranslateSpecificRadioButton = "//label[@for='radio-translateShareLevel-specific-input']"; //"//input[@id='radio-translateShareLevel-specific-input']";
 
         // The items under "Community Checking"
         public static string CommunityCheckingCheckbox = "//input[@id='checkbox-community-checking-input']";
         public static string CommunitySeeOthersCheckbox = "//input[@id='checkbox-see-others-responses-input']";
-        public static string CommunityShareCheckbox = "//input[@id='checkbox-checking-share-input']";
-        public static string CommunityAnyoneRadioButton = "//input[@id='radio-checkingShareLevel-anyone-input']";
-        public static string CommunitySpecificRadioButton = "//input[@id='radio-checkingShareLevel-specific-input']";
+        public static string CommunityShareCheckbox = "//label[@for='checkbox-checking-share-input']"; //"//input[@id='checkbox-checking-share-input']";
+        public static string CommunityAnyoneRadioButton = "//label[@for='radio-checkingShareLevel-anyone-input']"; //"//input[@id='radio-checkingShareLevel-anyone-input']";
+        public static string CommunitySpecificRadioButton = "//label[@for='radio-checkingShareLevel-specific-input']"; //"//input[@id='radio-checkingShareLevel-specific-input']";
 
         // The delete button
         public static string DeleteProjectButton = "//button[@id='delete-btn']";
