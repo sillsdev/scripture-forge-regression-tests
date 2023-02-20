@@ -1,0 +1,18 @@
+{
+  "EmailHost": "smtp.gmail.com",
+  "EmailPort": 465,
+  "EmailSubject": "Scripture Forge automated test results",
+  "EmailSender": {
+    "RealName": "Scripture Forge Test Automation",
+    "EmailAddress": "sftestera@gmail.com"
+  },
+  "SenderPassword": "not my password",
+  "EmailDestinations": [ {
+      "RealName": "Interested Party",
+      "EmailAddress": "interested_party@sil.org"
+    },
+  ],
+  "ResultsFile": "results.txt",
+  "GitInfo": ""
+}
+
