@@ -25,7 +25,7 @@ namespace SFTests
 
         public void LogsIn(string userEmail, string desiredUserName)
         {
-            Console.WriteLine("Trying to log in: "+ desiredUserName);
+            SFTests.Log("Trying to log in: "+ desiredUserName);
 
             m_User.GoesToUrl(SFTests.UrlBase);
 
@@ -40,14 +40,14 @@ namespace SFTests
                 if (username != desiredUserName)
                 {
                     // Log that person out and log in the right person
-                    Console.WriteLine("First logging out: "+ username);
+                    SFTests.Log("First logging out: "+ username);
                     LogsOut();
                     LogsIn(userEmail, desiredUserName);
                 }
                 else
                 {
                     // Do nothing; we are logged in already
-                    Console.WriteLine(desiredUserName + " is already logged in");
+                    SFTests.Log(desiredUserName + " is already logged in");
                 }
             }
             else if (m_User.CurrentUrl.ToLower().Contains(SFTests.UrlBase))
@@ -88,7 +88,7 @@ namespace SFTests
             string username = m_User.GetsTextOf(PageCommon.LoggedInAs);
             if (username == SFTests.Settings["AdminName"])
             {
-                Console.WriteLine($"\"{username}\" is deleting the project");
+                SFTests.Log($"\"{username}\" is deleting the project");
                 m_User.ClicksOn(PageCommon.Settings);
                 m_User.ClicksOn(SettingsPage.DeleteProjectButton);
                 m_User.SetsTextOfTo(SettingsPage.DeleteProjectNameInput, SFTests.ProjectName);
@@ -106,7 +106,7 @@ namespace SFTests
             }
             else
             {
-                Console.WriteLine($"\"{username}\" cannot is to allowed to delete the project");
+                SFTests.Log($"\"{username}\" cannot is to allowed to delete the project");
             }
         }
 
@@ -130,7 +130,7 @@ namespace SFTests
                 m_User.WaitsForUrl( ProjectsPage.UrlSuffix );
             }
 
-            Console.WriteLine("In SetupTestCase, where we expect it to be the project page, the URL is: " + m_User.CurrentUrl);
+            SFTests.Log("In SetupTestCase, where we expect it to be the project page, the URL is: " + m_User.CurrentUrl);
             // Reconnect to our project
             ConnectToProject(SFTests.ProjectName);
 

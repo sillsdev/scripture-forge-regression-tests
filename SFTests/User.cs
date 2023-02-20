@@ -54,6 +54,12 @@ namespace SFTests
             return (text == null) ? "" : text;
         }
 
+        public string GetsContent()
+        {
+            string content = m_Page.ContentAsync().Result;
+            return (content == null) ? "" : content;
+        }
+
         public string GetsInputValueOf(string selector, PageLocatorOptions? locateOptions=null)
         {
             var text = m_Page.Locator(selector, locateOptions).InputValueAsync().Result;
