@@ -57,7 +57,6 @@ namespace SFTests
             IPlaywright playwright = Playwright.CreateAsync().Result;
             var options = new BrowserTypeLaunchPersistentContextOptions
                     { Headless = false, 
-                    //SlowMo = 1000, 
                     Channel="chrome"};
 
             // Get the context, which is needed for the "Tracing" capability
