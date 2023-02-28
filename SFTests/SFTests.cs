@@ -26,12 +26,20 @@ namespace SFTests
 
         public SFTests()
         {
+            // Get the name of the setup file based on which server we are testing
+            string server = Environment.GetEnvironmentVariable("server");
+            if (string.IsNullOrEmpty(server))
+            {
+                server = "Local";
+            }
+            Log($"Using {server} server");
+
             // Get the location of the .DLL
             string td = TestContext.CurrentContext.TestDirectory;
             Console.Write("Test Context: " + td);
 
             // ... so we can get the location of the setup file
-            string setupPath = td + "/../../../../TestSetup.json";
+            string setupPath = td + $"/../../../../{server}TestSetup.json";
             Console.Write("Setup Path: " + setupPath);
 
             //Decode the test setup file
@@ -57,7 +65,11 @@ namespace SFTests
             IPlaywright playwright = Playwright.CreateAsync().Result;
             var options = new BrowserTypeLaunchPersistentContextOptions
                     { Headless = false, 
+                    //SlowMo = 1000, 
                     Channel="chrome"};
+            options.ViewportSize = new ViewportSize();
+            options.ViewportSize.Width = 1600;
+            options.ViewportSize.Height = 1000;
 
             // Get the context, which is needed for the "Tracing" capability
 
@@ -137,6 +149,7 @@ namespace SFTests
 
             // Close the browser pages we've been using
             m_Page.CloseAsync().Wait();
+            //m_Context.CloseAsync().Wait();
         }
 
         [SetUp]
@@ -150,9 +163,18 @@ namespace SFTests
         [TearDown]
         public void TeardownAfterEachTest()
         {
+            Log("In TeardownAfterEachTest()");
+            
             // If we aren't already logged out...
             if (m_User.CurrentUrl != UrlBase)
             {
+                string username = m_User.GetsTextOf(PageCommon.LoggedInAs);
+                if (username != Settings["AdminName"])
+                {
+                    m_Task.LogsOut();
+                    m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+                }
+
                 // Delete the current project
                 m_Task.DeleteCurrentProject();
 
@@ -249,6 +271,124 @@ namespace SFTests
             Assert.That(questionFromSf, Is.EqualTo(questionTwoText), "Question matches what was set.");
 
             m_Task.LogsOut();
+
+            Log("Cleanup steps:");
+            Log("1.  Launch the chrome browser.");
+            Log("2.  Navigate to the https://qa.scriptureforge.org/ ");
+            Log("3.  Login as a project admin user. ");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("4.  Go to the user page.");
+            m_User.ClicksOn(PageCommon.Users);
+
+            Log("5.  Remove the checker user by clicking the “X” button.");
+            m_User.ClicksOn(UsersPage.RemoveUserButton(2));
+            m_User.ClicksOn(UsersPage.ConfirmRemoveUserButton);
+        }
+
+        [Test]
+        public void TC006_DeleteTextAnswer()
+        {
+
+            Log("#Setup");
+            Log("1.  Launch the chrome browser.");
+            Log("2.  Navigate to the https://qa.scriptureforge.org/ ");
+            Log("3.  Click the Login button on the “landing” page.");
+            Log("4.  Click the “Log In With Paratext” button.");
+            Log("5.  Enter the project admin credentials. ");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("6.  Select the project which already has a community checker task and transcelelator import dialog.");
+            m_Task.SetUpTestCase(true);
+
+            Log("7.  Go to the Overview page.");
+            m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
+
+            Log("8.  Add two questions by clicking on the “Import” button.");
+            string questionOneText = "The first question?";
+            string questionTwoText = "The second question?";
+            m_Task.AddQuestion("MAT 2:10", "MAT 2:10", questionOneText);
+            m_Task.AddQuestion("MAT 2:12", "MAT 2:13", questionTwoText);
+
+            Log("9.  Go to the “Settings” page.");
+            m_User.ClicksOn(PageCommon.Settings);
+
+            Log("10.  Check the \"Allow users to invite others to the project\" option and check the \"Anyone with a link\".");
+            // There are two sets of these checkboxes, so make sure all four are checked:
+            
+            // The two under "Translation Settings":
+            m_User.SetCheckedState(SettingsPage.TranslateShareCheckbox, true);
+            m_User.SetCheckedState(SettingsPage.TranslateAnyoneRadioButton, true);
+
+            // The two under "Community Checking Settings":
+            m_User.SetCheckedState(SettingsPage.CommunityShareCheckbox, true);
+            m_User.SetCheckedState(SettingsPage.CommunityAnyoneRadioButton, true);
+
+            Log("11.  Go to the user’s page.");
+            m_User.ClicksOn(PageCommon.Users);
+
+            Log("12.  Copy the share URL by clicking the “Copy Link” button.");
+            string link = m_User.GetsInputValueOf(UsersPage.ShareLinkInput);
+            SFTests.Log("Link: " + link);
+
+            Log("13.  Logout from Project administrator");
+            m_Task.LogsOut();
+
+            Log("Action steps");
+            Log("1.  Paste project URL in the address bar and press enter key.");
+            m_User.GoesToUrl(link);
+
+            Log("2.  Verify the navigation takes you to the sign or login page.");
+            Log("3.  Login as a checker user.");
+            m_Task.LogsIn(Settings["CheckerEmail"], Settings["CheckerName"]);
+
+            Log("4.  Verify the project added to the checker user.");
+            m_Task.SetUpTestCase(false);
+
+            Log("5.  Verify the community checking task appears.");
+            Assert.That(m_User.AsksIsVisible(PageCommon.CommunityCheckingOverview),
+                "The community checking task appears");
+
+            Log("6.  Select a book in the navigation drawer under community checking.");
+            m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
+
+            Log("7.  Verify the book appears in the navigation drawer. ");
+            Assert.That(m_User.AsksIsVisible(PageCommon.CommunityCheckingBook("Matthew")),
+                "The book appears in the navigation drawer");
+
+            Log("8.  Click on the Question");
+            m_User.ClicksOn(CheckingPage.SelectQuestion(1));
+
+            // Verify that no answers show up:
+            Assert.That(m_User.AsksIsVisible(CheckingPage.NumAnswersText), Is.False, 
+                "There should be no answers before we add one.");
+            
+            Log("9.  Click on the Add Answer button");
+            m_User.ClicksOn(CheckingPage.AddAnswerButton);
+
+            Log("10.  Enter the Answer in “Your Answer” field ");
+            m_User.FillsInputWith(CheckingPage.AnswerText, "This is my final answer");
+
+            Log("11.  Click on the Save Button");
+            m_User.ClicksOn(CheckingPage.SaveAnswerButton);
+
+            // Verify that the answer shows up:
+            // Assert.That(m_User.AsksIsVisible(CheckingPage.NumAnswersText), Is.True, 
+            //     "There should be an answer after we add one.");
+            m_User.WaitsForVisible(CheckingPage.NumAnswersText);
+
+            Log("12.  Click on the Delete button ");
+            m_User.ClicksOn(CheckingPage.DeleteAnswerButton);
+
+            // We also need to confirm that we want to delete the answer
+            m_User.ClicksOn(CheckingPage.DeleteConfirmButton);
+            
+            Log("13.  Verify the Answer is deleted successfully");
+            // Thread.Sleep(TimeSpan.FromMilliseconds(100));
+            // Assert.That(m_User.AsksIsVisible(CheckingPage.NumAnswersText), Is.False, 
+            //     "There should be no answers after deleting it.");
+            var hiddenOption = new LocatorWaitForOptions{State = WaitForSelectorState.Hidden};
+            m_User.WaitsForVisible(CheckingPage.NumAnswersText, null, hiddenOption);
 
             Log("Cleanup steps:");
             Log("1.  Launch the chrome browser.");

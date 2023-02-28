@@ -53,12 +53,21 @@ namespace SFTests
             else if (m_User.CurrentUrl.ToLower().Contains(SFTests.UrlBase))
             {
                 m_User.ClicksOn(LoginPages.LoginButton);
-                m_User.WaitsForUrl("auth0.com");
-                m_User.ClicksOn(LoginPages.WithParatextButton);
-                m_User.WaitsForUrl("paratext.org");
-                m_User.SetsTextOfTo(LoginPages.ParatextEmailInput, userEmail);
-                m_User.ClicksOn(LoginPages.ParatextSubmitButton);
-                m_User.WaitsForUrl(ProjectsPage.UrlSuffix);
+                // Wait for Scripture Forge to decide where to go.
+                Thread.Sleep(TimeSpan.FromSeconds(5));
+                if (m_User.CurrentUrl.ToLower().Contains("/project"))
+                {
+                    SFTests.Log("Somebody is already logged in");
+                }
+                else if (m_User.CurrentUrl.ToLower().Contains("auth0.com"))
+                {
+                    m_User.ClicksOn(LoginPages.WithParatextButton);
+                    m_User.WaitsForUrl("paratext.org");
+                    m_User.SetsTextOfTo(LoginPages.ParatextEmailInput, userEmail);
+                    m_User.ClicksOn(LoginPages.ParatextSubmitButton);
+                    m_User.WaitsForUrl(ProjectsPage.UrlSuffix);
+                    Thread.Sleep(TimeSpan.FromSeconds(5));
+                }
             }
             else
             {
@@ -70,7 +79,13 @@ namespace SFTests
         public void LogsOut()
         {
             // Log out
-            m_User.ClicksOn(PageCommon.UserMenu);
+            var options = new LocatorClickOptions();
+            // Sometimes the icon is almost off the screen, so specify a position instead of using the middle.
+            options.Position = new Position();
+            options.Position.X = 2;
+            options.Position.Y = 5;
+            m_User.ClicksOn(PageCommon.UserMenu, null, options);
+            Thread.Sleep(TimeSpan.FromMilliseconds(100));
             bool logoutVisible = m_User.AsksIsVisible(PageCommon.LogoutButton);
             if (false == logoutVisible)
             {
@@ -97,7 +112,6 @@ namespace SFTests
                 // Give time for the notice to show
                 m_User.WaitsForVisible(SettingsPage.DeletedNotification);
                 m_User.ClicksOn(SettingsPage.NotificationDispatchButton);
-                // Thread.Sleep(TimeSpan.FromSeconds(2));
                 // bool notificationVisible = m_User.AsksIsVisible(SettingsPage.DeletedNotification);
                 // if (notificationVisible)
                 // {
@@ -143,12 +157,14 @@ namespace SFTests
             if (twistState.Contains("right"))
             {
                 m_User.ClicksOn(PageCommon.TranslateIcon);
+                Thread.Sleep(TimeSpan.FromMilliseconds(500));
             }
             
             twistState = m_User.GetsTextOf(PageCommon.CommunityCheckingIcon);
             if (twistState.Contains("right"))
             {
                 m_User.ClicksOn(PageCommon.CommunityCheckingIcon);
+                Thread.Sleep(TimeSpan.FromMilliseconds(500));
             }
             
         }

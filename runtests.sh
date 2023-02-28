@@ -1,6 +1,6 @@
 # Run the tests:
-dotnet test SFTests/ > results.txt
+dotnet test SFTests/ -e server=Local > results.txt
 
 # Send mail with the results of the tests
-dotnet run --project=SendMail runconfig.json
+dotnet run --project=SendMail testconfig.json
 
