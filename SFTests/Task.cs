@@ -76,6 +76,17 @@ namespace SFTests
 
         }
 
+        public void LogsInWithLink(string userEmail, string link)
+        {
+            m_User.GoesToUrl(link);
+            m_User.WaitsForUrl("auth0.com");
+            m_User.ClicksOn(LoginPages.SignUpWithGoogleButton);
+            m_User.WaitsForUrl("accounts.google.com");
+            m_User.ClicksOn(LoginPages.GoogleUserButton(userEmail));
+            m_User.WaitsForUrl(SFTests.UrlBase);
+            m_User.WaitsForUrl("/projects");
+        }
+
         public void LogsOut()
         {
             // Log out

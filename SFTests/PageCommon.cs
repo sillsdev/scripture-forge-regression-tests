@@ -1,6 +1,6 @@
 namespace SFTests
 {
-    // This class holds the xpaths for the items on many pages
+    // This class holds the xpaths for the items that are common to many pages
     static class PageCommon
     {
 
@@ -20,6 +20,7 @@ namespace SFTests
         static public string LogoutButton = $"xpath={UserMenuScope}//mdc-list-item[@name='logout']";
 
         // The items along the left edge
+        static public string ProjectName = "//*[@id='menu-drawer']//div[@role='button']";
         static public string TranslateScope = "//mat-nav-list[@id='tools-menu-list']";
         static public string TranslateIcon = $"xpath={TranslateScope}/a[1]//mat-icon";
         static public string CommunityCheckingScope = "//mat-nav-list[@id='tools-menu-list']";

@@ -105,6 +105,8 @@ namespace SFTests
         [OneTimeSetUp]
         public void OneTimeSetUp()
         {
+            Log("In OneTimeSetUp()");
+            
             // Start new trace for setup:
             m_Context.Tracing.StartChunkAsync().Wait();
             m_TracingActive = true;
@@ -123,6 +125,8 @@ namespace SFTests
         [OneTimeTearDown]
         public void OneTimeTearDown()
         {
+            Log("In OneTimeTearDown()");
+            
             // If someone's trace didn't get saved, save it for them
             if (m_TracingActive)
             {
@@ -155,6 +159,8 @@ namespace SFTests
         [SetUp]
         public void SetupForEachTest()
         {
+            Log("In SetupForEachTest()");
+            
             // Start new trace for this test case:
             m_Context.Tracing.StartChunkAsync().Wait();
             m_TracingActive = true;
@@ -197,7 +203,7 @@ namespace SFTests
         [Test]
         public void TC001_AddProjectToCheckerUser()
         {
-
+            Log("In TC001_AddProjectToCheckerUser...");
             Log("#Setup");
             Log("1.  Launch the chrome browser.");
             Log("2.  Navigate to the https://qa.scriptureforge.org/ ");
@@ -236,6 +242,9 @@ namespace SFTests
             m_User.ClicksOn(PageCommon.Users);
 
             Log("12.  Copy the share URL by clicking the “Copy Link” button.");
+            // Do the click so we know the link is actually there.
+            m_User.ClicksOn(UsersPage.CopyLinkButton);
+            // .Net Does not have an OS-independent way to paste from clipboard, so we get the link ourselves:
             string link = m_User.GetsInputValueOf(UsersPage.ShareLinkInput);
             SFTests.Log("Link: " + link);
 
@@ -244,25 +253,28 @@ namespace SFTests
 
             Log("Action steps");
             Log("1.  Paste project URL in the address bar and press enter key.");
-            m_User.GoesToUrl(link);
-
             Log("2.  Verify the navigation takes you to the sign or login page.");
             Log("3.  Login as a checker user.");
-            m_Task.LogsIn(Settings["CheckerEmail"], Settings["CheckerName"]);
+            m_Task.LogsInWithLink(Settings["NonuserName"], link);
 
             Log("4.  Verify the project added to the checker user.");
-            m_Task.SetUpTestCase(false);
+            m_User.WaitsForVisible(PageCommon.ProjectName);
+            // It wasn't always filled in immediately, so give it a chance to show up.
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            string projectName = m_User.GetsTextOf(PageCommon.ProjectName);
+            string expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
+            Assert.That(projectName, Is.EqualTo(expected), "Project name should match");
 
             Log("5.  Verify the community checking task appears.");
-            Assert.That(m_User.AsksIsVisible(PageCommon.CommunityCheckingOverview),
+            Assert.That(m_User.AsksIsVisible(NonUserElements.CommunityCheckingOverview),
                 "The community checking task appears");
 
             Log("6.  Verify the book appears in the navigation drawer. ");
-            Assert.That(m_User.AsksIsVisible(PageCommon.CommunityCheckingBook("Matthew")),
+            Assert.That(m_User.AsksIsVisible(NonUserElements.CommunityCheckingBook("Matthew")),
                 "The book appears in the navigation drawer");
 
             Log("7.  Select a book in the navigation drawer under community checking.");
-            m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
+            m_User.ClicksOn(NonUserElements.CommunityCheckingBook("Matthew"));
 
             Log("8.  Verify some questions appear in the questions pane.");
             string questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(1));
@@ -289,7 +301,7 @@ namespace SFTests
         [Test]
         public void TC006_DeleteTextAnswer()
         {
-
+            Log("In TC006_DeleteTextAnswer...");
             Log("#Setup");
             Log("1.  Launch the chrome browser.");
             Log("2.  Navigate to the https://qa.scriptureforge.org/ ");
@@ -336,24 +348,27 @@ namespace SFTests
 
             Log("Action steps");
             Log("1.  Paste project URL in the address bar and press enter key.");
-            m_User.GoesToUrl(link);
-
             Log("2.  Verify the navigation takes you to the sign or login page.");
             Log("3.  Login as a checker user.");
-            m_Task.LogsIn(Settings["CheckerEmail"], Settings["CheckerName"]);
+            m_Task.LogsInWithLink(Settings["NonuserName"], link);
 
             Log("4.  Verify the project added to the checker user.");
-            m_Task.SetUpTestCase(false);
+            m_User.WaitsForVisible(PageCommon.ProjectName);
+            // It wasn't always filled in immediately, so give it a chance to show up.
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            string projectName = m_User.GetsTextOf(PageCommon.ProjectName);
+            string expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
+            Assert.That(projectName, Is.EqualTo(expected), "Project name should match");
 
             Log("5.  Verify the community checking task appears.");
-            Assert.That(m_User.AsksIsVisible(PageCommon.CommunityCheckingOverview),
+            Assert.That(m_User.AsksIsVisible(NonUserElements.CommunityCheckingOverview),
                 "The community checking task appears");
 
             Log("6.  Select a book in the navigation drawer under community checking.");
-            m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
+            m_User.ClicksOn(NonUserElements.CommunityCheckingBook("Matthew"));
 
             Log("7.  Verify the book appears in the navigation drawer. ");
-            Assert.That(m_User.AsksIsVisible(PageCommon.CommunityCheckingBook("Matthew")),
+            Assert.That(m_User.AsksIsVisible(NonUserElements.CommunityCheckingBook("Matthew")),
                 "The book appears in the navigation drawer");
 
             Log("8.  Click on the Question");
@@ -407,6 +422,7 @@ namespace SFTests
         [Test]
         public void TC031_AddTextQuestionOnBookPage()
         {
+            Log("In TC031_AddTextQuestionOnBookPage...");
             Log("#Setup");
             Log("1. Launch the chrome browser.");
             Log("2. Navigate to the https://qa.scriptureforge.org/ ");
