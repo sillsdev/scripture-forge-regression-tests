@@ -1,0 +1,40 @@
+Test Case,State,Comments
+TC01,Done,
+TC02,Won’t do,Subset of TC01
+TC03,Can’t do,"The read/unread indicators are hidden in CSS, so I can’t tell if they are correct."
+TC04,Can’t do,I can’t tell that part of a circle is colored correctly.
+TC05,Can’t do,I can’t tell that part of a circle is colored correctly.
+TC06,Done,
+TC07,Can’t do,Can’t automate recording my voice
+TC08,Can’t do,Can’t automate recording my voice
+TC09,Can’t do,Can’t automate recording my voice
+TC10,Can’t do,I can’t tell that part of a circle is colored correctly.
+TC11,Can’t do,Can’t automate recording my voice
+TC12,Can’t do,I can’t tell that part of a circle is colored correctly.
+TC13,Can’t do,I can’t tell that part of a circle is colored correctly.
+TC14,Can’t do,I can’t tell that part of a circle is colored correctly.
+TC15,Can’t do,I can’t tell that part of a circle is colored correctly.
+TC16,Won’t do,Subset of TC17
+TC17,Done,
+TC18,Done,
+TC19,,
+TC20,,
+TC21,,
+TC22,,
+TC23,,
+TC24,,
+TC25,,
+TC26,,
+TC27,,
+TC28,,
+TC29,,
+TC30,,
+TC31,Done,
+TC32,,
+TC33,,
+TC34,,
+TC35,,
+TC36,,
+TC37,,
+TC38,,
+TC39,,

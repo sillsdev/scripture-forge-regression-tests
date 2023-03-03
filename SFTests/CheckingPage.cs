@@ -16,7 +16,19 @@ namespace SFTests
         public static string SaveAnswerButton = "//button[@id='save-answer']";
         public static string DeleteAnswerButton = "//button[contains(text(),'Delete')]";
         public static string DeleteConfirmButton = "//span[contains(text(), 'Delete')]";
-        
+        public static string DeleteCancelButton = "//span[contains(text(), 'Cancel')]";
+        public static string ConfirmNameTitle = "//h1[contains(text(),'Confirm your name')]";
+        public static string ConfirmNameButton = "//button[@id='submit-button']";
+        public static string AddCommentButton = "//button[contains(text(),' Add a comment ')]";
+        public static string CommentInput = "//input[@id='mdc-input-1']";
+        public static string EditCommentInput = "//mdc-text-field[@formcontrolname='commentText']/input";
+        public static string SaveCommentButton = "//button[contains(@class,'save-comment')]";
+        public static string CancelCommentButton = "//button[contains(@class,'cancel-comment')]";
+        public static string CommentText = "//span[@class='comment-text']";
+        public static string EditCommentButton = "//button[contains(@class,'comment-edit')]";
+        public static string DeleteCommentButton = "//button[contains(@class,'comment-delete')]";
+        public static string DeleteCommentConfirmTitle = "//h2[@class='mat-dialog-title']";
+      
 
 
         // For the Import Questions dialog:

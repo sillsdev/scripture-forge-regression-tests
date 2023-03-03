@@ -15,7 +15,9 @@ namespace SFTests
         private User m_User;
 
         // Default constructor is private to avoid it being used.
-        private Task() {  }
+        private Task()
+        {
+        }
 
         // Provide the user who will be performing these tasks
         public Task (User user)
@@ -184,6 +186,9 @@ namespace SFTests
         {
             // 1. Navigate to the Overview page.
             m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
+
+            m_User.WaitsForVisible(CheckingPage.AddQuestionButton);
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
 
             // 2. Click on the Add Question Button
             m_User.ClicksOn(CheckingPage.AddQuestionButton);
