@@ -15,13 +15,13 @@ TC13,Can’t do,I can’t tell that part of a circle is colored correctly.
 TC14,Can’t do,I can’t tell that part of a circle is colored correctly.
 TC15,Can’t do,I can’t tell that part of a circle is colored correctly.
 TC16,Won’t do,Subset of TC17
-TC17,Done,
-TC18,Done,
-TC19,,
+TC17,Delete,There are other test cases that don’t use import.
+TC18,Delete,There are other test cases that don’t use import.
+TC19,In process,
 TC20,,
-TC21,,
-TC22,,
-TC23,,
+TC21,Todo,
+TC22,Can’t do,Can’t automate recording my voice
+TC23,Todo,
 TC24,,
 TC25,,
 TC26,,

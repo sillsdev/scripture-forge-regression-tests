@@ -60,6 +60,12 @@ namespace SFTests
             return (content == null) ? "" : content;
         }
 
+        public string GetsAttributeOf(string selector, string attributeName, PageLocatorOptions? locateOptions=null, LocatorGetAttributeOptions? attrOptions=null)
+        {
+            string? attributeValue = m_Page.Locator(selector, locateOptions).GetAttributeAsync(attributeName, attrOptions).Result;
+            return (attributeValue == null) ? "" : attributeValue;
+        }
+
         public string GetsInputValueOf(string selector, PageLocatorOptions? locateOptions=null)
         {
             var text = m_Page.Locator(selector, locateOptions).InputValueAsync().Result;
@@ -96,6 +102,22 @@ namespace SFTests
 
         public void WaitsForVisible(string selector, PageLocatorOptions? locateOptions=null, LocatorWaitForOptions? options = null) =>
             m_Page.Locator(selector, locateOptions).WaitForAsync(options).Wait();
+
+        public void WaitsFor(Func<bool> f)
+        {
+            // Wait up to 30 seconds, checking every 1/10 second
+            int tries = 300;
+            while (tries > 0)
+            {
+                if (f())
+                {
+                    return;
+                }
+                Thread.Sleep(TimeSpan.FromMilliseconds(100));
+                tries--;
+            }
+            Assert.Fail("Timed out waiting for condition");
+        }
 
     }
 }

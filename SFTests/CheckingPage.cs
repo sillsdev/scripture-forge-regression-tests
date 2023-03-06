@@ -28,6 +28,12 @@ namespace SFTests
         public static string EditCommentButton = "//button[contains(@class,'comment-edit')]";
         public static string DeleteCommentButton = "//button[contains(@class,'comment-delete')]";
         public static string DeleteCommentConfirmTitle = "//h2[@class='mat-dialog-title']";
+        public static string AnswerScope(int answer) => $"//div[contains(@class,'answer ')][{answer}]";
+        public static string AnswerLikeButton(int answer) => AnswerScope(answer) + "//button[@icon='thumb_up']";
+        public static string AnswerIsLiked(int answer) => AnswerScope(answer) + "//button[contains(@class,'liked')]";
+        public static string AnswerLikeCounts(int answer) => AnswerScope(answer) + "//span[contains(@class,'like-count')]";
+
+
       
 
 

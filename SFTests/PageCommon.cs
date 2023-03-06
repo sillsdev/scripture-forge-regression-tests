@@ -21,13 +21,17 @@ namespace SFTests
 
         // The items along the left edge
         static public string ProjectName = "//*[@id='menu-drawer']//div[@role='button']";
-        static public string TranslateScope = "//mat-nav-list[@id='tools-menu-list']";
-        static public string TranslateIcon = $"xpath={TranslateScope}/a[1]//mat-icon";
-        static public string CommunityCheckingScope = "//mat-nav-list[@id='tools-menu-list']";
-        static public string CommunityCheckingIcon = $"xpath={CommunityCheckingScope}/a[2]//mat-icon[2]";
-        static public string CommunityCheckingOverview = $"xpath={CommunityCheckingScope}/div[2]/a[1]";
-        static public string CommunityCheckingBook(string book) => $"xpath={CommunityCheckingScope}/div[2]//span[contains(text(),'{book}')]";
-        static public string CommunityCheckingBook(int book) => $"xpath={CommunityCheckingScope}/div[2]//a[{book+1}]";
+        
+        static public string TranslateItem = "//a[contains(@class,'translate-nav-item')]";
+        static public string TranslateTwisty = TranslateItem + "//mat-icon";
+        static public string TranslateScope = TranslateItem + "/following-sibling::div";
+
+        static public string CommunityCheckingItem = "//a[contains(@class,'community-checking-nav-item')]";
+        static public string CommunityCheckingTwisty = CommunityCheckingItem + "//mat-icon[2]";
+        static public string CommunityCheckingScope = CommunityCheckingItem + "/following-sibling::div";
+        static public string CommunityCheckingOverview = CommunityCheckingScope + "/a[1]";
+        static public string CommunityCheckingBook(string book) => CommunityCheckingScope + $"//span[contains(text(),'{book}')]";
+        static public string CommunityCheckingBook(int book) => CommunityCheckingScope + $"//a[{book+1}]";
 
         // Items at bottom of left side:
         private const string AdminScope = "//mat-nav-list[@id='admin-pages-menu-list']";

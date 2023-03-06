@@ -63,6 +63,7 @@ namespace SFTests
                 }
                 else if (m_User.CurrentUrl.ToLower().Contains("auth0.com"))
                 {
+                    SFTests.Log("No one is logged in");
                     m_User.ClicksOn(LoginPages.WithParatextButton);
                     m_User.WaitsForUrl("paratext.org");
                     m_User.SetsTextOfTo(LoginPages.ParatextEmailInput, userEmail);
@@ -147,6 +148,16 @@ namespace SFTests
             m_User.WaitsForUrl(ProjectsPage.UrlSuffix);
         }
 
+        public void ExpandTwisty(string iconSelectorString)
+        {
+            string twistState = m_User.GetsTextOf(iconSelectorString);
+            if (twistState.Contains("right"))
+            {
+                m_User.ClicksOn(iconSelectorString);
+                Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            }
+        }
+
         public void SetUpTestCase(bool doDelete)
         {
             // If we don't have a project open, we will be on the ProjectsPage.
@@ -163,52 +174,66 @@ namespace SFTests
 
             // I need to expand both the Translate and Community Checking for the Locators to work correctly
             // (It looks like it wasn't immediately ready to be checked or clicked on, so do a Sleep.)
-            m_User.WaitsForVisible(PageCommon.TranslateIcon);
+            m_User.WaitsForVisible(PageCommon.TranslateTwisty);
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
             
-            string twistState = m_User.GetsTextOf(PageCommon.TranslateIcon);
-            if (twistState.Contains("right"))
-            {
-                m_User.ClicksOn(PageCommon.TranslateIcon);
-                Thread.Sleep(TimeSpan.FromMilliseconds(500));
-            }
-            
-            twistState = m_User.GetsTextOf(PageCommon.CommunityCheckingIcon);
-            if (twistState.Contains("right"))
-            {
-                m_User.ClicksOn(PageCommon.CommunityCheckingIcon);
-                Thread.Sleep(TimeSpan.FromMilliseconds(500));
-            }
+            ExpandTwisty(PageCommon.TranslateTwisty);
+            ExpandTwisty(PageCommon.CommunityCheckingTwisty);
             
         }
 
         public void AddQuestion(string startRef, string endRef, string question)
         {
-            // 1. Navigate to the Overview page.
+            SFTests.Log("   a. Navigate to the Overview page.");
             m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
 
+            // Sometimes the AddQuestion dialog didn't know what book it was working on (usually on Qa server), so add a delay:
             m_User.WaitsForVisible(CheckingPage.AddQuestionButton);
-            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            Thread.Sleep(TimeSpan.FromMilliseconds(1000));
 
-            // 2. Click on the Add Question Button
+            SFTests.Log("   b. Click on the Add Question Button");
             m_User.ClicksOn(CheckingPage.AddQuestionButton);
 
-            // 3. Select the Scripture reference dropdown listbox
+            SFTests.Log("   c. Select the Scripture reference dropdown listbox");
             m_User.ClicksOn(AddQuestionDialog.StartReferenceDropdown);
 
-            // 4. Choose Book, Chapter and Verse
+            SFTests.Log("   d. Choose Book, Chapter and Verse");
             m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceDropdown, startRef);
             
-            // 5. Choose “End Verse”
+            SFTests.Log("   e. Choose \"End Verse\"");
             m_User.ClicksOn(AddQuestionDialog.EndReferenceDropdown);
             m_User.SetsTextOfTo(AddQuestionDialog.EndReferenceDropdown, endRef);
             
-            // 6. Enter the Question Text in Question field
+            SFTests.Log("   f. Enter the Question Text in Question field");
             string desiredQuestionText = question;
             m_User.SetsTextOfTo(AddQuestionDialog.QuestionText, desiredQuestionText);
             
-            // 7. Click on the Save button
+            SFTests.Log("   g. Click on the Save button");
             m_User.ClicksOn(AddQuestionDialog.SaveButton);
+        }
+
+        public string GetLink()
+        {
+            string link = "";
+            int tries = 100;    // 10 seconds if sleep is 100 ms
+            do
+            {
+                // Do the click so we know the link is actually there.
+                m_User.ClicksOn(UsersPage.CopyLinkButton);
+
+                // Wait for the link to show up otherwise we sometimes get an empty string
+                Thread.Sleep(TimeSpan.FromMilliseconds(100));
+
+                // .Net Does not have an OS-independent way to paste from clipboard, so we get the link ourselves:
+                link = m_User.GetsInputValueOf(UsersPage.ShareLinkInput);
+
+                tries--;
+            } while (string.IsNullOrEmpty(link) && (tries > 0));
+
+            // Report what we got
+            SFTests.Log("Link: " + link);
+
+            return link;
         }
 
     }

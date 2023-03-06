@@ -168,6 +168,8 @@ namespace SFTests
         [SetUp]
         public void SetupForEachTest()
         {
+            // Put a blank line between tests:
+            Log("");
             Log("In SetupForEachTest()");
             
             // Start new trace for this test case:
@@ -179,22 +181,28 @@ namespace SFTests
         public void TeardownAfterEachTest()
         {
             Log("In TeardownAfterEachTest()");
-            
+            if (TestContext.CurrentContext.Result.Outcome.Status == NUnit.Framework.Interfaces.TestStatus.Failed)
+            {
+                Log($"{TestContext.CurrentContext.Test.Name} failed.");
+            }
+
             // If we aren't already logged out...
             if (m_User.CurrentUrl != UrlBase)
             {
                 string username = m_User.GetsTextOf(PageCommon.LoggedInAs);
-                if (username != Settings["AdminName"])
+                string adminName = Settings["AdminName"];
+                if (username != adminName)
                 {
+                    Log($"{username} is not the admin ({adminName}) so we are logging them out.");
                     m_Task.LogsOut();
-                    m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+                    m_Task.LogsIn(Settings["AdminEmail"], adminName);
                 }
 
                 // Delete the current project
                 m_Task.DeleteCurrentProject();
 
                 // Log out current user so the next test can log in the user it wants to use
-                m_Task.LogsOut();
+                // m_Task.LogsOut();
             }
 
             // Save the trace for this test case
@@ -251,11 +259,7 @@ namespace SFTests
             m_User.ClicksOn(PageCommon.Users);
 
             Log("12.  Copy the share URL by clicking the “Copy Link” button.");
-            // Do the click so we know the link is actually there.
-            m_User.ClicksOn(UsersPage.CopyLinkButton);
-            // .Net Does not have an OS-independent way to paste from clipboard, so we get the link ourselves:
-            string link = m_User.GetsInputValueOf(UsersPage.ShareLinkInput);
-            SFTests.Log("Link: " + link);
+            string link = m_Task.GetLink();
 
             Log("13.  Logout from Project administrator");
             m_Task.LogsOut();
@@ -264,7 +268,7 @@ namespace SFTests
             Log("1.  Paste project URL in the address bar and press enter key.");
             Log("2.  Verify the navigation takes you to the sign or login page.");
             Log("3.  Login as a checker user.");
-            m_Task.LogsInWithLink(Settings["NonuserName"], link);
+            m_Task.LogsInWithLink(Settings["NonuserEmail"], link);
 
             Log("4.  Verify the project added to the checker user.");
             m_User.WaitsForVisible(PageCommon.ProjectName);
@@ -275,14 +279,13 @@ namespace SFTests
             Assert.That(projectName, Is.EqualTo(expected), "Project name should match");
 
             Log("5.  Verify the community checking task appears.");
-            Assert.That(m_User.AsksIsVisible(NonUserElements.CommunityCheckingOverview),
-                "The community checking task appears");
+            m_User.WaitsForVisible(PageCommon.CommunityCheckingOverview);
 
             Log("6.  Verify the book appears in the navigation drawer. ");
-            m_User.WaitsForVisible(NonUserElements.CommunityCheckingBook("Matthew"));
+            m_User.WaitsForVisible(PageCommon.CommunityCheckingBook("Matthew"));
 
             Log("7.  Select a book in the navigation drawer under community checking.");
-            m_User.ClicksOn(NonUserElements.CommunityCheckingBook("Matthew"));
+            m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
 
             Log("8.  Verify some questions appear in the questions pane.");
             string questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(1));
@@ -350,8 +353,7 @@ namespace SFTests
             m_User.ClicksOn(PageCommon.Users);
 
             Log("12.  Copy the share URL by clicking the “Copy Link” button.");
-            string link = m_User.GetsInputValueOf(UsersPage.ShareLinkInput);
-            SFTests.Log("Link: " + link);
+            string link = m_Task.GetLink();
 
             Log("13.  Logout from Project administrator");
             m_Task.LogsOut();
@@ -360,7 +362,7 @@ namespace SFTests
             Log("1.  Paste project URL in the address bar and press enter key.");
             Log("2.  Verify the navigation takes you to the sign or login page.");
             Log("3.  Login as a checker user.");
-            m_Task.LogsInWithLink(Settings["NonuserName"], link);
+            m_Task.LogsInWithLink(Settings["NonuserEmail"], link);
 
             Log("4.  Verify the project added to the checker user.");
             m_User.WaitsForVisible(PageCommon.ProjectName);
@@ -371,14 +373,13 @@ namespace SFTests
             Assert.That(projectName, Is.EqualTo(expected), "Project name should match");
 
             Log("5.  Verify the community checking task appears.");
-            Assert.That(m_User.AsksIsVisible(NonUserElements.CommunityCheckingOverview),
-                "The community checking task appears");
+            m_User.WaitsForVisible(PageCommon.CommunityCheckingOverview);
 
             Log("6.  Select a book in the navigation drawer under community checking.");
-            m_User.ClicksOn(NonUserElements.CommunityCheckingBook("Matthew"));
+            m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
 
             Log("7.  Verify the book appears in the navigation drawer. ");
-            m_User.WaitsForVisible(NonUserElements.CommunityCheckingBook("Matthew"));
+            m_User.WaitsForVisible(PageCommon.CommunityCheckingBook("Matthew"));
 
             Log("8.  Click on the Question");
             m_User.ClicksOn(CheckingPage.SelectQuestion(1));
@@ -397,8 +398,6 @@ namespace SFTests
             m_User.ClicksOn(CheckingPage.SaveAnswerButton);
 
             // Verify that the answer shows up:
-            // Assert.That(m_User.AsksIsVisible(CheckingPage.NumAnswersText), Is.True, 
-            //     "There should be an answer after we add one.");
             m_User.WaitsForVisible(CheckingPage.NumAnswersText);
 
             Log("12.  Click on the Delete button ");
@@ -408,9 +407,6 @@ namespace SFTests
             m_User.ClicksOn(CheckingPage.DeleteConfirmButton);
             
             Log("13.  Verify the Answer is deleted successfully");
-            // Thread.Sleep(TimeSpan.FromMilliseconds(100));
-            // Assert.That(m_User.AsksIsVisible(CheckingPage.NumAnswersText), Is.False, 
-            //     "There should be no answers after deleting it.");
             var hiddenOption = new LocatorWaitForOptions{State = WaitForSelectorState.Hidden};
             m_User.WaitsForVisible(CheckingPage.NumAnswersText, null, hiddenOption);
 
@@ -474,11 +470,7 @@ namespace SFTests
             m_User.ClicksOn(PageCommon.Users);
 
             Log("12.  Copy the share URL by clicking the “Copy Link” button.");
-            // Do the click so we know the link is actually there.
-            m_User.ClicksOn(UsersPage.CopyLinkButton);
-            // .Net Does not have an OS-independent way to paste from clipboard, so we get the link ourselves:
-            string link = m_User.GetsInputValueOf(UsersPage.ShareLinkInput);
-            SFTests.Log("Link: " + link);
+            string link = m_Task.GetLink();
 
             Log("13.  Logout from Project administrator");
             m_Task.LogsOut();
@@ -487,7 +479,7 @@ namespace SFTests
             Log("1.  Paste project URL in the address bar and press enter key.");
             Log("2.  Verify the navigation takes you to the sign or login page.");
             Log("3.  Login as a checker user.");
-            m_Task.LogsInWithLink(Settings["NonuserName"], link);
+            m_Task.LogsInWithLink(Settings["NonuserEmail"], link);
 
             Log("4.  Verify the project added to the checker user.");
             m_User.WaitsForVisible(PageCommon.ProjectName);
@@ -498,14 +490,13 @@ namespace SFTests
             Assert.That(projectName, Is.EqualTo(expected), "Project name should match");
 
             Log("5.  Verify the community checking task appears.");
-            Assert.That(m_User.AsksIsVisible(NonUserElements.CommunityCheckingOverview),
-                "The community checking task appears");
+            m_User.WaitsForVisible(PageCommon.CommunityCheckingOverview);
 
             Log("7.  Verify the book appears in the navigation drawer. ");
-            m_User.WaitsForVisible(NonUserElements.CommunityCheckingBook("Matthew"));
+            m_User.WaitsForVisible(PageCommon.CommunityCheckingBook("Matthew"));
 
             Log("6.  Select a book in the navigation drawer under community checking.");
-            m_User.ClicksOn(NonUserElements.CommunityCheckingBook("Matthew"));
+            m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
 
             Log("8.  Click on the Question");
             m_User.ClicksOn(CheckingPage.SelectQuestion(1));
@@ -542,8 +533,7 @@ namespace SFTests
             m_User.ClicksOn(CheckingPage.SaveCommentButton);
 
             Log("15.  Verified the comment is saved successfully and it displayed correctly");
-            string commentText = m_User.GetsTextOf(CheckingPage.CommentText);
-            Assert.That(commentText, Is.EqualTo(myText), "Comment text should match what was entered.");
+            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingPage.CommentText) == myText);
  
             Log("16.  Click on the Edit button under comment section ");
             m_User.WaitsForVisible(CheckingPage.EditCommentButton);
@@ -559,8 +549,7 @@ namespace SFTests
             m_User.ClicksOn(CheckingPage.SaveCommentButton);
 
             Log("19.  Verified the comment is saved successfully and it displayed correctly");
-            commentText = m_User.GetsTextOf(CheckingPage.CommentText);
-            Assert.That(commentText, Is.EqualTo(newCommentText), "Modified comment text should match what was entered."); 
+            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingPage.CommentText) == newCommentText);
 
             Log("Cleanup steps::");
             Log("1. Launch the chrome browser.");
@@ -621,11 +610,7 @@ namespace SFTests
             m_User.ClicksOn(PageCommon.Users);
 
             Log("12.  Copy the share URL by clicking the “Copy Link” button.");
-            // Do the click so we know the link is actually there.
-            m_User.ClicksOn(UsersPage.CopyLinkButton);
-            // .Net Does not have an OS-independent way to paste from clipboard, so we get the link ourselves:
-            string link = m_User.GetsInputValueOf(UsersPage.ShareLinkInput);
-            SFTests.Log("Link: " + link);
+            string link = m_Task.GetLink();
 
             Log("13.  Logout from Project administrator");
             m_Task.LogsOut();
@@ -634,7 +619,7 @@ namespace SFTests
             Log("1.  Paste project URL in the address bar and press enter key.");
             Log("2.  Verify the navigation takes you to the sign or login page.");
             Log("3.  Login as a checker user.");
-            m_Task.LogsInWithLink(Settings["NonuserName"], link);
+            m_Task.LogsInWithLink(Settings["NonuserEmail"], link);
 
             Log("4.  Verify the project added to the checker user.");
             m_User.WaitsForVisible(PageCommon.ProjectName);
@@ -645,14 +630,13 @@ namespace SFTests
             Assert.That(projectName, Is.EqualTo(expected), "Project name should match");
 
             Log("5.  Verify the community checking task appears.");
-            Assert.That(m_User.AsksIsVisible(NonUserElements.CommunityCheckingOverview),
-                "The community checking task appears");
+            m_User.WaitsForVisible(PageCommon.CommunityCheckingOverview);
 
             Log("7.  Verify the book appears in the navigation drawer. ");
-            m_User.WaitsForVisible(NonUserElements.CommunityCheckingBook("Matthew"));
+            m_User.WaitsForVisible(PageCommon.CommunityCheckingBook("Matthew"));
 
             Log("6.  Select a book in the navigation drawer under community checking.");
-            m_User.ClicksOn(NonUserElements.CommunityCheckingBook("Matthew"));
+            m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
 
             Log("8.  Click on the Question");
             m_User.ClicksOn(CheckingPage.SelectQuestion(1));
@@ -689,20 +673,15 @@ namespace SFTests
             m_User.ClicksOn(CheckingPage.SaveCommentButton);
 
             Log("15.  Verified the comment is saved successfully and it displayed correctly");
-            string commentText = m_User.GetsTextOf(CheckingPage.CommentText);
-            Assert.That(commentText, Is.EqualTo(myText), "Comment text should match what was entered.");
- 
+            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingPage.CommentText) == myText);
+
             Log("16.  Click on the Delete button under comment section ");
             m_User.ClicksOn(CheckingPage.DeleteCommentButton);
             m_User.WaitsForVisible(CheckingPage.DeleteCommentConfirmTitle);
             m_User.ClicksOn(CheckingPage.DeleteConfirmButton);
 
             Log("17.  Verified the comment is deleted successfully and it does not displayed in the comment section");
-            // Give time for it to go away
-            Thread.Sleep(TimeSpan.FromMilliseconds(500));
-            
-            bool visible = m_User.AsksIsVisible(CheckingPage.CommentText);
-            Assert.That(visible, Is.False, "Comment should be deleted.");
+            m_User.WaitsFor(() => m_User.AsksIsVisible(CheckingPage.CommentText) == false);
  
             Log("Cleanup steps::");
             Log("1.  Launch the chrome browser.");
@@ -718,6 +697,186 @@ namespace SFTests
             m_User.ClicksOn(UsersPage.ConfirmRemoveUserButton);
 
             Log("TC018_DeleteCommentUnderAnswer has completed!");
+        }
+
+        [Test]
+        public void TC019_LikeUserAnswer()
+        {
+            Log("In TC019_LikeUserAnswer...");
+
+            Log("#Setup");
+            Log("1.  Launch the chrome browser.");
+            Log("2.  Navigate to the https://qa.scriptureforge.org/ ");
+            Log("3.  Click the Login button on the “landing” page.");
+            Log("4.  Click the “Log In With Paratext” button.");
+            Log("5.  Enter the project admin credentials. ");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("6.  Select the project which already has a community checker task and transcelelator import dialog.");
+            m_Task.SetUpTestCase(true);
+
+            Log("7.  Go to the Overview page.");
+            m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
+
+            Log("8.  Add two questions by clicking on the “Import” button.");
+            string questionOneText = "Why is the sky blue?";
+            string questionTwoText = "Why is grass green?";
+            m_Task.AddQuestion("MAT 2:10", "MAT 2:10", questionOneText);
+            m_Task.AddQuestion("MAT 2:12", "MAT 2:13", questionTwoText);
+
+            Log("9.  Go to the “Settings” page.");
+            m_User.ClicksOn(PageCommon.Settings);
+
+            Log("10.  Check the “Allow users to invite others to the project” option and check the “Anyone with a link”.");
+            // There are two sets of these checkboxes, so make sure all four are checked:
+            
+            // The two under "Translation Settings":
+            m_User.SetCheckedState(SettingsPage.TranslateShareCheckbox, true);
+            m_User.SetCheckedState(SettingsPage.TranslateAnyoneRadioButton, true);
+
+            // The two under "Community Checking Settings":
+            m_User.SetCheckedState(SettingsPage.CommunityShareCheckbox, true);
+            m_User.SetCheckedState(SettingsPage.CommunityAnyoneRadioButton, true);
+
+            Log("11.  Go to the user’s page.");
+            m_User.ClicksOn(PageCommon.Users);
+
+            Log("12.  Copy the share URL by clicking the “Copy Link” button.");
+            string link = m_Task.GetLink();
+
+            Log("13.  Logout from Project administrator");
+            m_Task.LogsOut();
+
+            Log("Action steps");
+            Log("1.  Paste project URL in the address bar and press enter key.");
+            Log("2.  Verify the navigation takes you to the sign or login page.");
+            Log("3.  Login as first Checker/Translator user");
+            m_Task.LogsInWithLink(Settings["CheckerEmail"], link);
+
+            Log("4.  Verify the community checking task appears.");
+            // Make sure the Overview selection is showing
+            m_Task.ExpandTwisty(PageCommon.TranslateTwisty);
+            m_Task.ExpandTwisty(PageCommon.CommunityCheckingTwisty);
+
+            m_User.WaitsForVisible(PageCommon.CommunityCheckingOverview);
+
+            Log("5.  Select a book in the navigation drawer under community checking.");
+            m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
+
+            Log("6.  Verify the book questions appear in the “Questions” pane.");
+            // We will work with question 2 since question 1 is automatically selected and may switch to "read" by itself.
+            m_User.WaitsForVisible(CheckingPage.SelectQuestion(2));
+
+            // The question should not be "read":
+            string cssClass = m_User.GetsAttributeOf(CheckingPage.SelectQuestion(2), "class");
+            Assert.That(cssClass.Contains("question-read"), Is.False, "Question should not be \"read\" before it is selected.");
+
+            Log("7.  Select a question in the questions pane.");
+            m_User.ClicksOn(CheckingPage.SelectQuestion(2));
+
+            Log("8.  Verify the question turns grey color into white color.");
+            m_User.WaitsFor(() => m_User.GetsAttributeOf(CheckingPage.SelectQuestion(2), "class").Contains("question-read"));
+
+            // Verify that no answers show up:
+            Assert.That(m_User.AsksIsVisible(CheckingPage.NumAnswersText), Is.False, 
+                "There should be no answers before we add one.");
+            
+            Log("9.  Click on the Add Answer button");
+            m_User.ClicksOn(CheckingPage.AddAnswerButton);
+
+            Log("10.  Enter the answers in Answer Field");
+            m_User.FillsInputWith(CheckingPage.AnswerText, "That is a good question.");
+
+            Log("11.  Click on the Save button");
+            m_User.ClicksOn(CheckingPage.SaveAnswerButton);
+
+            if (m_User.AsksIsVisible(CheckingPage.ConfirmNameTitle))
+            {
+                m_User.ClicksOn(CheckingPage.ConfirmNameButton);
+            }
+
+            // Verify that the answer shows up:
+            m_User.WaitsForVisible(CheckingPage.NumAnswersText);
+
+            Log("12.  Open another browser");
+            Log("13.  Paste project URL in the address bar and press enter key.");
+            Log("14.  Verify the navigation takes you to the sign or login page.");
+            Log("15.  Login as second checker user ");
+            m_Task.LogsOut();
+            m_Task.LogsInWithLink(Settings["NonuserEmail"], link);
+
+            Log("16.  Verify the community checking task appears.");
+            // Make sure the Overview selection is showing
+            // We don't need to open the twisty when a non-Paratext user is logged in.
+            m_User.WaitsForVisible(PageCommon.CommunityCheckingOverview);
+
+            Log("17.  Select a book in the navigation drawer under community checking.");
+            m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
+
+            Log("18.  Verify the book questions appear in the “Questions” pane.");
+            m_User.WaitsForVisible(CheckingPage.SelectQuestion(2));
+
+            // The question should not be "read":
+            cssClass = m_User.GetsAttributeOf(CheckingPage.SelectQuestion(2), "class");
+            Assert.That(cssClass.Contains("question-read"), Is.False, "Question should not be \"read\" before it is selected.");
+
+            Log("19.  Select a question in the questions pane.");
+            m_User.ClicksOn(CheckingPage.SelectQuestion(2));
+
+            Log("20.  Verify the question turns grey color into white color.");
+            m_User.WaitsFor(() => m_User.GetsAttributeOf(CheckingPage.SelectQuestion(2), "class").Contains("question-read"));
+
+            // Verify that no answers show up:
+            Assert.That(m_User.AsksIsVisible(CheckingPage.NumAnswersText), Is.False, 
+                "There should be no answers before we add one.");
+            
+            Log("21.  Click on the Add Answer button");
+            m_User.ClicksOn(CheckingPage.AddAnswerButton);
+
+            Log("22.  Enter the answers in Answer Field");
+            m_User.FillsInputWith(CheckingPage.AnswerText, "Ask Joe.");
+
+            Log("23.  Click on the Save button");
+            m_User.ClicksOn(CheckingPage.SaveAnswerButton);
+
+            if (m_User.AsksIsVisible(CheckingPage.ConfirmNameTitle))
+            {
+                m_User.ClicksOn(CheckingPage.ConfirmNameButton);
+            }
+
+            // Verify that the answer shows up:
+            m_User.WaitsForVisible(CheckingPage.NumAnswersText);
+
+            Log("24.  Verified the first user’s Answers is displayed ");
+            m_User.WaitsForVisible(CheckingPage.AnswerLikeButton(2));
+
+            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingPage.AnswerLikeCounts(2)) == "0");
+
+            Log("25.  Click on the Like (thumbs up) icon");
+            m_User.ClicksOn(CheckingPage.AnswerLikeButton(2));
+
+            Log("26.  Verify the like count is increased from 0 to 1");
+            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingPage.AnswerLikeCounts(2)) == "1");
+
+            Log("27.  Verify the like color is turned from black to blue");
+            m_User.WaitsFor(() => m_User.GetsAttributeOf(CheckingPage.AnswerLikeButton(2), "class").Contains("liked"));
+
+            Log("Cleanup steps::");
+            Log("1.  Launch the chrome browser.");
+            Log("2.  Navigate to the https://qa.scriptureforge.org/ ");
+            Log("3.  Login as a project admin user. ");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("4.  Go to the user page.");
+            m_User.ClicksOn(PageCommon.Users);
+
+            Log("5.  Remove the checker user by clicking the “X” button.");
+            m_User.ClicksOn(UsersPage.RemoveUserButton(2));
+            m_User.ClicksOn(UsersPage.ConfirmRemoveUserButton);
+
+            Log("TC018_DeleteCommentUnderAnswer has completed!");
+
+            Log("TC019_LikeUserAnswer has completed!");
         }
 
         [Test]
@@ -809,7 +968,7 @@ namespace SFTests
             Log("TC031_AddTextQuestionOnBookPage has completed!");
         }
 
-        [Test]
+        //[Test]
         public void TCxxx_FailingTest()
         {
             Log("In TCxxx_FailingTest...");
