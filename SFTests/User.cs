@@ -30,8 +30,15 @@ namespace SFTests
             return m_Page.GotoAsync(url, options).Result;
         }
 
-        public void ClicksOn(string selector, PageLocatorOptions? locateOptions=null, LocatorClickOptions? clickOptions=null) =>
+        public void ClicksOn(string selector, PageLocatorOptions? locateOptions=null, LocatorClickOptions? clickOptions=null, bool first=false)
+        {
+            if (first)
+            {
+                m_Page.Locator(selector, locateOptions).First.ClickAsync(clickOptions).Wait();
+
+            }
             m_Page.Locator(selector, locateOptions).ClickAsync(clickOptions).Wait();
+        }
 
         public void ScrollTo(string selector, PageLocatorOptions? locateOptions=null, LocatorScrollIntoViewIfNeededOptions? scrollOptions=null) =>
             m_Page.Locator(selector, locateOptions).ScrollIntoViewIfNeededAsync(scrollOptions).Wait();
@@ -45,8 +52,17 @@ namespace SFTests
         public void SetCheckedState(string selector, bool desiredState, PageLocatorOptions? locateOptions=null, LocatorSetCheckedOptions? setCheckedOptions=null) =>
             m_Page.Locator(selector, locateOptions).SetCheckedAsync(desiredState, setCheckedOptions).Wait();
 
-        public bool AsksIsVisible(string selector, PageLocatorOptions? locateOptions=null, LocatorIsVisibleOptions? visibilityOptions = null) =>
-            m_Page.Locator(selector, locateOptions).IsVisibleAsync(visibilityOptions).Result;
+        public bool AsksIsVisible(string selector, PageLocatorOptions? locateOptions=null, LocatorIsVisibleOptions? visibilityOptions = null, bool first=false)
+        {
+            if (first)
+            {
+                return m_Page.Locator(selector, locateOptions).First.IsVisibleAsync(visibilityOptions).Result;
+            }
+            return m_Page.Locator(selector, locateOptions).IsVisibleAsync(visibilityOptions).Result;
+        }
+
+        public bool AsksIsEnabled(string selector, PageLocatorOptions? locateOptions=null, LocatorIsEnabledOptions? enabledOptions = null) =>
+            m_Page.Locator(selector, locateOptions).IsEnabledAsync(enabledOptions).Result;
 
         public string GetsTextOf(string selector, PageLocatorOptions? locateOptions=null, LocatorTextContentOptions? textOptions = null)
         {
@@ -76,25 +92,19 @@ namespace SFTests
             m_Page.Locator(selector, locateOptions).FillAsync(text, textOptions).Wait();
 
 
-        public void WaitsForUrl(string urlSubset, bool exactMatch = false)
+        public void WaitsForUrl(string urlSubset, bool exactMatch = false, int waitSeconds=30)
         {
-            for (int i=0; i<300; i++)
+            string desiredUrl = urlSubset.ToLower();
+            for (int i=0; i<waitSeconds*10; i++)
             {
                 string currentUrl = CurrentUrl.ToLower();
-                if (exactMatch)
+                bool match = exactMatch ? (currentUrl == desiredUrl) : (currentUrl.Contains(desiredUrl));
+                if (match)
                 {
-                    if (currentUrl == urlSubset.ToLower())
-                    {
-                        return;
-                    }
+                    SFTests.Log($"     It took {i/10.0F} seconds for URL {urlSubset} to appear.");
+                    return;
                 }
-                else
-                {
-                    if (currentUrl.Contains(urlSubset.ToLower()))
-                    {
-                        return;
-                    }
-                }
+
                 Thread.Sleep(TimeSpan.FromMilliseconds(100));
             }
             Assert.Fail($"URL {urlSubset} did not appear");
@@ -106,15 +116,14 @@ namespace SFTests
         public void WaitsFor(Func<bool> f)
         {
             // Wait up to 30 seconds, checking every 1/10 second
-            int tries = 300;
-            while (tries > 0)
+            for (int i=0; i < 300; i++)
             {
                 if (f())
                 {
+                    SFTests.Log($"     It took {i/10.0F} seconds for condition to be met.");
                     return;
                 }
                 Thread.Sleep(TimeSpan.FromMilliseconds(100));
-                tries--;
             }
             Assert.Fail("Timed out waiting for condition");
         }

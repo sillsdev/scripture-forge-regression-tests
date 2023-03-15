@@ -34,9 +34,10 @@ namespace SFTests
             // Wait for Scripture Forge to decide where to go.
             Thread.Sleep(TimeSpan.FromSeconds(5));
 
+            SFTests.Log($"Determine what to do next.  We are at {m_User.CurrentUrl}");
             if (m_User.CurrentUrl.ToLower().Contains("/project"))
             {
-                // Someone is logged in; lets see if it is the desired userName
+                SFTests.Log("Someone is logged in; lets see if it is the desired userName");
                 m_User.ClicksOn(PageCommon.UserMenu);
                 string username = m_User.GetsTextOf(PageCommon.LoggedInAs);
                 if (username != desiredUserName)
@@ -54,22 +55,33 @@ namespace SFTests
             }
             else if (m_User.CurrentUrl.ToLower().Contains(SFTests.UrlBase))
             {
+                SFTests.Log($"Click home page's Login button");
                 m_User.ClicksOn(LoginPages.LoginButton);
                 // Wait for Scripture Forge to decide where to go.
                 Thread.Sleep(TimeSpan.FromSeconds(5));
-                if (m_User.CurrentUrl.ToLower().Contains("/project"))
+                string url = m_User.CurrentUrl;
+                if (url.ToLower().Contains("/project"))
                 {
                     SFTests.Log("Somebody is already logged in");
                 }
-                else if (m_User.CurrentUrl.ToLower().Contains("auth0.com"))
+                else if (url.ToLower().Contains("auth0.com"))
                 {
                     SFTests.Log("No one is logged in");
+                    SFTests.Log("Click Log in with Paratext");
                     m_User.ClicksOn(LoginPages.WithParatextButton);
                     m_User.WaitsForUrl("paratext.org");
+                    m_User.WaitsForVisible(LoginPages.ParatextEmailInput);
+                    Thread.Sleep(TimeSpan.FromMilliseconds(500));
+                    SFTests.Log("Enter User email");
                     m_User.SetsTextOfTo(LoginPages.ParatextEmailInput, userEmail);
+                    SFTests.Log("Click Submit");
                     m_User.ClicksOn(LoginPages.ParatextSubmitButton);
                     m_User.WaitsForUrl(ProjectsPage.UrlSuffix);
                     Thread.Sleep(TimeSpan.FromSeconds(5));
+                }
+                else
+                {
+                    SFTests.Log($"Unexpected URL: {url}");
                 }
             }
             else
@@ -79,15 +91,44 @@ namespace SFTests
 
         }
 
-        public void LogsInWithLink(string userEmail, string link)
+        public void LogsInWithLink(string userEmail, string link, bool retry = true)
         {
+            SFTests.Log($"  a. Going to {link}");
             m_User.GoesToUrl(link);
-            m_User.WaitsForUrl("auth0.com");
+            //m_User.WaitsForUrl("auth0.com");
+            m_User.WaitsFor(() => (m_User.CurrentUrl.Contains("auth0.com") || 
+                (m_User.CurrentUrl.Contains("/project") && false == m_User.CurrentUrl.Contains("sharing"))));
+            if (m_User.CurrentUrl.Contains("/project"))
+            {
+                SFTests.Log("    We are already logged in");
+                return;
+            }
+
+            SFTests.Log($"  b. Clicking Sign up with Google");
             m_User.ClicksOn(LoginPages.SignUpWithGoogleButton);
             m_User.WaitsForUrl("accounts.google.com");
+            SFTests.Log($"  c. Clicking on user {userEmail}");
+            m_User.WaitsForVisible(LoginPages.GoogleUserButton(userEmail));
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
             m_User.ClicksOn(LoginPages.GoogleUserButton(userEmail));
+
+            SFTests.Log($"  d. Waiting for navigation");
             m_User.WaitsForUrl(SFTests.UrlBase);
             m_User.WaitsForUrl("/projects");
+
+            Thread.Sleep(TimeSpan.FromMilliseconds(1000));
+            if (m_User.AsksIsVisible(PageCommon.ProjectDeletedDialogTitle, null, null, true))
+            {
+                if (retry)
+                {
+                    SFTests.Log($"  e. Saw 'No Project' notification; trying again...");
+                    LogsInWithLink(userEmail, link, false);
+                }
+                else
+                {
+                    Assert.Fail("Saw 'No Project' notification twice!  We give up.");
+                }
+            }
         }
 
         public void LogsOut()
@@ -113,39 +154,46 @@ namespace SFTests
         public void DeleteCurrentProject()
         {
             // Only the Admin user can delete the project
+            SFTests.Log("   a. Click on user menu to see who is logged in");
             m_User.ClicksOn(PageCommon.UserMenu);
             string username = m_User.GetsTextOf(PageCommon.LoggedInAs);
             if (username == SFTests.Settings["AdminName"])
             {
-                SFTests.Log($"\"{username}\" is deleting the project");
+                SFTests.Log($"   b. \"{username}\" is deleting the project");
                 m_User.ClicksOn(PageCommon.Settings);
+                SFTests.Log("   c. Click Delete Project button");
                 m_User.ClicksOn(SettingsPage.DeleteProjectButton);
+                SFTests.Log("   d. Enter project name");
                 m_User.SetsTextOfTo(SettingsPage.DeleteProjectNameInput, SFTests.ProjectName);
+                SFTests.Log("   e. Click Delete button");
                 m_User.ClicksOn(SettingsPage.ReallyDeleteButton);
 
                 // Give time for the notice to show
+                SFTests.Log("   f. Wait for delete verification dialog");
                 m_User.WaitsForVisible(SettingsPage.DeletedNotification);
-                m_User.ClicksOn(SettingsPage.NotificationDispatchButton);
-                // bool notificationVisible = m_User.AsksIsVisible(SettingsPage.DeletedNotification);
-                // if (notificationVisible)
-                // {
-                //     m_User.ClicksOn(SettingsPage.NotificationDispatchButton);
-                // }            
+                SFTests.Log("   g. Click Delete");
+                m_User.ClicksOn(PageCommon.OkButton);
             }
             else
             {
-                SFTests.Log($"\"{username}\" cannot is to allowed to delete the project");
+                SFTests.Log($"   b. \"{username}\" cannot is to allowed to delete the project");
             }
         }
 
         public void ConnectToProject(string projectName)
         {
+            SFTests.Log("   a. Click Connect to Paratext project");
             m_User.ClicksOn(ProjectsPage.ConnectProjectButton);
+            SFTests.Log("   b. Wait for URL to appear");
             m_User.WaitsForUrl(ConnectProjectPage.UrlSuffix);
+            SFTests.Log("   c. Click the project dropdown");
             m_User.ClicksOn(ConnectProjectPage.ProjectDropdown);
+            SFTests.Log("   d. Click on the project name");
             m_User.ClicksOn(ConnectProjectPage.SelectProject(projectName));
+            SFTests.Log("   e. Click on the Connect button");
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
-            m_User.WaitsForUrl(ProjectsPage.UrlSuffix);
+            SFTests.Log("   f. Wait for the project URL");
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 60);
         }
 
         public void ExpandTwisty(string iconSelectorString)
@@ -164,20 +212,25 @@ namespace SFTests
             if (doDelete && (false == m_User.CurrentUrl.EndsWith(ProjectsPage.UrlSuffix)))
             {
                 // Delete the current project
+                SFTests.Log("There is a project already open, so delete it");
                 DeleteCurrentProject();
                 m_User.WaitsForUrl( ProjectsPage.UrlSuffix );
             }
 
             SFTests.Log("In SetupTestCase, where we expect it to be the project page, the URL is: " + m_User.CurrentUrl);
             // Reconnect to our project
+                SFTests.Log("Connect to project");
             ConnectToProject(SFTests.ProjectName);
 
             // I need to expand both the Translate and Community Checking for the Locators to work correctly
             // (It looks like it wasn't immediately ready to be checked or clicked on, so do a Sleep.)
+            SFTests.Log("Wait for Translate twisty to appear");
             m_User.WaitsForVisible(PageCommon.TranslateTwisty);
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
             
+            SFTests.Log("Expand Translate twisty");
             ExpandTwisty(PageCommon.TranslateTwisty);
+            SFTests.Log("Expand Community Checking twisty");
             ExpandTwisty(PageCommon.CommunityCheckingTwisty);
             
         }
@@ -187,28 +240,57 @@ namespace SFTests
             SFTests.Log("   a. Navigate to the Overview page.");
             m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
 
-            // Sometimes the AddQuestion dialog didn't know what book it was working on (usually on Qa server), so add a delay:
-            m_User.WaitsForVisible(CheckingPage.AddQuestionButton);
-            Thread.Sleep(TimeSpan.FromMilliseconds(1000));
+            // Sometimes the AddQuestion dialog didn't know what book it was working on (usually on Qa server), so add a retry mechanism:
+            for (int tries=0; tries < 10; tries++)
+            {
+                m_User.WaitsForVisible(CheckingPage.AddQuestionButton);
 
-            SFTests.Log("   b. Click on the Add Question Button");
-            m_User.ClicksOn(CheckingPage.AddQuestionButton);
+                SFTests.Log("   b. Click on the Add Question Button");
+                m_User.ClicksOn(CheckingPage.AddQuestionButton);
 
-            SFTests.Log("   c. Select the Scripture reference dropdown listbox");
-            m_User.ClicksOn(AddQuestionDialog.StartReferenceDropdown);
+                SFTests.Log("   c. Select the Scripture reference dropdown listbox");
+                m_User.ClicksOn(AddQuestionDialog.StartReferenceDropdown);
 
-            SFTests.Log("   d. Choose Book, Chapter and Verse");
-            m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceDropdown, startRef);
-            
+                SFTests.Log("   d. Choose Book, Chapter and Verse");
+                m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceDropdown, startRef);
+
+                Thread.Sleep(TimeSpan.FromMilliseconds(100));
+
+                if (m_User.AsksIsEnabled(AddQuestionDialog.EndReferenceDropdown))
+                {
+                    break;
+                }
+                SFTests.Log("     Retrying...");
+                m_User.ClicksOn(AddQuestionDialog.CancelButton);
+
+                // Sometimes, clicking cancel didn't close dialog...
+                Thread.Sleep(TimeSpan.FromMilliseconds(100));
+                if (m_User.AsksIsVisible(AddQuestionDialog.CancelButton));
+                {
+                    SFTests.Log("     Re-clicking cancel button");
+                    try
+                    {
+                        m_User.ClicksOn(AddQuestionDialog.CancelButton);
+                    }
+                    catch
+                    {
+                        // Ignore failures to click; it might have closed
+                    }
+                }
+            }
+
             SFTests.Log("   e. Choose \"End Verse\"");
             m_User.ClicksOn(AddQuestionDialog.EndReferenceDropdown);
+
+            SFTests.Log("   f. Enter \"End Verse\"");
             m_User.SetsTextOfTo(AddQuestionDialog.EndReferenceDropdown, endRef);
+
             
-            SFTests.Log("   f. Enter the Question Text in Question field");
+            SFTests.Log("   g. Enter the Question Text in Question field");
             string desiredQuestionText = question;
             m_User.SetsTextOfTo(AddQuestionDialog.QuestionText, desiredQuestionText);
             
-            SFTests.Log("   g. Click on the Save button");
+            SFTests.Log("   h. Click on the Save button");
             m_User.ClicksOn(AddQuestionDialog.SaveButton);
         }
 

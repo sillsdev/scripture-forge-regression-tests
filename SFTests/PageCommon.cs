@@ -12,7 +12,8 @@ namespace SFTests
         static public string UserMenu = "id=avatarId";
 
         // The Help menu items:
-
+        static public string VersionText = "//div[contains(@class,'version')]";
+        
         // The User menu items:
         private const string UserMenuScope = "//mdc-menu[@id='user-menu']/mdc-list-group";
         static public string LoggedInAs = $"xpath={UserMenuScope}//strong";
@@ -38,6 +39,12 @@ namespace SFTests
         static public string Synchronize = $"xpath={AdminScope}/div[1]/a";
         static public string Users = $"xpath={AdminScope}/div[2]/a";
         static public string Settings = $"xpath={AdminScope}/div[3]/a";
+
+        // This dialog might show up:
+        static public string ProjectDeletedDialogTitle = "//mdc-dialog-title[contains(text(), 'project has been deleted')]";
+
+        // This appears in various places:
+        public static string OkButton = "id=ok-button";
 
     }
 }

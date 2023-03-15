@@ -23,6 +23,7 @@ namespace SFTests
         private Task m_Task;
 
         private bool m_TracingActive;
+        private bool m_SavedVersion;
 
         public SFTests()
         {
@@ -72,6 +73,7 @@ namespace SFTests
 
             // Get the browser
             IPlaywright playwright = Playwright.CreateAsync().Result;
+
             var options = new BrowserTypeLaunchPersistentContextOptions
                     { Headless = false, 
                     //SlowMo = 1000, 
@@ -80,15 +82,40 @@ namespace SFTests
             options.ViewportSize.Width = 1600;
             options.ViewportSize.Height = 1000;
 
+
             // Get the context, which is needed for the "Tracing" capability
 
             // The ChromeConfig setting needs to point to the user data for the Admin user.
             // This allows you to re-use the user data so Chrome doesn't think this is an "untrusted app".
             // For linux, this was "/home/vagrant/.config/google-chrome"
-            // For Windows, this was "C:\\Users\\Mike\\AppData\\Local\\Google\\Chrome\\User Data\\Profile 7"
+            // For Windows, this was "C:\\Users\\Mike\\AppData\\Local\\Google\\Chrome\\User Data"
             m_Context = playwright.Chromium.LaunchPersistentContextAsync(
                 Settings["ChromeConfig"],
                 options).Result;
+
+//             var options = new BrowserTypeLaunchOptions
+//                     { Headless = false, 
+//                     //SlowMo = 1000, 
+//                     Channel="chrome"};
+            
+//             var browser = playwright.Chromium.LaunchAsync(options).Result;
+
+//             // Get the context, which is needed for the "Tracing" capability
+//             m_Context = browser.NewContextAsync().Result;
+
+//             m_Context.AddInitScriptAsync(@"
+// Object.defineProperty(window, 'navigator', {
+//   value: new Proxy(navigator, {
+//     has: (target, key) => (key === 'webdriver' ? false : key in target),
+//     get: (target, key) =>
+//       key === 'webdriver'
+//         ? undefined
+//         : typeof target[key] === 'function'
+//         ? target[key].bind(target)
+//         : target[key]
+//   })
+// })  
+// ");
             
             // Start the tracing capability
             m_Context.Tracing.StartAsync(new()
@@ -105,10 +132,16 @@ namespace SFTests
             m_User = new User(m_Page);
             m_Task = new Task(m_User);
 
+            m_SavedVersion = false;
+
         }
 
 
-        public static void Log(string line) => TestContext.Progress.WriteLine(line);
+        public static void Log(string line)
+        {
+            TestContext.Out.WriteLine(line);
+            TestContext.Progress.WriteLine(line);
+        }
 
 
         [OneTimeSetUp]
@@ -175,6 +208,15 @@ namespace SFTests
             // Start new trace for this test case:
             m_Context.Tracing.StartChunkAsync().Wait();
             m_TracingActive = true;
+
+            if (!m_SavedVersion && m_User.AsksIsVisible(PageCommon.HelpMenu))
+            {
+                m_User.ClicksOn(PageCommon.HelpMenu);
+                string version = m_User.GetsTextOf(PageCommon.VersionText);
+                Log(version);
+                m_User.ClicksOn(PageCommon.HelpMenu);       // Close it
+                m_SavedVersion = true;
+            }
         }
 
         [TearDown]
@@ -184,6 +226,17 @@ namespace SFTests
             if (TestContext.CurrentContext.Result.Outcome.Status == NUnit.Framework.Interfaces.TestStatus.Failed)
             {
                 Log($"{TestContext.CurrentContext.Test.Name} failed.");
+            }
+
+            // Save the trace for this test case
+            if (m_TracingActive)
+            {
+                string testName = TestContext.CurrentContext.Test.Name + "_trace.zip";
+                m_Context.Tracing.StopChunkAsync(new()
+                    {
+                        Path = testName
+                    }).Wait();
+                m_TracingActive = false;
             }
 
             // If we aren't already logged out...
@@ -205,16 +258,6 @@ namespace SFTests
                 // m_Task.LogsOut();
             }
 
-            // Save the trace for this test case
-            if (m_TracingActive)
-            {
-                string testName = TestContext.CurrentContext.Test.Name + "_trace.zip";
-                m_Context.Tracing.StopChunkAsync(new()
-                    {
-                        Path = testName
-                    }).Wait();
-                m_TracingActive = false;
-            }
         }
 
         [Test]

@@ -26,8 +26,6 @@ namespace SFTests
         public static string DeleteCancelButton = "//button[@id='cancel-btn']";
         public static string ReallyDeleteButton = "//button[@id='project-delete-btn']";
         public static string DeletedNotification = "xpath=//mdc-dialog-title";
-        public static string NotificationDispatchButton = "id=ok-button";
-
         
     }
 }

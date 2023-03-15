@@ -9,5 +9,6 @@ namespace SFTests
         public static string ChapterButton(int chapter) => $"//button[contains(text(),{chapter})]";
         public static string QuestionText = "xpath=//textarea";
         public static string SaveButton = "id=question-save-btn";
+        public static string CancelButton = "id=question-cancel-btn";
     }
 }
