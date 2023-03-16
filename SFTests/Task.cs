@@ -148,6 +148,8 @@ namespace SFTests
             }
             m_User.ClicksOn(PageCommon.LogoutButton);
             m_User.WaitsForUrl(SFTests.UrlBase, true);
+            // Sometimes if we continue immediately the user isn't really logged out.
+            Thread.Sleep(TimeSpan.FromMilliseconds(2000));
         }
 
 
