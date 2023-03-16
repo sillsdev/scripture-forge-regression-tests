@@ -74,14 +74,18 @@ namespace SFTests
             // Get the browser
             IPlaywright playwright = Playwright.CreateAsync().Result;
 
+            // APPROACH ONE: Give a path to the user-data-dir
+            //===============================================
+
             var options = new BrowserTypeLaunchPersistentContextOptions
-                    { Headless = false, 
-                    //SlowMo = 1000, 
-                    Channel="chrome"};
+            {
+                Headless = false,
+                //SlowMo = 1000, 
+                Channel = "chrome"
+            };
             options.ViewportSize = new ViewportSize();
             options.ViewportSize.Width = 1600;
             options.ViewportSize.Height = 1000;
-
 
             // Get the context, which is needed for the "Tracing" capability
 
@@ -93,30 +97,40 @@ namespace SFTests
                 Settings["ChromeConfig"],
                 options).Result;
 
-//             var options = new BrowserTypeLaunchOptions
-//                     { Headless = false, 
-//                     //SlowMo = 1000, 
-//                     Channel="chrome"};
-            
-//             var browser = playwright.Chromium.LaunchAsync(options).Result;
+            // APPROACH TWO: Do not give the user-data-dir
+            //============================================
 
-//             // Get the context, which is needed for the "Tracing" capability
-//             m_Context = browser.NewContextAsync().Result;
+            //var options = new BrowserTypeLaunchOptions
+            //{
+            //    Headless = false,
+            //    //SlowMo = 1000, 
+            //    Channel = "chrome"
+            //};
+            ////options.Args = new string[] { "profile-directory=\"Profile 7\""};
 
-//             m_Context.AddInitScriptAsync(@"
-// Object.defineProperty(window, 'navigator', {
-//   value: new Proxy(navigator, {
-//     has: (target, key) => (key === 'webdriver' ? false : key in target),
-//     get: (target, key) =>
-//       key === 'webdriver'
-//         ? undefined
-//         : typeof target[key] === 'function'
-//         ? target[key].bind(target)
-//         : target[key]
-//   })
-// })  
-// ");
-            
+            //var browser = playwright.Chromium.LaunchAsync(options).Result;
+
+            //// Get the context, which is needed for the "Tracing" capability
+            //m_Context = browser.NewContextAsync().Result;
+
+            // END OF APPROACHES
+            //==================
+
+            // Nathaniel suggested this as a way to convince Chrome that it isn't being run in an automated way:
+            m_Context.AddInitScriptAsync(@"
+ Object.defineProperty(window, 'navigator', {
+   value: new Proxy(navigator, {
+     has: (target, key) => (key === 'webdriver' ? false : key in target),
+     get: (target, key) =>
+       key === 'webdriver'
+         ? undefined
+         : typeof target[key] === 'function'
+         ? target[key].bind(target)
+         : target[key]
+   })
+ })
+");
+
             // Start the tracing capability
             m_Context.Tracing.StartAsync(new()
                 {
