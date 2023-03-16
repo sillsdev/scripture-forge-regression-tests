@@ -18,7 +18,7 @@ namespace SFTests
         private const string UserMenuScope = "//mdc-menu[@id='user-menu']/mdc-list-group";
         static public string LoggedInAs = $"xpath={UserMenuScope}//strong";
         static public string ProjectHomeButton = $"xpath={UserMenuScope}//mdc-list-item[text()='Project home']";
-        static public string LogoutButton = $"xpath={UserMenuScope}//mdc-list-item[@name='logout']";
+        static public string LogoutButton = $"xpath=//*[@name='logout']";
 
         // The items along the left edge
         static public string ProjectName = "//*[@id='menu-drawer']//div[@role='button']";
@@ -40,11 +40,13 @@ namespace SFTests
         static public string Users = $"xpath={AdminScope}/div[2]/a";
         static public string Settings = $"xpath={AdminScope}/div[3]/a";
 
-        // This dialog might show up:
+        // These dialogs might show up:
         static public string ProjectDeletedDialogTitle = "//mdc-dialog-title[contains(text(), 'project has been deleted')]";
+        static public string ProjectErrorDialogTitle = "//mdc-dialog-title[contains(text(), 'error has occurred')]";
 
-        // This appears in various places:
+        // These appear in various places:
         public static string OkButton = "id=ok-button";
+        public static string CloseButton = "//button[text()='Close']";
 
     }
 }

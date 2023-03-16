@@ -265,7 +265,7 @@ namespace SFTests
 
                 // Sometimes, clicking cancel didn't close dialog...
                 Thread.Sleep(TimeSpan.FromMilliseconds(100));
-                if (m_User.AsksIsVisible(AddQuestionDialog.CancelButton));
+                if (m_User.AsksIsVisible(AddQuestionDialog.CancelButton))
                 {
                     SFTests.Log("     Re-clicking cancel button");
                     try

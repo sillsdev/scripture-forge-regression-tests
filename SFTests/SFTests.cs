@@ -209,6 +209,13 @@ namespace SFTests
             m_Context.Tracing.StartChunkAsync().Wait();
             m_TracingActive = true;
 
+            // If a previous test caused an error dialog to appear, try to close it.
+            if (m_User.AsksIsVisible(PageCommon.ProjectErrorDialogTitle))
+            {
+                Log("There is an error dialog showing; we will try to close it...");
+                m_User.ClicksOn(PageCommon.CloseButton);
+            }
+
             if (!m_SavedVersion && m_User.AsksIsVisible(PageCommon.HelpMenu))
             {
                 m_User.ClicksOn(PageCommon.HelpMenu);
