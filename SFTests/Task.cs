@@ -217,9 +217,10 @@ namespace SFTests
         public void ExpandTwisty(string iconSelectorString)
         {
             string twistState = m_User.GetsTextOf(iconSelectorString);
-            if (twistState.Contains("right"))
+            if (false == twistState.Contains("down"))
             {
                 m_User.ClicksOn(iconSelectorString);
+                m_User.WaitsFor(() => m_User.GetsTextOf(iconSelectorString).Contains("down"));
                 Thread.Sleep(TimeSpan.FromMilliseconds(500));
             }
         }

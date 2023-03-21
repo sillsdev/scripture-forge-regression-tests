@@ -9,6 +9,8 @@ namespace SFTests
         public static string QuestionListItems = $"xpath=//app-checking-questions//mdc-list-item";
         public static string SelectQuestion(int q) => $"//app-checking-questions/mdc-list/mdc-list-item[{q}]";
         public static string QuestionText(int item) => $"xpath=//app-checking-questions//mdc-list-item[{item}]/div/span";
+        public static string EditQuestionButton = "//button[contains(@class,'edit-question-button')]";
+        public static string ArchiveQuestionButton = "//button[contains(@class,'archive-question-button')]";
         public static string AddAnswerButton = "//button[@id='add-answer']";
         public static string AnswerText = "//mdc-textarea[@formcontrolname='answerText']/textarea";
         public static string NumAnswersText = "//h3[@id='totalAnswersMessage']";

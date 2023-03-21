@@ -357,10 +357,13 @@ namespace SFTests
             Log("4.  Verify the project added to the checker user.");
             m_User.WaitsForVisible(PageCommon.ProjectName);
             // It wasn't always filled in immediately, so give it a chance to show up.
-            Thread.Sleep(TimeSpan.FromMilliseconds(500));
-            string projectName = m_User.GetsTextOf(PageCommon.ProjectName);
+            // Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            // string projectName = m_User.GetsTextOf(PageCommon.ProjectName);
+            // string expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
+            // Assert.That(projectName, Is.EqualTo(expected), "Project name should match");
+
             string expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
-            Assert.That(projectName, Is.EqualTo(expected), "Project name should match");
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == expected);
 
             Log("5.  Verify the community checking task appears.");
             m_User.WaitsForVisible(PageCommon.CommunityCheckingOverview);
@@ -451,10 +454,13 @@ namespace SFTests
             Log("4.  Verify the project added to the checker user.");
             m_User.WaitsForVisible(PageCommon.ProjectName);
             // It wasn't always filled in immediately, so give it a chance to show up.
-            Thread.Sleep(TimeSpan.FromMilliseconds(500));
-            string projectName = m_User.GetsTextOf(PageCommon.ProjectName);
+            // Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            // string projectName = m_User.GetsTextOf(PageCommon.ProjectName);
+            // string expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
+            // Assert.That(projectName, Is.EqualTo(expected), "Project name should match");
+
             string expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
-            Assert.That(projectName, Is.EqualTo(expected), "Project name should match");
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == expected);
 
             Log("5.  Verify the community checking task appears.");
             m_User.WaitsForVisible(PageCommon.CommunityCheckingOverview);
@@ -568,10 +574,13 @@ namespace SFTests
             Log("4.  Verify the project added to the checker user.");
             m_User.WaitsForVisible(PageCommon.ProjectName);
             // It wasn't always filled in immediately, so give it a chance to show up.
-            Thread.Sleep(TimeSpan.FromMilliseconds(500));
-            string projectName = m_User.GetsTextOf(PageCommon.ProjectName);
+            // Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            // string projectName = m_User.GetsTextOf(PageCommon.ProjectName);
+            // string expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
+            // Assert.That(projectName, Is.EqualTo(expected), "Project name should match");
+
             string expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
-            Assert.That(projectName, Is.EqualTo(expected), "Project name should match");
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == expected);
 
             Log("5.  Verify the community checking task appears.");
             m_User.WaitsForVisible(PageCommon.CommunityCheckingOverview);
@@ -708,10 +717,13 @@ namespace SFTests
             Log("4.  Verify the project added to the checker user.");
             m_User.WaitsForVisible(PageCommon.ProjectName);
             // It wasn't always filled in immediately, so give it a chance to show up.
-            Thread.Sleep(TimeSpan.FromMilliseconds(500));
-            string projectName = m_User.GetsTextOf(PageCommon.ProjectName);
+            // Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            // string projectName = m_User.GetsTextOf(PageCommon.ProjectName);
+            // string expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
+            // Assert.That(projectName, Is.EqualTo(expected), "Project name should match");
+
             string expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
-            Assert.That(projectName, Is.EqualTo(expected), "Project name should match");
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == expected);
 
             Log("5.  Verify the community checking task appears.");
             m_User.WaitsForVisible(PageCommon.CommunityCheckingOverview);
@@ -971,6 +983,139 @@ namespace SFTests
         }
 
         [Test]
+        public void TC028_AddAndEditQuestionOnOverviewPage()
+        {
+            Log("In TC028_AddAndEditQuestionOnOverviewPage...");
+            Log("#Setup");
+            Log("1. Launch the chrome browser.");
+            Log("2. Navigate to the https://qa.scriptureforge.org/ ");
+            Log("3. Click the Login button on the “landing” page.");
+            Log("4. Click the “Log In With Paratext” button.");
+            Log("5. Enter the project admin credentials.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            
+            Log("6. Select the project which already has a community checker task and transcelelator import dialog.");
+            m_Task.SetUpTestCase(true);
+
+            Log("Action Steps:");
+            Log("1. Navigate to the Overview page.");
+            m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
+
+            Log("2. Click on the Add Question Button");
+            Thread.Sleep(TimeSpan.FromMilliseconds(2000));
+            m_User.ClicksOn(CheckingOverviewPage.AddQuestionButton);
+
+            Log("3. Select the Scripture reference dropdown listbox");
+            m_User.ClicksOn(AddQuestionDialog.StartReferenceDropdown);
+
+            Log("4. Choose Book, Chapter and Verse");
+            m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceDropdown, "MAT 1:1");
+            
+            Log("5. Choose “End Verse”");
+            m_User.ClicksOn(AddQuestionDialog.EndReferenceDropdown);
+            m_User.SetsTextOfTo(AddQuestionDialog.EndReferenceDropdown, "MAT 1:2");
+            
+            Log("6. Enter the Question Text in Question field");
+            string desiredQuestionText = "This is my question.";
+            m_User.SetsTextOfTo(AddQuestionDialog.QuestionText, desiredQuestionText);
+            
+            Log("7. Click on the Save button");
+            m_User.ClicksOn(AddQuestionDialog.SaveButton);
+
+            Log("8. Verify the Question is added with text in the overview page without any issues");
+            m_Task.ExpandTwisty(CheckingOverviewPage.BookIcon);
+            m_Task.ExpandTwisty(CheckingOverviewPage.ChapterIcon);
+
+            string questionFromSf = m_User.GetsTextOf(CheckingOverviewPage.QuestionText(1));
+            Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
+
+            Log("9. Navigate to the Book and navigate to the Question which added recently in Overview page");
+            m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
+
+            Log("10. Click on the pencil symbol Edit icon");
+            m_User.ClicksOn(CheckingOverviewPage.EditQuestionButton(1));
+
+            Log("11. Edit the Question text by adding some more text in the question field");
+            string addedText = " More questioning.";
+            m_User.AddsTextTo(AddQuestionDialog.QuestionText, addedText);
+
+            Log("12. Click on the Save button");
+            m_User.ClicksOn(AddQuestionDialog.SaveButton);
+
+            Log("13. Verify the Question is added with the updated text in the overview page without any issues");
+            // We need to wait a bit for the edited text to show up:
+            Thread.Sleep(TimeSpan.FromMilliseconds(1000));
+
+            questionFromSf = m_User.GetsTextOf(CheckingOverviewPage.QuestionText(1));
+            Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText + addedText), "Question matches what was set.");
+
+
+            Log("TC028_AddAndEditQuestionOnOverviewPage has completed!");
+        }
+
+        [Test]
+        public void TC030_ArchivedQuestionsOnOverviewPage()
+        {
+            Log("In TC030_ArchivedQuestionsOnOverviewPage...");
+            Log("#Setup");
+            Log("1. Launch the chrome browser.");
+            Log("2. Navigate to the https://qa.scriptureforge.org/ ");
+            Log("3. Click the Login button on the “landing” page.");
+            Log("4. Click the “Log In With Paratext” button.");
+            Log("5. Enter the project admin credentials.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            
+            Log("6. Select the project which already has a community checker task and transcelelator import dialog.");
+            m_Task.SetUpTestCase(true);
+
+            Log("Action Steps:");
+            m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
+
+            Log("1. Click on the Add Question Button");
+            Thread.Sleep(TimeSpan.FromMilliseconds(2000));
+            m_User.ClicksOn(CheckingOverviewPage.AddQuestionButton);
+
+            Log("2. Select the Scripture reference dropdown listbox");
+            m_User.ClicksOn(AddQuestionDialog.StartReferenceDropdown);
+
+            Log("3. Choose Book, Chapter and Verse");
+            m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceDropdown, "MAT 1:1");
+            
+            Log("4. Choose “End Verse”");
+            m_User.ClicksOn(AddQuestionDialog.EndReferenceDropdown);
+            m_User.SetsTextOfTo(AddQuestionDialog.EndReferenceDropdown, "MAT 1:2");
+            
+            Log("5. Enter the Question Text in Question field");
+            string desiredQuestionText = "This is my question.";
+            m_User.SetsTextOfTo(AddQuestionDialog.QuestionText, desiredQuestionText);
+            
+            Log("6. Click on the Save button");
+            m_User.ClicksOn(AddQuestionDialog.SaveButton);
+
+            Log("7. Verify the Question is added with text in the overview page without any issues");
+            m_Task.ExpandTwisty(CheckingOverviewPage.BookIcon);
+            m_Task.ExpandTwisty(CheckingOverviewPage.ChapterIcon);
+
+            string questionFromSf = m_User.GetsTextOf(CheckingOverviewPage.QuestionText(1));
+            Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
+
+            Log("8. Navigate to the Book and navigate to the Question which added recently in Overview page");
+            m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
+
+            Log("9. Click on the Archive icon");
+            m_User.ClicksOn(CheckingOverviewPage.ArchiveQuestionButton(1));
+
+            Log("10. Verify that the question is archived and moved to Archived list.");
+            // We need to expand the twisties to see the question:
+            m_Task.ExpandTwisty(CheckingOverviewPage.ArchivedBookIcon);
+            m_Task.ExpandTwisty(CheckingOverviewPage.ArchivedChapterIcon);
+
+            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingOverviewPage.ArchivedQuestionText(1)) == desiredQuestionText);
+
+            Log("TC030_ArchivedQuestionsOnOverviewPage has completed!");
+        }
+
+        [Test]
         public void TC034_AddAndEditQuestionOnBookPage()
         {
             Log("In TC034_AddAndEditQuestionOnBookPage...");
@@ -1011,17 +1156,8 @@ namespace SFTests
             m_User.ClicksOn(AddQuestionDialog.SaveButton);
 
             Log("8. Verify the Question is added with text in the overview page without any issues");
-            string twistState = m_User.GetsTextOf(CheckingOverviewPage.BookIcon);
-            if (twistState.Contains("right"))
-            {
-                m_User.ClicksOn(CheckingOverviewPage.BookIcon);
-            }
-
-            twistState = m_User.GetsTextOf(CheckingOverviewPage.ChapterIcon);
-            if (twistState.Contains("right"))
-            {
-                m_User.ClicksOn(CheckingOverviewPage.ChapterIcon);
-            }
+            m_Task.ExpandTwisty(CheckingOverviewPage.BookIcon);
+            m_Task.ExpandTwisty(CheckingOverviewPage.ChapterIcon);
 
             string questionFromSf = m_User.GetsTextOf(CheckingOverviewPage.QuestionText(1));
             Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
@@ -1052,24 +1188,13 @@ namespace SFTests
             questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(2));
             Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
 
-            Log("17. Navigate to the Book and navigate to the Question which added recently in Overview page");
-            m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
+            Log("17. Navigate to the Book and navigate to the Question which added recently in Book page");
+            m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
 
-            // Open the twisties:
-            if (false == m_User.GetsTextOf(CheckingOverviewPage.BookIcon).Contains("down"))
-            {
-                m_User.ClicksOn(CheckingOverviewPage.BookIcon);
-            }
+            m_User.ClicksOn(CheckingBookPage.QuestionText(2));
 
-            if (false == m_User.GetsTextOf(CheckingOverviewPage.ChapterIcon).Contains("down"))
-            {
-                m_User.ClicksOn(CheckingOverviewPage.ChapterIcon);
-            }
-           
-            m_User.ClicksOn(CheckingOverviewPage.QuestionText(2));
-
-            Log("18. Click on the pencil symbol Edit icon");
-            m_User.ClicksOn(CheckingOverviewPage.EditQuestionButton(2));
+            Log("18. Click on the Edit button");
+            m_User.ClicksOn(CheckingBookPage.EditQuestionButton);
 
             Log("19. Edit the Question text by adding some more text in the question field");
             string addedText = " More questioning.";
@@ -1081,8 +1206,8 @@ namespace SFTests
             Log("21. Verify the Question is added with the updated text in the overview page without any issues");
             // We need to wait a bit for the edited text to show up:
             Thread.Sleep(TimeSpan.FromMilliseconds(1000));
-            
-            questionFromSf = m_User.GetsTextOf(CheckingOverviewPage.QuestionText(2));
+
+            questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(2));
             Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText + addedText), "Question matches what was set.");
 
             Log("Cleanup steps");
