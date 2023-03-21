@@ -1,7 +1,7 @@
 Test Case,State,Comments
 TC01,Done,
 TC02,Won’t do,Subset of TC01
-TC03,Can’t do,"The read/unread indicators are hidden in CSS, so I can’t tell if they are correct."
+TC03,Can’t do,The read/unread indicators are hidden in CSS, so I can’t tell if they are correct.
 TC04,Can’t do,I can’t tell that part of a circle is colored correctly.
 TC05,Can’t do,I can’t tell that part of a circle is colored correctly.
 TC06,Done,
@@ -17,22 +17,22 @@ TC15,Can’t do,I can’t tell that part of a circle is colored correctly.
 TC16,Won’t do,Subset of TC17
 TC17,Delete,There are other test cases that don’t use import.
 TC18,Delete,There are other test cases that don’t use import.
-TC19,In process,
-TC20,,
-TC21,Todo,
+TC19,Won't do,Subset of TC20
+TC20,In Progress,
+TC21,Can’t do,There are no 'Additional Settings'
 TC22,Can’t do,Can’t automate recording my voice
-TC23,Todo,
-TC24,,
-TC25,,
-TC26,,
-TC27,,
-TC28,,
-TC29,,
-TC30,,
-TC31,Done,
-TC32,,
-TC33,,
-TC34,,
+TC23,Can’t do,There are no 'Additional Settings'
+TC24,Won’t do,The indicators are hidden in CSS, so I can't tell if they are correct.
+TC25,Won't do,Subset of TC28.
+TC26,Can't do,Can’t automate recording my voice.
+TC27,Can't do,Can't tell if playback is correct.
+TC28,Done,
+TC29,Can't do,Don't have Transcelerator.
+TC30,Done,
+TC31,Wont' do,Subset of TC34.
+TC32,Can't do,Can’t automate recording my voice.
+TC33,Can't do,Can't tell if playback is correct.
+TC34,Done,
 TC35,,
 TC36,,
 TC37,,
