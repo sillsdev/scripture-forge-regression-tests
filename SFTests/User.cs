@@ -92,6 +92,14 @@ namespace SFTests
             m_Page.Locator(selector, locateOptions).FillAsync(text, textOptions).Wait();
 
 
+        public void AddsTextTo(string selector, string text, PageLocatorOptions? locateOptions=null)
+        {
+            var locator = m_Page.Locator(selector, locateOptions);
+            locator.PressAsync("End").Wait();
+            locator.TypeAsync(text).Wait();
+        }
+
+
         public void WaitsForUrl(string urlSubset, bool exactMatch = false, int waitSeconds=30)
         {
             string desiredUrl = urlSubset.ToLower();

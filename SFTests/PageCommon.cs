@@ -43,10 +43,13 @@ namespace SFTests
         // These dialogs might show up:
         static public string ProjectDeletedDialogTitle = "//mdc-dialog-title[contains(text(), 'project has been deleted')]";
         static public string ProjectErrorDialogTitle = "//mdc-dialog-title[contains(text(), 'error has occurred')]";
+        static public string ProgressBar = "//mat-progress-bar";
+        static public string InactiveProgressBar = "//mat-progress-bar[contains(@class, 'closed')]";
 
         // These appear in various places:
         public static string OkButton = "id=ok-button";
         public static string CloseButton = "//button[text()='Close']";
+        public static string ShowDetailsButton = "//a[text()='Show details']";
 
     }
 }

@@ -34,6 +34,22 @@ namespace SFTests
             // Wait for Scripture Forge to decide where to go.
             Thread.Sleep(TimeSpan.FromSeconds(5));
 
+            // If there is a progress bar, wait for it to go away
+            if (m_User.AsksIsVisible(PageCommon.ProgressBar))
+            {
+                bool closed = false;
+                for (int i=0; i<600; i++)   // Give progress bar 60 seconds to go away
+                {
+                    if (m_User.AsksIsVisible(PageCommon.InactiveProgressBar))
+                    {
+                        closed = true;
+                        break;
+                    }
+                    Thread.Sleep(TimeSpan.FromMilliseconds(100));
+                }
+                Assert.True(closed, "Progress bar did not go away");
+            }
+
             SFTests.Log($"Determine what to do next.  We are at {m_User.CurrentUrl}");
             if (m_User.CurrentUrl.ToLower().Contains("/project"))
             {
@@ -210,7 +226,7 @@ namespace SFTests
 
         public void SetUpTestCase(bool doDelete)
         {
-            // If we don't have a project open, we will be on the ProjectsPage.
+            // If we don't have a project open, we will be on the Projects Page.
             if (doDelete && (false == m_User.CurrentUrl.EndsWith(ProjectsPage.UrlSuffix)))
             {
                 // Delete the current project
@@ -221,7 +237,7 @@ namespace SFTests
 
             SFTests.Log("In SetupTestCase, where we expect it to be the project page, the URL is: " + m_User.CurrentUrl);
             // Reconnect to our project
-                SFTests.Log("Connect to project");
+            SFTests.Log("Connect to project");
             ConnectToProject(SFTests.ProjectName);
 
             // I need to expand both the Translate and Community Checking for the Locators to work correctly
@@ -245,10 +261,10 @@ namespace SFTests
             // Sometimes the AddQuestion dialog didn't know what book it was working on (usually on Qa server), so add a retry mechanism:
             for (int tries=0; tries < 10; tries++)
             {
-                m_User.WaitsForVisible(CheckingPage.AddQuestionButton);
+                m_User.WaitsForVisible(CheckingOverviewPage.AddQuestionButton);
 
                 SFTests.Log("   b. Click on the Add Question Button");
-                m_User.ClicksOn(CheckingPage.AddQuestionButton);
+                m_User.ClicksOn(CheckingOverviewPage.AddQuestionButton);
 
                 SFTests.Log("   c. Select the Scripture reference dropdown listbox");
                 m_User.ClicksOn(AddQuestionDialog.StartReferenceDropdown);

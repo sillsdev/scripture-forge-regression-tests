@@ -244,10 +244,30 @@ namespace SFTests
         public void TeardownAfterEachTest()
         {
             Log("In TeardownAfterEachTest()");
+
+            // A failure might be caused by an unexpected error showing up
+            if (m_User.AsksIsVisible(PageCommon.ProjectErrorDialogTitle))
+            {
+                Log("We see unexpected error notification; showing details");
+                m_User.ClicksOn(PageCommon.ShowDetailsButton);
+
+                // Give time for details to show up before taking the screenshot:
+                Thread.Sleep(TimeSpan.FromMilliseconds(1000));
+            }
+
             if (TestContext.CurrentContext.Result.Outcome.Status == NUnit.Framework.Interfaces.TestStatus.Failed)
             {
                 Log($"{TestContext.CurrentContext.Test.Name} failed.");
+                string path = Path.GetRandomFileName();
+                path = Path.ChangeExtension(path, ".png");
+                Log("Saving screenshot at " + path);
+                var _ = m_Page.ScreenshotAsync(new()
+                {
+                    Path = path,
+                    FullPage = true
+                }).Result;
             }
+
 
             // Save the trace for this test case
             if (m_TracingActive)
@@ -446,33 +466,33 @@ namespace SFTests
             m_User.WaitsForVisible(PageCommon.CommunityCheckingBook("Matthew"));
 
             Log("8.  Click on the Question");
-            m_User.ClicksOn(CheckingPage.SelectQuestion(1));
+            m_User.ClicksOn(CheckingBookPage.SelectQuestion(1));
 
             // Verify that no answers show up:
-            Assert.That(m_User.AsksIsVisible(CheckingPage.NumAnswersText), Is.False, 
+            Assert.That(m_User.AsksIsVisible(CheckingBookPage.NumAnswersText), Is.False, 
                 "There should be no answers before we add one.");
             
             Log("9.  Click on the Add Answer button");
-            m_User.ClicksOn(CheckingPage.AddAnswerButton);
+            m_User.ClicksOn(CheckingBookPage.AddAnswerButton);
 
             Log("10.  Enter the Answer in “Your Answer” field ");
-            m_User.FillsInputWith(CheckingPage.AnswerText, "This is my final answer");
+            m_User.FillsInputWith(CheckingBookPage.AnswerText, "This is my final answer");
 
             Log("11.  Click on the Save Button");
-            m_User.ClicksOn(CheckingPage.SaveAnswerButton);
+            m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
 
             // Verify that the answer shows up:
-            m_User.WaitsForVisible(CheckingPage.NumAnswersText);
+            m_User.WaitsForVisible(CheckingBookPage.NumAnswersText);
 
             Log("12.  Click on the Delete button ");
-            m_User.ClicksOn(CheckingPage.DeleteAnswerButton);
+            m_User.ClicksOn(CheckingBookPage.DeleteAnswerButton);
 
             // We also need to confirm that we want to delete the answer
-            m_User.ClicksOn(CheckingPage.DeleteConfirmButton);
+            m_User.ClicksOn(CheckingBookPage.DeleteConfirmButton);
             
             Log("13.  Verify the Answer is deleted successfully");
             var hiddenOption = new LocatorWaitForOptions{State = WaitForSelectorState.Hidden};
-            m_User.WaitsForVisible(CheckingPage.NumAnswersText, null, hiddenOption);
+            m_User.WaitsForVisible(CheckingBookPage.NumAnswersText, null, hiddenOption);
 
             Log("Cleanup steps:");
             Log("1.  Launch the chrome browser.");
@@ -563,57 +583,57 @@ namespace SFTests
             m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
 
             Log("8.  Click on the Question");
-            m_User.ClicksOn(CheckingPage.SelectQuestion(1));
+            m_User.ClicksOn(CheckingBookPage.SelectQuestion(1));
 
             // Verify that no answers show up:
-            Assert.That(m_User.AsksIsVisible(CheckingPage.NumAnswersText), Is.False, 
+            Assert.That(m_User.AsksIsVisible(CheckingBookPage.NumAnswersText), Is.False, 
                 "There should be no answers before we add one.");
 
             Log("9.  Click on the Add Answer button");
-            m_User.ClicksOn(CheckingPage.AddAnswerButton);
+            m_User.ClicksOn(CheckingBookPage.AddAnswerButton);
 
             Log("10.  Enter the Answer in “Your Answer” field ");
-            m_User.FillsInputWith(CheckingPage.AnswerText, "I dunno!");
+            m_User.FillsInputWith(CheckingBookPage.AnswerText, "I dunno!");
 
             Log("11.  Click on the Save Button");
-            m_User.ClicksOn(CheckingPage.SaveAnswerButton);
+            m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
 
-            if (m_User.AsksIsVisible(CheckingPage.ConfirmNameTitle))
+            if (m_User.AsksIsVisible(CheckingBookPage.ConfirmNameTitle))
             {
-                m_User.ClicksOn(CheckingPage.ConfirmNameButton);
+                m_User.ClicksOn(CheckingBookPage.ConfirmNameButton);
             }
 
             // Verify that the answer shows up:
-            m_User.WaitsForVisible(CheckingPage.NumAnswersText);
+            m_User.WaitsForVisible(CheckingBookPage.NumAnswersText);
 
             Log("12.  Click on the Add a comment button");
-            m_User.ClicksOn(CheckingPage.AddCommentButton);
+            m_User.ClicksOn(CheckingBookPage.AddCommentButton);
 
             Log("13.  Enter the “comments” in your comment field");
             string myText = "My wonderful comment.";
-            m_User.FillsInputWith(CheckingPage.CommentInput, myText);
+            m_User.FillsInputWith(CheckingBookPage.CommentInput, myText);
 
             Log("14.  Click on the Save Comment button");
-            m_User.ClicksOn(CheckingPage.SaveCommentButton);
+            m_User.ClicksOn(CheckingBookPage.SaveCommentButton);
 
             Log("15.  Verified the comment is saved successfully and it displayed correctly");
-            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingPage.CommentText) == myText);
+            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingBookPage.CommentText) == myText);
  
             Log("16.  Click on the Edit button under comment section ");
-            m_User.WaitsForVisible(CheckingPage.EditCommentButton);
+            m_User.WaitsForVisible(CheckingBookPage.EditCommentButton);
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
-            m_User.ClicksOn(CheckingPage.EditCommentButton);
+            m_User.ClicksOn(CheckingBookPage.EditCommentButton);
 
             Log("17.  Update the “comments” in your comment field");
             string newCommentText = "My improved comment.";
-            m_User.WaitsForVisible(CheckingPage.EditCommentInput);
-            m_User.FillsInputWith(CheckingPage.EditCommentInput, newCommentText);
+            m_User.WaitsForVisible(CheckingBookPage.EditCommentInput);
+            m_User.FillsInputWith(CheckingBookPage.EditCommentInput, newCommentText);
 
             Log("18.  Click on the Save Comment button");
-            m_User.ClicksOn(CheckingPage.SaveCommentButton);
+            m_User.ClicksOn(CheckingBookPage.SaveCommentButton);
 
             Log("19.  Verified the comment is saved successfully and it displayed correctly");
-            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingPage.CommentText) == newCommentText);
+            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingBookPage.CommentText) == newCommentText);
 
             Log("Cleanup steps::");
             Log("1. Launch the chrome browser.");
@@ -703,49 +723,49 @@ namespace SFTests
             m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
 
             Log("8.  Click on the Question");
-            m_User.ClicksOn(CheckingPage.SelectQuestion(1));
+            m_User.ClicksOn(CheckingBookPage.SelectQuestion(1));
 
             // Verify that no answers show up:
-            Assert.That(m_User.AsksIsVisible(CheckingPage.NumAnswersText), Is.False, 
+            Assert.That(m_User.AsksIsVisible(CheckingBookPage.NumAnswersText), Is.False, 
                 "There should be no answers before we add one.");
             
             Log("9.  Click on the Add Answer button");
-            m_User.ClicksOn(CheckingPage.AddAnswerButton);
+            m_User.ClicksOn(CheckingBookPage.AddAnswerButton);
 
             Log("10.  Enter the Answer in “Your Answer” field ");
-            m_User.FillsInputWith(CheckingPage.AnswerText, "I won't say!");
+            m_User.FillsInputWith(CheckingBookPage.AnswerText, "I won't say!");
 
             Log("11.  Click on the Save Button");
-            m_User.ClicksOn(CheckingPage.SaveAnswerButton);
+            m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
 
-            if (m_User.AsksIsVisible(CheckingPage.ConfirmNameTitle))
+            if (m_User.AsksIsVisible(CheckingBookPage.ConfirmNameTitle))
             {
-                m_User.ClicksOn(CheckingPage.ConfirmNameButton);
+                m_User.ClicksOn(CheckingBookPage.ConfirmNameButton);
             }
 
             // Verify that the answer shows up:
-            m_User.WaitsForVisible(CheckingPage.NumAnswersText);
+            m_User.WaitsForVisible(CheckingBookPage.NumAnswersText);
 
             Log("12.  Click on the Add a comment button");
-            m_User.ClicksOn(CheckingPage.AddCommentButton);
+            m_User.ClicksOn(CheckingBookPage.AddCommentButton);
 
             Log("13.  Enter the “comments” in your comment field");
             string myText = "I'm not surprised.";
-            m_User.FillsInputWith(CheckingPage.CommentInput, myText);
+            m_User.FillsInputWith(CheckingBookPage.CommentInput, myText);
 
             Log("14.  Click on the Save Comment button");
-            m_User.ClicksOn(CheckingPage.SaveCommentButton);
+            m_User.ClicksOn(CheckingBookPage.SaveCommentButton);
 
             Log("15.  Verified the comment is saved successfully and it displayed correctly");
-            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingPage.CommentText) == myText);
+            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingBookPage.CommentText) == myText);
 
             Log("16.  Click on the Delete button under comment section ");
-            m_User.ClicksOn(CheckingPage.DeleteCommentButton);
-            m_User.WaitsForVisible(CheckingPage.DeleteCommentConfirmTitle);
-            m_User.ClicksOn(CheckingPage.DeleteConfirmButton);
+            m_User.ClicksOn(CheckingBookPage.DeleteCommentButton);
+            m_User.WaitsForVisible(CheckingBookPage.DeleteCommentConfirmTitle);
+            m_User.ClicksOn(CheckingBookPage.DeleteConfirmButton);
 
             Log("17.  Verified the comment is deleted successfully and it does not displayed in the comment section");
-            m_User.WaitsFor(() => m_User.AsksIsVisible(CheckingPage.CommentText) == false);
+            m_User.WaitsFor(() => m_User.AsksIsVisible(CheckingBookPage.CommentText) == false);
  
             Log("Cleanup steps::");
             Log("1.  Launch the chrome browser.");
@@ -764,9 +784,9 @@ namespace SFTests
         }
 
         [Test]
-        public void TC019_LikeUserAnswer()
+        public void TC020_LikeUnlikeUserAnswer()
         {
-            Log("In TC019_LikeUserAnswer...");
+            Log("In TC020_LikeUnlikeUserAnswer...");
 
             Log("#Setup");
             Log("1.  Launch the chrome browser.");
@@ -829,38 +849,38 @@ namespace SFTests
 
             Log("6.  Verify the book questions appear in the “Questions” pane.");
             // We will work with question 2 since question 1 is automatically selected and may switch to "read" by itself.
-            m_User.WaitsForVisible(CheckingPage.SelectQuestion(2));
+            m_User.WaitsForVisible(CheckingBookPage.SelectQuestion(2));
 
             // The question should not be "read":
-            string cssClass = m_User.GetsAttributeOf(CheckingPage.SelectQuestion(2), "class");
+            string cssClass = m_User.GetsAttributeOf(CheckingBookPage.SelectQuestion(2), "class");
             Assert.That(cssClass.Contains("question-read"), Is.False, "Question should not be \"read\" before it is selected.");
 
             Log("7.  Select a question in the questions pane.");
-            m_User.ClicksOn(CheckingPage.SelectQuestion(2));
+            m_User.ClicksOn(CheckingBookPage.SelectQuestion(2));
 
             Log("8.  Verify the question turns grey color into white color.");
-            m_User.WaitsFor(() => m_User.GetsAttributeOf(CheckingPage.SelectQuestion(2), "class").Contains("question-read"));
+            m_User.WaitsFor(() => m_User.GetsAttributeOf(CheckingBookPage.SelectQuestion(2), "class").Contains("question-read"));
 
             // Verify that no answers show up:
-            Assert.That(m_User.AsksIsVisible(CheckingPage.NumAnswersText), Is.False, 
+            Assert.That(m_User.AsksIsVisible(CheckingBookPage.NumAnswersText), Is.False, 
                 "There should be no answers before we add one.");
             
             Log("9.  Click on the Add Answer button");
-            m_User.ClicksOn(CheckingPage.AddAnswerButton);
+            m_User.ClicksOn(CheckingBookPage.AddAnswerButton);
 
             Log("10.  Enter the answers in Answer Field");
-            m_User.FillsInputWith(CheckingPage.AnswerText, "That is a good question.");
+            m_User.FillsInputWith(CheckingBookPage.AnswerText, "That is a good question.");
 
             Log("11.  Click on the Save button");
-            m_User.ClicksOn(CheckingPage.SaveAnswerButton);
+            m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
 
-            if (m_User.AsksIsVisible(CheckingPage.ConfirmNameTitle))
+            if (m_User.AsksIsVisible(CheckingBookPage.ConfirmNameTitle))
             {
-                m_User.ClicksOn(CheckingPage.ConfirmNameButton);
+                m_User.ClicksOn(CheckingBookPage.ConfirmNameButton);
             }
 
             // Verify that the answer shows up:
-            m_User.WaitsForVisible(CheckingPage.NumAnswersText);
+            m_User.WaitsForVisible(CheckingBookPage.NumAnswersText);
 
             Log("12.  Open another browser");
             Log("13.  Paste project URL in the address bar and press enter key.");
@@ -878,52 +898,61 @@ namespace SFTests
             m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
 
             Log("18.  Verify the book questions appear in the “Questions” pane.");
-            m_User.WaitsForVisible(CheckingPage.SelectQuestion(2));
+            m_User.WaitsForVisible(CheckingBookPage.SelectQuestion(2));
 
             // The question should not be "read":
-            cssClass = m_User.GetsAttributeOf(CheckingPage.SelectQuestion(2), "class");
+            cssClass = m_User.GetsAttributeOf(CheckingBookPage.SelectQuestion(2), "class");
             Assert.That(cssClass.Contains("question-read"), Is.False, "Question should not be \"read\" before it is selected.");
 
             Log("19.  Select a question in the questions pane.");
-            m_User.ClicksOn(CheckingPage.SelectQuestion(2));
+            m_User.ClicksOn(CheckingBookPage.SelectQuestion(2));
 
             Log("20.  Verify the question turns grey color into white color.");
-            m_User.WaitsFor(() => m_User.GetsAttributeOf(CheckingPage.SelectQuestion(2), "class").Contains("question-read"));
+            m_User.WaitsFor(() => m_User.GetsAttributeOf(CheckingBookPage.SelectQuestion(2), "class").Contains("question-read"));
 
             // Verify that no answers show up:
-            Assert.That(m_User.AsksIsVisible(CheckingPage.NumAnswersText), Is.False, 
+            Assert.That(m_User.AsksIsVisible(CheckingBookPage.NumAnswersText), Is.False, 
                 "There should be no answers before we add one.");
             
             Log("21.  Click on the Add Answer button");
-            m_User.ClicksOn(CheckingPage.AddAnswerButton);
+            m_User.ClicksOn(CheckingBookPage.AddAnswerButton);
 
             Log("22.  Enter the answers in Answer Field");
-            m_User.FillsInputWith(CheckingPage.AnswerText, "Ask Joe.");
+            m_User.FillsInputWith(CheckingBookPage.AnswerText, "Ask Joe.");
 
             Log("23.  Click on the Save button");
-            m_User.ClicksOn(CheckingPage.SaveAnswerButton);
+            m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
 
-            if (m_User.AsksIsVisible(CheckingPage.ConfirmNameTitle))
+            if (m_User.AsksIsVisible(CheckingBookPage.ConfirmNameTitle))
             {
-                m_User.ClicksOn(CheckingPage.ConfirmNameButton);
+                m_User.ClicksOn(CheckingBookPage.ConfirmNameButton);
             }
 
             // Verify that the answer shows up:
-            m_User.WaitsForVisible(CheckingPage.NumAnswersText);
+            m_User.WaitsForVisible(CheckingBookPage.NumAnswersText);
 
             Log("24.  Verified the first user’s Answers is displayed ");
-            m_User.WaitsForVisible(CheckingPage.AnswerLikeButton(2));
+            m_User.WaitsForVisible(CheckingBookPage.AnswerLikeButton(2));
 
-            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingPage.AnswerLikeCounts(2)) == "0");
+            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingBookPage.AnswerLikeCounts(2)) == "0");
 
             Log("25.  Click on the Like (thumbs up) icon");
-            m_User.ClicksOn(CheckingPage.AnswerLikeButton(2));
+            m_User.ClicksOn(CheckingBookPage.AnswerLikeButton(2));
 
             Log("26.  Verify the like count is increased from 0 to 1");
-            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingPage.AnswerLikeCounts(2)) == "1");
+            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingBookPage.AnswerLikeCounts(2)) == "1");
 
             Log("27.  Verify the like color is turned from black to blue");
-            m_User.WaitsFor(() => m_User.GetsAttributeOf(CheckingPage.AnswerLikeButton(2), "class").Contains("liked"));
+            m_User.WaitsFor(() => m_User.GetsAttributeOf(CheckingBookPage.AnswerLikeButton(2), "class").Contains("liked"));
+
+            Log("28.  Again Click on the Like (thumbs up) icon to unlike the Answer");
+            m_User.ClicksOn(CheckingBookPage.AnswerLikeButton(2));
+
+            Log("29.  Verify the like count is increased from 1 to 0");
+            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingBookPage.AnswerLikeCounts(2)) == "0");
+
+            Log("30.  Verify the like color is turned from blue to black");
+            m_User.WaitsFor(() => false == m_User.GetsAttributeOf(CheckingBookPage.AnswerLikeButton(2), "class").Contains("liked"));
 
             Log("Cleanup steps::");
             Log("1.  Launch the chrome browser.");
@@ -938,15 +967,13 @@ namespace SFTests
             m_User.ClicksOn(UsersPage.RemoveUserButton(2));
             m_User.ClicksOn(UsersPage.ConfirmRemoveUserButton);
 
-            Log("TC018_DeleteCommentUnderAnswer has completed!");
-
-            Log("TC019_LikeUserAnswer has completed!");
+            Log("TC020_LikeUnlikeUserAnswer has completed!");
         }
 
         [Test]
-        public void TC031_AddTextQuestionOnBookPage()
+        public void TC034_AddAndEditQuestionOnBookPage()
         {
-            Log("In TC031_AddTextQuestionOnBookPage...");
+            Log("In TC034_AddAndEditQuestionOnBookPage...");
             Log("#Setup");
             Log("1. Launch the chrome browser.");
             Log("2. Navigate to the https://qa.scriptureforge.org/ ");
@@ -963,7 +990,8 @@ namespace SFTests
             m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
 
             Log("2. Click on the Add Question Button");
-            m_User.ClicksOn(CheckingPage.AddQuestionButton);
+            Thread.Sleep(TimeSpan.FromMilliseconds(1000));
+            m_User.ClicksOn(CheckingOverviewPage.AddQuestionButton);
 
             Log("3. Select the Scripture reference dropdown listbox");
             m_User.ClicksOn(AddQuestionDialog.StartReferenceDropdown);
@@ -995,13 +1023,15 @@ namespace SFTests
                 m_User.ClicksOn(CheckingOverviewPage.ChapterIcon);
             }
 
-            string questionFromSf = m_User.GetsTextOf(CheckingOverviewPage.QuestionText);
+            string questionFromSf = m_User.GetsTextOf(CheckingOverviewPage.QuestionText(1));
             Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
 
             Log("9. Navigate to the Book page.");
             m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
 
             Log("10. Click on the Add Question Button");
+            // Sometimes the Add Question dialog didn't know we had a book.
+            Thread.Sleep(TimeSpan.FromMilliseconds(1000));
             m_User.ClicksOn(CheckingBookPage.AddQuestionButton);
 
             Log("11. Select the Scripture reference dropdown listbox");
@@ -1022,6 +1052,39 @@ namespace SFTests
             questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(2));
             Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
 
+            Log("17. Navigate to the Book and navigate to the Question which added recently in Overview page");
+            m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
+
+            // Open the twisties:
+            if (false == m_User.GetsTextOf(CheckingOverviewPage.BookIcon).Contains("down"))
+            {
+                m_User.ClicksOn(CheckingOverviewPage.BookIcon);
+            }
+
+            if (false == m_User.GetsTextOf(CheckingOverviewPage.ChapterIcon).Contains("down"))
+            {
+                m_User.ClicksOn(CheckingOverviewPage.ChapterIcon);
+            }
+           
+            m_User.ClicksOn(CheckingOverviewPage.QuestionText(2));
+
+            Log("18. Click on the pencil symbol Edit icon");
+            m_User.ClicksOn(CheckingOverviewPage.EditQuestionButton(2));
+
+            Log("19. Edit the Question text by adding some more text in the question field");
+            string addedText = " More questioning.";
+            m_User.AddsTextTo(AddQuestionDialog.QuestionText, addedText);
+
+            Log("20. Click on the Save button");
+            m_User.ClicksOn(AddQuestionDialog.SaveButton);
+
+            Log("21. Verify the Question is added with the updated text in the overview page without any issues");
+            // We need to wait a bit for the edited text to show up:
+            Thread.Sleep(TimeSpan.FromMilliseconds(1000));
+            
+            questionFromSf = m_User.GetsTextOf(CheckingOverviewPage.QuestionText(2));
+            Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText + addedText), "Question matches what was set.");
+
             Log("Cleanup steps");
             // Log("1. Launch the chrome browser.");
             // Log("2. Navigate to the https://qa.scriptureforge.org/ ");
@@ -1029,7 +1092,7 @@ namespace SFTests
             // Log("4.  Go to the user page.");
             // Log("5.  Remove the checker user by clicking the “X” button.");
             Log("There is no \"checker user\" for this test case, so no cleanup is needed");
-            Log("TC031_AddTextQuestionOnBookPage has completed!");
+            Log("TC034_AddAndEditQuestionOnBookPage has completed!");
         }
 
         //[Test]
