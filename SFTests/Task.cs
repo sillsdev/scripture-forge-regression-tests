@@ -4,6 +4,7 @@ using System.Threading;
 using Microsoft.Playwright;
 using NUnit.Framework;
 
+using TextCopy;
 
 namespace SFTests
 {
@@ -315,25 +316,34 @@ namespace SFTests
 
         public string GetLink()
         {
-            string link = "";
-            int tries = 100;    // 10 seconds if sleep is 100 ms
-            do
-            {
-                // Do the click so we know the link is actually there.
-                m_User.ClicksOn(UsersPage.CopyLinkButton);
+            // Old way:
+            //string link = "";
+            //int tries = 100;    // 10 seconds if sleep is 100 ms
+            //do
+            //{
+            //    // Do the click so we know the link is actually there.
+            //    m_User.ClicksOn(UsersPage.CopyLinkButton);
 
-                // Wait for the link to show up otherwise we sometimes get an empty string
-                Thread.Sleep(TimeSpan.FromMilliseconds(100));
+            //    // Wait for the link to show up otherwise we sometimes get an empty string
+            //    Thread.Sleep(TimeSpan.FromMilliseconds(100));
 
-                // .Net Does not have an OS-independent way to paste from clipboard, so we get the link ourselves:
-                link = m_User.GetsInputValueOf(UsersPage.ShareLinkInput);
+            //    // .Net Does not have an OS-independent way to paste from clipboard, so we get the link ourselves:
+            //    link = m_User.GetsInputValueOf(UsersPage.ShareLinkInput);
 
-                tries--;
-            } while (string.IsNullOrEmpty(link) && (tries > 0));
+            //    tries--;
+            //} while (string.IsNullOrEmpty(link) && (tries > 0));
 
-            // Report what we got
-            SFTests.Log("Link: " + link);
+            //// Report what we got
+            //SFTests.Log("Link: " + link);
 
+            //return link;
+
+            m_User.ClicksOn(UsersPage.ShareLinkButton);
+            m_User.WaitsForVisible(ShareDialog.DialogTitle);
+            m_User.ClicksOn(ShareDialog.CopyLinkButton);
+            var link = ClipboardService.GetText();
+            m_User.ClicksOn(ShareDialog.CloseButton);
+            m_User.WaitsFor(() => false == m_User.AsksIsVisible(ShareDialog.DialogTitle));
             return link;
         }
 

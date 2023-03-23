@@ -329,15 +329,8 @@ namespace SFTests
             m_User.ClicksOn(PageCommon.Settings);
 
             Log("10.  Check the \"Allow users to invite others to the project\" option and check the \"Anyone with a link\".");
-            // There are two sets of these checkboxes, so make sure all four are checked:
-            
-            // The two under "Translation Settings":
             m_User.SetCheckedState(SettingsPage.TranslateShareCheckbox, true);
-            m_User.SetCheckedState(SettingsPage.TranslateAnyoneRadioButton, true);
-
-            // The two under "Community Checking Settings":
             m_User.SetCheckedState(SettingsPage.CommunityShareCheckbox, true);
-            m_User.SetCheckedState(SettingsPage.CommunityAnyoneRadioButton, true);
 
             Log("11.  Go to the user’s page.");
             m_User.ClicksOn(PageCommon.Users);
@@ -426,15 +419,8 @@ namespace SFTests
             m_User.ClicksOn(PageCommon.Settings);
 
             Log("10.  Check the \"Allow users to invite others to the project\" option and check the \"Anyone with a link\".");
-            // There are two sets of these checkboxes, so make sure all four are checked:
-            
-            // The two under "Translation Settings":
             m_User.SetCheckedState(SettingsPage.TranslateShareCheckbox, true);
-            m_User.SetCheckedState(SettingsPage.TranslateAnyoneRadioButton, true);
-
-            // The two under "Community Checking Settings":
             m_User.SetCheckedState(SettingsPage.CommunityShareCheckbox, true);
-            m_User.SetCheckedState(SettingsPage.CommunityAnyoneRadioButton, true);
 
             Log("11.  Go to the user’s page.");
             m_User.ClicksOn(PageCommon.Users);
@@ -546,15 +532,8 @@ namespace SFTests
             m_User.ClicksOn(PageCommon.Settings);
 
             Log("10.  Check the “Allow users to invite others to the project” option and check the “Anyone with a link”.");
-            // There are two sets of these checkboxes, so make sure all four are checked:
-            
-            // The two under "Translation Settings":
             m_User.SetCheckedState(SettingsPage.TranslateShareCheckbox, true);
-            m_User.SetCheckedState(SettingsPage.TranslateAnyoneRadioButton, true);
-
-            // The two under "Community Checking Settings":
             m_User.SetCheckedState(SettingsPage.CommunityShareCheckbox, true);
-            m_User.SetCheckedState(SettingsPage.CommunityAnyoneRadioButton, true);
 
             Log("11.  Go to the user’s page.");
             m_User.ClicksOn(PageCommon.Users);
@@ -689,15 +668,8 @@ namespace SFTests
             m_User.ClicksOn(PageCommon.Settings);
 
             Log("10.  Check the “Allow users to invite others to the project” option and check the “Anyone with a link”.");
-            // There are two sets of these checkboxes, so make sure all four are checked:
-            
-            // The two under "Translation Settings":
             m_User.SetCheckedState(SettingsPage.TranslateShareCheckbox, true);
-            m_User.SetCheckedState(SettingsPage.TranslateAnyoneRadioButton, true);
-
-            // The two under "Community Checking Settings":
             m_User.SetCheckedState(SettingsPage.CommunityShareCheckbox, true);
-            m_User.SetCheckedState(SettingsPage.CommunityAnyoneRadioButton, true);
 
             Log("11.  Go to the user’s page.");
             m_User.ClicksOn(PageCommon.Users);
@@ -824,15 +796,8 @@ namespace SFTests
             m_User.ClicksOn(PageCommon.Settings);
 
             Log("10.  Check the “Allow users to invite others to the project” option and check the “Anyone with a link”.");
-            // There are two sets of these checkboxes, so make sure all four are checked:
-            
-            // The two under "Translation Settings":
             m_User.SetCheckedState(SettingsPage.TranslateShareCheckbox, true);
-            m_User.SetCheckedState(SettingsPage.TranslateAnyoneRadioButton, true);
-
-            // The two under "Community Checking Settings":
             m_User.SetCheckedState(SettingsPage.CommunityShareCheckbox, true);
-            m_User.SetCheckedState(SettingsPage.CommunityAnyoneRadioButton, true);
 
             Log("11.  Go to the user’s page.");
             m_User.ClicksOn(PageCommon.Users);
@@ -1219,6 +1184,69 @@ namespace SFTests
             Log("There is no \"checker user\" for this test case, so no cleanup is needed");
             Log("TC034_AddAndEditQuestionOnBookPage has completed!");
         }
+
+        [Test]
+        public void TC035_ArchivedQuestionsOnBookPage()
+        {
+            Log("In TC035_ArchivedQuestionsOnBookPage...");
+            Log("#Setup");
+            Log("1. Launch the chrome browser.");
+            Log("2. Navigate to the https://qa.scriptureforge.org/ ");
+            Log("3. Click the Login button on the “landing” page.");
+            Log("4. Click the “Log In With Paratext” button.");
+            Log("5. Enter the project admin credentials.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("6. Select the project which already has a community checker task and transcelelator import dialog.");
+            m_Task.SetUpTestCase(true);
+
+            Log("Action Steps:");
+            m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
+
+            Log("1. Click on the Add Question Button");
+            Thread.Sleep(TimeSpan.FromMilliseconds(2000));
+            m_User.ClicksOn(CheckingOverviewPage.AddQuestionButton);
+
+            Log("2. Select the Scripture reference dropdown listbox");
+            m_User.ClicksOn(AddQuestionDialog.StartReferenceDropdown);
+
+            Log("3. Choose Book, Chapter and Verse");
+            m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceDropdown, "MAT 1:1");
+
+            Log("4. Choose “End Verse”");
+            m_User.ClicksOn(AddQuestionDialog.EndReferenceDropdown);
+            m_User.SetsTextOfTo(AddQuestionDialog.EndReferenceDropdown, "MAT 1:2");
+
+            Log("5. Enter the Question Text in Question field");
+            string desiredQuestionText = "This is my question.";
+            m_User.SetsTextOfTo(AddQuestionDialog.QuestionText, desiredQuestionText);
+
+            Log("6. Click on the Save button");
+            m_User.ClicksOn(AddQuestionDialog.SaveButton);
+
+            Log("7. Verify the Question is added with text in the overview page without any issues");
+            m_Task.ExpandTwisty(CheckingOverviewPage.BookIcon);
+            m_Task.ExpandTwisty(CheckingOverviewPage.ChapterIcon);
+
+            string questionFromSf = m_User.GetsTextOf(CheckingOverviewPage.QuestionText(1));
+            Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
+
+            Log("8. Navigate to the Book and navigate to the Question which added recently in Overview page");
+            m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
+
+            Log("9. Click on the Archive icon");
+            m_User.ClicksOn(CheckingOverviewPage.ArchiveQuestionButton(1));
+
+            Log("10. Verify that the question is archived and moved to Archived list.");
+            // We need to expand the twisties to see the question:
+            m_Task.ExpandTwisty(CheckingOverviewPage.ArchivedBookIcon);
+            m_Task.ExpandTwisty(CheckingOverviewPage.ArchivedChapterIcon);
+
+            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingOverviewPage.ArchivedQuestionText(1)) == desiredQuestionText);
+
+            Log("TC035_ArchivedQuestionsOnBookPage has completed!");
+        }
+
 
         //[Test]
         public void TCxxx_FailingTest()
