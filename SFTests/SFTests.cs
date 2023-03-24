@@ -1233,9 +1233,12 @@ namespace SFTests
 
             Log("8. Navigate to the Book and navigate to the Question which added recently in Overview page");
             m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
+            m_User.ClicksOn(CheckingBookPage.SelectQuestion(1));
 
             Log("9. Click on the Archive icon");
-            m_User.ClicksOn(CheckingOverviewPage.ArchiveQuestionButton(1));
+            m_User.ClicksOn(CheckingBookPage.ArchiveQuestionButton);
+
+            // Clicking Archive moves us to the Overview page.
 
             Log("10. Verify that the question is archived and moved to Archived list.");
             // We need to expand the twisties to see the question:
