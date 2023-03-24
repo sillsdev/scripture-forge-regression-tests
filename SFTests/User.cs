@@ -95,6 +95,7 @@ namespace SFTests
         public void AddsTextTo(string selector, string text, PageLocatorOptions? locateOptions=null)
         {
             var locator = m_Page.Locator(selector, locateOptions);
+            locator.ClickAsync().Wait();
             locator.PressAsync("End").Wait();
             locator.TypeAsync(text).Wait();
         }

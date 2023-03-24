@@ -18,7 +18,7 @@ TC16,Won’t do,Subset of TC17
 TC17,Delete,There are other test cases that don’t use import.
 TC18,Delete,There are other test cases that don’t use import.
 TC19,Won't do,Subset of TC20
-TC20,In Progress,
+TC20,Done,
 TC21,Can’t do,There are no 'Additional Settings'
 TC22,Can’t do,Can’t automate recording my voice
 TC23,Can’t do,There are no 'Additional Settings'
@@ -33,8 +33,8 @@ TC31,Wont' do,Subset of TC34.
 TC32,Can't do,Can’t automate recording my voice.
 TC33,Can't do,Can't tell if playback is correct.
 TC34,Done,
-TC35,,
-TC36,,
-TC37,,
-TC38,,
+TC35,Done,
+TC36,Done,Maybe try to use two browsers?
+TC37,To Do,
+TC38,To Do,
 TC39,,

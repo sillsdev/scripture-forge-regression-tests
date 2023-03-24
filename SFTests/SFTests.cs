@@ -1,11 +1,15 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Threading;
 
 using Microsoft.Playwright;
 using Newtonsoft.Json;
 using NUnit.Framework;
+using static System.Formats.Asn1.AsnWriter;
 
 namespace SFTests
 {
@@ -74,9 +78,6 @@ namespace SFTests
             // Get the browser
             IPlaywright playwright = Playwright.CreateAsync().Result;
 
-            // APPROACH ONE: Give a path to the user-data-dir
-            //===============================================
-
             var options = new BrowserTypeLaunchPersistentContextOptions
             {
                 Headless = false,
@@ -97,39 +98,21 @@ namespace SFTests
                 Settings["ChromeConfig"],
                 options).Result;
 
-            // APPROACH TWO: Do not give the user-data-dir
-            //============================================
 
-            //var options = new BrowserTypeLaunchOptions
-            //{
-            //    Headless = false,
-            //    //SlowMo = 1000, 
-            //    Channel = "chrome"
-            //};
-            ////options.Args = new string[] { "profile-directory=\"Profile 7\""};
-
-            //var browser = playwright.Chromium.LaunchAsync(options).Result;
-
-            //// Get the context, which is needed for the "Tracing" capability
-            //m_Context = browser.NewContextAsync().Result;
-
-            // END OF APPROACHES
-            //==================
-
-            // Nathaniel suggested this as a way to convince Chrome that it isn't being run in an automated way:
-            m_Context.AddInitScriptAsync(@"
- Object.defineProperty(window, 'navigator', {
-   value: new Proxy(navigator, {
-     has: (target, key) => (key === 'webdriver' ? false : key in target),
-     get: (target, key) =>
-       key === 'webdriver'
-         ? undefined
-         : typeof target[key] === 'function'
-         ? target[key].bind(target)
-         : target[key]
-   })
- })
-");
+//            // Nathaniel suggested this as a way to convince Chrome that it isn't being run in an automated way:
+//            m_Context.AddInitScriptAsync(@"
+// Object.defineProperty(window, 'navigator', {
+//   value: new Proxy(navigator, {
+//     has: (target, key) => (key === 'webdriver' ? false : key in target),
+//     get: (target, key) =>
+//       key === 'webdriver'
+//         ? undefined
+//         : typeof target[key] === 'function'
+//         ? target[key].bind(target)
+//         : target[key]
+//   })
+// })
+//");
 
             // Start the tracing capability
             m_Context.Tracing.StartAsync(new()
@@ -335,10 +318,15 @@ namespace SFTests
             Log("11.  Go to the user’s page.");
             m_User.ClicksOn(PageCommon.Users);
 
-            Log("12.  Copy the share URL by clicking the “Copy Link” button.");
+            Log("12. Open the Share dialog by clicking the \"Share\" button.");
+            Log("13. Click the \"Change\" button and then select \"Community checker or Reviewer\" in the Public.");
+            Log("14. Click the \"Change\" button and then select \"Anyone with the link\" in the Group.");
+            Log("15. Copy the share URL by clicking the “Copy Link” button.");
+            Log("16. Close the share dialog by clicking the \"X\" button.");
+            Log("17. Share the \"Copy Link\" URL to the checker or Reviewer user via slack / skype / mail.");
             string link = m_Task.GetLink();
 
-            Log("13.  Logout from Project administrator");
+            Log("18. Logout from the Project Administrator.");
             m_Task.LogsOut();
 
             Log("Action steps");
@@ -425,10 +413,15 @@ namespace SFTests
             Log("11.  Go to the user’s page.");
             m_User.ClicksOn(PageCommon.Users);
 
-            Log("12.  Copy the share URL by clicking the “Copy Link” button.");
+            Log("12. Open the Share dialog by clicking the \"Share\" button.");
+            Log("13. Click the \"Change\" button and then select \"Community checker or Reviewer\" in the Public.");
+            Log("14. Click the \"Change\" button and then select \"Anyone with the link\" in the Group.");
+            Log("15. Copy the share URL by clicking the “Copy Link” button.");
+            Log("16. Close the share dialog by clicking the \"X\" button.");
+            Log("17. Share the \"Copy Link\" URL to the checker or Reviewer user via slack / skype / mail.");
             string link = m_Task.GetLink();
 
-            Log("13.  Logout from Project administrator");
+            Log("18.  Logout from Project administrator");
             m_Task.LogsOut();
 
             Log("Action steps");
@@ -538,10 +531,15 @@ namespace SFTests
             Log("11.  Go to the user’s page.");
             m_User.ClicksOn(PageCommon.Users);
 
-            Log("12.  Copy the share URL by clicking the “Copy Link” button.");
+            Log("12. Open the Share dialog by clicking the \"Share\" button.");
+            Log("13. Click the \"Change\" button and then select \"Community checker or Reviewer\" in the Public.");
+            Log("14. Click the \"Change\" button and then select \"Anyone with the link\" in the Group.");
+            Log("15. Copy the share URL by clicking the “Copy Link” button.");
+            Log("16. Close the share dialog by clicking the \"X\" button.");
+            Log("17. Share the \"Copy Link\" URL to the checker or Reviewer user via slack / skype / mail.");
             string link = m_Task.GetLink();
 
-            Log("13.  Logout from Project administrator");
+            Log("18.  Logout from Project administrator");
             m_Task.LogsOut();
 
             Log("Action steps");
@@ -674,10 +672,15 @@ namespace SFTests
             Log("11.  Go to the user’s page.");
             m_User.ClicksOn(PageCommon.Users);
 
-            Log("12.  Copy the share URL by clicking the “Copy Link” button.");
+            Log("12. Open the Share dialog by clicking the \"Share\" button.");
+            Log("13. Click the \"Change\" button and then select \"Community checker or Reviewer\" in the Public.");
+            Log("14. Click the \"Change\" button and then select \"Anyone with the link\" in the Group.");
+            Log("15. Copy the share URL by clicking the “Copy Link” button.");
+            Log("16. Close the share dialog by clicking the \"X\" button.");
+            Log("17. Share the \"Copy Link\" URL to the checker or Reviewer user via slack / skype / mail.");
             string link = m_Task.GetLink();
 
-            Log("13.  Logout from Project administrator");
+            Log("18.  Logout from Project administrator");
             m_Task.LogsOut();
 
             Log("Action steps");
@@ -802,10 +805,15 @@ namespace SFTests
             Log("11.  Go to the user’s page.");
             m_User.ClicksOn(PageCommon.Users);
 
-            Log("12.  Copy the share URL by clicking the “Copy Link” button.");
+            Log("12. Open the Share dialog by clicking the \"Share\" button.");
+            Log("13. Click the \"Change\" button and then select \"Community checker or Reviewer\" in the Public.");
+            Log("14. Click the \"Change\" button and then select \"Anyone with the link\" in the Group.");
+            Log("15. Copy the share URL by clicking the “Copy Link” button.");
+            Log("16. Close the share dialog by clicking the \"X\" button.");
+            Log("17. Share the \"Copy Link\" URL to the checker or Reviewer user via slack / skype / mail.");
             string link = m_Task.GetLink();
 
-            Log("13.  Logout from Project administrator");
+            Log("18.  Logout from Project administrator");
             m_Task.LogsOut();
 
             Log("Action steps");
@@ -1164,16 +1172,25 @@ namespace SFTests
             Log("19. Edit the Question text by adding some more text in the question field");
             string addedText = " More questioning.";
             m_User.AddsTextTo(AddQuestionDialog.QuestionText, addedText);
+            desiredQuestionText += addedText;
 
             Log("20. Click on the Save button");
             m_User.ClicksOn(AddQuestionDialog.SaveButton);
 
-            Log("21. Verify the Question is added with the updated text in the overview page without any issues");
+            Log("21. Verify the Question is added with the updated text in the Book or Overview page without any issues");
             // We need to wait a bit for the edited text to show up:
             Thread.Sleep(TimeSpan.FromMilliseconds(1000));
 
             questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(2));
-            Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText + addedText), "Question matches what was set.");
+            Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
+            // Go to the Overview page:
+            m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
+            m_Task.ExpandTwisty(CheckingOverviewPage.BookIcon);
+            m_Task.ExpandTwisty(CheckingOverviewPage.ChapterIcon);
+
+            questionFromSf = m_User.GetsTextOf(CheckingOverviewPage.QuestionText(2));
+            Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
+
 
             Log("Cleanup steps");
             // Log("1. Launch the chrome browser.");
@@ -1201,46 +1218,71 @@ namespace SFTests
             m_Task.SetUpTestCase(true);
 
             Log("Action Steps:");
+            Log("1. Navigate to the Overview page.");
             m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
 
-            Log("1. Click on the Add Question Button");
+            Log("2. Click on the Add Question Button");
             Thread.Sleep(TimeSpan.FromMilliseconds(2000));
             m_User.ClicksOn(CheckingOverviewPage.AddQuestionButton);
 
-            Log("2. Select the Scripture reference dropdown listbox");
+            Log("3. Select the Scripture reference dropdown listbox");
             m_User.ClicksOn(AddQuestionDialog.StartReferenceDropdown);
 
-            Log("3. Choose Book, Chapter and Verse");
+            Log("4. Choose Book, Chapter and Verse");
             m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceDropdown, "MAT 1:1");
 
-            Log("4. Choose “End Verse”");
+            Log("5. Choose “End Verse”");
             m_User.ClicksOn(AddQuestionDialog.EndReferenceDropdown);
             m_User.SetsTextOfTo(AddQuestionDialog.EndReferenceDropdown, "MAT 1:2");
 
-            Log("5. Enter the Question Text in Question field");
+            Log("6. Enter the Question Text in Question field");
             string desiredQuestionText = "This is my question.";
             m_User.SetsTextOfTo(AddQuestionDialog.QuestionText, desiredQuestionText);
 
-            Log("6. Click on the Save button");
+            Log("7. Click on the Save button");
             m_User.ClicksOn(AddQuestionDialog.SaveButton);
 
-            Log("7. Verify the Question is added with text in the overview page without any issues");
+            Log("8. Verify the Question is added with text in the overview page without any issues");
             m_Task.ExpandTwisty(CheckingOverviewPage.BookIcon);
             m_Task.ExpandTwisty(CheckingOverviewPage.ChapterIcon);
 
             string questionFromSf = m_User.GetsTextOf(CheckingOverviewPage.QuestionText(1));
             Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
 
-            Log("8. Navigate to the Book and navigate to the Question which added recently in Overview page");
+            Log("9. Navigate to the Book page.");
             m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
-            m_User.ClicksOn(CheckingBookPage.SelectQuestion(1));
 
-            Log("9. Click on the Archive icon");
+            Log("10. Click on the Add Question Button");
+            Thread.Sleep(TimeSpan.FromMilliseconds(2000));
+            m_User.ClicksOn(CheckingBookPage.AddQuestionButton);
+
+            Log("11. Select the Scripture reference dropdown listbox");
+            m_User.ClicksOn(AddQuestionDialog.StartReferenceDropdown);
+
+            Log("12. Choose Book, Chapter and Verse");
+            m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceDropdown, "MAT 1:1");
+
+            Log("13. Choose “End Verse”");
+            m_User.ClicksOn(AddQuestionDialog.EndReferenceDropdown);
+            m_User.SetsTextOfTo(AddQuestionDialog.EndReferenceDropdown, "MAT 1:2");
+
+            Log("14. Enter the Question Text in Question field");
+            desiredQuestionText = "This is my second question.";
+            m_User.SetsTextOfTo(AddQuestionDialog.QuestionText, desiredQuestionText);
+
+            Log("15. Click on the Save button");
+            m_User.ClicksOn(AddQuestionDialog.SaveButton);
+
+            Log("16. Verify the Question is added with text in the book page without any issues");
+            questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(2));
+            Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
+
+            Log("17. Click on the Archive button under the question. (that is created recently on the book page)");
             m_User.ClicksOn(CheckingBookPage.ArchiveQuestionButton);
 
-            // Clicking Archive moves us to the Overview page.
 
-            Log("10. Verify that the question is archived and moved to Archived list.");
+            Log("18. Verify that the question is archived and moved to the \"Archived Questions\" on the Overview page.");
+            m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
             // We need to expand the twisties to see the question:
             m_Task.ExpandTwisty(CheckingOverviewPage.ArchivedBookIcon);
             m_Task.ExpandTwisty(CheckingOverviewPage.ArchivedChapterIcon);
@@ -1248,6 +1290,102 @@ namespace SFTests
             m_User.WaitsFor(() => m_User.GetsTextOf(CheckingOverviewPage.ArchivedQuestionText(1)) == desiredQuestionText);
 
             Log("TC035_ArchivedQuestionsOnBookPage has completed!");
+        }
+
+
+        [Test]
+        public void TC036_DeleteCheckerAnswer()
+        {
+            Log("In TC036_DeleteCheckerAnswer...");
+            Log("#Setup");
+
+            // We need to create a project with a question already in it.
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.SetUpTestCase(true);
+            m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
+            Thread.Sleep(TimeSpan.FromMilliseconds(2000));
+            m_User.ClicksOn(CheckingOverviewPage.AddQuestionButton);
+            m_User.ClicksOn(AddQuestionDialog.StartReferenceDropdown);
+            m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceDropdown, "MAT 1:1");
+            m_User.ClicksOn(AddQuestionDialog.EndReferenceDropdown);
+            m_User.SetsTextOfTo(AddQuestionDialog.EndReferenceDropdown, "MAT 1:2");
+            string desiredQuestionText = "This is my question.";
+            m_User.SetsTextOfTo(AddQuestionDialog.QuestionText, desiredQuestionText);
+            m_User.ClicksOn(AddQuestionDialog.SaveButton);
+            m_Task.LogsOut();
+
+            Log("#Setup");
+            Log("1. Launch the chrome browser.");
+            Log("2. Navigate to the https://qa.scriptureforge.org/ ");
+            Log("3. Click the Login button on the “landing” page.");
+            Log("4. Enter the Checker/Reviewer credentials.");
+            m_Task.LogsIn(Settings["CheckerEmail"], Settings["CheckerName"]);
+
+            Log("5. Select the project which already has a question in the community checker task.");
+            m_Task.ConnectToProject(ProjectName);
+
+            Log("6. Enter the Answer for the question");
+            Log("  Select a book in the navigation drawer under community checking.");
+            m_Task.ExpandTwisty(PageCommon.CommunityCheckingTwisty);
+            m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
+
+            Log("  Click on the Question");
+            m_User.ClicksOn(CheckingBookPage.SelectQuestion(1));
+
+            // Verify that no answers show up:
+            Assert.That(m_User.AsksIsVisible(CheckingBookPage.NumAnswersText), Is.False,
+                "There should be no answers before we add one.");
+
+            Log("  Click on the Add Answer button");
+            m_User.ClicksOn(CheckingBookPage.AddAnswerButton);
+
+            Log("  Enter the Answer in “Your Answer” field ");
+            m_User.FillsInputWith(CheckingBookPage.AnswerText, "This is my final answer");
+
+            Log("7. Click on the Save Button");
+            m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
+
+            // Verify that the answer shows up:
+            m_User.WaitsForVisible(CheckingBookPage.NumAnswersText);
+
+            m_Task.LogsOut();
+
+            Log("#Action Steps");
+            Log("1. Launch the chrome browser.");
+            Log("2. Navigate to the https://qa.scriptureforge.org/ ");
+            Log("3. Click the Login button on the “landing” page.");
+            Log("4. Click the “Log In With Paratext” button.");
+            Log("5. Enter the project admin credentials.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("6. Select the project which already has a question and Answered by checker user in the community checker task");
+            // Project automatically opens
+
+            Log("7.Click on the Delete button under the Answer section");
+            m_Task.ExpandTwisty(PageCommon.CommunityCheckingTwisty);
+            m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
+            m_User.ClicksOn(CheckingBookPage.DeleteAnswerButton);
+            m_User.ClicksOn(CheckingBookPage.DeleteConfirmButton);
+
+            Log("8.Verify the Answer is removed successfully");
+            m_User.WaitsFor(() => false == m_User.AsksIsVisible(CheckingBookPage.NumAnswersText));
+
+            Log("9.Verify the Answer is removed on the Checker user’s page");
+
+            m_Task.LogsOut();
+            Log("  Enter the Checker/Reviewer credentials.");
+            m_Task.LogsIn(Settings["CheckerEmail"], Settings["CheckerName"]);
+            // SF seems to remember which project we were using.
+            Log("  Go to book checking page");
+            m_Task.ExpandTwisty(PageCommon.CommunityCheckingTwisty);
+            m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
+            Log("  Click on the Question");
+            m_User.ClicksOn(CheckingBookPage.SelectQuestion(1));
+            Log("  Verify there is no answer");
+            Assert.That(m_User.AsksIsVisible(CheckingBookPage.NumAnswersText), Is.False,
+                "There should be no answers before we add one.");
+
+            Log("TC036_DeleteCheckerAnswer has completed!");
         }
 
 
