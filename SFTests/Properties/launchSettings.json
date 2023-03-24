@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "SFTests": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "server": "Qa"
+      }
+    }
+  }
+}

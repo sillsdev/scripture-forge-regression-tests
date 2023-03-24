@@ -340,6 +340,9 @@ namespace SFTests
 
             m_User.ClicksOn(UsersPage.ShareLinkButton);
             m_User.WaitsForVisible(ShareDialog.DialogTitle);
+            // We need to make sure we can use this link more than once for some test cases:
+            m_User.ClicksOn(ShareDialog.ChangeNumLinkUsersButton);
+            m_User.ClicksOn(ShareDialog.AnyoneChoice);
             m_User.ClicksOn(ShareDialog.CopyLinkButton);
             var link = ClipboardService.GetText();
             m_User.ClicksOn(ShareDialog.CloseButton);

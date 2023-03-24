@@ -2,5 +2,10 @@
 */obj
 */.vs
 */.vscode
+*/Results
 testconfig.json
+LocalTestSetup.json
+QaTestSetup.json
 TestSetup.json
+*.html
+Results/*.*
