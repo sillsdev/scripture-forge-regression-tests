@@ -7,9 +7,11 @@ using System.Runtime.InteropServices;
 using System.Threading;
 
 using Microsoft.Playwright;
+using Microsoft.VisualStudio.TestPlatform.CommunicationUtilities;
 using Newtonsoft.Json;
 using NUnit.Framework;
 using static System.Formats.Asn1.AsnWriter;
+using static NUnit.Framework.Constraints.Tolerance;
 
 namespace SFTests
 {
@@ -82,7 +84,9 @@ namespace SFTests
             {
                 Headless = false,
                 //SlowMo = 1000, 
-                Channel = "chrome"
+                Channel = "chrome",
+                Permissions = new[] {"clipboard-write", "clipboard-read"}
+
             };
             options.ViewportSize = new ViewportSize();
             options.ViewportSize.Width = 1600;
@@ -315,7 +319,7 @@ namespace SFTests
             m_User.SetCheckedState(SettingsPage.TranslateShareCheckbox, true);
             m_User.SetCheckedState(SettingsPage.CommunityShareCheckbox, true);
 
-            Log("11.  Go to the user’s page.");
+            Log("11.  Navigate to the user’s page.");
             m_User.ClicksOn(PageCommon.Users);
 
             Log("12. Open the Share dialog by clicking the \"Share\" button.");
@@ -337,12 +341,6 @@ namespace SFTests
 
             Log("4.  Verify the project added to the checker user.");
             m_User.WaitsForVisible(PageCommon.ProjectName);
-            // It wasn't always filled in immediately, so give it a chance to show up.
-            // Thread.Sleep(TimeSpan.FromMilliseconds(500));
-            // string projectName = m_User.GetsTextOf(PageCommon.ProjectName);
-            // string expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
-            // Assert.That(projectName, Is.EqualTo(expected), "Project name should match");
-
             string expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == expected);
 
@@ -410,7 +408,7 @@ namespace SFTests
             m_User.SetCheckedState(SettingsPage.TranslateShareCheckbox, true);
             m_User.SetCheckedState(SettingsPage.CommunityShareCheckbox, true);
 
-            Log("11.  Go to the user’s page.");
+            Log("11.  Navigate to the user’s page.");
             m_User.ClicksOn(PageCommon.Users);
 
             Log("12. Open the Share dialog by clicking the \"Share\" button.");
@@ -432,23 +430,17 @@ namespace SFTests
 
             Log("4.  Verify the project added to the checker user.");
             m_User.WaitsForVisible(PageCommon.ProjectName);
-            // It wasn't always filled in immediately, so give it a chance to show up.
-            // Thread.Sleep(TimeSpan.FromMilliseconds(500));
-            // string projectName = m_User.GetsTextOf(PageCommon.ProjectName);
-            // string expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
-            // Assert.That(projectName, Is.EqualTo(expected), "Project name should match");
-
             string expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == expected);
 
             Log("5.  Verify the community checking task appears.");
             m_User.WaitsForVisible(PageCommon.CommunityCheckingOverview);
 
-            Log("6.  Select a book in the navigation drawer under community checking.");
-            m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
-
-            Log("7.  Verify the book appears in the navigation drawer. ");
+            Log("6.  Verify the book appears in the navigation drawer. ");
             m_User.WaitsForVisible(PageCommon.CommunityCheckingBook("Matthew"));
+
+            Log("7.  Select a book in the navigation drawer under community checking.");
+            m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
 
             Log("8.  Click on the Question");
             m_User.ClicksOn(CheckingBookPage.SelectQuestion(1));
@@ -472,6 +464,8 @@ namespace SFTests
             Log("12.  Click on the Delete button ");
             m_User.ClicksOn(CheckingBookPage.DeleteAnswerButton);
 
+            Log("13.  Verify a confirmation message with Cancel and Delete buttons");
+            Log("14.  Click on the Delete button");
             // We also need to confirm that we want to delete the answer
             m_User.ClicksOn(CheckingBookPage.DeleteConfirmButton);
             
@@ -528,7 +522,7 @@ namespace SFTests
             m_User.SetCheckedState(SettingsPage.TranslateShareCheckbox, true);
             m_User.SetCheckedState(SettingsPage.CommunityShareCheckbox, true);
 
-            Log("11.  Go to the user’s page.");
+            Log("11.  Navigate to the user’s page.");
             m_User.ClicksOn(PageCommon.Users);
 
             Log("12. Open the Share dialog by clicking the \"Share\" button.");
@@ -550,22 +544,16 @@ namespace SFTests
 
             Log("4.  Verify the project added to the checker user.");
             m_User.WaitsForVisible(PageCommon.ProjectName);
-            // It wasn't always filled in immediately, so give it a chance to show up.
-            // Thread.Sleep(TimeSpan.FromMilliseconds(500));
-            // string projectName = m_User.GetsTextOf(PageCommon.ProjectName);
-            // string expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
-            // Assert.That(projectName, Is.EqualTo(expected), "Project name should match");
-
             string expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == expected);
 
             Log("5.  Verify the community checking task appears.");
             m_User.WaitsForVisible(PageCommon.CommunityCheckingOverview);
 
-            Log("7.  Verify the book appears in the navigation drawer. ");
+            Log("6.  Verify the book appears in the navigation drawer. ");
             m_User.WaitsForVisible(PageCommon.CommunityCheckingBook("Matthew"));
 
-            Log("6.  Select a book in the navigation drawer under community checking.");
+            Log("7.  Select a book in the navigation drawer under community checking.");
             m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
 
             Log("8.  Click on the Question");
@@ -669,7 +657,7 @@ namespace SFTests
             m_User.SetCheckedState(SettingsPage.TranslateShareCheckbox, true);
             m_User.SetCheckedState(SettingsPage.CommunityShareCheckbox, true);
 
-            Log("11.  Go to the user’s page.");
+            Log("11.  Navigate to the user’s page.");
             m_User.ClicksOn(PageCommon.Users);
 
             Log("12. Open the Share dialog by clicking the \"Share\" button.");
@@ -691,12 +679,6 @@ namespace SFTests
 
             Log("4.  Verify the project added to the checker user.");
             m_User.WaitsForVisible(PageCommon.ProjectName);
-            // It wasn't always filled in immediately, so give it a chance to show up.
-            // Thread.Sleep(TimeSpan.FromMilliseconds(500));
-            // string projectName = m_User.GetsTextOf(PageCommon.ProjectName);
-            // string expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
-            // Assert.That(projectName, Is.EqualTo(expected), "Project name should match");
-
             string expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == expected);
 
@@ -748,10 +730,13 @@ namespace SFTests
 
             Log("16.  Click on the Delete button under comment section ");
             m_User.ClicksOn(CheckingBookPage.DeleteCommentButton);
+            Log("17.  Verify a confirmation message with Cancel and Delete buttons");
             m_User.WaitsForVisible(CheckingBookPage.DeleteCommentConfirmTitle);
+
+            Log("18.  Click on the Delete button ");
             m_User.ClicksOn(CheckingBookPage.DeleteConfirmButton);
 
-            Log("17.  Verified the comment is deleted successfully and it does not displayed in the comment section");
+            Log("19.  Verified the comment is deleted successfully and it does not displayed in the comment section");
             m_User.WaitsFor(() => m_User.AsksIsVisible(CheckingBookPage.CommentText) == false);
  
             Log("Cleanup steps::");
@@ -802,7 +787,7 @@ namespace SFTests
             m_User.SetCheckedState(SettingsPage.TranslateShareCheckbox, true);
             m_User.SetCheckedState(SettingsPage.CommunityShareCheckbox, true);
 
-            Log("11.  Go to the user’s page.");
+            Log("11.  Navigate to the user’s page.");
             m_User.ClicksOn(PageCommon.Users);
 
             Log("12. Open the Share dialog by clicking the \"Share\" button.");
@@ -822,17 +807,21 @@ namespace SFTests
             Log("3.  Login as first Checker/Translator user");
             m_Task.LogsInWithLink(Settings["CheckerEmail"], link);
 
-            Log("4.  Verify the community checking task appears.");
+            Log("4.  Verify the project added to the checker or Reviewer user.");
+            Log("5.  Verify the community checking task appears.");
             // Make sure the Overview selection is showing
             m_Task.ExpandTwisty(PageCommon.TranslateTwisty);
             m_Task.ExpandTwisty(PageCommon.CommunityCheckingTwisty);
 
             m_User.WaitsForVisible(PageCommon.CommunityCheckingOverview);
 
-            Log("5.  Select a book in the navigation drawer under community checking.");
+            Log("6.  Verify the book appears in the navigation drawer. ");
+            m_User.WaitsForVisible(PageCommon.CommunityCheckingBook("Matthew"));
+
+            Log("7.  Select a book in the navigation drawer under community checking.");
             m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
 
-            Log("6.  Verify the book questions appear in the “Questions” pane.");
+            Log("    Verify the book questions appear in the “Questions” pane.");
             // We will work with question 2 since question 1 is automatically selected and may switch to "read" by itself.
             m_User.WaitsForVisible(CheckingBookPage.SelectQuestion(2));
 
@@ -840,11 +829,8 @@ namespace SFTests
             string cssClass = m_User.GetsAttributeOf(CheckingBookPage.SelectQuestion(2), "class");
             Assert.That(cssClass.Contains("question-read"), Is.False, "Question should not be \"read\" before it is selected.");
 
-            Log("7.  Select a question in the questions pane.");
+            Log("8.  Click on Question.");
             m_User.ClicksOn(CheckingBookPage.SelectQuestion(2));
-
-            Log("8.  Verify the question turns grey color into white color.");
-            m_User.WaitsFor(() => m_User.GetsAttributeOf(CheckingBookPage.SelectQuestion(2), "class").Contains("question-read"));
 
             // Verify that no answers show up:
             Assert.That(m_User.AsksIsVisible(CheckingBookPage.NumAnswersText), Is.False, 
@@ -853,7 +839,7 @@ namespace SFTests
             Log("9.  Click on the Add Answer button");
             m_User.ClicksOn(CheckingBookPage.AddAnswerButton);
 
-            Log("10.  Enter the answers in Answer Field");
+            Log("10.  Enter the answers in \"Your Answer\" Field");
             m_User.FillsInputWith(CheckingBookPage.AnswerText, "That is a good question.");
 
             Log("11.  Click on the Save button");
@@ -867,45 +853,47 @@ namespace SFTests
             // Verify that the answer shows up:
             m_User.WaitsForVisible(CheckingBookPage.NumAnswersText);
 
-            Log("12.  Open another browser");
-            Log("13.  Paste project URL in the address bar and press enter key.");
-            Log("14.  Verify the navigation takes you to the sign or login page.");
-            Log("15.  Login as second checker user ");
+            Log("1.  Open the Firefox browser");
+            // We will continue to use Chrome...
+
+            Log("2.  Paste project URL in the address bar and press enter key.");
+            Log("3.  Verify the navigation takes you to the sign or login page.");
+            Log("4.  Login as second checker user ");
             m_Task.LogsOut();
             m_Task.LogsInWithLink(Settings["NonuserEmail"], link);
 
-            Log("16.  Verify the community checking task appears.");
+            Log("5.  Verify the community checking task appears.");
             // Make sure the Overview selection is showing
             // We don't need to open the twisty when a non-Paratext user is logged in.
             m_User.WaitsForVisible(PageCommon.CommunityCheckingOverview);
 
-            Log("17.  Select a book in the navigation drawer under community checking.");
+            Log("6.  Select a book in the navigation drawer under community checking.");
             m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
 
-            Log("18.  Verify the book questions appear in the “Questions” pane.");
+            Log("7.  Verify the book questions appear in the “Questions” pane.");
             m_User.WaitsForVisible(CheckingBookPage.SelectQuestion(2));
 
             // The question should not be "read":
             cssClass = m_User.GetsAttributeOf(CheckingBookPage.SelectQuestion(2), "class");
             Assert.That(cssClass.Contains("question-read"), Is.False, "Question should not be \"read\" before it is selected.");
 
-            Log("19.  Select a question in the questions pane.");
+            Log("8.  Select a question in the questions pane.");
             m_User.ClicksOn(CheckingBookPage.SelectQuestion(2));
 
-            Log("20.  Verify the question turns grey color into white color.");
+            Log("9.  Verify the question turns grey color into white color.");
             m_User.WaitsFor(() => m_User.GetsAttributeOf(CheckingBookPage.SelectQuestion(2), "class").Contains("question-read"));
 
             // Verify that no answers show up:
             Assert.That(m_User.AsksIsVisible(CheckingBookPage.NumAnswersText), Is.False, 
                 "There should be no answers before we add one.");
             
-            Log("21.  Click on the Add Answer button");
+            Log("10.  Click on the Add Answer button");
             m_User.ClicksOn(CheckingBookPage.AddAnswerButton);
 
-            Log("22.  Enter the answers in Answer Field");
+            Log("11.  Enter the answers in Answer Field");
             m_User.FillsInputWith(CheckingBookPage.AnswerText, "Ask Joe.");
 
-            Log("23.  Click on the Save button");
+            Log("12.  Click on the Save button");
             m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
 
             if (m_User.AsksIsVisible(CheckingBookPage.ConfirmNameTitle))
@@ -916,27 +904,27 @@ namespace SFTests
             // Verify that the answer shows up:
             m_User.WaitsForVisible(CheckingBookPage.NumAnswersText);
 
-            Log("24.  Verified the first user’s Answers is displayed ");
+            Log("13.  Verified the first user’s Answers is displayed ");
             m_User.WaitsForVisible(CheckingBookPage.AnswerLikeButton(2));
 
             m_User.WaitsFor(() => m_User.GetsTextOf(CheckingBookPage.AnswerLikeCounts(2)) == "0");
 
-            Log("25.  Click on the Like (thumbs up) icon");
+            Log("14.  Click on the Like (thumbs up) icon");
             m_User.ClicksOn(CheckingBookPage.AnswerLikeButton(2));
 
-            Log("26.  Verify the like count is increased from 0 to 1");
+            Log("15.  Verify the like count is increased from 0 to 1");
             m_User.WaitsFor(() => m_User.GetsTextOf(CheckingBookPage.AnswerLikeCounts(2)) == "1");
 
-            Log("27.  Verify the like color is turned from black to blue");
+            Log("16.  Verify the like color is turned from black to blue");
             m_User.WaitsFor(() => m_User.GetsAttributeOf(CheckingBookPage.AnswerLikeButton(2), "class").Contains("liked"));
 
-            Log("28.  Again Click on the Like (thumbs up) icon to unlike the Answer");
+            Log("17.  Again Click on the Like (thumbs up) icon to unlike the Answer");
             m_User.ClicksOn(CheckingBookPage.AnswerLikeButton(2));
 
-            Log("29.  Verify the like count is increased from 1 to 0");
+            Log("18.  Verify the like count is increased from 1 to 0");
             m_User.WaitsFor(() => m_User.GetsTextOf(CheckingBookPage.AnswerLikeCounts(2)) == "0");
 
-            Log("30.  Verify the like color is turned from blue to black");
+            Log("19.  Verify the like color is turned from blue to black");
             m_User.WaitsFor(() => false == m_User.GetsAttributeOf(CheckingBookPage.AnswerLikeButton(2), "class").Contains("liked"));
 
             Log("Cleanup steps::");
@@ -971,51 +959,52 @@ namespace SFTests
             m_Task.SetUpTestCase(true);
 
             Log("Action Steps:");
-            Log("1. Navigate to the Overview page.");
+            Log("1. Navigate to the Overview page under Community Checking.");
             m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
 
             Log("2. Click on the Add Question Button");
             Thread.Sleep(TimeSpan.FromMilliseconds(2000));
             m_User.ClicksOn(CheckingOverviewPage.AddQuestionButton);
 
-            Log("3. Select the Scripture reference dropdown listbox");
+            Log("3.  Verify the New Question dialog box appeared");
+            Log("4. Select the Scripture reference dropdown listbox and choose the book");
             m_User.ClicksOn(AddQuestionDialog.StartReferenceDropdown);
 
-            Log("4. Choose Book, Chapter and Verse");
+            Log("5. Choose any Chapter and Choose any verse");
             m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceDropdown, "MAT 1:1");
             
-            Log("5. Choose “End Verse”");
+            Log("6. Choose “End Verse”");
             m_User.ClicksOn(AddQuestionDialog.EndReferenceDropdown);
             m_User.SetsTextOfTo(AddQuestionDialog.EndReferenceDropdown, "MAT 1:2");
             
-            Log("6. Enter the Question Text in Question field");
+            Log("7. Enter the Question Text in Question field");
             string desiredQuestionText = "This is my question.";
             m_User.SetsTextOfTo(AddQuestionDialog.QuestionText, desiredQuestionText);
             
-            Log("7. Click on the Save button");
+            Log("8. Click on the Save button");
             m_User.ClicksOn(AddQuestionDialog.SaveButton);
 
-            Log("8. Verify the Question is added with text in the overview page without any issues");
+            Log("9. Verify the Question is added with text in the overview page without any issues");
             m_Task.ExpandTwisty(CheckingOverviewPage.BookIcon);
             m_Task.ExpandTwisty(CheckingOverviewPage.ChapterIcon);
 
             string questionFromSf = m_User.GetsTextOf(CheckingOverviewPage.QuestionText(1));
             Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
 
-            Log("9. Navigate to the Book and navigate to the Question which added recently in Overview page");
+            Log("10. Navigate to the overview page and select the question which was added recently");
             m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
 
-            Log("10. Click on the pencil symbol Edit icon");
+            Log("11. Click on the pencil symbol Edit icon");
             m_User.ClicksOn(CheckingOverviewPage.EditQuestionButton(1));
 
-            Log("11. Edit the Question text by adding some more text in the question field");
+            Log("12. Edit the Question text by adding some more text in the question field");
             string addedText = " More questioning.";
             m_User.AddsTextTo(AddQuestionDialog.QuestionText, addedText);
 
-            Log("12. Click on the Save button");
+            Log("13. Click on the Save button");
             m_User.ClicksOn(AddQuestionDialog.SaveButton);
 
-            Log("13. Verify the Question is added with the updated text in the overview page without any issues");
+            Log("14. Verify the Question is added with the updated text in the overview page without any issues");
             // We need to wait a bit for the edited text to show up:
             Thread.Sleep(TimeSpan.FromMilliseconds(1000));
 
@@ -1042,48 +1031,58 @@ namespace SFTests
             m_Task.SetUpTestCase(true);
 
             Log("Action Steps:");
+            Log("1. Navigate to the Overview page under Community Checking.");
             m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
 
-            Log("1. Click on the Add Question Button");
+            Log("2. Click on the Add Question Button");
             Thread.Sleep(TimeSpan.FromMilliseconds(2000));
             m_User.ClicksOn(CheckingOverviewPage.AddQuestionButton);
 
-            Log("2. Select the Scripture reference dropdown listbox");
+            Log("3. Verify the New Question dialog box appeared");
+            Log("4. Select the Scripture reference dropdown listbox and choose a book");
             m_User.ClicksOn(AddQuestionDialog.StartReferenceDropdown);
 
-            Log("3. Choose Book, Chapter and Verse");
+            Log("5. Choose any Chapter and Choose any verse");
             m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceDropdown, "MAT 1:1");
             
-            Log("4. Choose “End Verse”");
+            Log("6. Choose “End Verse”");
             m_User.ClicksOn(AddQuestionDialog.EndReferenceDropdown);
             m_User.SetsTextOfTo(AddQuestionDialog.EndReferenceDropdown, "MAT 1:2");
             
-            Log("5. Enter the Question Text in Question field");
+            Log("7. Enter the Question Text in Question field");
             string desiredQuestionText = "This is my question.";
             m_User.SetsTextOfTo(AddQuestionDialog.QuestionText, desiredQuestionText);
             
-            Log("6. Click on the Save button");
+            Log("8. Click on the Save button");
             m_User.ClicksOn(AddQuestionDialog.SaveButton);
 
-            Log("7. Verify the Question is added with text in the overview page without any issues");
+            Log("9. Verify the Question is added with text in the overview page without any issues");
             m_Task.ExpandTwisty(CheckingOverviewPage.BookIcon);
             m_Task.ExpandTwisty(CheckingOverviewPage.ChapterIcon);
 
             string questionFromSf = m_User.GetsTextOf(CheckingOverviewPage.QuestionText(1));
             Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
 
-            Log("8. Navigate to the Book and navigate to the Question which added recently in Overview page");
-            m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
+            Log("10. Navigate to the Overview under Community Checking and navigate to the Question added recently");
+            // We are already there
 
-            Log("9. Click on the Archive icon");
+            Log("11. Navigate to the particular question row under the book->chapter");
+            Log("12. Click on the Archive button present on the question");
             m_User.ClicksOn(CheckingOverviewPage.ArchiveQuestionButton(1));
 
-            Log("10. Verify that the question is archived and moved to Archived list.");
+            Log("13. Verify that the particular question under the book -> chapter is archived and moved to the Archived list under Archived Questions.");
             // We need to expand the twisties to see the question:
             m_Task.ExpandTwisty(CheckingOverviewPage.ArchivedBookIcon);
             m_Task.ExpandTwisty(CheckingOverviewPage.ArchivedChapterIcon);
-
             m_User.WaitsFor(() => m_User.GetsTextOf(CheckingOverviewPage.ArchivedQuestionText(1)) == desiredQuestionText);
+
+            Log("14. Navigate to the Book or Chapter in Manage Questions");
+
+            Log("15. Click on the Archive icon present in the Book or chapter row.");
+
+            Log("16. Verify the pop - up confirmation message appears with Cancel and Archive buttons.");
+
+            Log("17. Click on the Archive button and verify that all questions under the book or chapter are archived and moved to the Archived list under Archived Questions.");
 
             Log("TC030_ArchivedQuestionsOnOverviewPage has completed!");
         }

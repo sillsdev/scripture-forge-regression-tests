@@ -1,6 +1,6 @@
 Test Case,State,Comments
 TC01,Done,
-TC02,Won’t do,Subset of TC01
+TC02,Won’t do,Can't retrieve email invite.
 TC03,Can’t do,The read/unread indicators are hidden in CSS, so I can’t tell if they are correct.
 TC04,Can’t do,I can’t tell that part of a circle is colored correctly.
 TC05,Can’t do,I can’t tell that part of a circle is colored correctly.

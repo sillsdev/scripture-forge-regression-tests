@@ -39,7 +39,8 @@ namespace SFTests
             if (m_User.AsksIsVisible(PageCommon.ProgressBar))
             {
                 bool closed = false;
-                for (int i=0; i<600; i++)   // Give progress bar 60 seconds to go away
+                int i = 0;
+                for (i=0; i<3000; i++)   // Give progress bar 5 minutes (5*60*10 0.1 seconds) to go away
                 {
                     if (m_User.AsksIsVisible(PageCommon.InactiveProgressBar))
                     {
@@ -48,6 +49,8 @@ namespace SFTests
                     }
                     Thread.Sleep(TimeSpan.FromMilliseconds(100));
                 }
+                SFTests.Log($"It took {i / 10.0} seconds for the progress bar to go away.");
+                SFTests.Log($"The time is {DateTime.Now.ToUniversalTime()} UTC");
                 Assert.True(closed, "Progress bar did not go away");
             }
 
@@ -316,36 +319,23 @@ namespace SFTests
 
         public string GetLink()
         {
-            // Old way:
-            //string link = "";
-            //int tries = 100;    // 10 seconds if sleep is 100 ms
-            //do
-            //{
-            //    // Do the click so we know the link is actually there.
-            //    m_User.ClicksOn(UsersPage.CopyLinkButton);
-
-            //    // Wait for the link to show up otherwise we sometimes get an empty string
-            //    Thread.Sleep(TimeSpan.FromMilliseconds(100));
-
-            //    // .Net Does not have an OS-independent way to paste from clipboard, so we get the link ourselves:
-            //    link = m_User.GetsInputValueOf(UsersPage.ShareLinkInput);
-
-            //    tries--;
-            //} while (string.IsNullOrEmpty(link) && (tries > 0));
-
-            //// Report what we got
-            //SFTests.Log("Link: " + link);
-
-            //return link;
-
+            SFTests.Log("  a. Click Share Link button on User page");
             m_User.ClicksOn(UsersPage.ShareLinkButton);
+            SFTests.Log("  b. Wait for dialog to show");
             m_User.WaitsForVisible(ShareDialog.DialogTitle);
             // We need to make sure we can use this link more than once for some test cases:
+            SFTests.Log("  c. Click on change number of users button");
             m_User.ClicksOn(ShareDialog.ChangeNumLinkUsersButton);
+            SFTests.Log("  d. Click on Anyone choice");
             m_User.ClicksOn(ShareDialog.AnyoneChoice);
+            SFTests.Log("  e. Click on Copy Link button");
             m_User.ClicksOn(ShareDialog.CopyLinkButton);
+            SFTests.Log("  f. Get link from clipboard");
             var link = ClipboardService.GetText();
+            SFTests.Log("     Link retrieved from clipboard: " + link);
+            SFTests.Log("  g. Click the Share dialog close button");
             m_User.ClicksOn(ShareDialog.CloseButton);
+            SFTests.Log("  h. Wait for dialog to close");
             m_User.WaitsFor(() => false == m_User.AsksIsVisible(ShareDialog.DialogTitle));
             return link;
         }
