@@ -12,7 +12,7 @@ namespace SFTests
         public static string EditQuestionButton = "//button[contains(@class,'edit-question-button')]";
         public static string ArchiveQuestionButton = "//button[contains(@class,'archive-question-button')]";
         public static string AddAnswerButton = "//button[@id='add-answer']";
-        public static string AnswerText = "//mdc-textarea[@formcontrolname='answerText']/textarea";
+        public static string AnswerTextArea = "//mdc-textarea[@formcontrolname='answerText']/textarea";
         public static string NumAnswersText = "//h3[@id='totalAnswersMessage']";
         public static string CancelAnswerButton = "//button[@id='cancel-answer']";
         public static string SaveAnswerButton = "//button[@id='save-answer']";
@@ -21,7 +21,6 @@ namespace SFTests
         public static string DeleteCancelButton = "//span[contains(text(), 'Cancel')]";
         public static string ConfirmNameTitle = "//h1[contains(text(),'Confirm your name')]";
         public static string ConfirmNameButton = "//button[@id='submit-button']";
-        public static string AddCommentButton = "//button[contains(text(),' Add a comment ')]";
         public static string CommentInput = "//input[@id='mdc-input-1']";
         public static string EditCommentInput = "//mdc-text-field[@formcontrolname='commentText']/input";
         public static string SaveCommentButton = "//button[contains(@class,'save-comment')]";
@@ -31,9 +30,11 @@ namespace SFTests
         public static string DeleteCommentButton = "//button[contains(@class,'comment-delete')]";
         public static string DeleteCommentConfirmTitle = "//h2[@class='mat-dialog-title']";
         public static string AnswerScope(int answer) => $"//div[contains(@class,'answer ')][{answer}]";
+        public static string AnswerText(int answer) => AnswerScope(answer) + "//div[contains(@class,'answer-text')]";
         public static string AnswerLikeButton(int answer) => AnswerScope(answer) + "//button[@icon='thumb_up']";
         public static string AnswerIsLiked(int answer) => AnswerScope(answer) + "//button[contains(@class,'liked')]";
         public static string AnswerLikeCounts(int answer) => AnswerScope(answer) + "//span[contains(@class,'like-count')]";
+        public static string AddCommentButton(int answer) => AnswerScope(answer) + "//button[contains(text(),' Add a comment ')]";
 
 
     }

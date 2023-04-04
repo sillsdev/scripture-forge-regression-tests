@@ -51,7 +51,10 @@ namespace SFTests
                 }
                 SFTests.Log($"It took {i / 10.0} seconds for the progress bar to go away.");
                 SFTests.Log($"The time is {DateTime.Now.ToUniversalTime()} UTC");
-                Assert.True(closed, "Progress bar did not go away");
+                if (!closed)
+                {
+                    Assert.Fail("Progress bar did not go away");
+                }
             }
 
             SFTests.Log($"Determine what to do next.  We are at {m_User.CurrentUrl}");
