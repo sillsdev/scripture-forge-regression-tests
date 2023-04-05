@@ -1,7 +1,7 @@
 Test Case,State,Comments
 TC01,Done,
 TC02,Won’t do,Can't retrieve email invite.
-TC03,Can’t do,The read/unread indicators are hidden in CSS, so I can’t tell if they are correct.
+TC03,Can’t do,The read/unread indicators are hidden in CSS so I can’t tell if they are correct.
 TC04,Can’t do,I can’t tell that part of a circle is colored correctly.
 TC05,Can’t do,I can’t tell that part of a circle is colored correctly.
 TC06,Done,
@@ -22,7 +22,7 @@ TC20,Done,
 TC21,Can’t do,There are no 'Additional Settings'
 TC22,Can’t do,Can’t automate recording my voice
 TC23,Can’t do,There are no 'Additional Settings'
-TC24,Won’t do,The indicators are hidden in CSS, so I can't tell if they are correct.
+TC24,Won’t do,The indicators are hidden in CSS so I can't tell if they are correct.
 TC25,Won't do,Subset of TC28.
 TC26,Can't do,Can’t automate recording my voice.
 TC27,Can't do,Can't tell if playback is correct.
@@ -34,7 +34,27 @@ TC32,Can't do,Can’t automate recording my voice.
 TC33,Can't do,Can't tell if playback is correct.
 TC34,Done,
 TC35,Done,
-TC36,Done,Maybe try to use two browsers?
-TC37,To Do,
-TC38,To Do,
-TC39,,
+TC36,Done,
+TC37,Done,
+TC38,Done,
+TC39,Done,
+TC40,,
+TC41,,
+TC42,,
+TC43,,
+TC44,,
+TC45,,
+TC46,,
+TC47,,
+TC48,,
+TC49,,
+TC50,,
+TC51,,
+TC52,,
+TC53,,
+TC54,,
+TC55,,
+TC56,,
+TC57,,
+TC58,,
+TC59,,

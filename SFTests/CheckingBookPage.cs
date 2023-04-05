@@ -8,7 +8,8 @@ namespace SFTests
         public static string AddQuestionButton = $"xpath=//div[@class='action-icons']/button[2]";
         public static string QuestionListItems = $"xpath=//app-checking-questions//mdc-list-item";
         public static string SelectQuestion(int q) => $"//app-checking-questions/mdc-list/mdc-list-item[{q}]";
-        public static string QuestionText(int item) => $"xpath=//app-checking-questions//mdc-list-item[{item}]/div/span";
+        public static string QuestionText(int q) => SelectQuestion(q) + "/div/span";
+        public static string QuestionIsSelected(int q) => SelectQuestion(q) + "[contains(@class,'mdc-list-item--activated')]";
         public static string EditQuestionButton = "//button[contains(@class,'edit-question-button')]";
         public static string ArchiveQuestionButton = "//button[contains(@class,'archive-question-button')]";
         public static string AddAnswerButton = "//button[@id='add-answer']";
@@ -21,15 +22,16 @@ namespace SFTests
         public static string DeleteCancelButton = "//span[contains(text(), 'Cancel')]";
         public static string ConfirmNameTitle = "//h1[contains(text(),'Confirm your name')]";
         public static string ConfirmNameButton = "//button[@id='submit-button']";
-        public static string CommentInput = "//input[@id='mdc-input-1']";
+        public static string CommentInput(int n) => $"//input[@id='mdc-input-{n}']";
         public static string EditCommentInput = "//mdc-text-field[@formcontrolname='commentText']/input";
         public static string SaveCommentButton = "//button[contains(@class,'save-comment')]";
         public static string CancelCommentButton = "//button[contains(@class,'cancel-comment')]";
-        public static string CommentText = "//span[@class='comment-text']";
+        public static string CommentText(int n) => $"//app-checking-comments/div[{n}]//span[@class='comment-text']";
         public static string EditCommentButton = "//button[contains(@class,'comment-edit')]";
         public static string DeleteCommentButton = "//button[contains(@class,'comment-delete')]";
         public static string DeleteCommentConfirmTitle = "//h2[@class='mat-dialog-title']";
         public static string AnswerScope(int answer) => $"//div[contains(@class,'answer ')][{answer}]";
+        public static string HighlightedAnswer(int answer) => AnswerScope(answer) + "[contains(@class,'attention')]";
         public static string AnswerText(int answer) => AnswerScope(answer) + "//div[contains(@class,'answer-text')]";
         public static string AnswerLikeButton(int answer) => AnswerScope(answer) + "//button[@icon='thumb_up']";
         public static string AnswerIsLiked(int answer) => AnswerScope(answer) + "//button[contains(@class,'liked')]";
