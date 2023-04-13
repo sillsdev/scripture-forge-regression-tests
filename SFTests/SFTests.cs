@@ -904,7 +904,7 @@ namespace SFTests
             m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
 
             Log("2. Click on the Add Question Button");
-            Thread.Sleep(TimeSpan.FromMilliseconds(2000));
+            Thread.Sleep(TimeSpan.FromMilliseconds(3000));
             m_User.ClicksOn(CheckingOverviewPage.AddQuestionButton);
 
             Log("3. Verify the New Question dialog box appeared");
@@ -976,7 +976,7 @@ namespace SFTests
             m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
 
             Log("2. Click on the Add Question Button");
-            Thread.Sleep(TimeSpan.FromMilliseconds(2000));
+            Thread.Sleep(TimeSpan.FromMilliseconds(3000));
             m_User.ClicksOn(CheckingOverviewPage.AddQuestionButton);
 
             Log("3. Verify the New Question dialog box appeared");
@@ -1066,7 +1066,7 @@ namespace SFTests
 
             Log("2. Click on the Add Question Button");
             // We need to wait some time or else the dialog doesn't know what books are in the project.
-            Thread.Sleep(TimeSpan.FromMilliseconds(1000));
+            Thread.Sleep(TimeSpan.FromMilliseconds(3000));
             m_User.ClicksOn(CheckingOverviewPage.AddQuestionButton);
 
             Log("3. Verify the New Question dialog box appeared");
@@ -1101,7 +1101,7 @@ namespace SFTests
 
             Log("11. Click on the Add Question Button");
             // Sometimes the Add Question dialog didn't know we had a book.
-            Thread.Sleep(TimeSpan.FromMilliseconds(1000));
+            Thread.Sleep(TimeSpan.FromMilliseconds(3000));
             m_User.ClicksOn(CheckingBookPage.AddQuestionButton);
 
             Log("12. Select the Scripture reference dropdown listbox");
@@ -1176,7 +1176,7 @@ namespace SFTests
 
             Log("2. Click on the Add Question Button");
             // We need to wait some time or else the dialog doesn't know what books are in the project.
-            Thread.Sleep(TimeSpan.FromMilliseconds(1000));
+            Thread.Sleep(TimeSpan.FromMilliseconds(3000));
             m_User.ClicksOn(CheckingOverviewPage.AddQuestionButton);
 
             Log("3. Verify the New Question dialog box appeared");
@@ -1211,7 +1211,7 @@ namespace SFTests
 
             Log("11. Click on the Add Question Button");
             // Sometimes the Add Question dialog didn't know we had a book.
-            Thread.Sleep(TimeSpan.FromMilliseconds(1000));
+            Thread.Sleep(TimeSpan.FromMilliseconds(3000));
             m_User.ClicksOn(CheckingBookPage.AddQuestionButton);
 
             Log("12. Select the Scripture reference dropdown listbox");
@@ -1260,7 +1260,7 @@ namespace SFTests
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
             m_Task.SetUpTestCase(true);
             m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
-            Thread.Sleep(TimeSpan.FromMilliseconds(2000));
+            Thread.Sleep(TimeSpan.FromMilliseconds(3000));
             m_User.ClicksOn(CheckingOverviewPage.AddQuestionButton);
             m_User.ClicksOn(AddQuestionDialog.StartReferenceDropdown);
             m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceDropdown, "MAT 1:1");
@@ -1368,7 +1368,7 @@ namespace SFTests
 
             Log("8. Click on the Add Question Button");
             // We need to wait some time or else the dialog doesn't know what books are in the project.
-            Thread.Sleep(TimeSpan.FromMilliseconds(1000));
+            Thread.Sleep(TimeSpan.FromMilliseconds(3000));
             m_User.ClicksOn(CheckingOverviewPage.AddQuestionButton);
 
             Log("9. Select the Scripture reference dropdown list box");
