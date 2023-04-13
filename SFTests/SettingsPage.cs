@@ -23,7 +23,7 @@ namespace SFTests
         public static string DeleteProjectNameInput = "//input[@id='project-entry']";
         public static string DeleteCancelButton = "//button[@id='cancel-btn']";
         public static string ReallyDeleteButton = "//button[@id='project-delete-btn']";
-        public static string DeletedNotification = "xpath=//mdc-dialog-title";
+        public static string DeletedNotification = "//mdc-dialog-title";
         
     }
 }

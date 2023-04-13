@@ -5,11 +5,18 @@ namespace SFTests
     /// </summary>
     public static class CheckingBookPage
     {
-        public static string AddQuestionButton = $"xpath=//div[@class='action-icons']/button[2]";
-        public static string QuestionListItems = $"xpath=//app-checking-questions//mdc-list-item";
+        public static string AddQuestionButton = $"//div[@class='action-icons']/button[2]";
+
+        // Questions at top of page
+        public static string QuestionListItems = $"//app-checking-questions//mdc-list-item";
         public static string SelectQuestion(int q) => $"//app-checking-questions/mdc-list/mdc-list-item[{q}]";
         public static string QuestionText(int q) => SelectQuestion(q) + "/div/span";
         public static string QuestionIsSelected(int q) => SelectQuestion(q) + "[contains(@class,'mdc-list-item--activated')]";
+        public static string QuestionIsUnread(int q) => SelectQuestion(q) + "[contains(@class,'question-unread')]";
+        public static string QuestionHasAnswers(int q) => SelectQuestion(q) + "[contains(@class,'question-has-answers')]";
+        public static string NumberUnreadItems(int q) => SelectQuestion(q) + "/a/span";
+
+        // Items on the bottom of the page
         public static string EditQuestionButton = "//button[contains(@class,'edit-question-button')]";
         public static string ArchiveQuestionButton = "//button[contains(@class,'archive-question-button')]";
         public static string AddAnswerButton = "//button[@id='add-answer']";

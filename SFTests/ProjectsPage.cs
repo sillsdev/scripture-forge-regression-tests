@@ -7,8 +7,7 @@ namespace SFTests
     {
         public const string UrlSuffix = "/projects";
         
-        public static string ConnectProjectButton =
-            "xpath=//*[contains(text(), 'Connect project')]";
+        public static string ConnectProjectButton = "//*[contains(text(), 'Connect project')]";
 
     }
 }
