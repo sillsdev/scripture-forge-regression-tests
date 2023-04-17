@@ -10,5 +10,7 @@ namespace SFTests
         public static string QuestionText = "//textarea";
         public static string SaveButton = "id=question-save-btn";
         public static string CancelButton = "id=question-cancel-btn";
+        public static string StartReferenceError = "//*[@id='question-scripture-start-helper-text']";
+        public static string QuestionTextError = "//mat-error[contains(text(),'Required')]";
     }
 }

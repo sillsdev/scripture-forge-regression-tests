@@ -118,7 +118,6 @@ namespace SFTests
         {
             SFTests.Log($"  a. Going to {link}");
             m_User.GoesToUrl(link);
-            //m_User.WaitsForUrl("auth0.com");
             m_User.WaitsFor(() => (m_User.CurrentUrl.Contains("auth0.com") || 
                 (m_User.CurrentUrl.Contains("/project") && false == m_User.CurrentUrl.Contains("sharing"))));
             if (m_User.CurrentUrl.Contains("/project"))
@@ -159,10 +158,11 @@ namespace SFTests
             // Log out
             var options = new LocatorClickOptions();
             // Sometimes the icon is almost off the screen, so specify a position instead of using the middle.
-            options.Position = new Position();
-            options.Position.X = 2;
-            options.Position.Y = 5;
-            m_User.ClicksOn(PageCommon.UserMenu, null, options);
+            //options.Position = new Position();
+            //options.Position.X = 2;
+            //options.Position.Y = 5;
+            //m_User.ClicksOn(PageCommon.UserMenu, null, options);
+            m_User.ClicksOn(PageCommon.UserMenu);
             Thread.Sleep(TimeSpan.FromMilliseconds(100));
             bool logoutVisible = m_User.AsksIsVisible(PageCommon.LogoutButton);
             if (false == logoutVisible)
@@ -172,7 +172,7 @@ namespace SFTests
             m_User.ClicksOn(PageCommon.LogoutButton);
             m_User.WaitsForUrl(SFTests.UrlBase, true);
             // Sometimes if we continue immediately the user isn't really logged out.
-            Thread.Sleep(TimeSpan.FromMilliseconds(2000));
+            Thread.Sleep(TimeSpan.FromMilliseconds(3000));
         }
 
 

@@ -22,6 +22,12 @@ namespace SFTests
         public static string ConfirmArchiveButton = "//button/span[contains(text(),'Archive')]";
         public static string CancelButton = "//button/span[contains(text(),'Cancel')]";
 
+        // Project Stats area:
+        public static string QuestionCount = "//mat-card[1]/span[1]/div[1]";
+        public static string AnswerCount = "//mat-card[2]/span[1]/div[1]";
+        public static string CommentCount = "//mat-card[3]/span[1]/div[1]";
+        public static string LikeCount = "//mat-card[4]/span[1]/div[1]";
+
         // Archived Questions area
         private const string ArchivedArea = "//mdc-list[@id='text-with-archived-questions']";
         public static string ArchivedAreaIcon(int row) => $"{ArchivedArea}//mdc-list-item[{row}]/div/mat-icon";
