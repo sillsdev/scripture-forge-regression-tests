@@ -8,17 +8,20 @@ namespace SFTests
         static public string Logo = "id=nav-logo";
         static public string Title = "//mdc-top-app-bar-title";
         static public string LanguageMenu = "//mdc-icon[@title='Language']";
-        static public string HelpMenu = "id=helpMenuIcon";
+        static public string HelpMenu = "//button[@title='Help']";
         static public string UserMenu = "id=avatarId";
+        // When one of the above menus is opened there is a transparent backdrop that
+        // covers everything else so we can't click on anything else, including the
+        // button that opened the menu.  If we click on the backdrop, the menu closes.
+        static public string MenuBackdrop = "//div[contains(@class, 'cdk-overlay-backdrop')]";
 
         // The Help menu items:
-        static public string VersionText = "//div[contains(@class,'version')]";
+        static public string VersionText = "//div[@id='version-number']";
         
         // The User menu items:
-        private const string UserMenuScope = "//mdc-menu[@id='user-menu']/mdc-list-group";
-        static public string LoggedInAs = $"{UserMenuScope}//strong";
-        static public string ProjectHomeButton = $"{UserMenuScope}//mdc-list-item[text()='Project home']";
-        static public string LogoutButton = $"//*[@name='logout']";
+        static public string LoggedInAs = "//div[@id='user-menu-name']";
+        static public string ProjectHomeButton = "//button[@id='project-home-link'";
+        static public string LogoutButton = "//button[@id='log-out-link']";
 
         // The items along the left edge
         static public string ProjectName = "//*[@id='menu-drawer']//div[@role='button']";

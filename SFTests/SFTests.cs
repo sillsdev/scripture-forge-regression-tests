@@ -36,6 +36,7 @@ namespace SFTests
 
         private bool m_TracingActive;
         private bool m_SavedVersion;
+        private string m_RootFolder;
 
         public SFTests()
         {
@@ -52,7 +53,8 @@ namespace SFTests
             Log("Test Context: " + td);
 
             // ... so we can get the location of the setup file
-            string setupPath = td + $"/../../../../{server}TestSetup.json";
+            m_RootFolder = td + "/../../../../";
+            string setupPath = m_RootFolder + $"{server}TestSetup.json";
             Log("Setup Path: " + setupPath);
 
             //Decode the test setup file
@@ -134,7 +136,7 @@ namespace SFTests
 
             m_TracingActive = false;
 
-            // Set up the Admin user
+            // Set up our user
             m_Page = m_Context.NewPageAsync().Result;
             m_User = new User(m_Page);
             m_Task = new Task(m_User);
@@ -228,7 +230,8 @@ namespace SFTests
                 m_User.ClicksOn(PageCommon.HelpMenu);
                 string version = m_User.GetsTextOf(PageCommon.VersionText);
                 Log(version);
-                m_User.ClicksOn(PageCommon.HelpMenu);       // Close it
+                File.WriteAllText(m_RootFolder + "Version.txt", version);
+                m_User.ClicksOn(PageCommon.MenuBackdrop);   // Close the menu by clicking outside it
                 m_SavedVersion = true;
             }
         }
@@ -276,7 +279,13 @@ namespace SFTests
             // If we aren't already logged out...
             if (m_User.CurrentUrl != UrlBase)
             {
+                if (false == m_User.AsksIsVisible(PageCommon.LoggedInAs))
+                {
+                    m_User.ClicksOn(PageCommon.UserMenu);
+                    Thread.Sleep(TimeSpan.FromMilliseconds(500));
+                }
                 string username = m_User.GetsTextOf(PageCommon.LoggedInAs);
+                m_User.ClicksOn(PageCommon.MenuBackdrop);   // Close the menu by clicking outside it
                 string adminName = Settings["AdminName"];
                 if (username != adminName)
                 {
@@ -2351,13 +2360,225 @@ namespace SFTests
             m_User.WaitsFor(() => m_User.GetsTextOf(CheckingOverviewPage.CommentCount) == "2");
             m_User.WaitsFor(() => m_User.GetsTextOf(CheckingOverviewPage.LikeCount) == "1");
 
-            Log("8.  Logout from Checker user.");
-            m_Task.LogsOut();
+            Log("8.  Logout from Admin user.");
+            // Not doing because we just login in cleanup
 
             Log("#Cleanup");
             // Done in TearDown
 
             Log("TC043_CheckCountsAfterResponses has completed!");
+        }
+
+
+        [Test]
+        public void TC045_CheckCountsInBookRow()
+        {
+            Log("In TC045_CheckCountsInBookRow...");
+            Log("#Setup");
+            Log("1.  Launch the chrome browser.");
+            Log("2.  Navigate to the https://qa.scriptureforge.org/ ");
+            Log("3.  Click the Login button on the “landing” page.");
+            Log("4.  Click the “Log In With Paratext” button.");
+            Log("5.  Enter the project admin credentials. ");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("6.  Select the project which already has a community checker task and transcelelator import dialog.");
+            m_Task.SetUpTestCase(true);
+
+            Log("7.  Go to the Overview page.");
+            m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
+
+            Log("8.  Add two questions by clicking on the “Import” button.");
+            string questionOneText = "The first question?";
+            string questionTwoText = "The second question?";
+            m_Task.AddQuestion("MAT 2:10", "MAT 2:10", questionOneText);
+            m_Task.AddQuestion("MAT 2:12", "MAT 2:13", questionTwoText);
+
+            Log("9.  Go to the “Settings” page.");
+            m_User.ClicksOn(PageCommon.Settings);
+
+            Log("10.  Check the \"Allow users to invite others to the project\" option and check the \"Anyone with a link\".");
+            m_User.SetCheckedState(SettingsPage.TranslateShareCheckbox, true);
+            m_User.SetCheckedState(SettingsPage.CommunityShareCheckbox, true);
+
+            Log("11.  Navigate to the user’s page.");
+            m_User.ClicksOn(PageCommon.Users);
+
+            Log("12. Open the Share dialog by clicking the \"Share\" button.");
+            Log("13. Click the \"Change\" button and then select \"Community checker or Reviewer\" in the Public.");
+            Log("14. Click the \"Change\" button and then select \"Anyone with the link\" in the Group.");
+            Log("15. Copy the share URL by clicking the “Copy Link” button.");
+            Log("16. Close the share dialog by clicking the \"X\" button.");
+            Log("17. Share the \"Copy Link\" URL to the checker or Reviewer user via slack / skype / mail.");
+            string link = m_Task.GetLink();
+
+            Log("18. Logout from the Project Administrator.");
+            m_Task.LogsOut();
+
+            Log("19.  Paste project URL in the address bar and press enter key.");
+            Log("20.  Verify the navigation takes you to the sign or login page.");
+            Log("21.  Login as a checker user.");
+            m_Task.LogsInWithLink(Settings["CheckerEmail"], link);
+
+            Log("22.  Select a book in the navigation drawer under community checking.");
+            m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
+
+            Log("23.  Click on the Question");
+            m_User.ClicksOn(CheckingBookPage.SelectQuestion(1));
+
+            // Verify that no answers show up:
+            Assert.That(m_User.AsksIsVisible(CheckingBookPage.NumAnswersText), Is.False,
+                "There should be no answers before we add one.");
+
+            Log("24.  Click on the Add Answer button");
+            m_User.ClicksOn(CheckingBookPage.AddAnswerButton);
+
+            Log("25.  Enter the Answer in “Your Answer” field ");
+            m_User.FillsInputWith(CheckingBookPage.AnswerTextArea, "This is my best answer");
+
+            Log("26.  Click on the Save Button");
+            m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
+
+            Log("27.  Click on the Add a comment button");
+            m_User.ClicksOn(CheckingBookPage.AddCommentButton(1));
+
+            Log("28.  Enter the “comments” in your comment field");
+            string myText = "User 1 comment.";
+            m_User.FillsInputWith(CheckingBookPage.CommentInput(1), myText);
+
+            Log("29.  Click on the Save Comment button");
+            m_User.ClicksOn(CheckingBookPage.SaveCommentButton);
+
+            Log("     Verify the comment is saved successfully and it displayed correctly");
+            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingBookPage.CommentText(1)) == myText);
+
+            Log("30.  Logout from checker user 1.");
+            m_Task.LogsOut();
+
+            Log("#Action Steps");
+            Log("1.  Navigate to the https://qa.scriptureforge.org/ ");
+            Log("2.  Click the Login button on the “landing” page.");
+            Log("3.  Click the “Log In With Paratext” button.");
+            Log("4.  Enter the project admin credentials. ");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("5.  Navigate to the project page.");
+            Log("6.  Navigate to the overview page under the Community Checking task.");
+            m_Task.ExpandTwisty(PageCommon.CommunityCheckingTwisty);
+            m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
+
+            // TODO: I can't find where these items are!
+            Log("7.  Verify that some questions should appear along with answer counts under the “Texts & Questions”.");
+            Log("8.  Navigate to the book row which has an answer.");
+            Log("9.  Navigate to the chapter row which has an answer.");
+            Log("10.  Verify the question row should show the count of answers(e.g. 1 answers)");
+            Log("11.  Verify the chapter row should show the count of questions and answers(e.g. 2 questions, 1 answer)");
+            Log("12.  Verify the book row should show the count of questions and answers(e.g. 2 questions, 1 answer)");
+
+            Log("13.  Logout from Admin user.");
+            // Not doing because we just login in cleanup
+
+            Assert.Fail("This test is incomplete");
+
+            Log("#Cleanup");
+            // Done in TearDown
+
+            Log("TC045_CheckCountsInBookRow has completed!");
+        }
+
+
+        [Test]
+        public void TC047_RepublishQuestions()
+        {
+            Log("In TC047_RepublishQuestions...");
+            Log("#Setup");
+            Log("1.  Launch the chrome browser.");
+            Log("2.  Navigate to the https://qa.scriptureforge.org/ ");
+            Log("3.  Click the Login button on the “landing” page.");
+            Log("4.  Click the “Log In With Paratext” button.");
+            Log("5.  Enter the project admin credentials. ");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("6.  Select the project which already has a community checker task and transcelelator import dialog.");
+            m_Task.SetUpTestCase(true);
+
+            Log("7.  Go to the Overview page.");
+            m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
+
+            Log("8.  Add two questions by clicking on the “Import” button.");
+            string questionOneText = "The first question?";
+            string questionTwoText = "The second question?";
+            m_Task.AddQuestion("MAT 2:10", "MAT 2:10", questionOneText);
+            m_Task.AddQuestion("MAT 2:12", "MAT 2:13", questionTwoText);
+
+            Log("9. Logout from the Project Administrator.");
+            m_Task.LogsOut();
+
+            Log("#Action steps");
+            Log("1.  Navigate to the https://qa.scriptureforge.org/ ");
+            Log("2.  Click the Login button on the “landing” page.");
+            Log("3.  Click the “Log In With Paratext” button.");
+            Log("4.  Enter the project admin credentials. ");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("5.  Navigate to the project page.");
+            // We are already there
+
+            Log("6.  Navigate to the overview page under the Community Checking task.");
+            m_Task.ExpandTwisty(PageCommon.CommunityCheckingTwisty);
+            m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
+
+            Log("7.  Verify that some should appear under the “Project Stats”.");
+            // TODO: Find out what this means
+            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingOverviewPage.QuestionCount) == "2");
+
+            Log("8.  Navigate to the book and chapter row");
+            m_Task.ExpandTwisty(CheckingOverviewPage.BookIcon);
+            m_Task.ExpandTwisty(CheckingOverviewPage.ChapterIcon);
+
+            Log("      Verify questions appear");
+            m_User.WaitsFor(() => m_User.GetsCountOf(CheckingOverviewPage.QuestionsAreaItems) == 4);
+
+            Log("9.  Verify the archive button appears.");
+            m_User.WaitsForVisible(CheckingOverviewPage.ArchiveChapterButton);
+
+            Log("10.  Click the archive button.");
+            m_User.ClicksOn(CheckingOverviewPage.ArchiveChapterButton);
+
+            Log("     Click the confirm archive button.");
+            m_User.ClicksOn(CheckingOverviewPage.ConfirmArchiveButton);
+
+            Log("11.  Verify the question moved in the \"Archived Questions\" pane.");
+            m_User.WaitsFor(() => m_User.GetsCountOf(CheckingOverviewPage.QuestionsAreaItems) == 0);
+
+            m_Task.ExpandTwisty(CheckingOverviewPage.ArchivedAreaIcon(1));
+            m_Task.ExpandTwisty(CheckingOverviewPage.ArchivedAreaIcon(2));
+
+            m_User.WaitsFor(() => m_User.GetsCountOf(CheckingOverviewPage.ArchivedAreaItems) == 4);
+
+
+            Log("12.  Navigate to the \"Archived Questions\" pane.");
+            Log("13.  Navigate to the book and chapter row");
+            Log("14.  Verify the republish button appears.");
+            m_User.WaitsForVisible(CheckingOverviewPage.RepublishButton(2));
+
+            Log("15.  Click the republish button.");
+            m_User.ClicksOn(CheckingOverviewPage.RepublishButton(2));
+
+            Log("     Click the confirm republish button.");
+            m_User.ClicksOn(CheckingOverviewPage.ConfirmRepublishButton);
+
+            Log("16.  Verify the question moved in the \"Manage Questions\" pane.");
+            m_User.WaitsFor(() => m_User.GetsCountOf(CheckingOverviewPage.QuestionsAreaItems) == 4);
+            m_User.WaitsFor(() => m_User.GetsCountOf(CheckingOverviewPage.ArchivedAreaItems) == 0);
+            
+            Log("17.  Logout from project admin.");
+            // We won't log out since we login in the Cleanup
+
+            Log("#Cleanup");
+            // Done in TearDown
+
+            Log("TC047_RepublishQuestions has completed!");
         }
 
 

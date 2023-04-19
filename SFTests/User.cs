@@ -88,6 +88,12 @@ namespace SFTests
             return (text == null) ? "" : text;
         }
 
+        public int GetsCountOf(string selector, PageLocatorOptions? locateOptions = null)
+        {
+            int count = m_Page.Locator(selector, locateOptions).CountAsync().Result;
+            return count;
+        }
+
         public void SetsTextOfTo(string selector, string text, PageLocatorOptions? locateOptions=null, LocatorFillOptions? textOptions = null) =>
             m_Page.Locator(selector, locateOptions).FillAsync(text, textOptions).Wait();
 

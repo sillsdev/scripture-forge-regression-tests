@@ -63,6 +63,8 @@ namespace SFTests
                 SFTests.Log("Someone is logged in; lets see if it is the desired userName");
                 m_User.ClicksOn(PageCommon.UserMenu);
                 string username = m_User.GetsTextOf(PageCommon.LoggedInAs);
+                m_User.ClicksOn(PageCommon.MenuBackdrop);   // Close menu
+                Thread.Sleep(TimeSpan.FromMilliseconds(500));
                 if (username != desiredUserName)
                 {
                     // Log that person out and log in the right person
@@ -162,12 +164,15 @@ namespace SFTests
             //options.Position.X = 2;
             //options.Position.Y = 5;
             //m_User.ClicksOn(PageCommon.UserMenu, null, options);
-            m_User.ClicksOn(PageCommon.UserMenu);
-            Thread.Sleep(TimeSpan.FromMilliseconds(100));
-            bool logoutVisible = m_User.AsksIsVisible(PageCommon.LogoutButton);
-            if (false == logoutVisible)
+            if (false == m_User.AsksIsVisible(PageCommon.LogoutButton))
             {
                 m_User.ClicksOn(PageCommon.UserMenu);
+                Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            }
+            if (false == m_User.AsksIsVisible(PageCommon.LogoutButton))
+            {
+                m_User.ClicksOn(PageCommon.UserMenu);
+                Thread.Sleep(TimeSpan.FromMilliseconds(500));
             }
             m_User.ClicksOn(PageCommon.LogoutButton);
             m_User.WaitsForUrl(SFTests.UrlBase, true);
@@ -179,9 +184,17 @@ namespace SFTests
         public void DeleteCurrentProject()
         {
             // Only the Admin user can delete the project
-            SFTests.Log("   a. Click on user menu to see who is logged in");
-            m_User.ClicksOn(PageCommon.UserMenu);
+            if (false == m_User.AsksIsVisible(PageCommon.LoggedInAs))
+            {
+                SFTests.Log("   a. Click on user menu to see who is logged in");
+                m_User.ClicksOn(PageCommon.UserMenu);
+                Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            }
             string username = m_User.GetsTextOf(PageCommon.LoggedInAs);
+            if (m_User.AsksIsVisible(PageCommon.MenuBackdrop))
+            {
+                m_User.ClicksOn(PageCommon.MenuBackdrop);   // Close the menu by clicking outside it
+            }
             if (username == SFTests.Settings["AdminName"])
             {
                 SFTests.Log($"   b. \"{username}\" is deleting the project");

@@ -29,7 +29,7 @@ TC27,Can't do,Can't tell if playback is correct.
 TC28,Done,
 TC29,Can't do,Don't have Transcelerator.
 TC30,Done,
-TC31,Wont' do,Subset of TC34.
+TC31,Won't do,Subset of TC34.
 TC32,Can't do,Can’t automate recording my voice.
 TC33,Can't do,Can't tell if playback is correct.
 TC34,Done,
@@ -42,10 +42,10 @@ TC40,Done,
 TC41,Incomplete-Broken,
 TC42,Done,
 TC43,Done,
-TC44,To do,
-TC45,To do,
-TC46,To do,
-TC47,To do,
+TC44,Won't do,I don't want to synch with Paratext
+TC45,Incomplete-Broken,
+TC46,Does not exist,
+TC47,Done,
 TC48,Can't do,Can't verify text sizes
 TC49,To do,
 TC50,To do,
