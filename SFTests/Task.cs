@@ -164,16 +164,22 @@ namespace SFTests
             //options.Position.X = 2;
             //options.Position.Y = 5;
             //m_User.ClicksOn(PageCommon.UserMenu, null, options);
+            // Sometimes the menu is going away when entering this function, so
+            // give it time to complete going away before we try to reopen it.
+            Thread.Sleep(TimeSpan.FromMilliseconds(1000));
             if (false == m_User.AsksIsVisible(PageCommon.LogoutButton))
             {
+                SFTests.Log("   Click on user menu the first time");
                 m_User.ClicksOn(PageCommon.UserMenu);
-                Thread.Sleep(TimeSpan.FromMilliseconds(500));
+                Thread.Sleep(TimeSpan.FromMilliseconds(1000));
             }
             if (false == m_User.AsksIsVisible(PageCommon.LogoutButton))
             {
+                SFTests.Log("   Click on user menu the second time");
                 m_User.ClicksOn(PageCommon.UserMenu);
-                Thread.Sleep(TimeSpan.FromMilliseconds(500));
+                Thread.Sleep(TimeSpan.FromMilliseconds(1000));
             }
+            SFTests.Log("   Click on logout button");
             m_User.ClicksOn(PageCommon.LogoutButton);
             m_User.WaitsForUrl(SFTests.UrlBase, true);
             // Sometimes if we continue immediately the user isn't really logged out.
@@ -183,6 +189,7 @@ namespace SFTests
 
         public void DeleteCurrentProject()
         {
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
             // Only the Admin user can delete the project
             if (false == m_User.AsksIsVisible(PageCommon.LoggedInAs))
             {
