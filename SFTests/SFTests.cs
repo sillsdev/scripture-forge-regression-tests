@@ -1,23 +1,12 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Diagnostics.Metrics;
-using System.Drawing;
 using System.IO;
-using System.Numerics;
-using System.Reflection;
-using System.Runtime.InteropServices;
 using System.Threading;
 
 using Microsoft.Playwright;
-using Microsoft.VisualStudio.TestPlatform.CommunicationUtilities;
 using Newtonsoft.Json;
 using NUnit.Framework;
 using NUnit.Framework.Internal;
-using static System.Collections.Specialized.BitVector32;
-using static System.Formats.Asn1.AsnWriter;
-using static NUnit.Framework.Constraints.Tolerance;
 
 namespace SFTests
 {
@@ -148,8 +137,9 @@ namespace SFTests
 
         public static void Log(string line)
         {
-            TestContext.Out.WriteLine(line);
-            TestContext.Progress.WriteLine(line);
+            string timestamp = DateTime.Now.ToUniversalTime().ToString("u");
+            TestContext.Out.WriteLine($"{timestamp} {line}");
+            TestContext.Progress.WriteLine($"{timestamp} {line}");
         }
 
 
@@ -305,6 +295,7 @@ namespace SFTests
 
         // TestLodge date: 3/24/2023
         [Test]
+        [Category("Daily")]
         public void TC001_AddProjectToCheckerUser()
         {
             Log("In TC001_AddProjectToCheckerUser...");
@@ -379,6 +370,7 @@ namespace SFTests
         }
 
         [Test]
+        [Category("Old")]
         public void TC006_DeleteTextAnswer()
         {
             Log("In TC006_DeleteTextAnswer...");
@@ -479,6 +471,7 @@ namespace SFTests
 
  
         [Test]
+        [Category("Old")]
         public void TC017_EditCommentUnderAnswer()
         {
             Log("In TC017_EditCommentUnderAnswer...");
@@ -601,6 +594,7 @@ namespace SFTests
         }
 
         [Test]
+        [Category("Old")]
         public void TC018_DeleteCommentUnderAnswer()
         {
             Log("In TC018_DeleteCommentUnderAnswer...");
@@ -718,6 +712,7 @@ namespace SFTests
         }
 
         [Test]
+        [Category("Old")]
         public void TC020_LikeUnlikeUserAnswer()
         {
             Log("In TC020_LikeUnlikeUserAnswer...");
@@ -896,6 +891,7 @@ namespace SFTests
         }
 
         [Test]
+        [Category("Old")]
         public void TC028_AddAndEditQuestionOnOverviewPage()
         {
             Log("In TC028_AddAndEditQuestionOnOverviewPage...");
@@ -969,6 +965,7 @@ namespace SFTests
         }
 
         [Test]
+        [Category("Old")]
         public void TC030_ArchivedQuestionsOnOverviewPage()
         {
             Log("In TC030_ArchivedQuestionsOnOverviewPage...");
@@ -1059,6 +1056,7 @@ namespace SFTests
         }
 
         [Test]
+        [Category("Old")]
         public void TC034_AddAndEditQuestionOnBookPage()
         {
             Log("In TC034_AddAndEditQuestionOnBookPage...");
@@ -1174,6 +1172,7 @@ namespace SFTests
         }
 
         [Test]
+        [Category("Old")]
         public void TC035_ArchivedQuestionsOnBookPage()
         {
             Log("In TC035_ArchivedQuestionsOnBookPage...");
@@ -1271,6 +1270,7 @@ namespace SFTests
 
 
         [Test]
+        [Category("Old")]
         public void TC036_DeleteCheckerAnswer()
         {
             Log("In TC036_DeleteCheckerAnswer...");
@@ -1369,6 +1369,7 @@ namespace SFTests
 
 
         [Test]
+        [Category("Old")]
         public void TC037_AddCommentUnderOtherUserAnswer()
         {
             Log("In TC037_AddCommentUnderOtherUserAnswer...");
@@ -1560,6 +1561,7 @@ namespace SFTests
 
 
         [Test]
+        [Category("Old")]
         public void TC038_DeleteTheCheckersComment()
         {
             Log("In TC038_DeleteTheCheckersComment...");
@@ -1701,6 +1703,7 @@ namespace SFTests
 
 
         [Test]
+        [Category("Old")]
         public void TC039_NewAnswerIsHighlighted()
         {
             Log("In TC039_NewAnswerIsHighlighted...");
@@ -1857,6 +1860,7 @@ namespace SFTests
 
 
         [Test]
+        [Category("Old")]
         public void TC040_CheckCountsOnMessageIcon()
         {
             Log("In TC040_CheckCountsOnMessageIcon...");
@@ -2011,6 +2015,7 @@ namespace SFTests
 
 
         [Test]
+        [Category("Old")]
         public void TC041_CreateQforBook2FromBook1()
         {
             Log("In TC041_CreateQforBook2FromBook1...");
@@ -2094,6 +2099,7 @@ namespace SFTests
 
 
         [Test]
+        [Category("Old")]
         public void TC042_CheckMessageWhenClickingLike()
         {
             Log("In TC042_CheckMessageWhenClickingLike...");
@@ -2208,6 +2214,7 @@ namespace SFTests
 
 
         [Test]
+        [Category("Old")]
         public void TC043_CheckCountsAfterResponses()
         {
             Log("In TC043_CheckCountsAfterResponses...");
@@ -2372,6 +2379,7 @@ namespace SFTests
 
 
         [Test]
+        [Category("Old")]
         public void TC045_CheckCountsInBookRow()
         {
             Log("In TC045_CheckCountsInBookRow...");
@@ -2489,6 +2497,7 @@ namespace SFTests
 
 
         [Test]
+        [Category("Old")]
         public void TC047_RepublishQuestions()
         {
             Log("In TC047_RepublishQuestions...");
@@ -2584,6 +2593,7 @@ namespace SFTests
 
 
         //[Test]
+        [Category("Old")]
         public void TCxxx_FailingTest()
         {
             Log("In TCxxx_FailingTest...");

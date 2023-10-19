@@ -9,3 +9,5 @@ QaTestSetup.json
 TestSetup.json
 *.html
 Results/*.*
+*.png
+*.zip
