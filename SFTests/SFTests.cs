@@ -596,6 +596,7 @@ namespace SFTests
             Log("TC017_EditCommentUnderAnswer has completed!");
         }
 
+        // TestLodge date: 3/31/2023
         [Test]
         [Category("Old")]
         public void TC018_DeleteCommentUnderAnswer()
@@ -613,7 +614,7 @@ namespace SFTests
             Log("6.  Select the project which already has a community checker task and transcelelator import dialog.");
             m_Task.SetUpTestCase(true);
 
-            Log("7.  Go to the Overview page.");
+            Log("7.  Go to the Overview page under Community Checking.");
             m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
 
             Log("8.  Add two questions by clicking on the “Import” button.");
@@ -625,7 +626,7 @@ namespace SFTests
             Log("9.  Go to the “Settings” page.");
             m_User.ClicksOn(PageCommon.Settings);
 
-            Log("10.  Check the “Allow users to invite others to the project” option and check the “Anyone with a link”.");
+            Log("10.  Check the “Allow users to invite others to the project” check box.");
             m_User.SetCheckedState(SettingsPage.TranslateShareCheckbox, true);
             m_User.SetCheckedState(SettingsPage.CommunityShareCheckbox, true);
 
