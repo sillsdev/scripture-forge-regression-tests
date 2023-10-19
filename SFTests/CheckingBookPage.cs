@@ -20,12 +20,13 @@ namespace SFTests
         public static string EditQuestionButton = "//button[contains(@class,'edit-question-button')]";
         public static string ArchiveQuestionButton = "//button[contains(@class,'archive-question-button')]";
         public static string AddAnswerButton = "//button[@id='add-answer']";
-        public static string AnswerTextArea = "//mdc-textarea[@formcontrolname='answerText']/textarea";
+        public static string AnswerTextArea = "//textarea[@formcontrolname='answerText']";
         public static string NumAnswersText = "//h3[@id='totalAnswersMessage']";
         public static string CancelAnswerButton = "//button[@id='cancel-answer']";
         public static string SaveAnswerButton = "//button[@id='save-answer']";
-        public static string DeleteAnswerButton = "//button[contains(text(),'Delete')]";
-        public static string DeleteConfirmButton = "//span[contains(text(), 'Delete')]";
+        public static string DeleteAnswerButton = "//*[contains(@class,'answer-delete')]";
+        public static string DeleteConfirmTitle = "//*[@id='mat-dialog-title-0']";
+        public static string DeleteConfirmButton = "//*[contains(@class,'mat-flat-button')]";
         public static string DeleteCancelButton = "//span[contains(text(), 'Cancel')]";
         public static string ConfirmNameTitle = "//h1[contains(text(),'Confirm your name')]";
         public static string ConfirmNameButton = "//button[@id='submit-button']";

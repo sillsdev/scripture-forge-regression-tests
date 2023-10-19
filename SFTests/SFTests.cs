@@ -370,7 +370,7 @@ namespace SFTests
         }
 
         [Test]
-        [Category("Old")]
+        [Category("Daily")]
         public void TC006_DeleteTextAnswer()
         {
             Log("In TC006_DeleteTextAnswer...");
@@ -385,7 +385,7 @@ namespace SFTests
             Log("6.  Select the project which already has a community checker task and transcelelator import dialog.");
             m_Task.SetUpTestCase(true);
 
-            Log("7.  Go to the Overview page.");
+            Log("7.  Go to the Overview page under Community Checking.");
             m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
 
             Log("8.  Add two questions by clicking on the “Import” button.");
@@ -397,7 +397,7 @@ namespace SFTests
             Log("9.  Go to the “Settings” page.");
             m_User.ClicksOn(PageCommon.Settings);
 
-            Log("10.  Check the \"Allow users to invite others to the project\" option and check the \"Anyone with a link\".");
+            Log("10.  Check the \"Allow users to invite others to the project\" check box.");
             m_User.SetCheckedState(SettingsPage.TranslateShareCheckbox, true);
             m_User.SetCheckedState(SettingsPage.CommunityShareCheckbox, true);
 
@@ -419,7 +419,7 @@ namespace SFTests
             Log("1.  Paste project URL in the address bar and press enter key.");
             Log("2.  Verify the navigation takes you to the sign or login page.");
             Log("3.  Login as a checker user.");
-            m_Task.LogsInWithLink(Settings["CheckerEmail"], link);
+            m_Task.LogsInWithLink(Settings["CheckerName"], link);
 
             Log("4.  Verify the project added to the checker user.");
             m_User.WaitsForVisible(PageCommon.ProjectName);
@@ -458,6 +458,8 @@ namespace SFTests
             m_User.ClicksOn(CheckingBookPage.DeleteAnswerButton);
 
             Log("13.  Verify a confirmation message with Cancel and Delete buttons");
+            m_User.WaitsForVisible(CheckingBookPage.DeleteConfirmTitle);
+
             Log("14.  Click on the Delete button");
             // We also need to confirm that we want to delete the answer
             m_User.ClicksOn(CheckingBookPage.DeleteConfirmButton);
