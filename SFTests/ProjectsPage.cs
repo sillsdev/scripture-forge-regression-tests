@@ -1,7 +1,7 @@
 namespace SFTests
 {
     /// <summary>
-    /// This class holds strings and ILocator for items on the Projects page.
+    /// This class holds xpaths for items on the Projects page.
     /// </summary>
     public static class ProjectsPage
     {

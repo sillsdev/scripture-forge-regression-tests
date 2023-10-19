@@ -303,6 +303,7 @@ namespace SFTests
 
         }
 
+        // TestLodge date: 3/24/2023
         [Test]
         public void TC001_AddProjectToCheckerUser()
         {
@@ -318,10 +319,10 @@ namespace SFTests
             Log("6.  Select the project which already has a community checker task and transcelelator import dialog.");
             m_Task.SetUpTestCase(true);
 
-            Log("7.  Go to the Overview page.");
+            Log("7.  Go to the Overview page under Community Checking.");
             m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
 
-            Log("8.  Add two questions by clicking on the “Import” button.");
+            Log("8.  Add two questions by clicking on the “Bulk Import” button.");
             string questionOneText = "The first question?";
             string questionTwoText = "The second question?";
             m_Task.AddQuestion("MAT 2:10", "MAT 2:10", questionOneText);
@@ -330,7 +331,7 @@ namespace SFTests
             Log("9.  Go to the “Settings” page.");
             m_User.ClicksOn(PageCommon.Settings);
 
-            Log("10.  Check the \"Allow users to invite others to the project\" option and check the \"Anyone with a link\".");
+            Log("10.  Check the \"Allow users to invite others to the project\" check box.");
             m_User.SetCheckedState(SettingsPage.TranslateShareCheckbox, true);
             m_User.SetCheckedState(SettingsPage.CommunityShareCheckbox, true);
 
@@ -352,9 +353,9 @@ namespace SFTests
             Log("1.  Paste project URL in the address bar and press enter key.");
             Log("2.  Verify the navigation takes you to the sign or login page.");
             Log("3.  Login as a checker user.");
-            m_Task.LogsInWithLink(Settings["CheckerEmail"], link);
+            m_Task.LogsInWithLink(Settings["CheckerName"], link);
 
-            Log("4.  Verify the project added to the checker user.");
+            Log("4.  Verify the project added to the checker or Reviewer user.");
             m_User.WaitsForVisible(PageCommon.ProjectName);
             string expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == expected);

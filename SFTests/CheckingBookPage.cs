@@ -9,9 +9,9 @@ namespace SFTests
 
         // Questions at top of page
         public static string QuestionListItems = $"//app-checking-questions//mdc-list-item";
-        public static string SelectQuestion(int q) => $"//app-checking-questions/mdc-list/mdc-list-item[{q}]";
-        public static string QuestionText(int q) => SelectQuestion(q) + "/div/span";
-        public static string QuestionIsSelected(int q) => SelectQuestion(q) + "[contains(@class,'mdc-list-item--activated')]";
+        public static string SelectQuestion(int q) => $"//app-checking-questions/mat-list/mat-list-item[{q}]";
+        public static string QuestionText(int q) => SelectQuestion(q) + "//div/span";
+        public static string QuestionIsSelected(int q) => SelectQuestion(q) + "[contains(@class,'selected')]";
         public static string QuestionIsUnread(int q) => SelectQuestion(q) + "[contains(@class,'question-unread')]";
         public static string QuestionHasAnswers(int q) => SelectQuestion(q) + "[contains(@class,'question-has-answers')]";
         public static string NumberUnreadItems(int q) => SelectQuestion(q) + "/a/span";
