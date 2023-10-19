@@ -30,8 +30,8 @@ namespace SFTests
         public static string DeleteCancelButton = "//span[contains(text(), 'Cancel')]";
         public static string ConfirmNameTitle = "//h1[contains(text(),'Confirm your name')]";
         public static string ConfirmNameButton = "//button[@id='submit-button']";
-        public static string CommentInput(int n) => $"//input[@id='mdc-input-{n}']";
-        public static string EditCommentInput = "//mdc-text-field[@formcontrolname='commentText']/input";
+        public static string CommentInput => $"//input";
+        public static string EditCommentInput = "//input";
         public static string SaveCommentButton = "//button[contains(@class,'save-comment')]";
         public static string CancelCommentButton = "//button[contains(@class,'cancel-comment')]";
         public static string CommentText(int comment) => $"//app-checking-comments/div[{comment}]//span[@class='comment-text']";
@@ -45,7 +45,7 @@ namespace SFTests
         public static string AnswerLikeButton(int answer) => AnswerScope(answer) + "//button[@icon='thumb_up']";
         public static string AnswerIsLiked(int answer) => AnswerScope(answer) + "//button[contains(@class,'liked')]";
         public static string AnswerLikeCounts(int answer) => AnswerScope(answer) + "//span[contains(@class,'like-count')]";
-        public static string AddCommentButton(int answer) => AnswerScope(answer) + "//button[contains(text(),' Add a comment ')]";
+        public static string AddCommentButton(int answer) => AnswerScope(answer) + "//*[contains(text(),' Add a comment ')]";
         public static string LikeError = "//div[@role=\"status\"][contains(text(),'Only Community Checkers can like answers')]";
 
     }

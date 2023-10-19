@@ -168,7 +168,7 @@ namespace SFTests
             SFTests.Log("   Click on logout button");
             m_User.ClicksOn(PageCommon.LogoutButton);
             // Give SF some time to decide if it will prompt for confirmation
-            Thread.Sleep(TimeSpan.FromSeconds(5));
+            Thread.Sleep(TimeSpan.FromSeconds(2));
             // "linked" user will be asked for confirmation:
             if (m_User.AsksIsVisible(LoginPages.LogoutConfirmButton))
             {

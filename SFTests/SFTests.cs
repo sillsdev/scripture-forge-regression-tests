@@ -369,6 +369,7 @@ namespace SFTests
             Log("TC001_AddProjectToCheckerUser has completed!");
         }
 
+        // TestLodge date: 3/31/2023
         [Test]
         [Category("Daily")]
         public void TC006_DeleteTextAnswer()
@@ -471,9 +472,9 @@ namespace SFTests
             Log("TC006_DeleteTextAnswer has completed!");
         }
 
- 
+        // TestLodge date: 3/31/2023
         [Test]
-        [Category("Old")]
+        [Category("Daily")]
         public void TC017_EditCommentUnderAnswer()
         {
             Log("In TC017_EditCommentUnderAnswer...");
@@ -489,7 +490,7 @@ namespace SFTests
             Log("6.  Select the project which already has a community checker task and transcelelator import dialog.");
             m_Task.SetUpTestCase(true);
 
-            Log("7.  Go to the Overview page.");
+            Log("7.  Go to the Overview page under Community Checking.");
             m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
 
             Log("8.  Add two questions by clicking on the “Import” button.");
@@ -501,7 +502,7 @@ namespace SFTests
             Log("9.  Go to the “Settings” page.");
             m_User.ClicksOn(PageCommon.Settings);
 
-            Log("10.  Check the “Allow users to invite others to the project” option and check the “Anyone with a link”.");
+            Log("10.  Check the “Allow users to invite others to the project” check box.");
             m_User.SetCheckedState(SettingsPage.TranslateShareCheckbox, true);
             m_User.SetCheckedState(SettingsPage.CommunityShareCheckbox, true);
 
@@ -568,7 +569,7 @@ namespace SFTests
 
             Log("13.  Enter the “comments” in your comment field");
             string myText = "My wonderful comment.";
-            m_User.FillsInputWith(CheckingBookPage.CommentInput(1), myText);
+            m_User.FillsInputWith(CheckingBookPage.CommentInput, myText);
 
             Log("14.  Click on the Save Comment button");
             m_User.ClicksOn(CheckingBookPage.SaveCommentButton);
@@ -691,7 +692,7 @@ namespace SFTests
 
             Log("13.  Enter the “comments” in your comment field");
             string myText = "I'm not surprised.";
-            m_User.FillsInputWith(CheckingBookPage.CommentInput(1), myText);
+            m_User.FillsInputWith(CheckingBookPage.CommentInput, myText);
 
             Log("14.  Click on the Save Comment button");
             m_User.ClicksOn(CheckingBookPage.SaveCommentButton);
@@ -1515,7 +1516,7 @@ namespace SFTests
 
             Log("      Enter the “comments” in your comment field");
             string myText = "My wonderful comment.";
-            m_User.FillsInputWith(CheckingBookPage.CommentInput(1), myText);
+            m_User.FillsInputWith(CheckingBookPage.CommentInput, myText);
 
             Log("      Click on the Save Comment button");
             m_User.ClicksOn(CheckingBookPage.SaveCommentButton);
@@ -1653,7 +1654,7 @@ namespace SFTests
 
             Log("10. Enter the “comments” in your comment field");
             string myText = "My wonderful comment.";
-            m_User.FillsInputWith(CheckingBookPage.CommentInput(1), myText);
+            m_User.FillsInputWith(CheckingBookPage.CommentInput, myText);
 
             Log("11.  Click on the Save Comment button");
             m_User.ClicksOn(CheckingBookPage.SaveCommentButton);
@@ -1796,7 +1797,7 @@ namespace SFTests
 
             Log("10. Enter the “comments” in your comment field");
             string myFirstText = "My first wonderful comment.";
-            m_User.FillsInputWith(CheckingBookPage.CommentInput(1), myFirstText);
+            m_User.FillsInputWith(CheckingBookPage.CommentInput, myFirstText);
 
             Log("11.  Click on the Save Comment button");
             m_User.ClicksOn(CheckingBookPage.SaveCommentButton);
@@ -1809,7 +1810,7 @@ namespace SFTests
 
             Log("13. Enter the “comments” in your comment field");
             string mySecondText = "My second wonderful comment.";
-            m_User.FillsInputWith(CheckingBookPage.CommentInput(2), mySecondText);
+            m_User.FillsInputWith(CheckingBookPage.CommentInput, mySecondText);
 
             Log("14.  Click on the Save Comment button");
             m_User.ClicksOn(CheckingBookPage.SaveCommentButton);
@@ -1945,7 +1946,7 @@ namespace SFTests
 
             Log("28.  Enter the “comments” in your comment field");
             string myText = "My first comment.";
-            m_User.FillsInputWith(CheckingBookPage.CommentInput(1), myText);
+            m_User.FillsInputWith(CheckingBookPage.CommentInput, myText);
 
             Log("29.  Click on the Save Comment button");
             m_User.ClicksOn(CheckingBookPage.SaveCommentButton);
@@ -1955,7 +1956,7 @@ namespace SFTests
 
             Log("31. Enter the “comments” in your comment field");
             string mySecondText = "My second comment.";
-            m_User.FillsInputWith(CheckingBookPage.CommentInput(2), mySecondText);
+            m_User.FillsInputWith(CheckingBookPage.CommentInput, mySecondText);
 
             Log("32.  Click on the Save Comment button");
             m_User.ClicksOn(CheckingBookPage.SaveCommentButton);
@@ -2294,7 +2295,7 @@ namespace SFTests
 
             Log("10.  Enter the “comments” in your comment field");
             string myText = "User 1 comment.";
-            m_User.FillsInputWith(CheckingBookPage.CommentInput(1), myText);
+            m_User.FillsInputWith(CheckingBookPage.CommentInput, myText);
 
             Log("11.  Click on the Save Comment button");
             m_User.ClicksOn(CheckingBookPage.SaveCommentButton);
@@ -2338,7 +2339,7 @@ namespace SFTests
 
             Log("9.  Enter the “comments” in your comment field");
             myText = "User 2 comment.";
-            m_User.FillsInputWith(CheckingBookPage.CommentInput(1), myText);
+            m_User.FillsInputWith(CheckingBookPage.CommentInput, myText);
 
             Log("10.  Click on the Save Comment button");
             m_User.ClicksOn(CheckingBookPage.SaveCommentButton);
@@ -2455,7 +2456,7 @@ namespace SFTests
 
             Log("28.  Enter the “comments” in your comment field");
             string myText = "User 1 comment.";
-            m_User.FillsInputWith(CheckingBookPage.CommentInput(1), myText);
+            m_User.FillsInputWith(CheckingBookPage.CommentInput, myText);
 
             Log("29.  Click on the Save Comment button");
             m_User.ClicksOn(CheckingBookPage.SaveCommentButton);
