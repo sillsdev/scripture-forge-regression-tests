@@ -42,7 +42,7 @@ namespace SFTests
         public static string AnswerScope(int answer) => $"//div[contains(@class,'answer ')][{answer}]";
         public static string HighlightedAnswer(int answer) => AnswerScope(answer) + "[contains(@class,'attention')]";
         public static string AnswerText(int answer) => AnswerScope(answer) + "//div[contains(@class,'answer-text')]";
-        public static string AnswerLikeButton(int answer) => AnswerScope(answer) + "//button[@icon='thumb_up']";
+        public static string AnswerLikeButton(int answer) => AnswerScope(answer) + "//button[contains(@class, 'like-answer')]";
         public static string AnswerIsLiked(int answer) => AnswerScope(answer) + "//button[contains(@class,'liked')]";
         public static string AnswerLikeCounts(int answer) => AnswerScope(answer) + "//span[contains(@class,'like-count')]";
         public static string AddCommentButton(int answer) => AnswerScope(answer) + "//*[contains(text(),' Add a comment ')]";

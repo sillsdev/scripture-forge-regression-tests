@@ -348,20 +348,32 @@ namespace SFTests
         {
             SFTests.Log("  a. Click Share Link button on User page");
             m_User.ClicksOn(UsersPage.ShareLinkButton);
+
             SFTests.Log("  b. Wait for dialog to show");
             m_User.WaitsForVisible(ShareDialog.DialogTitle);
+            // If I fly through these steps, sometimes the link can't be used by multiple people
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+
             // We need to make sure we can use this link more than once for some test cases:
             SFTests.Log("  c. Click on change number of users button");
             m_User.ClicksOn(ShareDialog.ChangeNumLinkUsersButton);
+
             SFTests.Log("  d. Click on Anyone choice");
+            m_User.WaitsForVisible(ShareDialog.AnyoneChoice);
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
             m_User.ClicksOn(ShareDialog.AnyoneChoice);
+
             SFTests.Log("  e. Click on Copy Link button");
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
             m_User.ClicksOn(ShareDialog.CopyLinkButton);
+
             SFTests.Log("  f. Get link from clipboard");
             var link = ClipboardService.GetText();
             SFTests.Log("     Link retrieved from clipboard: " + link);
+
             SFTests.Log("  g. Click the Share dialog close button");
             m_User.ClicksOn(ShareDialog.CloseButton);
+
             SFTests.Log("  h. Wait for dialog to close");
             m_User.WaitsFor(() => false == m_User.AsksIsVisible(ShareDialog.DialogTitle));
             return link;
