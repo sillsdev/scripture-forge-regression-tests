@@ -598,7 +598,7 @@ namespace SFTests
 
         // TestLodge date: 3/31/2023
         [Test]
-        [Category("Old")]
+        [Category("Daily")]
         public void TC018_DeleteCommentUnderAnswer()
         {
             Log("In TC018_DeleteCommentUnderAnswer...");
@@ -715,8 +715,9 @@ namespace SFTests
             Log("TC018_DeleteCommentUnderAnswer has completed!");
         }
 
+        // TestLodge date: 3/31/2023
         [Test]
-        [Category("Old")]
+        [Category("Broken")]
         public void TC020_LikeUnlikeUserAnswer()
         {
             Log("In TC020_LikeUnlikeUserAnswer...");
@@ -732,10 +733,10 @@ namespace SFTests
             Log("6.  Select the project which already has a community checker task and transcelelator import dialog.");
             m_Task.SetUpTestCase(true);
 
-            Log("7.  Go to the Overview page.");
+            Log("7.  Go to the Overview page under Community Checking.");
             m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
 
-            Log("8.  Add two questions by clicking on the “Import” button.");
+            Log("8.  Add two questions by clicking on the “Bulk Import” button.");
             string questionOneText = "Why is the sky blue?";
             string questionTwoText = "Why is grass green?";
             m_Task.AddQuestion("MAT 2:10", "MAT 2:10", questionOneText);
@@ -744,11 +745,11 @@ namespace SFTests
             Log("9.  Go to the “Settings” page.");
             m_User.ClicksOn(PageCommon.Settings);
 
-            Log("10.  Check the “Allow users to invite others to the project” option and check the “Anyone with a link”.");
+            Log("10. Check the “Allow users to invite others to the project” check box.");
             m_User.SetCheckedState(SettingsPage.TranslateShareCheckbox, true);
             m_User.SetCheckedState(SettingsPage.CommunityShareCheckbox, true);
 
-            Log("11.  Navigate to the user’s page.");
+            Log("11. Navigate to the user’s page.");
             m_User.ClicksOn(PageCommon.Users);
 
             Log("12. Open the Share dialog by clicking the \"Share\" button.");
@@ -767,13 +768,13 @@ namespace SFTests
             Log("1.  Paste project URL in the address bar and press enter key.");
             Log("2.  Verify the navigation takes you to the sign or login page.");
             Log("3.  Login as first Checker/Translator user");
-            m_Task.LogsInWithLink(Settings["TranslatorEmail"], link);
+            m_Task.LogsInWithLink(Settings["CheckerName"], link);
 
             Log("4.  Verify the project added to the checker or Reviewer user.");
             Log("5.  Verify the community checking task appears.");
             // Make sure the Overview selection is showing
-            m_Task.ExpandTwisty(PageCommon.TranslateTwisty);
-            m_Task.ExpandTwisty(PageCommon.CommunityCheckingTwisty);
+            //m_Task.ExpandNavigationTwisty(PageCommon.TranslateTwisty);
+            //m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
 
             m_User.WaitsForVisible(PageCommon.CommunityCheckingOverview);
 
@@ -804,7 +805,7 @@ namespace SFTests
             Log("10.  Enter the answers in \"Your Answer\" Field");
             m_User.FillsInputWith(CheckingBookPage.AnswerTextArea, "That is a good question.");
 
-            Log("11.  Click on the Save button");
+            Log("11.  Click on the \"Save Answer\" button");
             m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
 
             if (m_User.AsksIsVisible(CheckingBookPage.ConfirmNameTitle))
@@ -824,7 +825,7 @@ namespace SFTests
             Log("2.  Paste project URL in the address bar and press enter key.");
             Log("3.  Verify the navigation takes you to the sign or login page.");
             Log("4.  Login as second checker user ");
-            m_Task.LogsInWithLink(Settings["CheckerEmail"], link);
+            m_Task.LogsInWithLink(Settings["NonuserName"], link);
 
             Log("5.  Verify the community checking task appears.");
             // Make sure the Overview selection is showing
@@ -894,8 +895,9 @@ namespace SFTests
             Log("TC020_LikeUnlikeUserAnswer has completed!");
         }
 
+        // TestLodge date: 3/31/2023
         [Test]
-        [Category("Old")]
+        [Category("New")]
         public void TC028_AddAndEditQuestionOnOverviewPage()
         {
             Log("In TC028_AddAndEditQuestionOnOverviewPage...");
@@ -929,7 +931,7 @@ namespace SFTests
             m_User.ClicksOn(AddQuestionDialog.EndReferenceDropdown);
             m_User.SetsTextOfTo(AddQuestionDialog.EndReferenceDropdown, "MAT 1:2");
             
-            Log("7. Enter the Question Text in Question field");
+            Log("7. Enter the Question Text or click the record button to record audio in the Question field");
             string desiredQuestionText = "This is my question.";
             m_User.ClicksOn(AddQuestionDialog.QuestionText);
             m_User.SetsTextOfTo(AddQuestionDialog.QuestionText, desiredQuestionText);
@@ -938,8 +940,8 @@ namespace SFTests
             m_User.ClicksOn(AddQuestionDialog.SaveButton);
 
             Log("9. Verify the Question is added with text in the overview page without any issues");
-            m_Task.ExpandTwisty(CheckingOverviewPage.BookIcon);
-            m_Task.ExpandTwisty(CheckingOverviewPage.ChapterIcon);
+            m_Task.ExpandSelectionTwisty(CheckingOverviewPage.BookIcon);
+            m_Task.ExpandSelectionTwisty(CheckingOverviewPage.ChapterIcon);
 
             string questionFromSf = m_User.GetsTextOf(CheckingOverviewPage.QuestionText(1));
             Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
@@ -1012,8 +1014,8 @@ namespace SFTests
             m_User.ClicksOn(AddQuestionDialog.SaveButton);
 
             Log("9. Verify the Question is added with text in the overview page without any issues");
-            m_Task.ExpandTwisty(CheckingOverviewPage.BookIcon);
-            m_Task.ExpandTwisty(CheckingOverviewPage.ChapterIcon);
+            m_Task.ExpandSelectionTwisty(CheckingOverviewPage.BookIcon);
+            m_Task.ExpandSelectionTwisty(CheckingOverviewPage.ChapterIcon);
 
             string questionFromSf = m_User.GetsTextOf(CheckingOverviewPage.QuestionText(1));
             Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
@@ -1031,13 +1033,13 @@ namespace SFTests
 
             Log("13. Verify that the particular question under the book -> chapter is archived and moved to the Archived list under Archived Questions.");
             // We need to expand the twisties to see the question:
-            m_Task.ExpandTwisty(CheckingOverviewPage.ArchivedAreaIcon(1));
-            m_Task.ExpandTwisty(CheckingOverviewPage.ArchivedAreaIcon(2));
+            m_Task.ExpandNavigationTwisty(CheckingOverviewPage.ArchivedAreaIcon(1));
+            m_Task.ExpandNavigationTwisty(CheckingOverviewPage.ArchivedAreaIcon(2));
             m_User.WaitsFor(() => m_User.GetsTextOf(CheckingOverviewPage.ArchivedQuestionText(1)) == desiredQuestionText);
 
             Log("14. Navigate to the Book or Chapter in Manage Questions");
-            m_Task.ExpandTwisty(CheckingOverviewPage.BookIcon);
-            m_Task.ExpandTwisty(CheckingOverviewPage.ChapterIcon);
+            m_Task.ExpandSelectionTwisty(CheckingOverviewPage.BookIcon);
+            m_Task.ExpandSelectionTwisty(CheckingOverviewPage.ChapterIcon);
 
             Log("15. Click on the Archive icon present in the Book or chapter row.");
             m_User.ClicksOn(CheckingOverviewPage.ArchiveChapterButton);
@@ -1049,10 +1051,10 @@ namespace SFTests
             Log("17. Click on the Archive button and verify that all questions under the book or chapter are archived and moved to the Archived list under Archived Questions.");
             m_User.ClicksOn(CheckingOverviewPage.ConfirmArchiveButton);
 
-            m_Task.ExpandTwisty(CheckingOverviewPage.ArchivedAreaIcon(1));
-            m_Task.ExpandTwisty(CheckingOverviewPage.ArchivedAreaIcon(2));
+            m_Task.ExpandNavigationTwisty(CheckingOverviewPage.ArchivedAreaIcon(1));
+            m_Task.ExpandNavigationTwisty(CheckingOverviewPage.ArchivedAreaIcon(2));
             // Item 3 is a question, it doesn't have a twisty
-            m_Task.ExpandTwisty(CheckingOverviewPage.ArchivedAreaIcon(4));
+            m_Task.ExpandNavigationTwisty(CheckingOverviewPage.ArchivedAreaIcon(4));
 
             m_User.WaitsFor(() => m_User.GetsTextOf(CheckingOverviewPage.ArchivedQuestionText(3)) == secondQuestion);
 
@@ -1106,8 +1108,8 @@ namespace SFTests
             m_User.ClicksOn(AddQuestionDialog.SaveButton);
 
             Log("9. Verify the Question is added with text in the overview page without any issues");
-            m_Task.ExpandTwisty(CheckingOverviewPage.BookIcon);
-            m_Task.ExpandTwisty(CheckingOverviewPage.ChapterIcon);
+            m_Task.ExpandSelectionTwisty(CheckingOverviewPage.BookIcon);
+            m_Task.ExpandSelectionTwisty(CheckingOverviewPage.ChapterIcon);
 
             string questionFromSf = m_User.GetsTextOf(CheckingOverviewPage.QuestionText(1));
             Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
@@ -1166,8 +1168,8 @@ namespace SFTests
             Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
             // Go to the Overview page:
             m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
-            m_Task.ExpandTwisty(CheckingOverviewPage.BookIcon);
-            m_Task.ExpandTwisty(CheckingOverviewPage.ChapterIcon);
+            m_Task.ExpandSelectionTwisty(CheckingOverviewPage.BookIcon);
+            m_Task.ExpandSelectionTwisty(CheckingOverviewPage.ChapterIcon);
 
             questionFromSf = m_User.GetsTextOf(CheckingOverviewPage.QuestionText(2));
             Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
@@ -1222,8 +1224,8 @@ namespace SFTests
             m_User.ClicksOn(AddQuestionDialog.SaveButton);
 
             Log("9. Verify the Question is added with text in the overview page without any issues");
-            m_Task.ExpandTwisty(CheckingOverviewPage.BookIcon);
-            m_Task.ExpandTwisty(CheckingOverviewPage.ChapterIcon);
+            m_Task.ExpandSelectionTwisty(CheckingOverviewPage.BookIcon);
+            m_Task.ExpandSelectionTwisty(CheckingOverviewPage.ChapterIcon);
 
             string questionFromSf = m_User.GetsTextOf(CheckingOverviewPage.QuestionText(1));
             Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
@@ -1264,8 +1266,8 @@ namespace SFTests
             Log("19. Verify that the question is archived and moved to the \"Archived Questions\" on the Overview page.");
             m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
             // We need to expand the twisties to see the question:
-            m_Task.ExpandTwisty(CheckingOverviewPage.ArchivedAreaIcon(1));
-            m_Task.ExpandTwisty(CheckingOverviewPage.ArchivedAreaIcon(2));
+            m_Task.ExpandNavigationTwisty(CheckingOverviewPage.ArchivedAreaIcon(1));
+            m_Task.ExpandNavigationTwisty(CheckingOverviewPage.ArchivedAreaIcon(2));
 
             m_User.WaitsFor(() => m_User.GetsTextOf(CheckingOverviewPage.ArchivedQuestionText(1)) == desiredQuestionText);
 
@@ -1307,7 +1309,7 @@ namespace SFTests
             m_Task.ConnectToProject(ProjectName);
 
             Log("6. Navigate to the book page under the Community Checking");
-            m_Task.ExpandTwisty(PageCommon.CommunityCheckingTwisty);
+            m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
             m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
 
             Log("7. Select the question from the question pane.");
@@ -1341,7 +1343,7 @@ namespace SFTests
             // Project automatically opens
 
             Log("7. Click on the Delete button under the Answer section");
-            m_Task.ExpandTwisty(PageCommon.CommunityCheckingTwisty);
+            m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
             m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
             m_User.ClicksOn(CheckingBookPage.DeleteAnswerButton);
 
@@ -1360,7 +1362,7 @@ namespace SFTests
             m_Task.LogsIn(Settings["TranslatorEmail"], Settings["TranslatorName"]);
             // SF seems to remember which project we were using.
             Log("  Go to book checking page");
-            m_Task.ExpandTwisty(PageCommon.CommunityCheckingTwisty);
+            m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
             m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
             Log("  Click on the Question");
             m_User.ClicksOn(CheckingBookPage.SelectQuestion(1));
@@ -1489,7 +1491,7 @@ namespace SFTests
 
             Log("4. Select the project which already has a question");
             Log("     Verify the book appears in the navigation drawer. ");
-            m_Task.ExpandTwisty(PageCommon.CommunityCheckingTwisty);
+            m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
             m_User.WaitsForVisible(PageCommon.CommunityCheckingBook("Matthew"));
 
             Log("     Select a book in the navigation drawer under community checking.");
@@ -1550,7 +1552,7 @@ namespace SFTests
             m_Task.LogsInWithLink(Settings["AdminEmail"], link);
 
             Log("      Select a book in the navigation drawer under community checking.");
-            m_Task.ExpandTwisty(PageCommon.CommunityCheckingTwisty);
+            m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
             m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
 
             Log("      Click on the Question");
@@ -1679,7 +1681,7 @@ namespace SFTests
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == expected);
 
             Log("6.  Verify the community checking task appears.");
-            m_Task.ExpandTwisty(PageCommon.CommunityCheckingTwisty);
+            m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
             m_User.WaitsForVisible(PageCommon.CommunityCheckingOverview);
             Log("       Verify the book appears in the navigation drawer. ");
             m_User.WaitsForVisible(PageCommon.CommunityCheckingBook("Matthew"));
@@ -1835,7 +1837,7 @@ namespace SFTests
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == expected);
 
             Log("6.  Verify the community checking task appears.");
-            m_Task.ExpandTwisty(PageCommon.CommunityCheckingTwisty);
+            m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
             m_User.WaitsForVisible(PageCommon.CommunityCheckingOverview);
             Log("       Verify the book appears in the navigation drawer. ");
             m_User.WaitsForVisible(PageCommon.CommunityCheckingBook("Matthew"));
@@ -1978,7 +1980,7 @@ namespace SFTests
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == expected);
 
             Log("6.  Verify the community checking task appears.");
-            m_Task.ExpandTwisty(PageCommon.CommunityCheckingTwisty);
+            m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
             m_User.WaitsForVisible(PageCommon.CommunityCheckingOverview);
             Log("       Verify the book appears in the navigation drawer. ");
             m_User.WaitsForVisible(PageCommon.CommunityCheckingBook("Matthew"));
@@ -2190,8 +2192,8 @@ namespace SFTests
 
             Log("6.  Select a book 1(e.g. 1PE 1:1) which has a question and answer.");
             // Make sure the Overview selection is showing
-            m_Task.ExpandTwisty(PageCommon.TranslateTwisty);
-            m_Task.ExpandTwisty(PageCommon.CommunityCheckingTwisty);
+            m_Task.ExpandNavigationTwisty(PageCommon.TranslateTwisty);
+            m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
             m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
 
             Log("7.  Verify the book had a single or some questions.");
@@ -2313,7 +2315,7 @@ namespace SFTests
             m_Task.LogsInWithLink(Settings["TranslatorEmail"], link);
 
             Log("3.  Select a book in the navigation drawer under community checking.");
-            m_Task.ExpandTwisty(PageCommon.CommunityCheckingTwisty);
+            m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
             m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
 
             Log("4.  Click on the Question");
@@ -2362,7 +2364,7 @@ namespace SFTests
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
 
             Log("5.  Navigate to the overview page under the Community Checking task.");
-            m_Task.ExpandTwisty(PageCommon.CommunityCheckingTwisty);
+            m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
             m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
 
             Log("6.  Verify that some should appear under the “Project Stats”.");
@@ -2477,7 +2479,7 @@ namespace SFTests
 
             Log("5.  Navigate to the project page.");
             Log("6.  Navigate to the overview page under the Community Checking task.");
-            m_Task.ExpandTwisty(PageCommon.CommunityCheckingTwisty);
+            m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
             m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
 
             // TODO: I can't find where these items are!
@@ -2539,7 +2541,7 @@ namespace SFTests
             // We are already there
 
             Log("6.  Navigate to the overview page under the Community Checking task.");
-            m_Task.ExpandTwisty(PageCommon.CommunityCheckingTwisty);
+            m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
             m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
 
             Log("7.  Verify that some should appear under the “Project Stats”.");
@@ -2547,8 +2549,8 @@ namespace SFTests
             m_User.WaitsFor(() => m_User.GetsTextOf(CheckingOverviewPage.QuestionCount) == "2");
 
             Log("8.  Navigate to the book and chapter row");
-            m_Task.ExpandTwisty(CheckingOverviewPage.BookIcon);
-            m_Task.ExpandTwisty(CheckingOverviewPage.ChapterIcon);
+            m_Task.ExpandSelectionTwisty(CheckingOverviewPage.BookIcon);
+            m_Task.ExpandSelectionTwisty(CheckingOverviewPage.ChapterIcon);
 
             Log("      Verify questions appear");
             m_User.WaitsFor(() => m_User.GetsCountOf(CheckingOverviewPage.QuestionsAreaItems) == 4);
@@ -2565,8 +2567,8 @@ namespace SFTests
             Log("11.  Verify the question moved in the \"Archived Questions\" pane.");
             m_User.WaitsFor(() => m_User.GetsCountOf(CheckingOverviewPage.QuestionsAreaItems) == 0);
 
-            m_Task.ExpandTwisty(CheckingOverviewPage.ArchivedAreaIcon(1));
-            m_Task.ExpandTwisty(CheckingOverviewPage.ArchivedAreaIcon(2));
+            m_Task.ExpandNavigationTwisty(CheckingOverviewPage.ArchivedAreaIcon(1));
+            m_Task.ExpandNavigationTwisty(CheckingOverviewPage.ArchivedAreaIcon(2));
 
             m_User.WaitsFor(() => m_User.GetsCountOf(CheckingOverviewPage.ArchivedAreaItems) == 4);
 

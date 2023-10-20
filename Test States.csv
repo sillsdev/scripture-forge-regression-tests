@@ -1,4 +1,4 @@
-Test Case,State,Comments,"Santhosh wants, TC71, 86, 199"
+Test Case,State,Comments,"Santhosh wants. Also: TC71, 86, 199"
 TC01,Done,,
 TC02,Won’t do,Can't retrieve email invite.,Yes
 TC03,Can’t do,The read/unread indicators are hidden in CSS so I can’t tell if they are correct.,
@@ -15,10 +15,10 @@ TC13,Can’t do,I can’t tell that part of a circle is colored correctly.,Yes
 TC14,Can’t do,I can’t tell that part of a circle is colored correctly.,
 TC15,Can’t do,I can’t tell that part of a circle is colored correctly.,Yes
 TC16,Won’t do,Subset of TC17,
-TC17,,,Yes
-TC18,,,Yes
+TC17,Done,,Yes
+TC18,Done,,Yes
 TC19,Won't do,Subset of TC20,
-TC20,Done,,
+TC20,Broken,,
 TC21,Can’t do,There are no 'Additional Settings',
 TC22,Can’t do,Can’t automate recording my voice,
 TC23,Can’t do,There are no 'Additional Settings',
@@ -26,7 +26,7 @@ TC24,Won’t do,The indicators are hidden in CSS so I can't tell if they are cor
 TC25,Won't do,Subset of TC28.,
 TC26,Can't do,Can’t automate recording my voice.,
 TC27,Can't do,Can't tell if playback is correct.,
-TC28,,,
+TC28,Done,,
 TC29,Can't do,Don't have Transcelerator.,
 TC30,,,
 TC31,Won't do,Subset of TC34.,

@@ -233,13 +233,24 @@ namespace SFTests
             m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 60);
         }
 
-        public void ExpandTwisty(string iconSelectorString)
+        public void ExpandNavigationTwisty(string iconSelectorString)
         {
-            string twistState = m_User.GetsTextOf(iconSelectorString);
+            string twistState = m_User.GetsTextOf(iconSelectorString); ;
             if (false == twistState.Contains("down"))
             {
                 m_User.ClicksOn(iconSelectorString);
                 m_User.WaitsFor(() => m_User.GetsTextOf(iconSelectorString).Contains("down"));
+                Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            }
+        }
+
+        public void ExpandSelectionTwisty(string iconSelectorString)
+        {
+            string twistState = m_User.GetsAttributeOf(iconSelectorString, "style"); ;
+            if (false == twistState.Contains("rotate(180deg)"))
+            {
+                m_User.ClicksOn(iconSelectorString);
+                m_User.WaitsFor(() => m_User.GetsAttributeOf(iconSelectorString, "style").Contains("rotate(180deg)"));
                 Thread.Sleep(TimeSpan.FromMilliseconds(500));
             }
         }
@@ -268,9 +279,9 @@ namespace SFTests
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
             
             SFTests.Log("Expand Translate twisty");
-            ExpandTwisty(PageCommon.TranslateTwisty);
+            ExpandNavigationTwisty(PageCommon.TranslateTwisty);
             SFTests.Log("Expand Community Checking twisty");
-            ExpandTwisty(PageCommon.CommunityCheckingTwisty);
+            ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
             
         }
 
