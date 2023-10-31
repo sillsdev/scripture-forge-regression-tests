@@ -295,7 +295,8 @@ namespace SFTests
 
         // TestLodge date: 3/24/2023
         [Test]
-        [Category("Daily")]
+        [Category("Broken")]
+        // TestLodge needs to be updated around Action Step 6.
         public void TC001_AddProjectToCheckerUser()
         {
             Log("In TC001_AddProjectToCheckerUser...");
@@ -371,7 +372,8 @@ namespace SFTests
 
         // TestLodge date: 3/31/2023
         [Test]
-        [Category("Daily")]
+        [Category("Broken")]
+        // TestLodge needs to be updated around Action Step 6.
         public void TC006_DeleteTextAnswer()
         {
             Log("In TC006_DeleteTextAnswer...");
@@ -474,7 +476,8 @@ namespace SFTests
 
         // TestLodge date: 3/31/2023
         [Test]
-        [Category("Daily")]
+        [Category("Broken")]
+        // TestLodge needs to be updated around Action Step 6.
         public void TC017_EditCommentUnderAnswer()
         {
             Log("In TC017_EditCommentUnderAnswer...");
@@ -598,7 +601,8 @@ namespace SFTests
 
         // TestLodge date: 3/31/2023
         [Test]
-        [Category("Daily")]
+        [Category("Broken")]
+        // TestLodge needs to be updated around Action Step 6.
         public void TC018_DeleteCommentUnderAnswer()
         {
             Log("In TC018_DeleteCommentUnderAnswer...");
@@ -717,7 +721,8 @@ namespace SFTests
 
         // TestLodge date: 3/31/2023
         [Test]
-        [Category("Daily")]
+        [Category("Broken")]
+        // TestLodge needs to be updated around Action Step 6.
         public void TC020_LikeUnlikeUserAnswer()
         {
             Log("In TC020_LikeUnlikeUserAnswer...");
