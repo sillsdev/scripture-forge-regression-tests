@@ -246,6 +246,7 @@ namespace SFTests
                 Log($"{TestContext.CurrentContext.Test.Name} failed.");
                 string path = Path.GetRandomFileName();
                 path = Path.ChangeExtension(path, ".png");
+                path = Path.Combine("Screenshots", path);
                 Log("Saving screenshot at " + path);
                 var _ = m_Page.ScreenshotAsync(new()
                 {
@@ -295,7 +296,7 @@ namespace SFTests
 
         // TestLodge date: 3/24/2023
         [Test]
-        [Category("Broken")]
+        [Category("Daily")]
         // TestLodge needs to be updated around Action Step 6.
         public void TC001_AddProjectToCheckerUser()
         {
@@ -372,7 +373,7 @@ namespace SFTests
 
         // TestLodge date: 3/31/2023
         [Test]
-        [Category("Broken")]
+        [Category("Daily")]
         // TestLodge needs to be updated around Action Step 6.
         public void TC006_DeleteTextAnswer()
         {
@@ -476,7 +477,7 @@ namespace SFTests
 
         // TestLodge date: 3/31/2023
         [Test]
-        [Category("Broken")]
+        [Category("Daily")]
         // TestLodge needs to be updated around Action Step 6.
         public void TC017_EditCommentUnderAnswer()
         {
@@ -601,7 +602,7 @@ namespace SFTests
 
         // TestLodge date: 3/31/2023
         [Test]
-        [Category("Broken")]
+        [Category("Daily")]
         // TestLodge needs to be updated around Action Step 6.
         public void TC018_DeleteCommentUnderAnswer()
         {
@@ -721,7 +722,7 @@ namespace SFTests
 
         // TestLodge date: 3/31/2023
         [Test]
-        [Category("Broken")]
+        [Category("Daily")]
         // TestLodge needs to be updated around Action Step 6.
         public void TC020_LikeUnlikeUserAnswer()
         {
