@@ -976,6 +976,7 @@ namespace SFTests
             Log("TC028_AddAndEditQuestionOnOverviewPage has completed!");
         }
 
+        // TestLodge date: 3/29/2023
         [Test]
         [Category("Daily")]
         public void TC030_ArchivedQuestionsOnOverviewPage()
@@ -1066,8 +1067,9 @@ namespace SFTests
             Log("TC030_ArchivedQuestionsOnOverviewPage has completed!");
         }
 
+        // TestLodge date: 3/27/2023
         [Test]
-        [Category("Old")]
+        [Category("Daily")]
         public void TC034_AddAndEditQuestionOnBookPage()
         {
             Log("In TC034_AddAndEditQuestionOnBookPage...");
@@ -1104,7 +1106,7 @@ namespace SFTests
             m_User.ClicksOn(AddQuestionDialog.EndReferenceDropdown);
             m_User.SetsTextOfTo(AddQuestionDialog.EndReferenceDropdown, "MAT 1:2");
             
-            Log("7. Enter the Question Text in Question field");
+            Log("7. Enter the Question Text or click the record button to record audio in the Question field");
             string desiredQuestionText = "This is my question.";
             m_User.ClicksOn(AddQuestionDialog.QuestionText);
             m_User.SetsTextOfTo(AddQuestionDialog.QuestionText, desiredQuestionText);
@@ -1149,7 +1151,7 @@ namespace SFTests
             questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(2));
             Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
 
-            Log("18. Navigate to the Book and navigate to the Question which added recently in Book page");
+            Log("18. Navigate to the Question that is added recently on the book page");
             m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
 
             m_User.ClicksOn(CheckingBookPage.QuestionText(2));
@@ -1182,8 +1184,9 @@ namespace SFTests
             Log("TC034_AddAndEditQuestionOnBookPage has completed!");
         }
 
+        // TestLodge date: 3/27/2023
         [Test]
-        [Category("Old")]
+        [Category("Daily")]
         public void TC035_ArchivedQuestionsOnBookPage()
         {
             Log("In TC035_ArchivedQuestionsOnBookPage...");
@@ -1279,28 +1282,40 @@ namespace SFTests
             Log("TC035_ArchivedQuestionsOnBookPage has completed!");
         }
 
-
+        // TestLodge date: 3/31/2023
+        // Broken: I can't log in two different people with the same chrome browser.
         [Test]
-        [Category("Old")]
+        [Category("Broken")]
         public void TC036_DeleteCheckerAnswer()
         {
             Log("In TC036_DeleteCheckerAnswer...");
-            Log("#Setup");
+            Log("#Pre-Setup");
 
             // We need to create a project with a question already in it.
+            Log("  Logs in as Admin.");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            Log("  Sets up the test case.");
             m_Task.SetUpTestCase(true);
+            Log("  Clicks on Community checking overview.");
             m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
             Thread.Sleep(TimeSpan.FromMilliseconds(3000));
+            Log("  Clicks on Add Question.");
             m_User.ClicksOn(CheckingOverviewPage.AddQuestionButton);
+            Log("  Clicks on Start Reference.");
             m_User.ClicksOn(AddQuestionDialog.StartReferenceDropdown);
+            Log("  Enters a reference.");
             m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceDropdown, "MAT 1:1");
+            Log("  Clicks on End Reference.");
             m_User.ClicksOn(AddQuestionDialog.EndReferenceDropdown);
+            Log("  Enters a reference.");
             m_User.SetsTextOfTo(AddQuestionDialog.EndReferenceDropdown, "MAT 1:2");
+            Log("  Enters the question.");
             string desiredQuestionText = "This is my question.";
             m_User.ClicksOn(AddQuestionDialog.QuestionText);
             m_User.SetsTextOfTo(AddQuestionDialog.QuestionText, desiredQuestionText);
+            Log("  Clicks Save.");
             m_User.ClicksOn(AddQuestionDialog.SaveButton);
+            Log("  Admin logs out.");
             m_Task.LogsOut();
 
             Log("#Setup");
@@ -1308,13 +1323,13 @@ namespace SFTests
             Log("2. Navigate to the https://qa.scriptureforge.org/ ");
             Log("3. Click the Login button on the “landing” page.");
             Log("4. Enter the Checker/Reviewer credentials.");
-            m_Task.LogsIn(Settings["TranslatorEmail"], Settings["TranslatorName"]);
+            m_Task.LogsIn(Settings["CheckerEmail"], Settings["CheckerName"]);
 
             Log("5. Select the project which already has a question in the community checker task.");
             m_Task.ConnectToProject(ProjectName);
 
             Log("6. Navigate to the book page under the Community Checking");
-            m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
+            //m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
             m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
 
             Log("7. Select the question from the question pane.");
@@ -1364,7 +1379,7 @@ namespace SFTests
             Log("11. Verify the Answer is removed on the Checker user’s page");
             m_Task.LogsOut();
             Log("  Enter the Checker/Reviewer credentials.");
-            m_Task.LogsIn(Settings["TranslatorEmail"], Settings["TranslatorName"]);
+            m_Task.LogsIn(Settings["CheckerEmail"], Settings["CheckerName"]);
             // SF seems to remember which project we were using.
             Log("  Go to book checking page");
             m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
@@ -1378,9 +1393,10 @@ namespace SFTests
             Log("TC036_DeleteCheckerAnswer has completed!");
         }
 
-
+        // TestLodge date: 3/31/2023
+        // Broken: I can't log in two different people with the same chrome browser.
         [Test]
-        [Category("Old")]
+        [Category("Broken")]
         public void TC037_AddCommentUnderOtherUserAnswer()
         {
             Log("In TC037_AddCommentUnderOtherUserAnswer...");
@@ -1446,13 +1462,13 @@ namespace SFTests
 
             Log("Action steps");
             Log("As checker or Reviewer user.");
-            Log("1. Launch Chrome.");
-            Log("2.  Paste project URL in the address bar and press enter key.");
+            Log("1. Launch the Chrome browser in incognito mode.");
+            Log("2.  Paste the project URL from slack/skype/mail in the address bar and press enter key.");
             Log("3.  Verify the navigation takes you to the sign or login page.");
-            Log("4.  Login as a checker user.");
+            Log("4.  Log in as a checker or Reviewer user.");
             m_Task.LogsInWithLink(Settings["CheckerEmail"], link);
 
-            Log("5.  Verify the project added to the checker user.");
+            Log("5.  Verify the project added to the checker or Reviewer user.");
             m_User.WaitsForVisible(PageCommon.ProjectName);
             string expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == expected);
@@ -1484,10 +1500,10 @@ namespace SFTests
 
             Log("As Translator user.");
             Log("1. Launch Chrome.");
-            Log("2.  Paste project URL in the address bar and press enter key.");
+            Log("2.  Paste the project URL from slack/skype/mail in the address bar and press enter key.");
             Log("      Verify the navigation takes you to the sign or login page.");
             Log("3.  Login as a Translator user.");
-            m_Task.LogsInWithLink(Settings["TranslatorEmail"], link);
+            m_Task.LogsInWithLink(Settings["NonuserEmail"], link);
 
             Log("      Verify the project added to the checker user.");
             m_User.WaitsForVisible(PageCommon.ProjectName);
@@ -1496,7 +1512,7 @@ namespace SFTests
 
             Log("4. Select the project which already has a question");
             Log("     Verify the book appears in the navigation drawer. ");
-            m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
+            //m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
             m_User.WaitsForVisible(PageCommon.CommunityCheckingBook("Matthew"));
 
             Log("     Select a book in the navigation drawer under community checking.");
@@ -1548,7 +1564,6 @@ namespace SFTests
 
             Log("      Verify the comment is displayed");
             m_User.WaitsFor(() => m_User.GetsTextOf(CheckingBookPage.CommentText(1)) == myText);
-
 
             Log("      Logout the checker user");
             m_Task.LogsOut();
@@ -2317,10 +2332,10 @@ namespace SFTests
             Log("As a checker user 2:");
             Log("1.  Paste project URL in the address bar and press enter key.");
             Log("2.  Login as a checker user.");
-            m_Task.LogsInWithLink(Settings["TranslatorEmail"], link);
+            m_Task.LogsInWithLink(Settings["CheckerEmail"], link);
 
             Log("3.  Select a book in the navigation drawer under community checking.");
-            m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
+            //m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
             m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
 
             Log("4.  Click on the Question");
