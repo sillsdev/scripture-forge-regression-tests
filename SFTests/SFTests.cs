@@ -1586,8 +1586,9 @@ namespace SFTests
         }
 
 
+        // TestLodge date: 3/31/2023
         [Test]
-        [Category("Old")]
+        [Category("Daily")]
         public void TC038_DeleteTheCheckersComment()
         {
             Log("In TC038_DeleteTheCheckersComment...");
@@ -1603,10 +1604,10 @@ namespace SFTests
             Log("6.  Select the project which already has a community checker task and transcelelator import dialog.");
             m_Task.SetUpTestCase(true);
 
-            Log("7.  Go to the Overview page.");
+            Log("7.  Go to the Overview page under Community Checking.");
             m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
 
-            Log("8.  Add two questions by clicking on the “Import” button.");
+            Log("8.  Add two questions by clicking on the “Bulk Import” button.");
             string questionOneText = "The first question?";
             string questionTwoText = "The second question?";
             m_Task.AddQuestion("MAT 2:10", "MAT 2:10", questionOneText);
@@ -1727,9 +1728,9 @@ namespace SFTests
             Log("TC038_DeleteTheCheckersComment has completed!");
         }
 
-
+        // TestLodge date: 3/31/2023
         [Test]
-        [Category("Old")]
+        [Category("Daily")]
         public void TC039_NewAnswerIsHighlighted()
         {
             Log("In TC039_NewAnswerIsHighlighted...");
@@ -1746,10 +1747,10 @@ namespace SFTests
             Log("6.  Select the project which already has a community checker task and transcelelator import dialog.");
             m_Task.SetUpTestCase(true);
 
-            Log("7.  Go to the Overview page.");
+            Log("7.  Go to the Overview page under Community Checking.");
             m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
 
-            Log("8.  Add two questions by clicking on the “Import” button.");
+            Log("8.  Add two questions by clicking on the “Bulk Import” button.");
             string questionOneText = "The first question?";
             string questionTwoText = "The second question?";
             m_Task.AddQuestion("MAT 2:10", "MAT 2:10", questionOneText);
@@ -1809,7 +1810,7 @@ namespace SFTests
             Log("7.  Enter the Answer in “Your Answer” field ");
             m_User.FillsInputWith(CheckingBookPage.AnswerTextArea, "This is my final answer");
 
-            Log("8.  Click on the Save Button");
+            Log("8.  Click on the \"Save Answer\" Button.");
             m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
 
             Log("       Verify that the answer shows up:");
@@ -1818,7 +1819,7 @@ namespace SFTests
             Log("9.  Click on the Add a comment button");
             m_User.ClicksOn(CheckingBookPage.AddCommentButton(1));
 
-            Log("10. Enter the “comments” in your comment field");
+            Log("10. Enter the first “comment” in your comment field.");
             string myFirstText = "My first wonderful comment.";
             m_User.FillsInputWith(CheckingBookPage.CommentInput, myFirstText);
 
@@ -1831,7 +1832,7 @@ namespace SFTests
             Log("12.  Click on the Add a comment button");
             m_User.ClicksOn(CheckingBookPage.AddCommentButton(1));
 
-            Log("13. Enter the “comments” in your comment field");
+            Log("13. Enter the second “comment” in your comment field.");
             string mySecondText = "My second wonderful comment.";
             m_User.FillsInputWith(CheckingBookPage.CommentInput, mySecondText);
 
@@ -1885,8 +1886,9 @@ namespace SFTests
         }
 
 
+        // TestLodge date: 3/27/2023
         [Test]
-        [Category("Old")]
+        [Category("Daily")]
         public void TC040_CheckCountsOnMessageIcon()
         {
             Log("In TC040_CheckCountsOnMessageIcon...");
@@ -1902,10 +1904,10 @@ namespace SFTests
             Log("6.  Select the project which already has a community checker task and transcelelator import dialog.");
             m_Task.SetUpTestCase(true);
 
-            Log("7.  Go to the Overview page.");
+            Log("7.  Go to the Overview page under Community Checking.");
             m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
 
-            Log("8.  Add two questions by clicking on the “Import” button.");
+            Log("8.  Add two questions by clicking on the “Bulk Import” button.");
             string questionOneText = "The first question?";
             string questionTwoText = "The second question?";
             m_Task.AddQuestion("MAT 2:10", "MAT 2:10", questionOneText);
@@ -1932,9 +1934,9 @@ namespace SFTests
             Log("18. Logout from the Project Administrator.");
             m_Task.LogsOut();
 
-            Log("19.  Paste project URL in the address bar and press enter key.");
+            Log("19.  Paste the project URL from slack/skype/mail in the address bar and press enter key.");
             Log("20.  Verify the navigation takes you to the sign or login page.");
-            Log("21.  Login as a checker user.");
+            Log("21.  Login as a checker or Reviewer user.");
             m_Task.LogsInWithLink(Settings["CheckerEmail"], link);
 
             Log("22.  Select a book in the navigation drawer under community checking.");
@@ -1967,7 +1969,7 @@ namespace SFTests
             Log("27.  Click on the Add a comment button");
             m_User.ClicksOn(CheckingBookPage.AddCommentButton(1));
 
-            Log("28.  Enter the “comments” in your comment field");
+            Log("28.  Enter the first “comments” in your comment field.");
             string myText = "My first comment.";
             m_User.FillsInputWith(CheckingBookPage.CommentInput, myText);
 
@@ -1977,14 +1979,14 @@ namespace SFTests
             Log("30.  Click on the Add a comment button");
             m_User.ClicksOn(CheckingBookPage.AddCommentButton(1));
 
-            Log("31. Enter the “comments” in your comment field");
+            Log("31. Enter the second “comments” in your comment field.");
             string mySecondText = "My second comment.";
             m_User.FillsInputWith(CheckingBookPage.CommentInput, mySecondText);
 
             Log("32.  Click on the Save Comment button");
             m_User.ClicksOn(CheckingBookPage.SaveCommentButton);
 
-            Log("33. Logout from the Checker or Reviewer user.");
+            Log("33. Logout from Checker user");
             m_Task.LogsOut();
 
             Log("#Action Steps");
@@ -2020,7 +2022,7 @@ namespace SFTests
 
             Log("10.  Verify the message icon disappears on the question after reading the questions and comments.");
             m_User.WaitsFor(() => m_User.AsksIsVisible(CheckingBookPage.QuestionHasAnswers(2)) == false);
-            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingBookPage.NumberUnreadItems(2)) == "0");
+            m_User.WaitsFor(() => m_User.AsksIsVisible(CheckingBookPage.NumberUnreadItems(2)) == false);
 
             Log("11.  Verify the question has answers and comments.");
             m_User.WaitsForVisible(CheckingBookPage.AnswerText(1));
@@ -2040,8 +2042,9 @@ namespace SFTests
         }
 
 
+        // TestLodge date: 4/21/2023
         [Test]
-        [Category("Old")]
+        [Category("Daily")]
         public void TC041_CreateQforBook2FromBook1()
         {
             Log("In TC041_CreateQforBook2FromBook1...");
@@ -2057,7 +2060,7 @@ namespace SFTests
             Log("6.  Select the project which already has a community checker task and transcelelator import dialog.");
             m_Task.SetUpTestCase(true);
 
-            Log("7.  Go to the Overview page.");
+            Log("7.  Go to the Overview page under Community Checking.");
             m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
 
             Log("8.  Add two questions by clicking on the “Import” button.");
@@ -2075,6 +2078,8 @@ namespace SFTests
             Log("3.  Verify the book had a single or some questions.");
             m_User.WaitsForVisible(CheckingBookPage.SelectQuestion(1));
             m_User.WaitsForVisible(CheckingBookPage.SelectQuestion(2));
+            string numberQ = m_User.GetsTextOf(CheckingBookPage.NumberQuestions);
+            Assert.That(numberQ, Contains.Substring("2"), "There should be 2 questions");
 
             Log("4. Click on the Add Question Button");
             Thread.Sleep(TimeSpan.FromMilliseconds(3000));
@@ -2108,14 +2113,11 @@ namespace SFTests
             m_User.ClicksOn(AddQuestionDialog.SaveButton);
 
             Log("11. Verify the newly added question for book 2.");
-            // TODO
-            // What does this mean?
-
-            Log("12. Verify the navigation moved into book 2 and the focus moved into the newly added question.");
-            // TODO
-            // Does NOT automatically navigate.
-
-            Assert.Fail("This test is incomplete");
+            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingBookPage.BookName) == "Mark");
+            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingBookPage.NumberQuestions) == "(1)");
+            m_User.WaitsForVisible(CheckingBookPage.SelectQuestion(1));
+            visible = m_User.AsksIsVisible(CheckingBookPage.SelectQuestion(2));
+            Assert.That(visible, Is.False, "There should not be a second question");
 
             Log("#Cleanup");
             // Done in TearDown

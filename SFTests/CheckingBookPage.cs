@@ -14,7 +14,9 @@ namespace SFTests
         public static string QuestionIsSelected(int q) => SelectQuestion(q) + "[contains(@class,'selected')]";
         public static string QuestionIsUnread(int q) => SelectQuestion(q) + "[contains(@class,'question-unread')]";
         public static string QuestionHasAnswers(int q) => SelectQuestion(q) + "[contains(@class,'question-has-answers')]";
-        public static string NumberUnreadItems(int q) => SelectQuestion(q) + "/a/span";
+        public static string NumberUnreadItems(int q) => SelectQuestion(q) + "//a//span";
+        public static string NumberQuestions = "//h2/span";
+        public static string BookName = "//*[@id='book-select']//span[contains(@class,'mat-select-min-line')]";
 
         // Items on the bottom of the page
         public static string EditQuestionButton = "//button[contains(@class,'edit-question-button')]";
@@ -26,7 +28,7 @@ namespace SFTests
         public static string SaveAnswerButton = "//button[@id='save-answer']";
         public static string DeleteAnswerButton = "//*[contains(@class,'answer-delete')]";
         public static string DeleteConfirmTitle = "//*[@id='mat-dialog-title-0']";
-        public static string DeleteConfirmButton = "//*[contains(@class,'mat-flat-button')]";
+        public static string DeleteConfirmButton = "//div[@id='cdk-overlay-0']//span[contains(text(),'Delete')]";
         public static string DeleteCancelButton = "//span[contains(text(), 'Cancel')]";
         public static string ConfirmNameTitle = "//h1[contains(text(),'Confirm your name')]";
         public static string ConfirmNameButton = "//button[@id='submit-button']";
