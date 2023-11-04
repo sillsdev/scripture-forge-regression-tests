@@ -6,8 +6,10 @@
 testconfig.json
 LocalTestSetup.json
 QaTestSetup.json
+actualconfig.json
 TestSetup.json
 *.html
 Results/*.*
+Screenshots/
 *.png
 *.zip
