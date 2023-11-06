@@ -100,8 +100,10 @@ namespace SFTests
                     SFTests.Log("Enter User email");
                     m_User.SetsTextOfTo(LoginPages.ParatextEmailInput, userEmail);
                     SFTests.Log("Click Submit");
-                    m_User.ClicksOn(LoginPages.ParatextSubmitButton);
-                    m_User.WaitsForUrl(ProjectsPage.UrlSuffix);
+                    LocatorClickOptions options = new LocatorClickOptions();
+                    options.Timeout = 60000;
+                    m_User.ClicksOn(LoginPages.ParatextSubmitButton, null, options);
+                    m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 60);
                     Thread.Sleep(TimeSpan.FromSeconds(5));
                 }
                 else
@@ -116,11 +118,11 @@ namespace SFTests
 
         }
 
-        public void LogsInWithLink(string userEmail, string link, bool retry = true)
+        public void LogsInWithLink(string userName, string link, bool retry = true)
         {
             SFTests.Log($"  a. Going to {link}");
             m_User.GoesToUrl(link);
-            m_User.WaitsFor(() => (m_User.CurrentUrl.Contains("auth0.com") || 
+            m_User.WaitsFor(() => (m_User.CurrentUrl.Contains(JoinProjectPage.UrlSuffix) || 
                 (m_User.CurrentUrl.Contains("/project") && false == m_User.CurrentUrl.Contains("sharing"))));
             if (m_User.CurrentUrl.Contains("/project"))
             {
@@ -128,31 +130,15 @@ namespace SFTests
                 return;
             }
 
-            SFTests.Log($"  b. Clicking Sign up with Google");
-            m_User.ClicksOn(LoginPages.SignUpWithGoogleButton);
-            m_User.WaitsForUrl("accounts.google.com");
-            SFTests.Log($"  c. Clicking on user {userEmail}");
-            m_User.WaitsForVisible(LoginPages.GoogleUserButton(userEmail));
-            Thread.Sleep(TimeSpan.FromMilliseconds(500));
-            m_User.ClicksOn(LoginPages.GoogleUserButton(userEmail));
+            SFTests.Log($"  c. Enter user name");
+            m_User.SetsTextOfTo(JoinProjectPage.NameInput, userName);
 
-            SFTests.Log($"  d. Waiting for navigation");
+            SFTests.Log($"  d. Click on Join button");
+            m_User.ClicksOn(JoinProjectPage.JoinButton);
+
+            SFTests.Log($"  e. Waiting for navigation");
             m_User.WaitsForUrl(SFTests.UrlBase);
-            m_User.WaitsForUrl("/projects");
-
-            Thread.Sleep(TimeSpan.FromMilliseconds(1000));
-            if (m_User.AsksIsVisible(PageCommon.ProjectDeletedDialogTitle, null, null, true))
-            {
-                if (retry)
-                {
-                    SFTests.Log($"  e. Saw 'No Project' notification; trying again...");
-                    LogsInWithLink(userEmail, link, false);
-                }
-                else
-                {
-                    Assert.Fail("Saw 'No Project' notification twice!  We give up.");
-                }
-            }
+            m_User.WaitsForUrl(CheckingOverviewPage.UrlSuffix);
         }
 
         public void LogsOut()
@@ -181,8 +167,14 @@ namespace SFTests
             }
             SFTests.Log("   Click on logout button");
             m_User.ClicksOn(PageCommon.LogoutButton);
-            m_User.WaitsForUrl(SFTests.UrlBase, true);
-            // Sometimes if we continue immediately the user isn't really logged out.
+            // Give SF some time to decide if it will prompt for confirmation
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            // "linked" user will be asked for confirmation:
+            if (m_User.AsksIsVisible(LoginPages.LogoutConfirmButton))
+            {
+                m_User.ClicksOn(LoginPages.LogoutConfirmButton);
+            }
+            m_User.WaitsForUrl(SFTests.UrlBase);
             Thread.Sleep(TimeSpan.FromMilliseconds(3000));
         }
 
@@ -216,12 +208,12 @@ namespace SFTests
                 // Give time for the notice to show
                 SFTests.Log("   f. Wait for delete verification dialog");
                 m_User.WaitsForVisible(SettingsPage.DeletedNotification);
-                SFTests.Log("   g. Click Delete");
-                m_User.ClicksOn(PageCommon.OkButton);
+                SFTests.Log("   g. Click Close");
+                m_User.ClicksOn(SettingsPage.CloseNotificationButton);
             }
             else
             {
-                SFTests.Log($"   b. \"{username}\" cannot is to allowed to delete the project");
+                SFTests.Log($"   b. \"{username}\" is not allowed to delete the project");
             }
         }
 
@@ -241,13 +233,24 @@ namespace SFTests
             m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 60);
         }
 
-        public void ExpandTwisty(string iconSelectorString)
+        public void ExpandNavigationTwisty(string iconSelectorString)
         {
-            string twistState = m_User.GetsTextOf(iconSelectorString);
+            string twistState = m_User.GetsTextOf(iconSelectorString); ;
             if (false == twistState.Contains("down"))
             {
                 m_User.ClicksOn(iconSelectorString);
                 m_User.WaitsFor(() => m_User.GetsTextOf(iconSelectorString).Contains("down"));
+                Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            }
+        }
+
+        public void ExpandSelectionTwisty(string iconSelectorString)
+        {
+            string twistState = m_User.GetsAttributeOf(iconSelectorString, "style"); ;
+            if (false == twistState.Contains("rotate(180deg)"))
+            {
+                m_User.ClicksOn(iconSelectorString);
+                m_User.WaitsFor(() => m_User.GetsAttributeOf(iconSelectorString, "style").Contains("rotate(180deg)"));
                 Thread.Sleep(TimeSpan.FromMilliseconds(500));
             }
         }
@@ -261,6 +264,7 @@ namespace SFTests
                 SFTests.Log("There is a project already open, so delete it");
                 DeleteCurrentProject();
                 m_User.WaitsForUrl( ProjectsPage.UrlSuffix );
+                Thread.Sleep(TimeSpan.FromMilliseconds(500));
             }
 
             SFTests.Log("In SetupTestCase, where we expect it to be the project page, the URL is: " + m_User.CurrentUrl);
@@ -275,9 +279,9 @@ namespace SFTests
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
             
             SFTests.Log("Expand Translate twisty");
-            ExpandTwisty(PageCommon.TranslateTwisty);
+            ExpandNavigationTwisty(PageCommon.TranslateTwisty);
             SFTests.Log("Expand Community Checking twisty");
-            ExpandTwisty(PageCommon.CommunityCheckingTwisty);
+            ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
             
         }
 
@@ -344,20 +348,32 @@ namespace SFTests
         {
             SFTests.Log("  a. Click Share Link button on User page");
             m_User.ClicksOn(UsersPage.ShareLinkButton);
+
             SFTests.Log("  b. Wait for dialog to show");
             m_User.WaitsForVisible(ShareDialog.DialogTitle);
+            // If I fly through these steps, sometimes the link can't be used by multiple people
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+
             // We need to make sure we can use this link more than once for some test cases:
             SFTests.Log("  c. Click on change number of users button");
             m_User.ClicksOn(ShareDialog.ChangeNumLinkUsersButton);
+
             SFTests.Log("  d. Click on Anyone choice");
+            m_User.WaitsForVisible(ShareDialog.AnyoneChoice);
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
             m_User.ClicksOn(ShareDialog.AnyoneChoice);
+
             SFTests.Log("  e. Click on Copy Link button");
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
             m_User.ClicksOn(ShareDialog.CopyLinkButton);
+
             SFTests.Log("  f. Get link from clipboard");
             var link = ClipboardService.GetText();
             SFTests.Log("     Link retrieved from clipboard: " + link);
+
             SFTests.Log("  g. Click the Share dialog close button");
             m_User.ClicksOn(ShareDialog.CloseButton);
+
             SFTests.Log("  h. Wait for dialog to close");
             m_User.WaitsFor(() => false == m_User.AsksIsVisible(ShareDialog.DialogTitle));
             return link;

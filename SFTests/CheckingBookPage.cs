@@ -9,28 +9,31 @@ namespace SFTests
 
         // Questions at top of page
         public static string QuestionListItems = $"//app-checking-questions//mdc-list-item";
-        public static string SelectQuestion(int q) => $"//app-checking-questions/mdc-list/mdc-list-item[{q}]";
-        public static string QuestionText(int q) => SelectQuestion(q) + "/div/span";
-        public static string QuestionIsSelected(int q) => SelectQuestion(q) + "[contains(@class,'mdc-list-item--activated')]";
+        public static string SelectQuestion(int q) => $"//app-checking-questions/mat-list/mat-list-item[{q}]";
+        public static string QuestionText(int q) => SelectQuestion(q) + "//div/span";
+        public static string QuestionIsSelected(int q) => SelectQuestion(q) + "[contains(@class,'selected')]";
         public static string QuestionIsUnread(int q) => SelectQuestion(q) + "[contains(@class,'question-unread')]";
         public static string QuestionHasAnswers(int q) => SelectQuestion(q) + "[contains(@class,'question-has-answers')]";
-        public static string NumberUnreadItems(int q) => SelectQuestion(q) + "/a/span";
+        public static string NumberUnreadItems(int q) => SelectQuestion(q) + "//a//span";
+        public static string NumberQuestions = "//h2/span";
+        public static string BookName = "//*[@id='book-select']//span[contains(@class,'mat-select-min-line')]";
 
         // Items on the bottom of the page
         public static string EditQuestionButton = "//button[contains(@class,'edit-question-button')]";
         public static string ArchiveQuestionButton = "//button[contains(@class,'archive-question-button')]";
         public static string AddAnswerButton = "//button[@id='add-answer']";
-        public static string AnswerTextArea = "//mdc-textarea[@formcontrolname='answerText']/textarea";
+        public static string AnswerTextArea = "//textarea[@formcontrolname='answerText']";
         public static string NumAnswersText = "//h3[@id='totalAnswersMessage']";
         public static string CancelAnswerButton = "//button[@id='cancel-answer']";
         public static string SaveAnswerButton = "//button[@id='save-answer']";
-        public static string DeleteAnswerButton = "//button[contains(text(),'Delete')]";
-        public static string DeleteConfirmButton = "//span[contains(text(), 'Delete')]";
+        public static string DeleteAnswerButton = "//*[contains(@class,'answer-delete')]";
+        public static string DeleteConfirmTitle = "//*[@id='mat-dialog-title-0']";
+        public static string DeleteConfirmButton = "//div[@id='cdk-overlay-0']//span[contains(text(),'Delete')]";
         public static string DeleteCancelButton = "//span[contains(text(), 'Cancel')]";
         public static string ConfirmNameTitle = "//h1[contains(text(),'Confirm your name')]";
         public static string ConfirmNameButton = "//button[@id='submit-button']";
-        public static string CommentInput(int n) => $"//input[@id='mdc-input-{n}']";
-        public static string EditCommentInput = "//mdc-text-field[@formcontrolname='commentText']/input";
+        public static string CommentInput => $"//input";
+        public static string EditCommentInput = "//input";
         public static string SaveCommentButton = "//button[contains(@class,'save-comment')]";
         public static string CancelCommentButton = "//button[contains(@class,'cancel-comment')]";
         public static string CommentText(int comment) => $"//app-checking-comments/div[{comment}]//span[@class='comment-text']";
@@ -41,10 +44,10 @@ namespace SFTests
         public static string AnswerScope(int answer) => $"//div[contains(@class,'answer ')][{answer}]";
         public static string HighlightedAnswer(int answer) => AnswerScope(answer) + "[contains(@class,'attention')]";
         public static string AnswerText(int answer) => AnswerScope(answer) + "//div[contains(@class,'answer-text')]";
-        public static string AnswerLikeButton(int answer) => AnswerScope(answer) + "//button[@icon='thumb_up']";
+        public static string AnswerLikeButton(int answer) => AnswerScope(answer) + "//button[contains(@class, 'like-answer')]";
         public static string AnswerIsLiked(int answer) => AnswerScope(answer) + "//button[contains(@class,'liked')]";
         public static string AnswerLikeCounts(int answer) => AnswerScope(answer) + "//span[contains(@class,'like-count')]";
-        public static string AddCommentButton(int answer) => AnswerScope(answer) + "//button[contains(text(),' Add a comment ')]";
+        public static string AddCommentButton(int answer) => AnswerScope(answer) + "//*[contains(text(),' Add a comment ')]";
         public static string LikeError = "//div[@role=\"status\"][contains(text(),'Only Community Checkers can like answers')]";
 
     }

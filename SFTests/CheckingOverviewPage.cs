@@ -10,14 +10,13 @@ namespace SFTests
         public static string AddQuestionButton = "//button[@id='add-question-button']";
         
         // Manage Questions area
-        private const string QuestionsArea = "//mdc-list[@id='text-with-questions-list']";
-        public const string QuestionsAreaItems = $"{QuestionsArea}/mdc-list-item";
-        public static string BookIcon = $"{QuestionsArea}/mdc-list-item[1]/div/mat-icon";
-        public static string ArchiveBookButton = $"{QuestionsArea}/mdc-list-item[1]//button[contains(@class,'archive-btn')]";
-        public static string ChapterIcon = $"{QuestionsArea}/mdc-list-item[2]/div/mat-icon";
-        public static string ArchiveChapterButton = $"{QuestionsArea}/mdc-list-item[2]//button[contains(@class,'archive-btn')]";
-        private static string QuestionSelector(int q) => $"{QuestionsArea}/mdc-list-item[{q+2}]";
-        public static string QuestionText(int q) => $"{QuestionSelector(q)}/div/span[2]/span";
+        private const string QuestionsArea = "//*[@id='text-with-questions-list']";
+        public const string QuestionsBookArea = $"{QuestionsArea}/mat-expansion-panel/mat-expansion-panel-header";
+        public static string BookIcon = $"{QuestionsBookArea}//*[contains(@class,'mat-expansion-indicator')]";
+        public static string ChapterIcon = $"{QuestionsArea}/mat-expansion-panel/div//mat-expansion-panel[1]//*[contains(@class,'mat-expansion-indicator')]";
+        public static string ArchiveBookButton = $"{QuestionsBookArea}//button[contains(@class,'archive-btn')]";
+        private static string QuestionSelector(int q) => $"{QuestionsArea}//mat-list-item[{q}]";
+        public static string QuestionText(int q) => $"{QuestionSelector(q)}/span/div/span[1]";
         public static string EditQuestionButton(int q) => $"{QuestionSelector(q)}//button[contains(@class,'edit-btn')]";
         public static string ArchiveQuestionButton(int q) => $"{QuestionSelector(q)}//button[contains(@class,'archive-btn')]";
         public static string ConfirmArchiveButton = "//button/span[contains(text(),'Archive')]";
@@ -30,11 +29,13 @@ namespace SFTests
         public static string LikeCount = "//mat-card[4]/span[1]/div[1]";
 
         // Archived Questions area
-        private const string ArchivedArea = "//mdc-list[@id='text-with-archived-questions']";
-        public const string ArchivedAreaItems = $"{ArchivedArea}/mdc-list-item";
-        public static string ArchivedAreaIcon(int row) => $"{ArchivedArea}//mdc-list-item[{row}]/div/mat-icon";
-        private static string ArchivedQuestionSelector(int q) => $"{ArchivedArea}//mdc-list-item[{q+2}]";
-        public static string ArchivedQuestionText(int q) => $"{ArchivedQuestionSelector(q)}/div/span[2]/span";
+        private const string ArchivedArea = "//*[@id='text-with-archived-questions']";
+        public const string ArchivedBookArea = $"{ArchivedArea}/mat-expansion-panel/mat-expansion-panel-header";
+        public static string ArchivedBookIcon = $"{ArchivedBookArea}//*[contains(@class,'mat-expansion-indicator')]";
+        private static string ArchivedChapterArea(int c) => $"{ArchivedArea}/mat-expansion-panel/div//mat-expansion-panel[{c}]";
+        public static string ArchivedChapterIcon(int c) => $"{ArchivedChapterArea(c)}//*[contains(@class,'mat-expansion-indicator')]";
+        private static string ArchivedQuestionSelector(int c, int q) => $"{ArchivedChapterArea(c)}//mat-list-item[{q}]";
+        public static string ArchivedQuestionText(int c, int q) => $"{ArchivedQuestionSelector(c, q)}//*[@class='ng-star-inserted']";
         public static string RepublishButton(int row) => $"{ArchivedArea}/mdc-list-item[{row}]//button";
         public static string ConfirmRepublishButton = "//span[contains(text(),'Republish')]";
     }
