@@ -11,14 +11,24 @@ namespace SFTests
         
         // Manage Questions area
         private const string QuestionsArea = "//*[@id='text-with-questions-list']";
-        public const string QuestionsBookArea = $"{QuestionsArea}/mat-expansion-panel/mat-expansion-panel-header";
-        public static string BookIcon = $"{QuestionsBookArea}//*[contains(@class,'mat-expansion-indicator')]";
-        public static string ChapterIcon = $"{QuestionsArea}/mat-expansion-panel/div//mat-expansion-panel[1]//*[contains(@class,'mat-expansion-indicator')]";
-        public static string ArchiveBookButton = $"{QuestionsBookArea}//button[contains(@class,'archive-btn')]";
+
+        public static string BookQuestionsArea = $"{QuestionsArea}/mat-expansion-panel/mat-expansion-panel-header";
+        public static string BookIcon = $"{BookQuestionsArea}//*[contains(@class,'mat-expansion-indicator')]";
+        public static string BookQuestionsCount = $"{BookQuestionsArea}//span[@class='questions-count']";
+        public static string BookAnswersCount = $"{BookQuestionsCount}/following-sibling::span[1]";
+        public static string ArchiveBookButton = $"{BookQuestionsArea}//button[contains(@class,'archive-btn')]";
+
+        public static string ChapterQuestionsArea = $"{QuestionsArea}/mat-expansion-panel/div[1]//mat-expansion-panel[1]";
+        public static string ChapterIcon = $"{ChapterQuestionsArea}//*[contains(@class,'mat-expansion-indicator')]";
+        public static string ChapterQuestionsCount = $"{ChapterQuestionsArea}//span[@class='questions-count']";
+        public static string ChapterAnswersCount = $"{ChapterQuestionsCount}/following-sibling::span[1]";
+
         private static string QuestionSelector(int q) => $"{QuestionsArea}//mat-list-item[{q}]";
         public static string QuestionText(int q) => $"{QuestionSelector(q)}/span/div/span[1]";
         public static string EditQuestionButton(int q) => $"{QuestionSelector(q)}//button[contains(@class,'edit-btn')]";
+        public static string QuestionAnswersCount(int q) => $"{QuestionSelector(q)}/span/div/span[2]";
         public static string ArchiveQuestionButton(int q) => $"{QuestionSelector(q)}//button[contains(@class,'archive-btn')]";
+
         public static string ConfirmArchiveButton = "//button/span[contains(text(),'Archive')]";
         public static string CancelButton = "//button/span[contains(text(),'Cancel')]";
 
