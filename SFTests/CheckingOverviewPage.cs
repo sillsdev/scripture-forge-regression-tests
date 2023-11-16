@@ -23,6 +23,7 @@ namespace SFTests
         public static string ChapterQuestionsCount = $"{ChapterQuestionsArea}//span[@class='questions-count']";
         public static string ChapterAnswersCount = $"{ChapterQuestionsCount}/following-sibling::span[1]";
 
+        public static string QuestionsAreaQuestions = $"{QuestionsArea}//mat-list-item";
         private static string QuestionSelector(int q) => $"{QuestionsArea}//mat-list-item[{q}]";
         public static string QuestionText(int q) => $"{QuestionSelector(q)}/span/div/span[1]";
         public static string EditQuestionButton(int q) => $"{QuestionSelector(q)}//button[contains(@class,'edit-btn')]";
@@ -40,14 +41,15 @@ namespace SFTests
 
         // Archived Questions area
         private const string ArchivedArea = "//*[@id='text-with-archived-questions']";
+        public static string ArchivedAreaQuestions = $"{ArchivedArea}//mat-list-item";
         public const string ArchivedBookArea = $"{ArchivedArea}/mat-expansion-panel/mat-expansion-panel-header";
         public static string ArchivedBookIcon = $"{ArchivedBookArea}//*[contains(@class,'mat-expansion-indicator')]";
         private static string ArchivedChapterArea(int c) => $"{ArchivedArea}/mat-expansion-panel/div//mat-expansion-panel[{c}]";
         public static string ArchivedChapterIcon(int c) => $"{ArchivedChapterArea(c)}//*[contains(@class,'mat-expansion-indicator')]";
         private static string ArchivedQuestionSelector(int c, int q) => $"{ArchivedChapterArea(c)}//mat-list-item[{q}]";
+
         public static string ArchivedQuestionText(int c, int q) => $"{ArchivedQuestionSelector(c, q)}//*[@class='ng-star-inserted']";
-        public static string RepublishButton(int row) => $"{ArchivedArea}/mdc-list-item[{row}]//button";
-        public static string ConfirmRepublishButton = "//span[contains(text(),'Republish')]";
+        public static string RepublishButton(int row) => $"{ArchivedArea}//mat-list-item[{row}]//button";
     }
 
 }

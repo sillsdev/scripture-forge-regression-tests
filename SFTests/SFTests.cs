@@ -2546,8 +2546,9 @@ namespace SFTests
         }
 
 
+        // TestLodge date: 4/10/2023
         [Test]
-        [Category("Old")]
+        [Category("Daily")]
         public void TC047_RepublishQuestions()
         {
             Log("In TC047_RepublishQuestions...");
@@ -2562,7 +2563,7 @@ namespace SFTests
             Log("6.  Select the project which already has a community checker task and transcelelator import dialog.");
             m_Task.SetUpTestCase(true);
 
-            Log("7.  Go to the Overview page.");
+            Log("7.  Go to the Overview page under Community Checking.");
             m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
 
             Log("8.  Add two questions by clicking on the “Import” button.");
@@ -2597,7 +2598,8 @@ namespace SFTests
             m_Task.ExpandSelectionTwisty(CheckingOverviewPage.ChapterIcon);
 
             Log("      Verify questions appear");
-            //m_User.WaitsFor(() => m_User.GetsCountOf(CheckingOverviewPage.QuestionsAreaItems) == 4);
+            m_User.WaitsFor(() => m_User.GetsCountOf(CheckingOverviewPage.QuestionsAreaQuestions) == 2);
+            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingOverviewPage.BookQuestionsCount).Contains("2 questions"));
 
             Log("9.  Verify the archive button appears.");
             m_User.WaitsForVisible(CheckingOverviewPage.ArchiveBookButton);
@@ -2609,12 +2611,12 @@ namespace SFTests
             m_User.ClicksOn(CheckingOverviewPage.ConfirmArchiveButton);
 
             Log("11.  Verify the question moved in the \"Archived Questions\" pane.");
-            //m_User.WaitsFor(() => m_User.GetsCountOf(CheckingOverviewPage.QuestionsAreaItems) == 0);
+            m_User.WaitsFor(() => m_User.GetsCountOf(CheckingOverviewPage.QuestionsAreaQuestions) == 0);
 
             m_Task.ExpandSelectionTwisty(CheckingOverviewPage.ArchivedBookIcon);
             m_Task.ExpandSelectionTwisty(CheckingOverviewPage.ArchivedChapterIcon(1));
 
-            //m_User.WaitsFor(() => m_User.GetsCountOf(CheckingOverviewPage.ArchivedAreaItems) == 4);
+            m_User.WaitsFor(() => m_User.GetsCountOf(CheckingOverviewPage.ArchivedAreaQuestions) == 2);
 
 
             Log("12.  Navigate to the \"Archived Questions\" pane.");
@@ -2625,13 +2627,13 @@ namespace SFTests
             Log("15.  Click the republish button.");
             m_User.ClicksOn(CheckingOverviewPage.RepublishButton(2));
 
-            Log("     Click the confirm republish button.");
-            m_User.ClicksOn(CheckingOverviewPage.ConfirmRepublishButton);
-
             Log("16.  Verify the question moved in the \"Manage Questions\" pane.");
-            //m_User.WaitsFor(() => m_User.GetsCountOf(CheckingOverviewPage.QuestionsAreaItems) == 4);
-            //m_User.WaitsFor(() => m_User.GetsCountOf(CheckingOverviewPage.ArchivedAreaItems) == 0);
-            
+            m_Task.ExpandSelectionTwisty(CheckingOverviewPage.BookIcon);
+            m_Task.ExpandSelectionTwisty(CheckingOverviewPage.ChapterIcon);
+
+            m_User.WaitsFor(() => m_User.GetsCountOf(CheckingOverviewPage.QuestionsAreaQuestions) == 1);
+            m_User.WaitsFor(() => m_User.GetsCountOf(CheckingOverviewPage.ArchivedAreaQuestions) == 1);
+
             Log("17.  Logout from project admin.");
             // We won't log out since we login in the Cleanup
 
