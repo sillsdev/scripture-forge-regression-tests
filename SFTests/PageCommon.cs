@@ -24,7 +24,7 @@ namespace SFTests
         static public string LogoutButton = "//button[@id='log-out-link']";
 
         // The items along the left edge
-        static public string ProjectName = "//*[@id='menu-drawer']//*[contains(@class,'mat-select-value-text')]";
+        static public string ProjectName = "//*[@id='menu-drawer']//*[contains(@class,'mat-mdc-select-value-text')]/span";
         
         static public string TranslateItem = "//a[contains(@class,'translate-nav-item')]";
         static public string TranslateTwisty = TranslateItem + "//mat-icon";
