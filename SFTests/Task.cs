@@ -181,6 +181,24 @@ namespace SFTests
 
         public void DeleteCurrentProject()
         {
+            // Determine if our project is connected.
+            string projName = m_User.GetsTextOf(PageCommon.ProjectName);
+            if (false == projName.Contains(SFTests.Settings["ProjectName"]))
+            {
+                if (false == m_User.AsksIsVisible(PageCommon.ConnectToProject))
+                {
+                    m_User.ClicksOn(PageCommon.ProjectDropdown);
+                }
+                Thread.Sleep(TimeSpan.FromMilliseconds(500));
+                bool projectIsConnected = m_User.AsksIsVisible(PageCommon.ProjectSelect(SFTests.Settings["ProjectName"]));
+                // Close dropdown
+                m_User.ClicksOn(PageCommon.MenuBackdrop);
+                if (false == projectIsConnected)
+                {
+                    return;
+                }
+            }
+
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
             // Only the Admin user can delete the project
             if (false == m_User.AsksIsVisible(PageCommon.LoggedInAs))
@@ -219,17 +237,21 @@ namespace SFTests
 
         public void ConnectToProject(string projectName)
         {
-            SFTests.Log("   a. Click Connect to Paratext project");
-            m_User.ClicksOn(ProjectsPage.ConnectProjectButton);
-            SFTests.Log("   b. Wait for URL to appear");
+            //SFTests.Log("   a. Click Connect to Paratext project");
+            //m_User.ClicksOn(ProjectsPage.ConnectProjectButton);
+            SFTests.Log("   a. Click list of projects dropdown");
+            m_User.ClicksOn(PageCommon.ProjectDropdown);
+            SFTests.Log("   b. Click \"Connect Project\"");
+            m_User.ClicksOn(PageCommon.ConnectToProject);
+            SFTests.Log("   c. Wait for URL to appear");
             m_User.WaitsForUrl(ConnectProjectPage.UrlSuffix);
-            SFTests.Log("   c. Click the project dropdown");
+            SFTests.Log("   d. Click the project dropdown");
             m_User.ClicksOn(ConnectProjectPage.ProjectDropdown);
-            SFTests.Log("   d. Click on the project name");
+            SFTests.Log("   e. Click on the project name");
             m_User.ClicksOn(ConnectProjectPage.SelectProject(projectName));
-            SFTests.Log("   e. Click on the Connect button");
+            SFTests.Log("   f. Click on the Connect button");
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
-            SFTests.Log("   f. Wait for the project URL");
+            SFTests.Log("   g. Wait for the project URL");
             m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 60);
         }
 
@@ -257,6 +279,7 @@ namespace SFTests
 
         public void SetUpTestCase(bool doDelete)
         {
+            SFTests.Log("In SetupTestCase, where we expect it to be the project page, the URL is: " + m_User.CurrentUrl);
             // If we don't have a project open, we will be on the Projects Page.
             if (doDelete && (false == m_User.CurrentUrl.EndsWith(ProjectsPage.UrlSuffix)))
             {
@@ -265,9 +288,9 @@ namespace SFTests
                 DeleteCurrentProject();
                 m_User.WaitsForUrl( ProjectsPage.UrlSuffix );
                 Thread.Sleep(TimeSpan.FromMilliseconds(500));
+                SFTests.Log("In SetupTestCase, after deleting the previous project, the URL is: " + m_User.CurrentUrl);
             }
 
-            SFTests.Log("In SetupTestCase, where we expect it to be the project page, the URL is: " + m_User.CurrentUrl);
             // Reconnect to our project
             SFTests.Log("Connect to project");
             ConnectToProject(SFTests.ProjectName);

@@ -2644,6 +2644,68 @@ namespace SFTests
         }
 
 
+        [Test]
+        [Category("New")]
+        public void TC052_RetrainSegments()
+        {
+            Log("In TC052_RetrainSegments...");
+
+            Log("Prerequisites: PT server should have a project with admin permission for SF users.);");
+            Log("Setup Steps:");
+            Log("Launch the chrome browser.");
+            Log("Navigate to the https://qa.scriptureforge.org/");
+
+            Log("Action Steps:");
+            Log("Click the Login button on the “landing” page");
+            Log("Click the “Log In With Paratext” button");
+            Log("Enter the project admin credentials");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("Verify the URL included as “Connect - Project” or existing “project” page");
+            Log("Navigate to the “Connect - Project” page");
+            Log("Select a project from the “Paratext Project” list box");
+            Log("Verify the Dropdown list box is displayed with a list of projects");
+            Log("Select the Paratext project in the dropdown list box");
+            m_Task.SetUpTestCase(true);
+
+            Log("Verify the Project Settings section is displayed");
+            ;
+            Log("Verify the Source text field is displayed");
+            Log("Select the source Project in the Source text field");
+            Log("Verify the translation suggestions checkbox is displayed as unchecked");
+            Log("Check the Translate Suggestion field checkbox");
+            Log("Check the Community Checking check box");
+            Log("Click on the Connect button");
+            Log("Verify the Paratext project is connected successfully");
+            Log("Verify the URL changes to the project URL");
+            Log("Verify the “Translate” task should have some book in the Navigation drawer");
+            Log("Verify the “Community Checking” task should appear in the Navigation drawer");
+            Log("Verify the “Synchronize, settings, and users” pages should appear in the Navigation drawer");
+            Log("Navigate to the book page under the translation task");
+            Log("Select a book in the navigation drawer that has an empty chapter");
+            Log("Navigate to the empty chapter page");
+            Log("Enter some text in the empty 1 to 5 verse boxes");
+            Log("Refresh the page by pressing the F5 key");
+            Log("Verify the entered text saved in the verse boxes");
+            Log("Navigate to the “Overview” page under the translation task");
+            Log("Verify the trained segments count in the “Suggestion Engine”");
+            Log("Click the “Retrain” button");
+            Log("Verify the “Progress” appears in the “Suggestion Engine”");
+            Log("Verify the retrained counts increased in the “Suggestion Engine”");
+            Log("Logout from the Project Administrator");
+            Log("Cleanup steps");
+            Log("Launch the chrome browser.");
+            Log("Navigate to the https://qa.scriptureforge.org/");
+            Log("log in as a project admin user.");
+            Log("Navigate to the settings page.");
+            Log("Go to the “Delete this Project” pane.");
+            Log("Delete a project by clicking the “Delete this Project” button.");
+            Log("Logout from the Project administrator.");
+
+            Log("TC052_RetrainSegments has completed!");
+        }
+
+
         //[Test]
         [Category("Old")]
         public void TCxxx_FailingTest()

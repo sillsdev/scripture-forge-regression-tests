@@ -25,7 +25,13 @@ namespace SFTests
 
         // The items along the left edge
         static public string ProjectName = "//*[@id='menu-drawer']//*[contains(@class,'mat-mdc-select-value-text')]/span";
-        
+        static public string ProjectDropdown = "//mat-select[@id='mat-select-0']";
+        // On the project dropdown:
+        static public string ProjectSelect(string projectName) => $"//div[@role='listbox']/mat-option/span[contains(text(), '{projectName}')]";
+        static public string ConnectToProject = "//mat-option[@id='mat-option-0']";
+        // If that doesn't work, try:
+        // static public string ConnectToProject = "//div[@role='listbox']/mat-option/span[contains(text(), 'Connect project')]";
+
         static public string TranslateItem = "//a[contains(@class,'translate-nav-item')]";
         static public string TranslateTwisty = TranslateItem + "//mat-icon";
         static public string TranslateScope = TranslateItem + "/following-sibling::div";
