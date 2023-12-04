@@ -25,19 +25,17 @@ namespace SFTests
 
         // The items along the left edge
         static public string ProjectName = "//*[@id='menu-drawer']//*[contains(@class,'mat-mdc-select-value-text')]/span";
-        static public string ProjectDropdown = "//mat-select[@id='mat-select-0']";
+        static public string ProjectDropdown = "//mat-select[@panelclass='app-navigation-project-selector-panel']";
         // On the project dropdown:
         static public string ProjectSelect(string projectName) => $"//div[@role='listbox']/mat-option/span[contains(text(), '{projectName}')]";
-        static public string ConnectToProject = "//mat-option[@id='mat-option-0']";
-        // If that doesn't work, try:
-        // static public string ConnectToProject = "//div[@role='listbox']/mat-option/span[contains(text(), 'Connect project')]";
+        static public string ConnectToProject = "//div[@role='listbox']/mat-option//*[contains(text(), 'Connect project')]";
 
         static public string TranslateItem = "//a[contains(@class,'translate-nav-item')]";
-        static public string TranslateTwisty = TranslateItem + "//mat-icon";
+        //static public string TranslateTwisty = TranslateItem + "//mat-icon";
         static public string TranslateScope = TranslateItem + "/following-sibling::div";
 
         static public string CommunityCheckingItem = "//a[contains(@class,'community-checking-nav-item')]";
-        static public string CommunityCheckingTwisty = CommunityCheckingItem + "//mat-icon[2]";
+        //static public string CommunityCheckingTwisty = CommunityCheckingItem + "//mat-icon[2]";
         static public string CommunityCheckingScope = CommunityCheckingItem + "/following-sibling::div";
         static public string CommunityCheckingOverview = CommunityCheckingScope + "/a[1]";
         static public string CommunityCheckingBook(string book) => CommunityCheckingScope + $"//span[contains(text(),'{book}')]";
@@ -45,9 +43,9 @@ namespace SFTests
 
         // Items at bottom of left side:
         private const string AdminScope = "//mat-nav-list[@id='admin-pages-menu-list']";
-        static public string Synchronize = $"{AdminScope}/div[1]/a";
-        static public string Users = $"{AdminScope}/div[2]/a";
-        static public string Settings = $"{AdminScope}/div[3]/a";
+        static public string Synchronize = $"{AdminScope}/a[1]";
+        static public string Users = $"{AdminScope}/a[2]";
+        static public string Settings = $"{AdminScope}/a[3]";
 
         // These dialogs might show up:
         static public string ProjectDeletedDialogTitle = "//mdc-dialog-title[contains(text(), 'project has been deleted')]";

@@ -255,16 +255,16 @@ namespace SFTests
             m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 60);
         }
 
-        public void ExpandNavigationTwisty(string iconSelectorString)
-        {
-            string twistState = m_User.GetsTextOf(iconSelectorString); ;
-            if (false == twistState.Contains("down"))
-            {
-                m_User.ClicksOn(iconSelectorString);
-                m_User.WaitsFor(() => m_User.GetsTextOf(iconSelectorString).Contains("down"));
-                Thread.Sleep(TimeSpan.FromMilliseconds(500));
-            }
-        }
+        //public void ExpandNavigationTwisty(string iconSelectorString)
+        //{
+        //    string twistState = m_User.GetsTextOf(iconSelectorString); ;
+        //    if (false == twistState.Contains("down"))
+        //    {
+        //        m_User.ClicksOn(iconSelectorString);
+        //        m_User.WaitsFor(() => m_User.GetsTextOf(iconSelectorString).Contains("down"));
+        //        Thread.Sleep(TimeSpan.FromMilliseconds(500));
+        //    }
+        //}
 
         public void ExpandSelectionTwisty(string iconSelectorString)
         {
@@ -297,14 +297,14 @@ namespace SFTests
 
             // I need to expand both the Translate and Community Checking for the Locators to work correctly
             // (It looks like it wasn't immediately ready to be checked or clicked on, so do a Sleep.)
-            SFTests.Log("Wait for Translate twisty to appear");
-            m_User.WaitsForVisible(PageCommon.TranslateTwisty);
-            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            //SFTests.Log("Wait for Translate twisty to appear");
+            //m_User.WaitsForVisible(PageCommon.TranslateTwisty);
+            //Thread.Sleep(TimeSpan.FromMilliseconds(500));
             
-            SFTests.Log("Expand Translate twisty");
-            ExpandNavigationTwisty(PageCommon.TranslateTwisty);
-            SFTests.Log("Expand Community Checking twisty");
-            ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
+            //SFTests.Log("Expand Translate twisty");
+            //ExpandNavigationTwisty(PageCommon.TranslateTwisty);
+            //SFTests.Log("Expand Community Checking twisty");
+            //ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
             
         }
 

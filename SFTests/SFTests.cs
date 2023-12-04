@@ -1363,7 +1363,7 @@ namespace SFTests
             // Project automatically opens
 
             Log("7. Click on the Delete button under the Answer section");
-            m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
+            //m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
             m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
             m_User.ClicksOn(CheckingBookPage.DeleteAnswerButton);
 
@@ -1382,7 +1382,7 @@ namespace SFTests
             m_Task.LogsIn(Settings["CheckerEmail"], Settings["CheckerName"]);
             // SF seems to remember which project we were using.
             Log("  Go to book checking page");
-            m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
+            //m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
             m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
             Log("  Click on the Question");
             m_User.ClicksOn(CheckingBookPage.SelectQuestion(1));
@@ -1572,7 +1572,7 @@ namespace SFTests
             m_Task.LogsInWithLink(Settings["AdminEmail"], link);
 
             Log("      Select a book in the navigation drawer under community checking.");
-            m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
+            //m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
             m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
 
             Log("      Click on the Question");
@@ -1702,7 +1702,7 @@ namespace SFTests
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == expected);
 
             Log("6.  Verify the community checking task appears.");
-            m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
+            //m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
             m_User.WaitsForVisible(PageCommon.CommunityCheckingOverview);
             Log("       Verify the book appears in the navigation drawer. ");
             m_User.WaitsForVisible(PageCommon.CommunityCheckingBook("Matthew"));
@@ -1858,7 +1858,7 @@ namespace SFTests
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == expected);
 
             Log("6.  Verify the community checking task appears.");
-            m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
+            //m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
             m_User.WaitsForVisible(PageCommon.CommunityCheckingOverview);
             Log("       Verify the book appears in the navigation drawer. ");
             m_User.WaitsForVisible(PageCommon.CommunityCheckingBook("Matthew"));
@@ -2002,7 +2002,7 @@ namespace SFTests
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == expected);
 
             Log("6.  Verify the community checking task appears.");
-            m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
+            //m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
             m_User.WaitsForVisible(PageCommon.CommunityCheckingOverview);
             Log("       Verify the book appears in the navigation drawer. ");
             m_User.WaitsForVisible(PageCommon.CommunityCheckingBook("Matthew"));
@@ -2215,8 +2215,8 @@ namespace SFTests
 
             Log("6.  Select a book 1(e.g. 1PE 1:1) which has a question and answer.");
             // Make sure the Overview selection is showing
-            m_Task.ExpandNavigationTwisty(PageCommon.TranslateTwisty);
-            m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
+            //m_Task.ExpandNavigationTwisty(PageCommon.TranslateTwisty);
+            //m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
             m_User.ClicksOn(PageCommon.CommunityCheckingBook("Matthew"));
 
             Log("7.  Verify the book had a single or some questions.");
@@ -2388,7 +2388,7 @@ namespace SFTests
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
 
             Log("5.  Navigate to the overview page under the Community Checking task.");
-            m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
+            //m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
             m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
 
             Log("6.  Verify that some should appear under the “Project Stats”.");
@@ -2506,7 +2506,7 @@ namespace SFTests
             // We are already there...
 
             Log("6.  Navigate to the overview page under the Community Checking task.");
-            m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
+            //m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
             m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
 
             Log("7.  Verify that some questions should appear along with answer counts under the “Manage questions”.");
@@ -2586,7 +2586,7 @@ namespace SFTests
             // We are already there
 
             Log("6.  Navigate to the overview page under the Community Checking task.");
-            m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
+            //m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
             m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
 
             Log("7.  Verify that some should appear under the “Project Stats”.");
