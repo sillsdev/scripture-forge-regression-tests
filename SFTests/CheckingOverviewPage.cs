@@ -47,9 +47,9 @@ namespace SFTests
         private static string ArchivedChapterArea(int c) => $"{ArchivedArea}/mat-expansion-panel/div//mat-expansion-panel[{c}]";
         public static string ArchivedChapterIcon(int c) => $"{ArchivedChapterArea(c)}//*[contains(@class,'mat-expansion-indicator')]";
         private static string ArchivedQuestionSelector(int c, int q) => $"{ArchivedChapterArea(c)}//mat-list-item[{q}]";
-
         public static string ArchivedQuestionText(int c, int q) => $"{ArchivedQuestionSelector(c, q)}//*[@class='ng-star-inserted']";
-        public static string RepublishButton(int row) => $"{ArchivedArea}//mat-list-item[{row}]//button";
+        public static string RepublishButton(int row) => $"{ArchivedArea}/mdc-list-item[{row}]//button";
+        public static string ConfirmRepublishButton = "//span[contains(text(),'Republish')]";
     }
 
 }
