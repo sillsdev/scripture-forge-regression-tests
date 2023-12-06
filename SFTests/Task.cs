@@ -393,7 +393,8 @@ namespace SFTests
             m_User.ClicksOn(ShareDialog.CopyLinkButton);
 
             SFTests.Log("  f. Get link from clipboard");
-            var link = ClipboardService.GetText();
+            string? link = ClipboardService.GetText();
+            Assert.NotNull(link);
             SFTests.Log("     Link retrieved from clipboard: " + link);
 
             SFTests.Log("  g. Click the Share dialog close button");

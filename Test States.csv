@@ -1,5 +1,5 @@
 Test Case,State,Comments,"Santhosh wants. Also: TC71, 86, 199"
-TC01,Done,,
+TC01,Won’t do,Subset of TC06,
 TC02,Won’t do,Can't retrieve email invite.,Yes
 TC03,Can’t do,The read/unread indicators are hidden in CSS so I can’t tell if they are correct.,
 TC04,Can’t do,I can’t tell that part of a circle is colored correctly.,

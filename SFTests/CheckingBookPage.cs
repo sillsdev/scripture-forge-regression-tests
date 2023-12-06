@@ -8,7 +8,7 @@ namespace SFTests
 
         public static string AddQuestionButton = $"//div[@class='action-icons']/button[2]";
 
-        public static string QuestionFIlterDropdown = "//button[contains(@class,'active-question-scope-button')]";
+        public static string QuestionFilterDropdown = "//button[contains(@class,'active-question-scope-button')]";
         public static string SelectAllBooks = "//button[contains(text(), 'All books')]";
 
         // Questions at top of page
