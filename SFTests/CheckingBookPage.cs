@@ -5,7 +5,11 @@ namespace SFTests
     /// </summary>
     public static class CheckingBookPage
     {
+
         public static string AddQuestionButton = $"//div[@class='action-icons']/button[2]";
+
+        public static string QuestionFIlterDropdown = "//button[contains(@class,'active-question-scope-button')]";
+        public static string SelectAllBooks = "//button[contains(text(), 'All books')]";
 
         // Questions at top of page
         public static string QuestionListItems = $"//app-checking-questions//mat-list-item";

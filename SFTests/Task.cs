@@ -191,12 +191,13 @@ namespace SFTests
                 }
                 Thread.Sleep(TimeSpan.FromMilliseconds(500));
                 bool projectIsConnected = m_User.AsksIsVisible(PageCommon.ProjectSelect(SFTests.Settings["ProjectName"]));
-                // Close dropdown
-                m_User.ClicksOn(PageCommon.MenuBackdrop);
                 if (false == projectIsConnected)
                 {
+                    // Close the dropdown:
+                    m_User.ClicksOn(PageCommon.MenuBackdrop);
                     return;
                 }
+                m_User.ClicksOn(PageCommon.ProjectSelect(SFTests.Settings["ProjectName"]));
             }
 
             Thread.Sleep(TimeSpan.FromMilliseconds(500));

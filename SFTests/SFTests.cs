@@ -2312,6 +2312,10 @@ namespace SFTests
             Log("3.  Select a book in the navigation drawer under community checking.");
             m_User.ClicksOn(PageCommon.CommunityQandA);
 
+            // We need to show more than chapter 1 (the default) since our questions are on chapter 2:
+            m_User.ClicksOn(CheckingBookPage.QuestionFIlterDropdown);
+            m_User.ClicksOn(CheckingBookPage.SelectAllBooks);
+
             Log("4.  Click on the Question which already has an answer by user1.");
             m_User.ClicksOn(CheckingBookPage.SelectQuestion(1));
 
