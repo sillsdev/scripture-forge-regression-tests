@@ -1,0 +1,55 @@
+namespace SFTests
+{
+    // This class holds the xpaths for the Checking Overview page.
+    static class ManageQuestionsPage
+    {
+        public static string UrlSuffix = "/checking";
+        public static string ImportButton = "//button[@id='import-btn']";
+        public static string ImportSpreadsheetButton = "//span[contains(text(),'Import from spreadsheet')]";
+        public static string ImportTransButton = "//span[contains(text(),'Import from Transcelerator')]";
+        public static string AddQuestionButton = "//button[@id='add-question-button']";
+        
+        // Manage Questions area
+        private const string QuestionsArea = "//*[@id='text-with-questions-list']";
+
+        public static string BookQuestionsArea(string book) => QuestionsArea + $"//span[text()='{book}']//ancestor::mat-expansion-panel-header";
+        public static string BookIcon(string book) => BookQuestionsArea(book) + "//*[contains(@class,'mat-expansion-indicator')]";
+        public static string BookQuestionsCount(string book) => BookQuestionsArea(book) + "//span[@class='questions-count']";
+        public static string BookAnswersCount(string book) => BookQuestionsCount(book) + "/following-sibling::span[1]";
+        public static string ArchiveBookButton(string book) => BookQuestionsArea(book) + "//button[contains(@class,'archive-btn')]";
+
+        public static string ChapterQuestionsArea(string book, int chapter) => QuestionsArea + $"//span[text()='{book} {chapter} ']//ancestor::mat-expansion-panel-header";
+        public static string ChapterIcon(string book, int chapter) => ChapterQuestionsArea(book, chapter) + "//*[contains(@class,'mat-expansion-indicator')]";
+        public static string ChapterQuestionsCount(string book, int chapter) => ChapterQuestionsArea(book, chapter) + "//span[@class='questions-count']";
+        public static string ChapterAnswersCount(string book, int chapter) => ChapterQuestionsCount(book, chapter) + "/following-sibling::span[1]";
+
+        public static string QuestionsAreaQuestions(string book, int chapter) => ChapterQuestionsArea(book, chapter) + "/following-sibling::div//mat-list-item";
+        private static string QuestionSelector(string book, int chapter, int question) => ChapterQuestionsArea(book, chapter) + $"/following-sibling::div//mat-list-item[{question}]";
+        public static string QuestionText(string book, int chapter, int question) => $"{QuestionSelector(book, chapter, question)}/span/div/span[1]";
+        public static string EditQuestionButton(string book, int chapter, int question) => $"{QuestionSelector(book, chapter, question)}//button[contains(@class,'edit-btn')]";
+        public static string QuestionAnswersCount(string book, int chapter, int question) => $"{QuestionSelector(book, chapter, question)}/span/div/span[2]";
+        public static string ArchiveQuestionButton(string book, int chapter, int question) => $"{QuestionSelector(book, chapter, question)}//button[contains(@class,'archive-btn')]";
+
+        public static string ConfirmArchiveButton = "//button/span[contains(text(),'Archive')]";
+        public static string CancelButton = "//button/span[contains(text(),'Cancel')]";
+
+        // Project Stats area:
+        public static string QuestionCount = "//mat-card[1]/span[1]/div[1]";
+        public static string AnswerCount = "//mat-card[2]/span[1]/div[1]";
+        public static string CommentCount = "//mat-card[3]/span[1]/div[1]";
+        public static string LikeCount = "//mat-card[4]/span[1]/div[1]";
+
+        // Archived Questions area
+        private const string ArchivedArea = "//*[@id='text-with-archived-questions']";
+        public static string ArchivedAreaQuestions = $"{ArchivedArea}//mat-list-item";
+        public const string ArchivedBookArea = $"{ArchivedArea}/mat-expansion-panel/mat-expansion-panel-header";
+        public static string ArchivedBookIcon = $"{ArchivedBookArea}//*[contains(@class,'mat-expansion-indicator')]";
+        private static string ArchivedChapterArea(int c) => $"{ArchivedArea}/mat-expansion-panel/div//mat-expansion-panel[{c}]";
+        public static string ArchivedChapterIcon(int c) => $"{ArchivedChapterArea(c)}//*[contains(@class,'mat-expansion-indicator')]";
+        private static string ArchivedQuestionSelector(int c, int q) => $"{ArchivedChapterArea(c)}//mat-list-item[{q}]";
+        public static string ArchivedQuestionText(int c, int q) => $"{ArchivedQuestionSelector(c, q)}//*[@class='ng-star-inserted']";
+        public static string RepublishButton(int row) => $"{ArchivedArea}//mat-list-item[{row}]//button";
+        public static string ConfirmRepublishButton = "//span[contains(text(),'Republish')]";
+    }
+
+}

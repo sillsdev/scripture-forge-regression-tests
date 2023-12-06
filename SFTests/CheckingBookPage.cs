@@ -8,7 +8,7 @@ namespace SFTests
         public static string AddQuestionButton = $"//div[@class='action-icons']/button[2]";
 
         // Questions at top of page
-        public static string QuestionListItems = $"//app-checking-questions//mdc-list-item";
+        public static string QuestionListItems = $"//app-checking-questions//mat-list-item";
         public static string SelectQuestion(int q) => $"//app-checking-questions/mat-list/mat-list-item[{q}]";
         public static string QuestionText(int q) => SelectQuestion(q) + "//div/span";
         public static string QuestionIsSelected(int q) => SelectQuestion(q) + "[contains(@class,'selected')]";

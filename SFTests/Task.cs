@@ -138,7 +138,7 @@ namespace SFTests
 
             SFTests.Log($"  e. Waiting for navigation");
             m_User.WaitsForUrl(SFTests.UrlBase);
-            m_User.WaitsForUrl(CheckingOverviewPage.UrlSuffix);
+            m_User.WaitsForUrl(ManageQuestionsPage.UrlSuffix);
         }
 
         public void LogsOut()
@@ -306,20 +306,21 @@ namespace SFTests
             //SFTests.Log("Expand Community Checking twisty");
             //ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
             
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
         }
 
         public void AddQuestion(string startRef, string endRef, string question)
         {
             SFTests.Log("   a. Navigate to the Overview page.");
-            m_User.ClicksOn(PageCommon.CommunityCheckingOverview);
+            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
 
             // Sometimes the AddQuestion dialog didn't know what book it was working on (usually on Qa server), so add a retry mechanism:
             for (int tries=0; tries < 10; tries++)
             {
-                m_User.WaitsForVisible(CheckingOverviewPage.AddQuestionButton);
+                m_User.WaitsForVisible(ManageQuestionsPage.AddQuestionButton);
 
                 SFTests.Log("   b. Click on the Add Question Button");
-                m_User.ClicksOn(CheckingOverviewPage.AddQuestionButton);
+                m_User.ClicksOn(ManageQuestionsPage.AddQuestionButton);
 
                 SFTests.Log("   c. Select the Scripture reference dropdown listbox");
                 m_User.ClicksOn(AddQuestionDialog.StartReferenceDropdown);

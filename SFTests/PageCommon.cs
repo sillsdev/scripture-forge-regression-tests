@@ -26,20 +26,19 @@ namespace SFTests
         // The items along the left edge
         static public string ProjectName = "//*[@id='menu-drawer']//*[contains(@class,'mat-mdc-select-value-text')]/span";
         static public string ProjectDropdown = "//mat-select[@panelclass='app-navigation-project-selector-panel']";
+
         // On the project dropdown:
         static public string ProjectSelect(string projectName) => $"//div[@role='listbox']/mat-option/span[contains(text(), '{projectName}')]";
         static public string ConnectToProject = "//div[@role='listbox']/mat-option//*[contains(text(), 'Connect project')]";
 
-        static public string TranslateItem = "//a[contains(@class,'translate-nav-item')]";
-        //static public string TranslateTwisty = TranslateItem + "//mat-icon";
-        static public string TranslateScope = TranslateItem + "/following-sibling::div";
-
-        static public string CommunityCheckingItem = "//a[contains(@class,'community-checking-nav-item')]";
-        //static public string CommunityCheckingTwisty = CommunityCheckingItem + "//mat-icon[2]";
-        static public string CommunityCheckingScope = CommunityCheckingItem + "/following-sibling::div";
-        static public string CommunityCheckingOverview = CommunityCheckingScope + "/a[1]";
-        static public string CommunityCheckingBook(string book) => CommunityCheckingScope + $"//span[contains(text(),'{book}')]";
-        static public string CommunityCheckingBook(int book) => CommunityCheckingScope + $"//a[{book+1}]";
+        // Primary navigation:
+        private const string NavigationItems = "//mat-nav-list[@id='tools-menu-list']";
+        static public string TranslateOverview = NavigationItems + "//span[contains(text(), 'Overview')]";
+        static public string TranslateDraftReview = NavigationItems + "//span[contains(text(), 'Draft & review')]";
+        static public string TranslateGenerateDraft = NavigationItems + "//span[contains(text(), 'Generate draft')]";
+        static public string CommunityCheckingManageQuestions = NavigationItems + "//span[contains(text(), 'Manage questions')]";
+        static public string CommunityQandA = NavigationItems + "//span[contains(text(), 'Questions & answers')]";
+        static public string CommunityMyProgress = NavigationItems + "//span[contains(text(), 'My progress')]";
 
         // Items at bottom of left side:
         private const string AdminScope = "//mat-nav-list[@id='admin-pages-menu-list']";
