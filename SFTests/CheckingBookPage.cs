@@ -32,7 +32,7 @@ namespace SFTests
         public static string SaveAnswerButton = "//button[@id='save-answer']";
         public static string DeleteAnswerButton = "//*[contains(@class,'answer-delete')]";
         public static string DeleteConfirmTitle = "//*[@id='mat-dialog-title-0']";
-        public static string DeleteConfirmButton = "//div[@id='cdk-overlay-0']//span[contains(text(),'Delete')]";
+        public static string DeleteConfirmButton = "//div[contains(@id,'cdk-overlay')]//span[contains(text(),'Delete')]";
         public static string DeleteCancelButton = "//span[contains(text(), 'Cancel')]";
         public static string ConfirmNameTitle = "//h1[contains(text(),'Confirm your name')]";
         public static string ConfirmNameButton = "//button[@id='submit-button']";

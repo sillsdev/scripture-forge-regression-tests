@@ -120,6 +120,7 @@ namespace SFTests
 
         public void LogsInWithLink(string userName, string link, bool retry = true)
         {
+            Thread.Sleep(TimeSpan.FromSeconds(2));
             SFTests.Log($"  a. Going to {link}");
             m_User.GoesToUrl(link);
             m_User.WaitsFor(() => (m_User.CurrentUrl.Contains(JoinProjectPage.UrlSuffix) || 

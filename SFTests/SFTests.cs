@@ -376,6 +376,10 @@ namespace SFTests
             questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(2));
             Assert.That(questionFromSf, Is.EqualTo(questionTwoText), "Question matches what was set.");
 
+            // We need to show more than chapter 1 (the default?) since our questions are on chapter 2:
+            m_User.ClicksOn(CheckingBookPage.QuestionFilterDropdown);
+            m_User.ClicksOn(CheckingBookPage.SelectAllBooks);
+
             Log("12.  Click on the Question");
             m_User.ClicksOn(CheckingBookPage.SelectQuestion(1));
 
@@ -2226,6 +2230,10 @@ namespace SFTests
             Log("4.  Select a book in the navigation drawer under community checking.");
             m_User.ClicksOn(PageCommon.CommunityQandA);
 
+            // We need to show more than chapter 1 (the default?) since our questions are on chapter 2:
+            m_User.ClicksOn(CheckingBookPage.QuestionFilterDropdown);
+            m_User.ClicksOn(CheckingBookPage.SelectAllBooks);
+
             Log("5.  Click on the Question");
             m_User.ClicksOn(CheckingBookPage.SelectQuestion(1));
 
@@ -2393,6 +2401,10 @@ namespace SFTests
 
             Log("22.  Select a book in the navigation drawer under community checking.");
             m_User.ClicksOn(PageCommon.CommunityQandA);
+
+            // We need to show more than chapter 1 (the default?) since our questions are on chapter 2:
+            m_User.ClicksOn(CheckingBookPage.QuestionFilterDropdown);
+            m_User.ClicksOn(CheckingBookPage.SelectAllBooks);
 
             Log("23.  Click on the Question");
             m_User.ClicksOn(CheckingBookPage.SelectQuestion(1));
