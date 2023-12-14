@@ -239,8 +239,6 @@ namespace SFTests
 
         public void ConnectToProject(string projectName)
         {
-            //SFTests.Log("   a. Click Connect to Paratext project");
-            //m_User.ClicksOn(ProjectsPage.ConnectProjectButton);
             SFTests.Log("   a. Click list of projects dropdown");
             m_User.ClicksOn(PageCommon.ProjectDropdown);
             SFTests.Log("   b. Click \"Connect Project\"");

@@ -9,10 +9,13 @@ namespace SFTests
         public static string ProjectDropdown = $"//*[@id='project-select']/div";
         public static string SelectProject(string project) => $"//*[contains(text(), '{project}')]";
         public static string ConnectProjectButton = $"id=connect-submit-button";
-        //Dropdown: //input[@role='combobox']
-        // enable translation suggestions: //input[@id='translation-suggestions-checkbox-input']
-        // Enable community checking: //input[@id='checking-checkbox-input']
 
+        public static string ProjectSettingsHeader = "//mat-card-title";
+        public static string SourceTextInput = "//input[@id='mat-input-0']";
+        public static string SourceTextSelector(int i) => $"//mat-option[{i}]";
+        public static string TranslationSuggestionsCheckState = "//mat-checkbox[@id='translation-suggestions-checkbox']";
+        public static string TranslationSuggestionsClickTarget = "//mat-checkbox[@id='translation-suggestions-checkbox']/label";
+        public static string CommunityCheckingCheckbox = "//mat-checkbox[@id='checking-checkbox']";
 
         // Translate overview page:
         //      Progress bar: //mat-progress-bar[contains class: mat-progress-bar--closed] when not showing progress

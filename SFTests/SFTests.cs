@@ -2607,19 +2607,44 @@ namespace SFTests
 
             Log("Verify the URL included as “Connect - Project” or existing “project” page");
             Log("Navigate to the “Connect - Project” page");
-            Log("Select a project from the “Paratext Project” list box");
+            m_User.ClicksOn(PageCommon.ProjectDropdown);
+            m_User.ClicksOn(PageCommon.ConnectToProject);
+            m_User.WaitsForUrl(ConnectProjectPage.UrlSuffix);
+
             Log("Verify the Dropdown list box is displayed with a list of projects");
+            m_User.ClicksOn(ConnectProjectPage.ProjectDropdown);
+
+            Log("Select a project from the “Paratext Project” list box");
             Log("Select the Paratext project in the dropdown list box");
-            m_Task.SetUpTestCase(true);
+            m_User.ClicksOn(ConnectProjectPage.SelectProject(ProjectName));
 
             Log("Verify the Project Settings section is displayed");
-            ;
+            m_User.WaitsFor(() => m_User.GetsTextOf(ConnectProjectPage.ProjectSettingsHeader) == "Project Settings");
+
             Log("Verify the Source text field is displayed");
+            m_User.WaitsForVisible(ConnectProjectPage.SourceTextInput);
+
             Log("Select the source Project in the Source text field");
+            m_User.ClicksOn(ConnectProjectPage.SourceTextInput);
+            m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
+
             Log("Verify the translation suggestions checkbox is displayed as unchecked");
+            string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.TranslationSuggestionsCheckState, "class");
+            Assert.That(checkboxClass.Contains("mat-checkbox-checked"), Is.False);
+
             Log("Check the Translate Suggestion field checkbox");
+            m_User.ClicksOn(ConnectProjectPage.TranslationSuggestionsClickTarget);
+
             Log("Check the Community Checking check box");
+            checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
+            if (false == checkboxClass.Contains("mat-checkbox-checked"))
+            {
+                m_User.ClicksOn(ConnectProjectPage.CommunityCheckingCheckbox);
+            }
+
             Log("Click on the Connect button");
+            m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
+
             Log("Verify the Paratext project is connected successfully");
             Log("Verify the URL changes to the project URL");
             Log("Verify the “Translate” task should have some book in the Navigation drawer");

@@ -47,8 +47,8 @@ TC45,Done,,
 TC46,Does not exist,,
 TC47,Done,,
 TC48,Can't do,Can't verify text sizes,
-TC49,To do,,
-TC50,To do,,
+TC49,,,
+TC50,,,
 TC51,,,
 TC52,In progress,,Yes
 TC53,,,
@@ -58,3 +58,7 @@ TC56,,,
 TC57,,,
 TC58,,,
 TC59,,,
+,,,
+TC71,,,Yes
+TC86,,,Yes
+TC199,,,Yes
