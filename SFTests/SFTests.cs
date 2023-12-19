@@ -727,6 +727,7 @@ namespace SFTests
 
             Log("20.  Logout from Project administrator");
             m_Task.LogsOut();
+            Thread.Sleep(TimeSpan.FromSeconds(10));
 
             Log("Action steps");
             Log("As a first checker user.");

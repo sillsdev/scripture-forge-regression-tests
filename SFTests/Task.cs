@@ -175,8 +175,8 @@ namespace SFTests
             {
                 m_User.ClicksOn(LoginPages.LogoutConfirmButton);
             }
-            m_User.WaitsForUrl(SFTests.UrlBase);
-            Thread.Sleep(TimeSpan.FromMilliseconds(3000));
+            m_User.WaitsForUrl(SFTests.UrlBase, true);
+            Thread.Sleep(TimeSpan.FromMilliseconds(5000));
         }
 
 
