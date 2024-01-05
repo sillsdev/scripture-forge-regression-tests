@@ -98,6 +98,10 @@ namespace SFTests
             m_Page.Locator(selector, locateOptions).FillAsync(text, textOptions).Wait();
 
 
+        public void PressKeysOn(string selector, string text, PageLocatorOptions? locateOptions = null, LocatorPressSequentiallyOptions? textOptions = null) =>
+            m_Page.Locator(selector, locateOptions).PressSequentiallyAsync(text, textOptions).Wait();
+
+
         public void AddsTextTo(string selector, string text, PageLocatorOptions? locateOptions=null)
         {
             var locator = m_Page.Locator(selector, locateOptions);
@@ -141,6 +145,11 @@ namespace SFTests
                 Thread.Sleep(TimeSpan.FromMilliseconds(100));
             }
             Assert.Fail("Timed out waiting for condition");
+        }
+
+        public void RefreshesPage()
+        {
+            m_Page.ReloadAsync().Wait();
         }
 
     }

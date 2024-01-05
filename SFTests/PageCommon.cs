@@ -33,9 +33,11 @@ namespace SFTests
 
         // Primary navigation:
         private const string NavigationItems = "//mat-nav-list[@id='tools-menu-list']";
+        static public string TranslateSection = NavigationItems + "//span[contains(text(), 'Translate')]";
         static public string TranslateOverview = NavigationItems + "//span[contains(text(), 'Overview')]";
-        static public string TranslateDraftReview = NavigationItems + "//span[contains(text(), 'Draft & review')]";
+        static public string TranslateEditAndReview = NavigationItems + "//span[contains(text(), 'Edit & review')]";
         static public string TranslateGenerateDraft = NavigationItems + "//span[contains(text(), 'Generate draft')]";
+        static public string CommunityCheckingSection = NavigationItems + "//span[contains(text(), 'Community Checking')]";
         static public string CommunityCheckingManageQuestions = NavigationItems + "//span[contains(text(), 'Manage questions')]";
         static public string CommunityQandA = NavigationItems + "//span[contains(text(), 'Questions & answers')]";
         static public string CommunityMyProgress = NavigationItems + "//span[contains(text(), 'My progress')]";
