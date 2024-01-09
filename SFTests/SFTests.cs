@@ -218,6 +218,7 @@ namespace SFTests
                 m_User.ClicksOn(PageCommon.CloseButton);
             }
 
+            // Save the version, once
             if (!m_SavedVersion && m_User.AsksIsVisible(PageCommon.HelpMenu))
             {
                 m_User.ClicksOn(PageCommon.HelpMenu);
@@ -2602,11 +2603,9 @@ namespace SFTests
         }
 
 
-        // Can't Do: Verse text isn't in an "input", so Playwright "Fill" refuses to try.
-        // Clicking and then using KeyPress doesn't seem to work either.
         /// <testlodgedate>3/31/2023</testlodgedate>
         [Test]
-        [Category("Can't Do")]
+        [Category("Daily")]
         public void TC052_RetrainSegments()
         {
             Log("In TC052_RetrainSegments...");
@@ -2624,14 +2623,33 @@ namespace SFTests
 
             Log("Verify the URL included as “Connect - Project” or existing “project” page");
             // TODO
+            Thread.Sleep(TimeSpan.FromSeconds(2));
 
             // We seem to need to click on a project so projects show up as possible "source projects"
             Log("Click on a project");
             m_User.ClicksOn(PageCommon.ProjectDropdown);
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            m_User.ClicksOn(PageCommon.ProjectSelect("grcBYZ"));
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            Log("Click on a different project");
+            m_User.ClicksOn(PageCommon.ProjectDropdown);
+            Thread.Sleep(TimeSpan.FromSeconds(2));
             m_User.ClicksOn(PageCommon.ProjectSelect("kudNT"));
+            Thread.Sleep(TimeSpan.FromSeconds(2));
 
             Log("Navigate to the “Connect - Project” page");
             m_User.ClicksOn(PageCommon.ProjectDropdown);
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            m_User.ClicksOn(PageCommon.ConnectToProject);
+            m_User.WaitsForUrl(ConnectProjectPage.UrlSuffix);
+
+            // All too often, the "source" later is empty, so attempt some things to get it populated:
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            m_User.ClicksOn(PageCommon.UserMenu);
+            m_User.ClicksOn(PageCommon.ProjectHomeButton);
+            m_User.ClicksOn(PageCommon.ProjectDropdown);
+            Thread.Sleep(TimeSpan.FromSeconds(2));
             m_User.ClicksOn(PageCommon.ConnectToProject);
             m_User.WaitsForUrl(ConnectProjectPage.UrlSuffix);
 
@@ -2641,6 +2659,10 @@ namespace SFTests
             Log("Select a project from the “Paratext Project” list box");
             Log("Select the Paratext project in the dropdown list box");
             m_User.ClicksOn(ConnectProjectPage.SelectProject(ProjectName));
+
+            // Wait for dropdown to go away, so Playwright doesn't see two "mat-option[1]" elements later:
+            LocatorWaitForOptions hidden = new LocatorWaitForOptions() { State = WaitForSelectorState.Hidden };
+            m_User.WaitsForVisible(ConnectProjectPage.SelectProject(ProjectName), null, hidden);
 
             Log("Verify the Project Settings section is displayed");
             m_User.WaitsFor(() => m_User.GetsTextOf(ConnectProjectPage.ProjectSettingsHeader) == "Project Settings");
@@ -2670,7 +2692,8 @@ namespace SFTests
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
             Log("Verify the Paratext project is connected successfully");
-            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName).Contains(Settings["ProjectName"]));
+            LocatorTextContentOptions textOptions = new () { Timeout = 120000 };
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName,null, textOptions).Contains(Settings["ProjectName"]));
 
             Log("Verify the URL changes to the project URL");
             m_User.WaitsForUrl(ProjectsPage.UrlSuffix);
@@ -2698,20 +2721,21 @@ namespace SFTests
             m_User.ClicksOn(TranslatePage.ChapterSelector);
             m_User.ClicksOn(TranslatePage.SelectChapter(2));
 
+            // Give JavaScript for the page time to load...
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
             Log("Enter some text in the empty 1 to 5 verse boxes");
-            // Since the location is not an "input", use PressKeysOn()
-            var options = new LocatorPressSequentiallyOptions();
-            options.Delay = 500;
             m_User.ClicksOn(TranslatePage.VerseText(1));
-            m_User.PressKeysOn(TranslatePage.VerseText(1), "Verse One", null, options) ;
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            m_User.SetsTextOfTo(TranslatePage.VerseText(1), "Verse One") ;
             m_User.ClicksOn(TranslatePage.VerseText(2));
-            m_User.PressKeysOn(TranslatePage.VerseText(2), "Verse Two", null, options);
+            m_User.SetsTextOfTo(TranslatePage.VerseText(2), "Verse Two");
             m_User.ClicksOn(TranslatePage.VerseText(3));
-            m_User.PressKeysOn(TranslatePage.VerseText(3), "Verse Three", null, options);
+            m_User.SetsTextOfTo(TranslatePage.VerseText(3), "Verse Three");
             m_User.ClicksOn(TranslatePage.VerseText(4));
-            m_User.PressKeysOn(TranslatePage.VerseText(4), "Verse Four", null, options);
+            m_User.SetsTextOfTo(TranslatePage.VerseText(4), "Verse Four");
             m_User.ClicksOn(TranslatePage.VerseText(5));
-            m_User.PressKeysOn(TranslatePage.VerseText(5), "Verse Five", null, options);
+            m_User.SetsTextOfTo(TranslatePage.VerseText(5), "Verse Five");
 
             Log("Refresh the page by pressing the F5 key");
             m_User.RefreshesPage();
@@ -2735,15 +2759,34 @@ namespace SFTests
             Log("Verify the trained segments count in the “Suggestion Engine”");
             string trainedSegmentsCount = m_User.GetsTextOf(TranslatePage.TrainedSegmentCount);
 
+            // Sometimes gets stuck training and shows zero trained segments:
+            if (trainedSegmentsCount == "0")
+            {
+                m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+                Thread.Sleep(TimeSpan.FromSeconds(1));
+
+                m_User.ClicksOn(PageCommon.TranslateOverview);
+                Thread.Sleep(TimeSpan.FromSeconds(1));
+            }
+
             Log("Click the “Retrain” button");
             m_User.ClicksOn(TranslatePage.RetrainButton);
 
             Log("Verify the “Progress” appears in the “Suggestion Engine”");
-            // TODO
+            m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.RetrainButton).Contains("Training..."));
+
+            // We may need to go back and forth to get the retraining to complete and show:
+            Thread.Sleep(TimeSpan.FromSeconds(5));
+            if (m_User.GetsTextOf(TranslatePage.TrainedSegmentCount) == trainedSegmentsCount)
+            {
+                m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+                Thread.Sleep(TimeSpan.FromSeconds(2));
+
+                m_User.ClicksOn(PageCommon.TranslateOverview);
+            }
 
             Log("Verify the retrained counts increased in the “Suggestion Engine”");
-            m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.TrainedSegmentCount) != trainedSegmentsCount);
-            
+            m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.TrainedSegmentCount) != trainedSegmentsCount);            
 
             Log("Logout from the Project Administrator");
             // We won't log out since we login in the Cleanup

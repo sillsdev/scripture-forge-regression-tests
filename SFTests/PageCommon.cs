@@ -20,7 +20,7 @@ namespace SFTests
         
         // The User menu items:
         static public string LoggedInAs = "//div[@id='user-menu-name']";
-        static public string ProjectHomeButton = "//button[@id='project-home-link'";
+        static public string ProjectHomeButton = "//button[@id='project-home-link']";
         static public string LogoutButton = "//button[@id='log-out-link']";
 
         // The items along the left edge
@@ -49,8 +49,8 @@ namespace SFTests
         static public string Settings = $"{AdminScope}/a[3]";
 
         // These dialogs might show up:
-        static public string ProjectDeletedDialogTitle = "//mdc-dialog-title[contains(text(), 'project has been deleted')]";
-        static public string ProjectErrorDialogTitle = "//mdc-dialog-title[contains(text(), 'error has occurred')]";
+        static public string ProjectDeletedDialogTitle = "//mat-dialog-title[contains(text(), 'project has been deleted')]";
+        static public string ProjectErrorDialogTitle = "//mat-dialog-title[contains(text(), 'error has occurred')]";
         static public string ProgressBar = "//mat-progress-bar";
         static public string InactiveProgressBar = "//mat-progress-bar[contains(@class, 'closed')]";
 
