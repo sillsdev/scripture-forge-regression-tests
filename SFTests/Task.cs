@@ -182,6 +182,15 @@ namespace SFTests
 
         public void DeleteCurrentProject()
         {
+            // If we are in the middle of connecting to a project, just return
+            if (m_User.CurrentUrl.Contains(ConnectProjectPage.UrlSuffix))
+            {
+                SFTests.Log($"We were connecting to a project so we don't need to delete it.");
+                m_User.ClicksOn(PageCommon.SFLogo);
+                m_User.WaitsForUrl("/projects/");
+                return;
+            }
+
             // Determine if our project is connected.
             string projName = m_User.GetsTextOf(PageCommon.ProjectName);
             if (false == projName.Contains(SFTests.Settings["ProjectName"]))
@@ -295,17 +304,6 @@ namespace SFTests
             SFTests.Log("Connect to project");
             ConnectToProject(SFTests.ProjectName);
 
-            // I need to expand both the Translate and Community Checking for the Locators to work correctly
-            // (It looks like it wasn't immediately ready to be checked or clicked on, so do a Sleep.)
-            //SFTests.Log("Wait for Translate twisty to appear");
-            //m_User.WaitsForVisible(PageCommon.TranslateTwisty);
-            //Thread.Sleep(TimeSpan.FromMilliseconds(500));
-            
-            //SFTests.Log("Expand Translate twisty");
-            //ExpandNavigationTwisty(PageCommon.TranslateTwisty);
-            //SFTests.Log("Expand Community Checking twisty");
-            //ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
-            
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
         }
 
@@ -323,14 +321,17 @@ namespace SFTests
                 m_User.ClicksOn(ManageQuestionsPage.AddQuestionButton);
 
                 SFTests.Log("   c. Select the Scripture reference dropdown listbox");
-                m_User.ClicksOn(AddQuestionDialog.StartReferenceDropdown);
+                m_User.ClicksOn(AddQuestionDialog.StartReferenceControl);
 
                 SFTests.Log("   d. Choose Book, Chapter and Verse");
-                m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceDropdown, startRef);
+                m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceInput, startRef);
 
                 Thread.Sleep(TimeSpan.FromMilliseconds(100));
 
-                if (m_User.AsksIsEnabled(AddQuestionDialog.EndReferenceDropdown))
+                m_User.ClicksOn(AddQuestionDialog.EndReferenceControl);
+                Thread.Sleep(TimeSpan.FromMilliseconds(100));
+
+                if (m_User.AsksIsEnabled(AddQuestionDialog.EndReferenceInput))
                 {
                     break;
                 }
@@ -354,10 +355,10 @@ namespace SFTests
             }
 
             SFTests.Log("   e. Choose \"End Verse\"");
-            m_User.ClicksOn(AddQuestionDialog.EndReferenceDropdown);
+            m_User.ClicksOn(AddQuestionDialog.EndReferenceControl);
 
             SFTests.Log("   f. Enter \"End Verse\"");
-            m_User.SetsTextOfTo(AddQuestionDialog.EndReferenceDropdown, endRef);
+            m_User.SetsTextOfTo(AddQuestionDialog.EndReferenceInput, endRef);
 
             
             SFTests.Log("   g. Enter the Question Text in Question field");

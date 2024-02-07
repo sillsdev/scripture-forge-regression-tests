@@ -1,3 +1,6 @@
+using System.Threading;
+using System;
+
 namespace SFTests
 {
     /// <summary>
@@ -24,6 +27,41 @@ namespace SFTests
 
         // Translate Book page:
         // verse content: //div[@id='target-text-area']//div[@class='ql-editor']//usx-segment[{verse}]
+
+        static public void NavigateToConnectToProject(User user)
+        {
+            SFTests.Log("   a.Verify the URL included as “Connect - Project” or existing “project” page");
+            user.WaitsForUrl("/projects/");
+
+            // We seem to need to click on a project so projects show up as possible "source projects"
+            SFTests.Log("   b.Click on a project");
+            user.ClicksOn(PageCommon.ProjectDropdown);
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            user.ClicksOn(PageCommon.ProjectSelect("grcBYZ"));
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            SFTests.Log("   c.Click on a different project");
+            user.ClicksOn(PageCommon.ProjectDropdown);
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            user.ClicksOn(PageCommon.ProjectSelect("kudNT"));
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            SFTests.Log("   d.Navigate to the “Connect - Project” page");
+            user.ClicksOn(PageCommon.ProjectDropdown);
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            user.ClicksOn(PageCommon.ConnectToProject);
+            user.WaitsForUrl(ConnectProjectPage.UrlSuffix);
+
+            // All too often, the "source" field is empty, so attempt some things to get it populated:
+            SFTests.Log("   e.Click on a few things to get \"Source\" field populated");
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            user.ClicksOn(PageCommon.UserMenu);
+            user.ClicksOn(PageCommon.ProjectHomeButton);
+            user.ClicksOn(PageCommon.ProjectDropdown);
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            user.ClicksOn(PageCommon.ConnectToProject);
+            user.WaitsForUrl(ConnectProjectPage.UrlSuffix);
+        }
 
     }
 }

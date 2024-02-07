@@ -3,8 +3,12 @@ namespace SFTests
     // This class holds the xpaths for the Add Question Dialog.
     static class AddQuestionDialog
     {
-        public static string StartReferenceDropdown = "//input[@formcontrolname='scriptureStart']";
-        public static string EndReferenceDropdown = "//input[@formcontrolname='scriptureEnd']";
+        // If we try to click on the input, it is intercepted, so click on the mat-form-field.
+        // But we can't set text on the mat-form-field, so we need the input also.
+        public static string StartReferenceInput = "//input[@formcontrolname='scriptureStart']";
+        public static string StartReferenceControl = "//mat-form-field[@id='scripture-start']";
+        public static string EndReferenceInput = "//input[@formcontrolname='scriptureEnd']";
+        public static string EndReferenceControl = "//mat-form-field[@id='scripture-end']";
         public static string BookButton(string book) => $"//button[contains(text(),{book})]";
         public static string ChapterButton(int chapter) => $"//button[contains(text(),{chapter})]";
         public static string QuestionText = "//textarea";

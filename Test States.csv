@@ -47,9 +47,9 @@ TC45,Done,,
 TC46,Does not exist,,
 TC47,Done,,
 TC48,Can't do,Can't verify text sizes,
-TC49,,,
-TC50,,,
-TC51,,,
+TC49,Done,,
+TC50,Done,,
+TC51,Done,,
 TC52,Done,,Yes
 TC53,,,
 TC54,,,
@@ -59,6 +59,6 @@ TC57,,,
 TC58,,,
 TC59,,,
 ,,,
-TC71,,,Yes
-TC86,,,Yes
-TC199,,,Yes
+TC71,Can’t do,Can’t automate interacting with Paratext.,Yes
+TC86,Can’t do,Can’t automate interacting with Paratext.,Yes
+TC199,Can’t do,Can’t automate interacting with Paratext.,Yes

@@ -1,3 +1,6 @@
+using System.Threading;
+using System;
+
 namespace SFTests
 {
     // This class holds the xpaths for the items that are common to many pages
@@ -5,8 +8,7 @@ namespace SFTests
     {
 
         // The buttons on the top bar:
-        static public string Logo = "id=nav-logo";
-        static public string Title = "//mdc-top-app-bar-title";
+        static public string SFLogo = "//span[@class='title']";
         static public string LanguageMenu = "//mdc-icon[@title='Language']";
         static public string HelpMenu = "//button[@title='Help']";
         static public string UserMenu = "id=avatarId";

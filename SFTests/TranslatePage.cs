@@ -11,9 +11,9 @@ namespace SFTests
 
         // Edit and Review
         public static string BookSelector = "//mat-select[@panelclass='book-select-menu']";
-        public static string SelectBook(string book) => $"//span[@class='mat-option-text'][text()='{book}']";
+        public static string SelectBook(string book) => $"//span[@class='mdc-list-item__primary-text'][text()='{book}']";
         public static string ChapterSelector = "//mat-select[@panelclass='chapter-select-menu']";
-        public static string SelectChapter(int chap) => $"//span[@class='mat-option-text'][text()='{chap}']";
+        public static string SelectChapter(int chap) => $"//span[@class='mdc-list-item__primary-text'][text()='{chap}']";
         
         public static string VerseText(int verse) => $"//div[@id='target-text-area']//usx-segment[{verse}]";
 
