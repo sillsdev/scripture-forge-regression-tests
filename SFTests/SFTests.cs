@@ -248,7 +248,7 @@ namespace SFTests
             {
                 Log($"{TestContext.CurrentContext.Test.Name} failed.");
                 string path = Path.GetRandomFileName();
-                path = Path.GetFileNameWithoutExtension(path) + "_" + TestContext.CurrentContext.Test.Name + "png";
+                path = Path.GetFileNameWithoutExtension(path) + "_" + TestContext.CurrentContext.Test.Name + ".png";
                 path = Path.Combine("Screenshots", path);
                 Log("Saving screenshot at " + path);
                 var _ = m_Page.ScreenshotAsync(new()
