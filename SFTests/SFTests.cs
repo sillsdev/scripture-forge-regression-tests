@@ -316,7 +316,7 @@ namespace SFTests
             m_Task.SetUpTestCase(true);
 
             Log("7.  Go to the Overview page under Community Checking.");
-            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+            m_User.ClicksOn(PageCommon.TranslateOverview);
 
             Log("8.  Click on the “Bulk Import” button.");
             Log("9.  Add two questions either via the “Import from Transcelerator” or “Import from spreadsheet” option");
@@ -1379,7 +1379,7 @@ namespace SFTests
             m_Task.SetUpTestCase(true);
 
             Log("7.  Go to the Overview page under Community Checking.");
-            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+            m_User.ClicksOn(PageCommon.TranslateOverview);
 
             Log("8. Click on the Add Question Button");
             // We need to wait some time or else the dialog doesn't know what books are in the project.
@@ -1856,7 +1856,7 @@ namespace SFTests
             m_Task.SetUpTestCase(true);
 
             Log("7.  Go to the Overview page under Community Checking.");
-            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+            m_User.ClicksOn(PageCommon.TranslateOverview);
 
             Log("8.  Add two questions by clicking on the “Bulk Import” button.");
             string questionOneText = "The first question?";
@@ -2011,7 +2011,7 @@ namespace SFTests
             m_Task.SetUpTestCase(true);
 
             Log("7.  Go to the Overview page under Community Checking.");
-            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+            m_User.ClicksOn(PageCommon.TranslateOverview);
 
             Log("8.  Add two questions by clicking on the “Import” button.");
             string questionOneText = "The first question?";
@@ -2095,7 +2095,7 @@ namespace SFTests
             m_Task.SetUpTestCase(true);
 
             Log("7.  Go to the Overview page under Community Checking.");
-            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+            m_User.ClicksOn(PageCommon.TranslateOverview);
 
             Log("8.  Add two questions by clicking on the “Bulk Import” button.");
             string questionOneText = "The first question?";
@@ -2207,7 +2207,7 @@ namespace SFTests
             m_Task.SetUpTestCase(true);
 
             Log("7.  Go to the Overview page under Community Checking.");
-            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+            m_User.ClicksOn(PageCommon.TranslateOverview);
 
             Log("8.  Add two questions by clicking on the “Bulk Import” button.");
             string questionOneText = "The first question?";
@@ -2380,7 +2380,7 @@ namespace SFTests
             m_Task.SetUpTestCase(true);
 
             Log("7.  Go to the Overview page under Community Checking.");
-            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+            m_User.ClicksOn(PageCommon.TranslateOverview);
 
             Log("8.  Add two questions by clicking on the “Bulk Import” button.");
             string questionOneText = "The first question?";
@@ -2522,7 +2522,7 @@ namespace SFTests
             m_Task.SetUpTestCase(true);
 
             Log("7.  Go to the Overview page under Community Checking.");
-            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+            m_User.ClicksOn(PageCommon.TranslateOverview);
 
             Log("8.  Add two questions by clicking on the “Import” button.");
             string questionOneText = "The first question?";
@@ -2643,7 +2643,7 @@ namespace SFTests
 
             Log("11.Select the source Project in the Source text field.");
             // We need to wait for SF to figure out there are projects available to use
-            Thread.Sleep(TimeSpan.FromSeconds(2));
+            Thread.Sleep(TimeSpan.FromSeconds(5));
             m_User.ClicksOn(ConnectProjectPage.SourceTextInput);
             // We need to type something for the dropdown to appear:
             m_User.SetsTextOfTo(ConnectProjectPage.SourceTextInput, " ");
@@ -2728,7 +2728,7 @@ namespace SFTests
 
             Log("10.Verify the Source text field is displayed");
             // We need to wait for SF to figure out there are projects available to use
-            Thread.Sleep(TimeSpan.FromSeconds(2));
+            Thread.Sleep(TimeSpan.FromSeconds(5));
             m_User.ClicksOn(ConnectProjectPage.SourceTextInput);
             // We need to type something for the dropdown to appear:
             m_User.SetsTextOfTo(ConnectProjectPage.SourceTextInput, " ");
@@ -2810,7 +2810,7 @@ namespace SFTests
 
             Log("9.Verify the Source text field is displayed.");
             // We need to wait for SF to figure out there are projects available to use
-            Thread.Sleep(TimeSpan.FromSeconds(2));
+            Thread.Sleep(TimeSpan.FromSeconds(5));
             m_User.ClicksOn(ConnectProjectPage.SourceTextInput);
             // We need to type something for the dropdown to appear:
             m_User.SetsTextOfTo(ConnectProjectPage.SourceTextInput, " ");
@@ -2993,7 +2993,7 @@ namespace SFTests
 
             Log("11.Select the source Project in the Source text field");
             // We need to wait for SF to figure out there are projects available to use
-            Thread.Sleep(TimeSpan.FromSeconds(2));
+            Thread.Sleep(TimeSpan.FromSeconds(5));
             m_User.ClicksOn(ConnectProjectPage.SourceTextInput);
             // We need to type something for the dropdown to appear:
             m_User.SetsTextOfTo(ConnectProjectPage.SourceTextInput, " ");

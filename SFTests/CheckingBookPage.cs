@@ -20,7 +20,7 @@ namespace SFTests
         public static string QuestionHasAnswers(int q) => SelectQuestion(q) + "[contains(@class,'question-has-answers')]";
         public static string NumberUnreadItems(int q) => SelectQuestion(q) + "//a//span";
         public static string NumberQuestions = "//h2/span";
-        public static string BookName = "//*[@id='book-select']//span[contains(@class,'mat-select-min-line')]";
+        public static string BookName = "//*[@id='book-select']//span[contains(@class,'mat-mdc-select-min-line')]";
 
         // Items on the bottom of the page
         public static string EditQuestionButton = "//button[contains(@class,'edit-question-button')]";
