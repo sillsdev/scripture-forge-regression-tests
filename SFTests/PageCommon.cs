@@ -6,7 +6,6 @@ namespace SFTests
     // This class holds the xpaths for the items that are common to many pages
     static class PageCommon
     {
-
         // The buttons on the top bar:
         static public string SFLogo = "//span[@class='title']";
         static public string LanguageMenu = "//mdc-icon[@title='Language']";
@@ -16,6 +15,10 @@ namespace SFTests
         // covers everything else so we can't click on anything else, including the
         // button that opened the menu.  If we click on the backdrop, the menu closes.
         static public string MenuBackdrop = "//div[contains(@class, 'cdk-overlay-backdrop')]";
+
+        // Occasional extra bar at the top:
+        static public string UpdateMessage = "//span[@class='refresh-message']";
+        static public string UpdateButton = UpdateMessage + "/following-sibling::button";
 
         // The Help menu items:
         static public string VersionText = "//div[@id='version-number']";

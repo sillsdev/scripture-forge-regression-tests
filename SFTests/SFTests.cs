@@ -206,6 +206,15 @@ namespace SFTests
             Log("");
             Log("In SetupForEachTest()");
             
+            // Check if Scripture Forge wants us to update ourselves:
+            if (m_User.AsksIsVisible(PageCommon.UpdateMessage))
+            {
+                Log("There is an update message; we will try to do the update.");
+                m_User.ClicksOn(PageCommon.UpdateButton);
+                m_User.WaitsFor(() => false == (m_User.AsksIsVisible(PageCommon.ProjectErrorDialogTitle)));
+                Thread.Sleep(TimeSpan.FromSeconds(5));
+            }
+
             // Start new trace for this test case:
             m_Context.Tracing.StartChunkAsync().Wait();
             m_TracingActive = true;
@@ -2626,27 +2635,12 @@ namespace SFTests
 
             Log("6.Select a project from the “Paratext Project” list box.");
             Log("7.Verify the Dropdown list box is displayed with a list of projects.");
-            m_User.ClicksOn(ConnectProjectPage.ProjectDropdown);
-
             Log("8.Select the Paratext project in the dropdown list box.");
-            m_User.ClicksOn(ConnectProjectPage.SelectProject(ProjectName));
-
-            // Wait for dropdown to go away, so Playwright doesn't see two "mat-option[1]" elements later:
-            LocatorWaitForOptions hidden = new LocatorWaitForOptions() { State = WaitForSelectorState.Hidden };
-            m_User.WaitsForVisible(ConnectProjectPage.SelectProject(ProjectName), null, hidden);
-
             Log("9.Verify the Project Settings section is displayed.");
-            m_User.WaitsFor(() => m_User.GetsTextOf(ConnectProjectPage.ProjectSettingsHeader) == "Project Settings");
-
             Log("10.Verify the Source text field is displayed.");
-            m_User.WaitsForVisible(ConnectProjectPage.SourceTextInput);
+            ConnectProjectPage.SelectSourceProject(m_User, ProjectName);
 
             Log("11.Select the source Project in the Source text field.");
-            // We need to wait for SF to figure out there are projects available to use
-            Thread.Sleep(TimeSpan.FromSeconds(5));
-            m_User.ClicksOn(ConnectProjectPage.SourceTextInput);
-            // We need to type something for the dropdown to appear:
-            m_User.SetsTextOfTo(ConnectProjectPage.SourceTextInput, " ");
             m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
 
             Log("12.Verify the “Enable translation suggestions” checkbox is displayed as unchecked.");
@@ -2714,24 +2708,12 @@ namespace SFTests
 
             Log("6.Select a project from the “Paratext Project” list box");
             Log("7.Verify the Dropdown list box is displayed with a list of projects");
-            m_User.ClicksOn(ConnectProjectPage.ProjectDropdown);
-
             Log("8.Select the Paratext project in the dropdown list box");
-            m_User.ClicksOn(ConnectProjectPage.SelectProject(ProjectName));
-
-            // Wait for dropdown to go away, so Playwright doesn't see two "mat-option[1]" elements later:
-            LocatorWaitForOptions hidden = new LocatorWaitForOptions() { State = WaitForSelectorState.Hidden };
-            m_User.WaitsForVisible(ConnectProjectPage.SelectProject(ProjectName), null, hidden);
-
             Log("9.Verify the Project Settings section is displayed");
-            m_User.WaitsFor(() => m_User.GetsTextOf(ConnectProjectPage.ProjectSettingsHeader) == "Project Settings");
-
             Log("10.Verify the Source text field is displayed");
-            // We need to wait for SF to figure out there are projects available to use
-            Thread.Sleep(TimeSpan.FromSeconds(5));
-            m_User.ClicksOn(ConnectProjectPage.SourceTextInput);
-            // We need to type something for the dropdown to appear:
-            m_User.SetsTextOfTo(ConnectProjectPage.SourceTextInput, " ");
+            ConnectProjectPage.SelectSourceProject(m_User, ProjectName);
+
+            Log("   Select the source Project in the Source text field");
             m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
 
             Log("11.Check the Community Checking check box");
@@ -2796,24 +2778,10 @@ namespace SFTests
             ConnectProjectPage.NavigateToConnectToProject(m_User);
 
             Log("6.Select a project from the “Paratext Project” list box.");
-            m_User.ClicksOn(ConnectProjectPage.ProjectDropdown);
-
             Log("7.Select the Paratext project in the dropdown list box.");
-            m_User.ClicksOn(ConnectProjectPage.SelectProject(ProjectName));
-
-            // Wait for dropdown to go away, so Playwright doesn't see two "mat-option[1]" elements later:
-            LocatorWaitForOptions hidden = new LocatorWaitForOptions() { State = WaitForSelectorState.Hidden };
-            m_User.WaitsForVisible(ConnectProjectPage.SelectProject(ProjectName), null, hidden);
-
             Log("8.Verify the Project Settings section is displayed.");
-            m_User.WaitsFor(() => m_User.GetsTextOf(ConnectProjectPage.ProjectSettingsHeader) == "Project Settings");
-
             Log("9.Verify the Source text field is displayed.");
-            // We need to wait for SF to figure out there are projects available to use
-            Thread.Sleep(TimeSpan.FromSeconds(5));
-            m_User.ClicksOn(ConnectProjectPage.SourceTextInput);
-            // We need to type something for the dropdown to appear:
-            m_User.SetsTextOfTo(ConnectProjectPage.SourceTextInput, " ");
+            ConnectProjectPage.SelectSourceProject(m_User, ProjectName);
 
             Log("10.Select the source Project in the Source text field.");
             m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
@@ -2854,6 +2822,7 @@ namespace SFTests
             m_User.WaitsForVisible(PageCommon.Users);
 
             Log("20.Navigate to the “Edit & Review” page under the translation task.");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
 
             Log("21.Select a book by clicking the books list box that has an empty chapter.");
@@ -2869,33 +2838,13 @@ namespace SFTests
             Thread.Sleep(TimeSpan.FromSeconds(2));
 
             Log("23.Enter some text in the empty 1 to 5 verse boxes");
-            m_User.ClicksOn(TranslatePage.VerseText(1));
-            Thread.Sleep(TimeSpan.FromSeconds(2));
-            m_User.SetsTextOfTo(TranslatePage.VerseText(1), "Verse One");
-            m_User.ClicksOn(TranslatePage.VerseText(2));
-            m_User.SetsTextOfTo(TranslatePage.VerseText(2), "Verse Two");
-            m_User.ClicksOn(TranslatePage.VerseText(3));
-            m_User.SetsTextOfTo(TranslatePage.VerseText(3), "Verse Three");
-            m_User.ClicksOn(TranslatePage.VerseText(4));
-            m_User.SetsTextOfTo(TranslatePage.VerseText(4), "Verse Four");
-            m_User.ClicksOn(TranslatePage.VerseText(5));
-            m_User.SetsTextOfTo(TranslatePage.VerseText(5), "Verse Five");
+            string[] verses = TranslatePage.EnterVerseText(m_User);
 
             Log("24.Refresh the page by pressing the F5 key.");
             m_User.RefreshesPage();
 
             Log("25.Verify the entered text saved in the verse boxes.");
-            string text;
-            text = m_User.GetsTextOf(TranslatePage.VerseText(1));
-            Assert.That(text.Contains("Verse One"), "Text should be the same as what was entered");
-            text = m_User.GetsTextOf(TranslatePage.VerseText(2));
-            Assert.That(text.Contains("Verse Two"), "Text should be the same as what was entered");
-            text = m_User.GetsTextOf(TranslatePage.VerseText(3));
-            Assert.That(text.Contains("Verse Three"), "Text should be the same as what was entered");
-            text = m_User.GetsTextOf(TranslatePage.VerseText(4));
-            Assert.That(text.Contains("Verse Four"), "Text should be the same as what was entered");
-            text = m_User.GetsTextOf(TranslatePage.VerseText(5));
-            Assert.That(text.Contains("Verse Five"), "Text should be the same as what was entered");
+            TranslatePage.CheckVerses(m_User, verses);
 
             Log("26.Navigate to the “Synchronize” page");
             m_User.ClicksOn(PageCommon.Synchronize);
@@ -2910,16 +2859,7 @@ namespace SFTests
             Log("29.Verify the entered text saved in the verse boxes after sync by navigating to the “Edit & Review” page under the translation task");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
             m_User.WaitsForUrl("/translate/");
-            text = m_User.GetsTextOf(TranslatePage.VerseText(1));
-            Assert.That(text.Contains("Verse One"), "Text should be the same as what was entered");
-            text = m_User.GetsTextOf(TranslatePage.VerseText(2));
-            Assert.That(text.Contains("Verse Two"), "Text should be the same as what was entered");
-            text = m_User.GetsTextOf(TranslatePage.VerseText(3));
-            Assert.That(text.Contains("Verse Three"), "Text should be the same as what was entered");
-            text = m_User.GetsTextOf(TranslatePage.VerseText(4));
-            Assert.That(text.Contains("Verse Four"), "Text should be the same as what was entered");
-            text = m_User.GetsTextOf(TranslatePage.VerseText(5));
-            Assert.That(text.Contains("Verse Five"), "Text should be the same as what was entered");
+            TranslatePage.CheckVerses(m_User, verses);
 
             Log("30.Logout from the Project Administrator");
             //We won't log out since we login in the Cleanup
@@ -2976,27 +2916,12 @@ namespace SFTests
 
             Log("6.Select a project from the “Paratext Project” list box");
             Log("7.Verify the Dropdown list box is displayed with a list of projects");
-            m_User.ClicksOn(ConnectProjectPage.ProjectDropdown);
-
             Log("8.Select the Paratext project in the dropdown list box");
-            m_User.ClicksOn(ConnectProjectPage.SelectProject(ProjectName));
-
-            // Wait for dropdown to go away, so Playwright doesn't see two "mat-option[1]" elements later:
-            LocatorWaitForOptions hidden = new LocatorWaitForOptions() { State = WaitForSelectorState.Hidden };
-            m_User.WaitsForVisible(ConnectProjectPage.SelectProject(ProjectName), null, hidden);
-
             Log("9.Verify the Project Settings section is displayed");
-            m_User.WaitsFor(() => m_User.GetsTextOf(ConnectProjectPage.ProjectSettingsHeader) == "Project Settings");
-
             Log("10.Verify the Source text field is displayed");
-            m_User.WaitsForVisible(ConnectProjectPage.SourceTextInput);
+            ConnectProjectPage.SelectSourceProject(m_User, ProjectName);
 
             Log("11.Select the source Project in the Source text field");
-            // We need to wait for SF to figure out there are projects available to use
-            Thread.Sleep(TimeSpan.FromSeconds(5));
-            m_User.ClicksOn(ConnectProjectPage.SourceTextInput);
-            // We need to type something for the dropdown to appear:
-            m_User.SetsTextOfTo(ConnectProjectPage.SourceTextInput, " ");
             m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
 
             Log("12.Verify the translation suggestions checkbox is displayed as unchecked");
@@ -3017,8 +2942,8 @@ namespace SFTests
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
             Log("16.Verify the Paratext project is connected successfully");
-            LocatorTextContentOptions textOptions = new () { Timeout = 120000 };
-            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName,null, textOptions).Contains(Settings["ProjectName"]));
+            LocatorTextContentOptions textOptions = new() { Timeout = 120000 };
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
 
             Log("17.Verify the URL changes to the project URL");
             m_User.WaitsForUrl(ProjectsPage.UrlSuffix);
@@ -3050,33 +2975,13 @@ namespace SFTests
             Thread.Sleep(TimeSpan.FromSeconds(2));
 
             Log("24.Enter some text in the empty 1 to 5 verse boxes");
-            m_User.ClicksOn(TranslatePage.VerseText(1));
-            Thread.Sleep(TimeSpan.FromSeconds(2));
-            m_User.SetsTextOfTo(TranslatePage.VerseText(1), "Verse One") ;
-            m_User.ClicksOn(TranslatePage.VerseText(2));
-            m_User.SetsTextOfTo(TranslatePage.VerseText(2), "Verse Two");
-            m_User.ClicksOn(TranslatePage.VerseText(3));
-            m_User.SetsTextOfTo(TranslatePage.VerseText(3), "Verse Three");
-            m_User.ClicksOn(TranslatePage.VerseText(4));
-            m_User.SetsTextOfTo(TranslatePage.VerseText(4), "Verse Four");
-            m_User.ClicksOn(TranslatePage.VerseText(5));
-            m_User.SetsTextOfTo(TranslatePage.VerseText(5), "Verse Five");
+            string[] verses = TranslatePage.EnterVerseText(m_User);
 
             Log("25.Refresh the page by pressing the F5 key");
             m_User.RefreshesPage();
 
             Log("26.Verify the entered text saved in the verse boxes");
-            string text;
-            text = m_User.GetsTextOf(TranslatePage.VerseText(1));
-            Assert.That(text.Contains("Verse One"), "Text should be the same as what was entered");
-            text = m_User.GetsTextOf(TranslatePage.VerseText(2));
-            Assert.That(text.Contains("Verse Two"), "Text should be the same as what was entered");
-            text = m_User.GetsTextOf(TranslatePage.VerseText(3));
-            Assert.That(text.Contains("Verse Three"), "Text should be the same as what was entered");
-            text = m_User.GetsTextOf(TranslatePage.VerseText(4));
-            Assert.That(text.Contains("Verse Four"), "Text should be the same as what was entered");
-            text = m_User.GetsTextOf(TranslatePage.VerseText(5));
-            Assert.That(text.Contains("Verse Five"), "Text should be the same as what was entered");
+            TranslatePage.CheckVerses(m_User, verses);
 
             Log("27.Navigate to the “Overview” page under the translation task");
             m_User.ClicksOn(PageCommon.TranslateOverview);
@@ -3111,7 +3016,7 @@ namespace SFTests
             }
 
             Log("31.Verify the retrained counts increased in the “Suggestion Engine”");
-            m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.TrainedSegmentCount) != trainedSegmentsCount);            
+            m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.TrainedSegmentCount) != trainedSegmentsCount);
 
             Log("32.Logout from the Project Administrator");
             // We won't log out since we login in the Cleanup
@@ -3120,6 +3025,174 @@ namespace SFTests
             // Done in TearDown
 
             Log("TC052_RetrainSegments has completed!");
+        }
+
+        // Broken: Retrain doesn't work for <10 verses; gets stuck.
+        /// <testlodgedate>12/18/2023</testlodgedate>
+        [Test]
+        [Category("Daily")]
+        public void TC053_ProgressOfBookInOverview()
+        {
+            Log("In TC053_ProgressOfBookInOverview...");
+
+            Log("Prerequisites: The PT server should have a project with admin permission for SF users.");
+            Log("Setup Steps:");
+            Log("1.Launch the Chrome browser.");
+            Log("2.Navigate to the https://qa.scriptureforge.org/");
+            
+            Log("Action Steps:");
+            Log("1.Click the Login button on the “landing” page");
+            Log("2.Click the “Log In With Paratext” button");
+            Log("3.Enter the project admin credentials");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("4.Verify the URL included as “Connect - Project” or existing “project” page");
+            Log("5.Navigate to the “Connect - Project” page");
+            ConnectProjectPage.NavigateToConnectToProject(m_User);
+
+            Log("6.Select a project from the “Paratext Project” list box");
+            Log("7.Verify the Dropdown list box is displayed with a list of projects");
+            Log("8.Select the Paratext project in the dropdown list box");
+            Log("9.Verify the Project Settings section is displayed");
+            Log("10.Verify the Source text field is displayed");
+            ConnectProjectPage.SelectSourceProject(m_User, ProjectName);
+
+            Log("11.Select the source Project in the Source text field");
+            m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
+
+            Log("12.Verify the translation suggestions checkbox is displayed as unchecked");
+            string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.TranslationSuggestionsCheckState, "class");
+            Assert.That(checkboxClass.Contains("mat-checkbox-checked"), Is.False);
+
+            Log("13.Check the Translate Suggestion field checkbox");
+            m_User.ClicksOn(ConnectProjectPage.TranslationSuggestionsClickTarget);
+
+            Log("14.Check the Community Checking check box");
+            checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
+            if (false == checkboxClass.Contains("mat-checkbox-checked"))
+            {
+                m_User.ClicksOn(ConnectProjectPage.CommunityCheckingCheckbox);
+            }
+
+            Log("15.Click on the Connect button");
+            m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
+
+            Log("16.Verify the Paratext project is connected successfully");
+            LocatorTextContentOptions textOptions = new() { Timeout = 120000 };
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
+
+            Log("17.Verify the URL changes to the project URL");
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix);
+
+            Log("18.Verify the “Translate” task should have some book in the Navigation drawer");
+            //  TODO: TestLodge needs to be updated.
+
+            Log("19.Verify the “Community Checking” task should appear in the Navigation drawer");
+            m_User.WaitsForVisible(PageCommon.CommunityCheckingSection);
+
+            Log("20.Verify the “Synchronize, settings, and users” pages should appear in the Navigation drawer");
+            m_User.WaitsForVisible(PageCommon.Synchronize);
+            m_User.WaitsForVisible(PageCommon.Settings);
+            m_User.WaitsForVisible(PageCommon.Users);
+
+            Log("21.Navigate to the “Edit & Review” page under the translation task.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+
+            Log("22.Select a book by clicking the books list box that has an empty chapter.");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
+
+            Log("23.Select the empty chapter by clicking the list box.");
+            // Chapter 1 has some content; Chapter 2 is empty
+            m_User.ClicksOn(TranslatePage.ChapterSelector);
+            m_User.ClicksOn(TranslatePage.SelectChapter(2));
+
+            // Give JavaScript for the page time to load...
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            Log("24.Enter some text in the empty 1 to 5 verse boxes");
+            m_User.ClicksOn(TranslatePage.VerseText(1));
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            m_User.SetsTextOfTo(TranslatePage.VerseText(1), "Verse One");
+            m_User.ClicksOn(TranslatePage.VerseText(2));
+            m_User.SetsTextOfTo(TranslatePage.VerseText(2), "Verse Two");
+            m_User.ClicksOn(TranslatePage.VerseText(3));
+            m_User.SetsTextOfTo(TranslatePage.VerseText(3), "Verse Three");
+            m_User.ClicksOn(TranslatePage.VerseText(4));
+            m_User.SetsTextOfTo(TranslatePage.VerseText(4), "Verse Four");
+            m_User.ClicksOn(TranslatePage.VerseText(5));
+            m_User.SetsTextOfTo(TranslatePage.VerseText(5), "Verse Five");
+
+            Log("25.Refresh the page by pressing the F5 key");
+            m_User.RefreshesPage();
+
+            Log("26.Verify the entered text saved in the verse boxes");
+            string text;
+            text = m_User.GetsTextOf(TranslatePage.VerseText(1));
+            Assert.That(text.Contains("Verse One"), "Text should be the same as what was entered");
+            text = m_User.GetsTextOf(TranslatePage.VerseText(2));
+            Assert.That(text.Contains("Verse Two"), "Text should be the same as what was entered");
+            text = m_User.GetsTextOf(TranslatePage.VerseText(3));
+            Assert.That(text.Contains("Verse Three"), "Text should be the same as what was entered");
+            text = m_User.GetsTextOf(TranslatePage.VerseText(4));
+            Assert.That(text.Contains("Verse Four"), "Text should be the same as what was entered");
+            text = m_User.GetsTextOf(TranslatePage.VerseText(5));
+            Assert.That(text.Contains("Verse Five"), "Text should be the same as what was entered");
+
+            Log("27.Navigate to the “Overview” page under the translation task.");
+            m_User.ClicksOn(PageCommon.TranslateOverview);
+
+            Log("28.Verify the trained segments count in the “Suggestion Engine”.");
+            string trainedSegmentsCount = m_User.GetsTextOf(TranslatePage.TrainedSegmentCount);
+
+            // Sometimes gets stuck training and shows zero trained segments:
+            if (trainedSegmentsCount == "0")
+            {
+                m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+                Thread.Sleep(TimeSpan.FromSeconds(1));
+
+                m_User.ClicksOn(PageCommon.TranslateOverview);
+                Thread.Sleep(TimeSpan.FromSeconds(1));
+            }
+
+            Log("29.Observe the edited book count segment in the “Progress” pane.");
+            string countText = m_User.GetsTextOf(TranslatePage.BookStatus(1));
+
+            Log("30.Observe the progress circle range in the book.");
+            // TODO
+
+            Log("31.Click the “Retrain” button.");
+            m_User.ClicksOn(TranslatePage.RetrainButton);
+
+            Log("32.Verify the “Progress” appeared in the “Suggestion Engine”.");
+            m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.RetrainButton).Contains("Training..."));
+
+            // We may need to go back and forth to get the retraining to complete and show:
+            Thread.Sleep(TimeSpan.FromSeconds(5));
+            if (m_User.GetsTextOf(TranslatePage.TrainedSegmentCount) == trainedSegmentsCount)
+            {
+                m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+                Thread.Sleep(TimeSpan.FromSeconds(2));
+
+                m_User.ClicksOn(PageCommon.TranslateOverview);
+            }
+
+            Log("33.Verify the retrained counts increased in the “Suggestion Engine”.");
+            m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.TrainedSegmentCount) != trainedSegmentsCount);
+
+            Log("34.Verify the edited book count segment in the “Progress” pane.");
+            Assert.That(m_User.GetsTextOf(TranslatePage.BookStatus(1)), Is.EqualTo(countText), "Progress should match after retraining");
+
+            Log("35.Verify the progress circle range in the book.");
+            // TODO
+
+            Log("36.Log out from the Project administrator.");
+            // We won't log out since we login in the Cleanup
+
+            Log("Cleanup steps");
+            // Done in TearDown
+
+            Log("TC053_ProgressOfBookInOverview has completed!");
         }
 
 

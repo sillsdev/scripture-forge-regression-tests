@@ -1,4 +1,8 @@
 ﻿
+using System.Threading;
+using System;
+using NUnit.Framework;
+
 namespace SFTests
 {
     internal class TranslatePage
@@ -6,8 +10,14 @@ namespace SFTests
         public static string UrlSuffix = "/translate";
 
         // Overview
+        public static string ProgressArea = "//mat-card[1]";
+        public static string BookName(int bookNum) => ProgressArea + $"//mat-list-item[{bookNum}]/span/span/span[1]";
+        public static string BookStatus(int bookNum) => ProgressArea + $"//mat-list-item[{bookNum}]/span/span/span[2]";
+
+        public static string SuggestionEngineArea = "//mat-card[2]";
         public static string TrainedSegmentCount = "//span[@class='engine-card-segments-count']";
         public static string RetrainButton = "//button[@id='retrain-button']";
+
 
         // Edit and Review
         public static string BookSelector = "//mat-select[@panelclass='book-select-menu']";
@@ -16,6 +26,42 @@ namespace SFTests
         public static string SelectChapter(int chap) => $"//span[@class='mdc-list-item__primary-text'][text()='{chap}']";
         
         public static string VerseText(int verse) => $"//div[@id='target-text-area']//usx-segment[{verse}]";
+
+        public static string[] EnterVerseText(User user)
+        {
+            string[] verses = {
+                "Now when Jesus was born in Bethlehem of Judaea in the days of Herod the king, behold, there came wise men from the east to Jerusalem,",
+                "Saying, Where is he that is born King of the Jews? for we have seen his star in the east, and are come to worship him.",
+                "When Herod the king had heard these things, he was troubled, and all Jerusalem with him.",
+                "And when he had gathered all the chief priests and scribes of the people together, he demanded of them where Christ should be born.",
+                "And they said unto him, In Bethlehem of Judaea: for thus it is written by the prophet,",
+                "And thou Bethlehem, in the land of Juda, art not the least among the princes of Juda: for out of thee shall come a Governor, that shall rule my people Israel.",
+                "Then Herod, when he had privily called the wise men, enquired of them diligently what time the star appeared.",
+                "And he sent them to Bethlehem, and said, Go and search diligently for the young child; and when ye have found him, bring me word again, that I may come and worship him also.",
+                "When they had heard the king, they departed; and, lo, the star, which they saw in the east, went before them, till it came and stood over where the young child was.",
+                "When they saw the star, they rejoiced with exceeding great joy.",
+                "And when they were come into the house, they saw the young child with Mary his mother, and fell down, and worshipped him: and when they had opened their treasures, they presented unto him gifts; gold, and frankincense and myrrh."
+            };
+
+            for (int i=0; i <verses.Length; i++)
+            {
+                user.ClicksOn(VerseText(i+1));
+                Thread.Sleep(TimeSpan.FromSeconds(2));
+                user.SetsTextOfTo(VerseText(i+1), verses[i]);
+            }
+            return verses;
+        }
+
+        public static void CheckVerses(User user, string[] verses)
+        {
+            for (int i = 0; i < verses.Length; i++)
+            {
+                string text = user.GetsTextOf(VerseText(i+1));
+                // Sometimes, there is an extra space added to the end of the content, so Trim it.
+                Assert.That(text.Trim(), Is.EqualTo(verses[i]));
+            }
+        }
+
 
     }
 }

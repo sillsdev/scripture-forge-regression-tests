@@ -1,5 +1,7 @@
 using System.Threading;
 using System;
+using Microsoft.Playwright;
+using NUnit.Framework;
 
 namespace SFTests
 {
@@ -20,13 +22,6 @@ namespace SFTests
         public static string TranslationSuggestionsClickTarget = "//mat-checkbox[@id='translation-suggestions-checkbox']/label";
         public static string CommunityCheckingCheckbox = "//mat-checkbox[@id='checking-checkbox']";
 
-        // Translate overview page:
-        //      Progress bar: //mat-progress-bar[contains class: mat-progress-bar--closed] when not showing progress
-        //      Retrain button: //button[@id='retrain-button']
-        //      Segment count: //span[@class='engine-card-segments-count']
-
-        // Translate Book page:
-        // verse content: //div[@id='target-text-area']//div[@class='ql-editor']//usx-segment[{verse}]
 
         static public void NavigateToConnectToProject(User user)
         {
@@ -62,6 +57,51 @@ namespace SFTests
             user.ClicksOn(PageCommon.ConnectToProject);
             user.WaitsForUrl(ConnectProjectPage.UrlSuffix);
         }
+
+        static public void SelectSourceProject(User user, string projectName)
+        {
+            SFTests.Log("   Select a project from the “Paratext Project” list box");
+            SFTests.Log("   Verify the Dropdown list box is displayed with a list of projects");
+            user.ClicksOn(ConnectProjectPage.ProjectDropdown);
+
+            SFTests.Log("   Select the Paratext project in the dropdown list box");
+            user.ClicksOn(ConnectProjectPage.SelectProject(projectName));
+
+            // Wait for dropdown to go away, so Playwright doesn't see two "mat-option[1]" elements later:
+            LocatorWaitForOptions hidden = new LocatorWaitForOptions() { State = WaitForSelectorState.Hidden };
+            user.WaitsForVisible(ConnectProjectPage.SelectProject(projectName), null, hidden);
+
+            SFTests.Log("   Verify the Project Settings section is displayed");
+            user.WaitsFor(() => user.GetsTextOf(ConnectProjectPage.ProjectSettingsHeader) == "Project Settings");
+
+            SFTests.Log("   Verify the Source text field is displayed");
+            user.WaitsForVisible(ConnectProjectPage.SourceTextInput);
+
+            SFTests.Log("   Select the source Project in the Source text field");
+            bool readyToClick = false;
+            for (int retry = 10; retry > 0; retry--)
+            {
+                Thread.Sleep(TimeSpan.FromSeconds(0.5));
+                user.ClicksOn(ConnectProjectPage.SourceTextInput);
+                user.SetsTextOfTo(ConnectProjectPage.SourceTextInput, " ");
+                Thread.Sleep(TimeSpan.FromSeconds(0.5));
+                user.SetsTextOfTo(ConnectProjectPage.SourceTextInput, "");
+                Thread.Sleep(TimeSpan.FromSeconds(0.5));
+                if (user.AsksIsVisible(ConnectProjectPage.SourceTextSelector(1)))
+                {
+                    readyToClick = true;
+                    break;
+                }
+                SFTests.Log("   Retrying getting a source project to show up.");
+
+                // Click somewhere else before clicking the dropdown again
+                user.ClicksOn(ConnectProjectPage.ProjectSettingsHeader);
+            }
+            Assert.That(readyToClick, Is.True, "Source project shows up");
+
+
+        }
+
 
     }
 }
