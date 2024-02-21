@@ -24,10 +24,11 @@ namespace SFTests
         public static string SelectBook(string book) => $"//span[@class='mdc-list-item__primary-text'][text()='{book}']";
         public static string ChapterSelector = "//mat-select[@panelclass='chapter-select-menu']";
         public static string SelectChapter(int chap) => $"//span[@class='mdc-list-item__primary-text'][text()='{chap}']";
-        
-        public static string VerseText(int verse) => $"//div[@id='target-text-area']//usx-segment[{verse}]";
+        public static string TranslatorSettings = "//button[@id='settings-btn']";
 
-        public static string[] EnterVerseText(User user)
+        public static string VerseText(int chapter, int verse) => $"//div[@id='target-text-area']//usx-segment[@data-segment='verse_{chapter}_{verse}']";
+
+        public static string[] EnterVerseText(int chapter, User user)
         {
             string[] verses = {
                 "Now when Jesus was born in Bethlehem of Judaea in the days of Herod the king, behold, there came wise men from the east to Jerusalem,",
@@ -45,18 +46,18 @@ namespace SFTests
 
             for (int i=0; i <verses.Length; i++)
             {
-                user.ClicksOn(VerseText(i+1));
+                user.ClicksOn(VerseText(chapter, i+1));
                 Thread.Sleep(TimeSpan.FromSeconds(2));
-                user.SetsTextOfTo(VerseText(i+1), verses[i]);
+                user.SetsTextOfTo(VerseText(chapter, i+1), verses[i]);
             }
             return verses;
         }
 
-        public static void CheckVerses(User user, string[] verses)
+        public static void CheckVerses(User user, int chapter, string[] verses)
         {
             for (int i = 0; i < verses.Length; i++)
             {
-                string text = user.GetsTextOf(VerseText(i+1));
+                string text = user.GetsTextOf(VerseText(chapter,  i+1));
                 // Sometimes, there is an extra space added to the end of the content, so Trim it.
                 Assert.That(text.Trim(), Is.EqualTo(verses[i]));
             }

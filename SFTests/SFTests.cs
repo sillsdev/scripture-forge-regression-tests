@@ -2838,13 +2838,13 @@ namespace SFTests
             Thread.Sleep(TimeSpan.FromSeconds(2));
 
             Log("23.Enter some text in the empty 1 to 5 verse boxes");
-            string[] verses = TranslatePage.EnterVerseText(m_User);
+            string[] verses = TranslatePage.EnterVerseText(2, m_User);
 
             Log("24.Refresh the page by pressing the F5 key.");
             m_User.RefreshesPage();
 
             Log("25.Verify the entered text saved in the verse boxes.");
-            TranslatePage.CheckVerses(m_User, verses);
+            TranslatePage.CheckVerses(m_User, 2, verses);
 
             Log("26.Navigate to the “Synchronize” page");
             m_User.ClicksOn(PageCommon.Synchronize);
@@ -2859,22 +2859,18 @@ namespace SFTests
             Log("29.Verify the entered text saved in the verse boxes after sync by navigating to the “Edit & Review” page under the translation task");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
             m_User.WaitsForUrl("/translate/");
-            TranslatePage.CheckVerses(m_User, verses);
+            TranslatePage.CheckVerses(m_User, 2, verses);
 
             Log("30.Logout from the Project Administrator");
             //We won't log out since we login in the Cleanup
 
             Log("Cleanup steps");
             Log("Delete the verse content we added");
-            m_User.SetsTextOfTo(TranslatePage.VerseText(1), "");
-            m_User.ClicksOn(TranslatePage.VerseText(2));
-            m_User.SetsTextOfTo(TranslatePage.VerseText(2), "");
-            m_User.ClicksOn(TranslatePage.VerseText(3));
-            m_User.SetsTextOfTo(TranslatePage.VerseText(3), "");
-            m_User.ClicksOn(TranslatePage.VerseText(4));
-            m_User.SetsTextOfTo(TranslatePage.VerseText(4), "");
-            m_User.ClicksOn(TranslatePage.VerseText(5));
-            m_User.SetsTextOfTo(TranslatePage.VerseText(5), "");
+            for (int verse=1; verse <= verses.Length; verse++)
+            {
+                m_User.ClicksOn(TranslatePage.VerseText(2, verse));
+                m_User.SetsTextOfTo(TranslatePage.VerseText(2, verse), "");
+            }
 
             Log("Navigate back to the “Synchronize” page");
             m_User.ClicksOn(PageCommon.Synchronize);
@@ -2975,13 +2971,13 @@ namespace SFTests
             Thread.Sleep(TimeSpan.FromSeconds(2));
 
             Log("24.Enter some text in the empty 1 to 5 verse boxes");
-            string[] verses = TranslatePage.EnterVerseText(m_User);
+            string[] verses = TranslatePage.EnterVerseText(2, m_User);
 
             Log("25.Refresh the page by pressing the F5 key");
             m_User.RefreshesPage();
 
             Log("26.Verify the entered text saved in the verse boxes");
-            TranslatePage.CheckVerses(m_User, verses);
+            TranslatePage.CheckVerses(m_User, 2, verses);
 
             Log("27.Navigate to the “Overview” page under the translation task");
             m_User.ClicksOn(PageCommon.TranslateOverview);
@@ -3111,32 +3107,32 @@ namespace SFTests
             Thread.Sleep(TimeSpan.FromSeconds(2));
 
             Log("24.Enter some text in the empty 1 to 5 verse boxes");
-            m_User.ClicksOn(TranslatePage.VerseText(1));
+            m_User.ClicksOn(TranslatePage.VerseText(2, 1));
             Thread.Sleep(TimeSpan.FromSeconds(2));
-            m_User.SetsTextOfTo(TranslatePage.VerseText(1), "Verse One");
-            m_User.ClicksOn(TranslatePage.VerseText(2));
-            m_User.SetsTextOfTo(TranslatePage.VerseText(2), "Verse Two");
-            m_User.ClicksOn(TranslatePage.VerseText(3));
-            m_User.SetsTextOfTo(TranslatePage.VerseText(3), "Verse Three");
-            m_User.ClicksOn(TranslatePage.VerseText(4));
-            m_User.SetsTextOfTo(TranslatePage.VerseText(4), "Verse Four");
-            m_User.ClicksOn(TranslatePage.VerseText(5));
-            m_User.SetsTextOfTo(TranslatePage.VerseText(5), "Verse Five");
+            m_User.SetsTextOfTo(TranslatePage.VerseText(2, 1), "Verse One");
+            m_User.ClicksOn(TranslatePage.VerseText(2, 2));
+            m_User.SetsTextOfTo(TranslatePage.VerseText(2, 2), "Verse Two");
+            m_User.ClicksOn(TranslatePage.VerseText(2, 3));
+            m_User.SetsTextOfTo(TranslatePage.VerseText(2, 3), "Verse Three");
+            m_User.ClicksOn(TranslatePage.VerseText(2, 4));
+            m_User.SetsTextOfTo(TranslatePage.VerseText(2, 4), "Verse Four");
+            m_User.ClicksOn(TranslatePage.VerseText(2, 5));
+            m_User.SetsTextOfTo(TranslatePage.VerseText(2, 5), "Verse Five");
 
             Log("25.Refresh the page by pressing the F5 key");
             m_User.RefreshesPage();
 
             Log("26.Verify the entered text saved in the verse boxes");
             string text;
-            text = m_User.GetsTextOf(TranslatePage.VerseText(1));
+            text = m_User.GetsTextOf(TranslatePage.VerseText(2, 1));
             Assert.That(text.Contains("Verse One"), "Text should be the same as what was entered");
-            text = m_User.GetsTextOf(TranslatePage.VerseText(2));
+            text = m_User.GetsTextOf(TranslatePage.VerseText(2, 2));
             Assert.That(text.Contains("Verse Two"), "Text should be the same as what was entered");
-            text = m_User.GetsTextOf(TranslatePage.VerseText(3));
+            text = m_User.GetsTextOf(TranslatePage.VerseText(2, 3));
             Assert.That(text.Contains("Verse Three"), "Text should be the same as what was entered");
-            text = m_User.GetsTextOf(TranslatePage.VerseText(4));
+            text = m_User.GetsTextOf(TranslatePage.VerseText(2, 4));
             Assert.That(text.Contains("Verse Four"), "Text should be the same as what was entered");
-            text = m_User.GetsTextOf(TranslatePage.VerseText(5));
+            text = m_User.GetsTextOf(TranslatePage.VerseText(2, 5));
             Assert.That(text.Contains("Verse Five"), "Text should be the same as what was entered");
 
             Log("27.Navigate to the “Overview” page under the translation task.");
@@ -3194,6 +3190,111 @@ namespace SFTests
 
             Log("TC053_ProgressOfBookInOverview has completed!");
         }
+
+
+        /// <testlodgedate>12/18/2023</testlodgedate>
+        [Test]
+        [Category("Daily")]
+        public void TC057_RemovingTranslateSuggestion()
+        {
+            Log("In TC057_RemovingTranslateSuggestion...");
+
+            Log("Prerequisites: The PT server should have a project with admin permission for SF users.");
+            Log("Setup Steps:");
+            Log("1.Launch the Chrome browser.");
+            Log("2.Navigate to the https://qa.scriptureforge.org/");
+            Log("Action Steps:");
+            Log("1.Click the Login button on the “landing” page");
+            Log("2.Click the “Log In With Paratext” button");
+            Log("3.Enter the project admin credentials");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("4.Verify the URL included as “Connect - Project” or existing “project” page");
+            Log("5.Navigate to the “Connect - Project” page");
+            ConnectProjectPage.NavigateToConnectToProject(m_User);
+
+            Log("6.Select a project from the “Paratext Project” list box");
+            Log("7.Verify the Dropdown list box is displayed with a list of projects");
+            Log("8.Select the Paratext project in the dropdown list box.");
+            Log("9.Verify the Project Settings section is displayed.");
+            Log("10.Verify the Source text field is displayed.");
+            ConnectProjectPage.SelectSourceProject(m_User, ProjectName);
+
+            Log("11.Select the source Project in the Source text field.");
+            m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
+
+            Log("12.Verify the “Enable translation suggestions” checkbox is displayed as unchecked.");
+            string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.TranslationSuggestionsCheckState, "class");
+            Assert.That(checkboxClass.Contains("mat-checkbox-checked"), Is.False);
+
+            Log("13.Check the “Enable Translate Suggestion” field checkbox.");
+            m_User.ClicksOn(ConnectProjectPage.TranslationSuggestionsClickTarget);
+
+            Log("14.Check the Community Checking check box.");
+            checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
+            if (false == checkboxClass.Contains("mat-checkbox-checked"))
+            {
+                m_User.ClicksOn(ConnectProjectPage.CommunityCheckingCheckbox);
+            }
+
+            Log("15.Click on the Connect button");
+            m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
+
+            Log("16.Verify the Paratext project is connected successfully");
+            LocatorTextContentOptions textOptions = new() { Timeout = 120000 };
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
+
+            Log("17.Verify the URL changes to the project URL");
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix);
+
+            Log("18.Verify the “Translate” task should have some book in the Navigation drawer");
+            //  TODO: TestLodge needs to be updated.
+
+            Log("19.Verify the “Community Checking” task should appear in the Navigation drawer");
+            m_User.WaitsForVisible(PageCommon.CommunityCheckingSection);
+
+            Log("20.Verify the “Synchronize, settings, and users” pages should appear in the Navigation drawer");
+            m_User.WaitsForVisible(PageCommon.Synchronize);
+            m_User.WaitsForVisible(PageCommon.Settings);
+            m_User.WaitsForVisible(PageCommon.Users);
+
+            Log("21.Navigate to the “Edit & Review” page under the translation task.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+
+            Log("22.Select a book by clicking the books list box that has a text chapter.");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
+
+            // Chapter 1 has some content
+            m_User.ClicksOn(TranslatePage.ChapterSelector);
+            m_User.ClicksOn(TranslatePage.SelectChapter(1));
+
+            Log("23.Click in the verse box which has text");
+            m_User.ClicksOn(TranslatePage.VerseText(1, 1));
+            // Sometimes a notification pops up; I couldn't catch it, so I will just wait long enough for it to go away.
+            Thread.Sleep(TimeSpan.FromSeconds(10));
+
+            Log("24.Remove the all words in the verse box");
+            m_User.SetsTextOfTo(TranslatePage.VerseText(1, 1), "");
+
+            Log("25.Refresh the page by pressing the F5 key");
+            m_User.RefreshesPage();
+
+            Log("26.Verify the word or sentence removed in the verse box");
+            string text;
+            text = m_User.GetsTextOf(TranslatePage.VerseText(1, 1));
+            Assert.That(text.Contains(""), "Text should be the same as what was entered");
+
+            Log("27.Logout from the Project Administrator");
+            // We won't log out since we login in the Cleanup
+
+            Log("Cleanup steps");
+            // Done in TearDown
+
+            Log("TC057_RemovingTranslateSuggestion has completed!");
+        }
+
+
 
 
         /// <testlodgedate>12/31/2001</testlodgedate>

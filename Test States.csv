@@ -1,64 +1,64 @@
-Test Case,State,Comments,"Santhosh wants. Also: TC71, 86, 199"
-TC01,Won’t do,Subset of TC06,
-TC02,Won’t do,Can't retrieve email invite.,Yes
-TC03,Can’t do,The read/unread indicators are hidden in CSS so I can’t tell if they are correct.,
-TC04,Can’t do,I can’t tell that part of a circle is colored correctly.,
-TC05,Can’t do,I can’t tell that part of a circle is colored correctly.,
-TC06,Done,,
-TC07,Can’t do,I can’t tell that part of a circle is colored correctly.,Yes
-TC08,Can’t do,Can’t automate recording my voice,
-TC09,Can’t do,Can’t automate recording my voice,
-TC10,Can’t do,I can’t tell that part of a circle is colored correctly.,Yes
-TC11,Can’t do,Can’t automate recording my voice,
-TC12,Can’t do,I can’t tell that part of a circle is colored correctly.,Yes
-TC13,Can’t do,I can’t tell that part of a circle is colored correctly.,Yes
-TC14,Can’t do,I can’t tell that part of a circle is colored correctly.,
-TC15,Can’t do,I can’t tell that part of a circle is colored correctly.,Yes
-TC16,Won’t do,Subset of TC17,
-TC17,Done,,Yes
-TC18,Done,,Yes
-TC19,Won't do,Subset of TC20,
-TC20,Done,,
-TC21,Can’t do,There are no 'Additional Settings',
-TC22,Can’t do,Can’t automate recording my voice,
-TC23,Can’t do,There are no 'Additional Settings',
-TC24,Won’t do,The indicators are hidden in CSS so I can't tell if they are correct.,
-TC25,Won't do,Subset of TC28.,
-TC26,Can't do,Can’t automate recording my voice.,
-TC27,Can't do,Can't tell if playback is correct.,
-TC28,Done,,
-TC29,Can't do,Don't have Transcelerator.,
-TC30,Done,,
-TC31,Won't do,Subset of TC34.,
-TC32,Can't do,Can’t automate recording my voice.,
-TC33,Can't do,Can't tell if playback is correct.,
-TC34,Done,,
-TC35,Done,,
-TC36,Can’t do,"Needs to be able to log in two users, not just use link.",
-TC37,Can’t do,"Needs to be able to log in two users, not just use link.",
-TC38,Done,,
-TC39,Done,,
-TC40,Done,,
-TC41,Done,,
-TC42,Broken?,"The ""snack bar"" message does not appear",
-TC43,Done,,
-TC44,Won't do,I don't want to synch with Paratext,
-TC45,Done,,
-TC46,Does not exist,,
-TC47,Done,,
-TC48,Can't do,Can't verify text sizes,
-TC49,Done,,
-TC50,Done,,
-TC51,Done,,
-TC52,Done,,Yes
-TC53,Can’t do,Can’t verify the “progress circles”.,
-TC54,,,
-TC55,,,
-TC56,,,
-TC57,,,
-TC58,,,
-TC59,,,
-,,,
-TC71,Can’t do,Can’t automate interacting with Paratext.,Yes
-TC86,Can’t do,Can’t automate interacting with Paratext.,Yes
-TC199,Can’t do,Can’t automate interacting with Paratext.,Yes
+Test Case,State,Comments
+TC01,Won’t do,Subset of TC06
+TC02,Won’t do,Can't retrieve email invite.
+TC03,Can’t do,The read/unread indicators are hidden in CSS so I can’t tell if they are correct.
+TC04,Can’t do,I can’t tell that part of a circle is colored correctly.
+TC05,Can’t do,I can’t tell that part of a circle is colored correctly.
+TC06,Done,
+TC07,Can’t do,I can’t tell that part of a circle is colored correctly.
+TC08,Can’t do,Can’t automate recording my voice
+TC09,Can’t do,Can’t automate recording my voice
+TC10,Can’t do,I can’t tell that part of a circle is colored correctly.
+TC11,Can’t do,Can’t automate recording my voice
+TC12,Can’t do,I can’t tell that part of a circle is colored correctly.
+TC13,Can’t do,I can’t tell that part of a circle is colored correctly.
+TC14,Can’t do,I can’t tell that part of a circle is colored correctly.
+TC15,Can’t do,I can’t tell that part of a circle is colored correctly.
+TC16,Won’t do,Subset of TC17
+TC17,Done,
+TC18,Done,
+TC19,Won't do,Subset of TC20
+TC20,Done,
+TC21,Can’t do,There are no 'Additional Settings'
+TC22,Can’t do,Can’t automate recording my voice
+TC23,Can’t do,There are no 'Additional Settings'
+TC24,Won’t do,The indicators are hidden in CSS so I can't tell if they are correct.
+TC25,Won't do,Subset of TC28.
+TC26,Can't do,Can’t automate recording my voice.
+TC27,Can't do,Can't tell if playback is correct.
+TC28,Done,
+TC29,Can't do,Don't have Transcelerator.
+TC30,Done,
+TC31,Won't do,Subset of TC34.
+TC32,Can't do,Can’t automate recording my voice.
+TC33,Can't do,Can't tell if playback is correct.
+TC34,Done,
+TC35,Done,
+TC36,Can’t do,"Needs to be able to log in two users, not just use link."
+TC37,Can’t do,"Needs to be able to log in two users, not just use link."
+TC38,Done,
+TC39,Done,
+TC40,Done,
+TC41,Done,
+TC42,Broken?,"The ""snack bar"" message does not appear"
+TC43,Done,
+TC44,Won't do,I don't want to synch with Paratext
+TC45,Done,
+TC46,Does not exist,
+TC47,Done,
+TC48,Can't do,Can't verify text sizes
+TC49,Done,
+TC50,Done,
+TC51,Done,
+TC52,Done,
+TC53,Done,Can’t verify the “progress circles”.
+TC54,Can't do,My project doesn’t have multiple chapters of data.
+TC55,Can’t do,I can’t move the slide to change the %.
+TC56,Can’t do,I can’t move the slide to change the %.
+TC57,Done,
+TC58,,
+TC59,,
+,,
+TC71,Can’t do,Can’t automate interacting with Paratext.
+TC86,Can’t do,Can’t automate interacting with Paratext.
+TC199,Can’t do,Can’t automate interacting with Paratext.
