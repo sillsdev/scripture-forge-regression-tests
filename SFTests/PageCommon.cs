@@ -8,17 +8,23 @@ namespace SFTests
     {
         // The buttons on the top bar:
         static public string SFLogo = "//span[@class='title']";
-        static public string LanguageMenu = "//mdc-icon[@title='Language']";
-        static public string HelpMenu = "//button[@title='Help']";
-        static public string UserMenu = "id=avatarId";
+        static public string LanguageMenu = "//mat-toolbar-row/button[1]";
+        static public string HelpMenu = "//mat-toolbar-row/button[2]";
+        static public string UserMenu = "//mat-toolbar-row/button[3]";
         // When one of the above menus is opened there is a transparent backdrop that
         // covers everything else so we can't click on anything else, including the
         // button that opened the menu.  If we click on the backdrop, the menu closes.
         static public string MenuBackdrop = "//div[contains(@class, 'cdk-overlay-backdrop')]";
 
+        static public string PageNotFound = "//h1[contains(text(),'Page not found')]";
+
         // Occasional extra bar at the top:
         static public string UpdateMessage = "//span[@class='refresh-message']";
         static public string UpdateButton = UpdateMessage + "/following-sibling::button";
+
+        // The Language menu items:
+        static public string EnglishUS = "//span[text()='English (US)']/parent::button";
+        static public string Spanish = "//span[text()='Español']/parent::button";
 
         // The Help menu items:
         static public string VersionText = "//div[@id='version-number']";
@@ -38,11 +44,11 @@ namespace SFTests
 
         // Primary navigation:
         private const string NavigationItems = "//mat-nav-list[@id='tools-menu-list']";
-        static public string TranslateSection = NavigationItems + "//span[contains(text(), 'Translate')]";
+        static public string TranslateSection = NavigationItems + "/mat-list-item[1]/span";
         static public string TranslateOverview = NavigationItems + "//span[contains(text(), 'Overview')]";
         static public string TranslateEditAndReview = NavigationItems + "//span[contains(text(), 'Edit & review')]";
         static public string TranslateGenerateDraft = NavigationItems + "//span[contains(text(), 'Generate draft')]";
-        static public string CommunityCheckingSection = NavigationItems + "//span[contains(text(), 'Community Checking')]";
+        static public string CommunityCheckingSection = NavigationItems + "/mat-list-item[2]/span";
         static public string CommunityCheckingManageQuestions = NavigationItems + "//span[contains(text(), 'Manage questions')]";
         static public string CommunityQandA = NavigationItems + "//span[contains(text(), 'Questions & answers')]";
         static public string CommunityMyProgress = NavigationItems + "//span[contains(text(), 'My progress')]";

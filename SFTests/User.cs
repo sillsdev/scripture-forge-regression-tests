@@ -25,12 +25,15 @@ namespace SFTests
 
         public string CurrentUrl => m_Page.Url;
 
-        public void GoesToUrl(string url)
+        public void GoesToUrl(string url, bool shouldSucceed = true)
         {
             PageGotoOptions? options = new PageGotoOptions() { WaitUntil = WaitUntilState.DOMContentLoaded };
             IResponse? response= m_Page.GotoAsync(url, options).Result;
-            Assert.IsNotNull(response, "Response should not be null when going to a web page.");
-            Assert.That(response.Ok, Is.True, $"Successfully went to desired URL: {url}");
+            if (shouldSucceed)
+            {
+                Assert.IsNotNull(response, "Response should not be null when going to a web page.");
+                Assert.That(response.Ok, Is.True, $"Successfully went to desired URL: {url}");
+            }
         }
 
         public void ClicksOn(string selector, PageLocatorOptions? locateOptions=null, LocatorClickOptions? clickOptions=null, bool first=false)

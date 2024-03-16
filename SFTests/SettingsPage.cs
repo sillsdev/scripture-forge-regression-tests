@@ -6,9 +6,11 @@ namespace SFTests
         public static string UrlSuffix = "/settings";
 
         // The items under "Translate"
+        public static string SourceTextInput = "//input[@type='text']";
         public static string TranslationSuggestionsCheckbox = "//input[@id='checkbox-translation-suggestions-input']";
         public static string TranslateShareCheckbox = "//label[@for='checkbox-translate-share-input']";
         public static string TranslateSpecificRadioButton = "//label[@for='radio-translateShareLevel-specific-input']";
+        public static string EnableBiblicalTermsCheckbox = "//label[@for='checkbox-biblical-terms-input']";
 
         // The items under "Community Checking"
         public static string CommunityCheckingCheckbox = "//input[@id='checkbox-community-checking-input']";
