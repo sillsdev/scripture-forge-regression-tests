@@ -2647,14 +2647,14 @@ namespace SFTests
 
             Log("12.Verify the “Enable translation suggestions” checkbox is displayed as unchecked.");
             string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.TranslationSuggestionsCheckState, "class");
-            Assert.That(checkboxClass.Contains("mat-checkbox-checked"), Is.False);
+            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
 
             Log("13.Check the “Enable Translate Suggestion” field checkbox.");
             m_User.ClicksOn(ConnectProjectPage.TranslationSuggestionsClickTarget);
 
             Log("14.Uncheck the Community Checking check box.");
             checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
-            if (checkboxClass.Contains("mat-checkbox-checked"))
+            if (checkboxClass.Contains("checkbox-checked"))
             {
                 m_User.ClicksOn(ConnectProjectPage.CommunityCheckingCheckbox);
             }
@@ -2721,7 +2721,7 @@ namespace SFTests
 
             Log("11.Check the Community Checking check box");
             string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
-            if (false == checkboxClass.Contains("mat-checkbox-checked"))
+            if (false == checkboxClass.Contains("checkbox-checked"))
             {
                 m_User.ClicksOn(ConnectProjectPage.CommunityCheckingCheckbox);
             }
@@ -2791,14 +2791,14 @@ namespace SFTests
 
             Log("11.Verify the “Enable translation suggestions” checkbox is displayed as unchecked.");
             string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.TranslationSuggestionsCheckState, "class");
-            Assert.That(checkboxClass.Contains("mat-checkbox-checked"), Is.False);
+            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
 
             Log("12.Check the “Enable Translate Suggestion” field checkbox.");
             m_User.ClicksOn(ConnectProjectPage.TranslationSuggestionsClickTarget);
 
             Log("13.Check the Community Checking check box.");
             checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
-            if (false == checkboxClass.Contains("mat-checkbox-checked"))
+            if (false == checkboxClass.Contains("checkbox-checked"))
             {
                 m_User.ClicksOn(ConnectProjectPage.CommunityCheckingCheckbox);
             }
@@ -2925,14 +2925,14 @@ namespace SFTests
 
             Log("12.Verify the translation suggestions checkbox is displayed as unchecked");
             string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.TranslationSuggestionsCheckState, "class");
-            Assert.That(checkboxClass.Contains("mat-checkbox-checked"), Is.False);
+            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
 
             Log("13.Check the Translate Suggestion field checkbox");
             m_User.ClicksOn(ConnectProjectPage.TranslationSuggestionsClickTarget);
 
             Log("14.Check the Community Checking check box");
             checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
-            if (false == checkboxClass.Contains("mat-checkbox-checked"))
+            if (false == checkboxClass.Contains("checkbox-checked"))
             {
                 m_User.ClicksOn(ConnectProjectPage.CommunityCheckingCheckbox);
             }
@@ -3061,14 +3061,14 @@ namespace SFTests
 
             Log("12.Verify the translation suggestions checkbox is displayed as unchecked");
             string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.TranslationSuggestionsCheckState, "class");
-            Assert.That(checkboxClass.Contains("mat-checkbox-checked"), Is.False);
+            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
 
             Log("13.Check the Translate Suggestion field checkbox");
             m_User.ClicksOn(ConnectProjectPage.TranslationSuggestionsClickTarget);
 
             Log("14.Check the Community Checking check box");
             checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
-            if (false == checkboxClass.Contains("mat-checkbox-checked"))
+            if (false == checkboxClass.Contains("checkbox-checked"))
             {
                 m_User.ClicksOn(ConnectProjectPage.CommunityCheckingCheckbox);
             }
@@ -3228,14 +3228,14 @@ namespace SFTests
 
             Log("12.Verify the “Enable translation suggestions” checkbox is displayed as unchecked.");
             string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.TranslationSuggestionsCheckState, "class");
-            Assert.That(checkboxClass.Contains("mat-checkbox-checked"), Is.False);
+            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
 
             Log("13.Check the “Enable Translate Suggestion” field checkbox.");
             m_User.ClicksOn(ConnectProjectPage.TranslationSuggestionsClickTarget);
 
             Log("14.Check the Community Checking check box.");
             checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
-            if (false == checkboxClass.Contains("mat-checkbox-checked"))
+            if (false == checkboxClass.Contains("checkbox-checked"))
             {
                 m_User.ClicksOn(ConnectProjectPage.CommunityCheckingCheckbox);
             }
@@ -3332,14 +3332,14 @@ namespace SFTests
 
             Log("12.Verify the “Enable translation suggestions” checkbox is displayed as unchecked");
             string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.TranslationSuggestionsCheckState, "class");
-            Assert.That(checkboxClass.Contains("mat-checkbox-checked"), Is.False);
+            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
 
             Log("13.Check the “Enable Translate Suggestions” field checkbox");
             m_User.ClicksOn(ConnectProjectPage.TranslationSuggestionsClickTarget);
 
             Log("14.Check the Community Checking check box");
             checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
-            if (false == checkboxClass.Contains("mat-checkbox-checked"))
+            if (false == checkboxClass.Contains("checkbox-checked"))
             {
                 m_User.ClicksOn(ConnectProjectPage.CommunityCheckingCheckbox);
             }
@@ -3478,7 +3478,7 @@ namespace SFTests
 
             Log("11.Check the Community Checking check box");
             string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
-            if (false == checkboxClass.Contains("mat-checkbox-checked"))
+            if (false == checkboxClass.Contains("checkbox-checked"))
             {
                 m_User.ClicksOn(ConnectProjectPage.CommunityCheckingCheckbox);
             }
@@ -3555,7 +3555,7 @@ namespace SFTests
             Log("9.Verify the Project Settings section is displayed");
             Log("10.Check the Community Checking check box");
             string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
-            if (false == checkboxClass.Contains("mat-checkbox-checked"))
+            if (false == checkboxClass.Contains("checkbox-checked"))
             {
                 m_User.ClicksOn(ConnectProjectPage.CommunityCheckingCheckbox);
             }
@@ -3642,14 +3642,14 @@ namespace SFTests
 
             Log("11.Verify the translation suggestions checkbox is displayed as unchecked");
             string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.TranslationSuggestionsCheckState, "class");
-            Assert.That(checkboxClass.Contains("mat-checkbox-checked"), Is.False);
+            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
 
             Log("12.Check the Translate Suggestion field checkbox");
             m_User.ClicksOn(ConnectProjectPage.TranslationSuggestionsClickTarget);
 
             Log("13.Check the Community Checking check box");
             checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
-            if (false == checkboxClass.Contains("mat-checkbox-checked"))
+            if (false == checkboxClass.Contains("checkbox-checked"))
             {
                 m_User.ClicksOn(ConnectProjectPage.CommunityCheckingCheckbox);
             }
