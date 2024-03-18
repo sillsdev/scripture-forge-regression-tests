@@ -26,7 +26,12 @@ namespace SFTests
         public static string SelectChapter(int chap) => $"//span[@class='mdc-list-item__primary-text'][text()='{chap}']";
         public static string TranslatorSettings = "//button[@id='settings-btn']";
 
-        public static string VerseText(int chapter, int verse) => $"//div[@id='target-text-area']//usx-segment[@data-segment='verse_{chapter}_{verse}']";
+        // The major panes:
+        public static string SourcePane = "//div[@id='source-text-area']";
+        public static string TargetPane = "//div[@id='target-text-area']";
+
+        public static string SourceVerseText(int chapter, int verse) => SourcePane + $"//usx-segment[@data-segment='verse_{chapter}_{verse}']";
+        public static string TargetVerseText(int chapter, int verse) => TargetPane + $"//usx-segment[@data-segment='verse_{chapter}_{verse}']";
 
         public static string[] EnterVerseText(int chapter, User user)
         {
@@ -46,9 +51,9 @@ namespace SFTests
 
             for (int i=0; i <verses.Length; i++)
             {
-                user.ClicksOn(VerseText(chapter, i+1));
+                user.ClicksOn(TargetVerseText(chapter, i+1));
                 Thread.Sleep(TimeSpan.FromSeconds(2));
-                user.SetsTextOfTo(VerseText(chapter, i+1), verses[i]);
+                user.SetsTextOfTo(TargetVerseText(chapter, i+1), verses[i]);
             }
             return verses;
         }
@@ -57,7 +62,7 @@ namespace SFTests
         {
             for (int i = 0; i < verses.Length; i++)
             {
-                string text = user.GetsTextOf(VerseText(chapter,  i+1));
+                string text = user.GetsTextOf(TargetVerseText(chapter,  i+1));
                 // Sometimes, there is an extra space added to the end of the content, so Trim it.
                 Assert.That(text.Trim(), Is.EqualTo(verses[i]));
             }

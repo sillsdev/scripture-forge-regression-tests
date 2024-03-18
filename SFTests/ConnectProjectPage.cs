@@ -36,7 +36,7 @@ namespace SFTests
             user.WaitsForUrl(ConnectProjectPage.UrlSuffix);
         }
 
-        static public void SelectSourceProject(User user, string projectName)
+        static public void SelectSourceProject(User user, string projectName, bool alsoDropdown = true)
         {
             SFTests.Log("   Select a project from the “Paratext Project” list box");
             SFTests.Log("   Verify the Dropdown list box is displayed with a list of projects");
@@ -55,6 +55,15 @@ namespace SFTests
             SFTests.Log("   Verify the Source text field is displayed");
             user.WaitsForVisible(ConnectProjectPage.SourceTextInput);
 
+            if (alsoDropdown)
+            {
+                GetSourceProjectDropdownReady(user);
+            }
+
+        }
+
+        static public void GetSourceProjectDropdownReady(User user)
+        {
             SFTests.Log("   Select the source Project in the Source text field");
             bool readyToClick = false;
             for (int retry = 10; retry > 0; retry--)
@@ -76,10 +85,7 @@ namespace SFTests
                 user.ClicksOn(ConnectProjectPage.ProjectSettingsHeader);
             }
             Assert.That(readyToClick, Is.True, "Source project shows up");
-
-
         }
-
 
     }
 }

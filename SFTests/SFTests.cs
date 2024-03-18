@@ -2871,8 +2871,8 @@ namespace SFTests
             Log("Delete the verse content we added");
             for (int verse=1; verse <= verses.Length; verse++)
             {
-                m_User.ClicksOn(TranslatePage.VerseText(2, verse));
-                m_User.SetsTextOfTo(TranslatePage.VerseText(2, verse), "");
+                m_User.ClicksOn(TranslatePage.TargetVerseText(2, verse));
+                m_User.SetsTextOfTo(TranslatePage.TargetVerseText(2, verse), "");
             }
 
             Log("Navigate back to the “Synchronize” page");
@@ -3110,32 +3110,32 @@ namespace SFTests
             Thread.Sleep(TimeSpan.FromSeconds(2));
 
             Log("24.Enter some text in the empty 1 to 5 verse boxes");
-            m_User.ClicksOn(TranslatePage.VerseText(2, 1));
+            m_User.ClicksOn(TranslatePage.TargetVerseText(2, 1));
             Thread.Sleep(TimeSpan.FromSeconds(2));
-            m_User.SetsTextOfTo(TranslatePage.VerseText(2, 1), "Verse One");
-            m_User.ClicksOn(TranslatePage.VerseText(2, 2));
-            m_User.SetsTextOfTo(TranslatePage.VerseText(2, 2), "Verse Two");
-            m_User.ClicksOn(TranslatePage.VerseText(2, 3));
-            m_User.SetsTextOfTo(TranslatePage.VerseText(2, 3), "Verse Three");
-            m_User.ClicksOn(TranslatePage.VerseText(2, 4));
-            m_User.SetsTextOfTo(TranslatePage.VerseText(2, 4), "Verse Four");
-            m_User.ClicksOn(TranslatePage.VerseText(2, 5));
-            m_User.SetsTextOfTo(TranslatePage.VerseText(2, 5), "Verse Five");
+            m_User.SetsTextOfTo(TranslatePage.TargetVerseText(2, 1), "Verse One");
+            m_User.ClicksOn(TranslatePage.TargetVerseText(2, 2));
+            m_User.SetsTextOfTo(TranslatePage.TargetVerseText(2, 2), "Verse Two");
+            m_User.ClicksOn(TranslatePage.TargetVerseText(2, 3));
+            m_User.SetsTextOfTo(TranslatePage.TargetVerseText(2, 3), "Verse Three");
+            m_User.ClicksOn(TranslatePage.TargetVerseText(2, 4));
+            m_User.SetsTextOfTo(TranslatePage.TargetVerseText(2, 4), "Verse Four");
+            m_User.ClicksOn(TranslatePage.TargetVerseText(2, 5));
+            m_User.SetsTextOfTo(TranslatePage.TargetVerseText(2, 5), "Verse Five");
 
             Log("25.Refresh the page by pressing the F5 key");
             m_User.RefreshesPage();
 
             Log("26.Verify the entered text saved in the verse boxes");
             string text;
-            text = m_User.GetsTextOf(TranslatePage.VerseText(2, 1));
+            text = m_User.GetsTextOf(TranslatePage.TargetVerseText(2, 1));
             Assert.That(text.Contains("Verse One"), "Text should be the same as what was entered");
-            text = m_User.GetsTextOf(TranslatePage.VerseText(2, 2));
+            text = m_User.GetsTextOf(TranslatePage.TargetVerseText(2, 2));
             Assert.That(text.Contains("Verse Two"), "Text should be the same as what was entered");
-            text = m_User.GetsTextOf(TranslatePage.VerseText(2, 3));
+            text = m_User.GetsTextOf(TranslatePage.TargetVerseText(2, 3));
             Assert.That(text.Contains("Verse Three"), "Text should be the same as what was entered");
-            text = m_User.GetsTextOf(TranslatePage.VerseText(2, 4));
+            text = m_User.GetsTextOf(TranslatePage.TargetVerseText(2, 4));
             Assert.That(text.Contains("Verse Four"), "Text should be the same as what was entered");
-            text = m_User.GetsTextOf(TranslatePage.VerseText(2, 5));
+            text = m_User.GetsTextOf(TranslatePage.TargetVerseText(2, 5));
             Assert.That(text.Contains("Verse Five"), "Text should be the same as what was entered");
 
             Log("27.Navigate to the “Overview” page under the translation task.");
@@ -3273,19 +3273,19 @@ namespace SFTests
             m_User.ClicksOn(TranslatePage.SelectChapter(1));
 
             Log("23.Click in the verse box which has text");
-            m_User.ClicksOn(TranslatePage.VerseText(1, 1));
+            m_User.ClicksOn(TranslatePage.TargetVerseText(1, 1));
             // Sometimes a notification pops up; I couldn't catch it, so I will just wait long enough for it to go away.
             Thread.Sleep(TimeSpan.FromSeconds(10));
 
             Log("24.Remove the all words in the verse box");
-            m_User.SetsTextOfTo(TranslatePage.VerseText(1, 1), "");
+            m_User.SetsTextOfTo(TranslatePage.TargetVerseText(1, 1), "");
 
             Log("25.Refresh the page by pressing the F5 key");
             m_User.RefreshesPage();
 
             Log("26.Verify the word or sentence removed in the verse box");
             string text;
-            text = m_User.GetsTextOf(TranslatePage.VerseText(1, 1));
+            text = m_User.GetsTextOf(TranslatePage.TargetVerseText(1, 1));
             Assert.That(text.Contains(""), "Text should be the same as what was entered");
 
             Log("27.Logout from the Project Administrator");
@@ -3435,13 +3435,12 @@ namespace SFTests
             Log("TC059_PageNotFound has completed!");
         }
 
-        // Waiting for some answers from Santhosh
-        /// <testlodgedate>12/18/2023</testlodgedate>
+        /// <testlodgedate>2/27/2024</testlodgedate>
         [Test]
-        [Category("Waiting")]
-        public void TC088_CheckSettings()
+        [Category("Daily")]
+        public void TC088_CheckSettingsAfterNavigaton()
         {
-            Log("In TC088_CheckSettings...");
+            Log("In TC088_CheckSettingsAfterNavigaton...");
             Log("Setup:");
             Log("1.Open the Paratext application");
             Log("2.Create a new project as “TamilTest5” by clicking the Project/ New Project.");
@@ -3476,47 +3475,67 @@ namespace SFTests
             Log("10.Select the source Project in the Source text field");
             m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
 
-            Log("11.Check the Community Checking check box");
-            string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
+            Log("11.Check the \"Enable translation suggestions\" check box");
+            string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.TranslationSuggestionsCheckState, "class");
             if (false == checkboxClass.Contains("checkbox-checked"))
             {
-                m_User.ClicksOn(ConnectProjectPage.CommunityCheckingCheckbox);
+                m_User.ClicksOn(ConnectProjectPage.TranslationSuggestionsClickTarget);
             }
 
-            Log("12.Click on the Connect button");
+            Log("12.Verify the Community Checking check box is enabled by default.");
+            checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
+            Assert.That(checkboxClass.Contains("checkbox-checked"), "Verify the Community Checking check box is enabled by default.");
+
+            Log("13.Click on the Connect button");
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
-            Log("13.Verify the Paratext project is connected successfully");
+            Log("14.Verify the Paratext project is connected successfully");
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName).Contains(ProjectName));
 
-            Log("14.Verify the URL changes to the project URL");
+            Log("15.Verify the URL changes to the project URL");
             m_User.WaitsForUrl(ProjectsPage.UrlSuffix);
 
-            Log("15.Navigate to the “Settings” page");
+            Log("16.Navigate to the “Settings” page");
             m_User.ClicksOn(PageCommon.Settings);
 
-            Log("16.Verify the \"Source text(optional)\" list appeared");
-            Log("17.Verify the “Enable Translation suggestions” check box appeared if the \"Source text(optional)\" list has a project");
-            Log("18.Verify the “Enable Biblical Terms” check box appeared if the \"Source text(optional)\" list has a project");
-            Log("19.Verify the “Allow users of Translate to invite others” and “Allow users of Community Checking to invite others” appear as a disabled state by default under the “User Invites” task");
-            Log("20.Verify the “Community Checking” appeared as an enabled state by default");
-            Log("21.Verify that the “Hide Scripture text” section is disabled state by default");
-            Log("22.Verify the “Allow checkers to see each other's answers and comments” appeared as an enabled state by default under the “Community Checking” task.");
-            Log("23.Verify that the “Pre - Translation Drafting” section appeared");
-            Log("24.Verify the \"Exporting Answers\" pane appeared.");
-            Log("25.Verify the \"Answers Marked for export\" radio appeared enabled by default.");
+            Log("17.Verify the \"Source text(optional)\" list appeared");
+            m_User.WaitsForVisible(SettingsPage.SourceTextInput);
+
+            Log("18.Verify the “Enable Translation suggestions” check box appeared if the \"Source text(optional)\" list has a project");
+            m_User.WaitsForVisible(SettingsPage.TranslationSuggestionsCheckbox);
+
+            Log("19.Verify the “Enable Biblical Terms” check box appeared if the \"Source text(optional)\" list has a project");
+            m_User.WaitsForVisible(SettingsPage.EnableBiblicalTermsCheckbox);
+
+            Log("20.Verify the “Allow users of Translate to invite others” and “Allow users of Community Checking to invite others” appear as a disabled state by default under the “User Invites” task");
+            m_User.WaitsFor(() => false == m_User.AsksIsChecked(SettingsPage.CommunityShareCheckbox));
+            m_User.WaitsFor(() => false == m_User.AsksIsChecked(SettingsPage.UserTranslateInviteCheckbox));
+
+            Log("21.Verify the “Community Checking” appeared as an enabled state by default");
+            m_User.WaitsFor(() => m_User.AsksIsChecked(SettingsPage.CommunityCheckingCheckbox));
+
+            Log("22.Verify that the “Hide Scripture text” section is disabled state by default");
+            m_User.WaitsFor(() => false == m_User.AsksIsChecked(SettingsPage.CommunityHideScriptureCheckbox));
+
+            Log("23.Verify the “Allow checkers to see each other's answers and comments” appeared as an enabled state by default under the “Community Checking” task.");
+            m_User.WaitsFor(() => m_User.AsksIsChecked(SettingsPage.CommunitySeeOthersCheckbox));
+
+            Log("24. Verify the \"Set which answers will be exported as comments when syncing with Paratext.\" pane appeared.");
+            Log("25.Verify the \"Answers flagged for review\" radio appeared enabled by default.");
+            m_User.WaitsFor(() => m_User.AsksIsChecked(SettingsPage.FlaggedForReviewRadioButton));
+
             Log("26.Verify the “Danger Zone” pane appeared with the “Delete this project” button.");
+            m_User.WaitsForVisible(SettingsPage.DeleteProjectButton);
 
             Log("#Cleanup");
             // Done in TearDown
 
-            Log("TC088_CheckSettings has completed!");
+            Log("TC088_CheckSettingsAfterNavigaton has completed!");
         }
 
-        // Waiting for some answers from Santhosh
-        /// <testlodgedate>12/18/2024</testlodgedate>
+        /// <testlodgedate>2/27/2024</testlodgedate>
         [Test]
-        [Category("Waiting")]
+        [Category("Daily")]
         public void TC089_TaskStateWhenSettingsChange()
         {
             Log("In TC089_TaskStateWhenSettingsChange...");
@@ -3552,46 +3571,77 @@ namespace SFTests
             ConnectProjectPage.SelectSourceProject(m_User, ProjectName);
             m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
 
-            Log("9.Verify the Project Settings section is displayed");
-            Log("10.Check the Community Checking check box");
-            string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
+            Log("9.Verify the Source text field is displayed");
+            ConnectProjectPage.SelectSourceProject(m_User, ProjectName);
+
+            Log("10.Select the source Project in the Source text field");
+            m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
+
+            Log("11.Check the \"Enable translation suggestions\" check box");
+            string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.TranslationSuggestionsCheckState, "class");
             if (false == checkboxClass.Contains("checkbox-checked"))
             {
-                m_User.ClicksOn(ConnectProjectPage.CommunityCheckingCheckbox);
+                m_User.ClicksOn(ConnectProjectPage.TranslationSuggestionsClickTarget);
             }
 
-            Log("11.Click on the Connect button");
+            Log("12.Verify the Community Checking check box is enabled by default.");
+            checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
+            Assert.That(checkboxClass.Contains("checkbox-checked"), "Verify the Community Checking check box is enabled by default.");
+
+            Log("13.Click on the Connect button");
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
-            Log("12.Verify the Paratext project is connected successfully");
+            Log("14.Verify the Paratext project is connected successfully");
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName).Contains(ProjectName));
 
-            Log("13.Verify the URL changes to the project URL");
+            Log("15.Verify the URL changes to the project URL");
             m_User.WaitsForUrl(ProjectsPage.UrlSuffix);
 
-            Log("14.Navigate to the “Settings” page.");
+            Log("16.Navigate to the “Settings” page");
             m_User.ClicksOn(PageCommon.Settings);
 
-            Log("15.Verify the \"Source text(optional)\" list box has a project.");
+            Log("17. Verify the \"Source text(optional)\" list box has a project.");
             string projectName = m_User.GetsInputValueOf(SettingsPage.SourceTextInput);
             Assert.That(string.IsNullOrEmpty(projectName), Is.False, "Source text contains project name");
 
-            Log("16.Uncheck the \"Enable Translation Suggestions\" task under the translate task.");
+            Log("18.Uncheck the \"Enable Translation Suggestions\" task under the translate task.");
             m_User.SetCheckedState(SettingsPage.TranslateShareCheckbox, false);
 
-            Log("17.Remove the project from the \"Source text(optional)\" list box.");
+            Log("19.Remove the project from the \"Source text(optional)\" list box.");
             m_User.SetsTextOfTo(SettingsPage.SourceTextInput, "");
+            // Put dropdown for source text away by clicking somewhere else:
+            m_User.ClicksOn(SettingsPage.Title);
 
-            Log("18.Verify the green tick appeared beside the \"Enable Translation Suggestions\" checkbox");
+            Log("20.Verify the green tick appeared beside the \"Enable Translation Suggestions\" checkbox");
+            m_User.WaitsForVisible(SettingsPage.SourceTextTickMark);
 
-            Log("19.Click on the “ Draft & review” section from the navigation menu");
-            Log("20.Verify the dropdown menu in the header should have a book");
-            Log("21.Navigate to the book page");
-            Log("22.Verify the sourcebook pane should not appear and that the target book pane only appeared");
-            Log("23.Navigate to the “Settings” page.");
-            Log("24.Uncheck the \"Enable Community Checking\" task.");
-            Log("25.Verify the green tick appeared beside the \"Enable Community Checking\" task.");
-            Log("26.Verify the \"Community Checking\" task disappeared from the navigation drawer.");
+            Log("21.Click on the “Edit & review” section from the navigation menu");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+
+            Log("22.Verify the dropdown menu in the header should have a book");
+            Log("23.Navigate to the book page");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
+
+            Log("24.Verify the sourcebook pane should not appear and that the target book pane only appeared");
+            m_User.WaitsFor(() => m_User.GetsAttributeOf(TranslatePage.SourcePane, "style").Contains("display: none;"));
+            m_User.WaitsForVisible(TranslatePage.TargetPane);
+
+            Log("25.Navigate to the “Settings” page.");
+            m_User.ClicksOn(PageCommon.Settings);
+            m_User.WaitsForUrl(SettingsPage.UrlSuffix);
+
+            Log("26.Uncheck the \"Enable Community Checking\" task.");
+            // If we try to click too soon, it does't take.
+            m_User.WaitsForVisible(SettingsPage.CommunityCheckingCheckbox);
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            m_User.SetCheckedState(SettingsPage.CommunityCheckingCheckbox, false);
+
+            Log("27.Verify the green tick appeared beside the \"Enable Community Checking\" task.");
+            m_User.WaitsForVisible(SettingsPage.CommunityCheckingTickMark);
+
+            Log("28.Verify the \"Community Checking\" task disappeared from the navigation drawer.");
+            m_User.WaitsFor(() => false == m_User.AsksIsVisible(PageCommon.CommunityCheckingSection));
 
             Log("#Cleanup");
             // Done in TearDown
@@ -3600,10 +3650,9 @@ namespace SFTests
         }
 
 
-        // Waiting for some answers from Santhosh
-        /// <testlodgedate>12/18/2023</testlodgedate>
+        /// <testlodgedate>2/27/2024</testlodgedate>
         [Test]
-        [Category("Waiting")]
+        [Category("Daily")]
         public void TC090_SelectSourceProject()
         {
             Log("In TC090_SelectSourceProject...");
@@ -3638,59 +3687,67 @@ namespace SFTests
             Log("8.Select the Paratext project in the dropdown list box");
             Log("9.Verify the Project Settings section is displayed");
             Log("10.Verify the Source text field is displayed");
-            ConnectProjectPage.SelectSourceProject(m_User, ProjectName);
+            ConnectProjectPage.SelectSourceProject(m_User, ProjectName, false);
 
-            Log("11.Verify the translation suggestions checkbox is displayed as unchecked");
-            string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.TranslationSuggestionsCheckState, "class");
-            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
+            Log("11.Verify the Community Checking check box is enabled by default.");
+            string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
+            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.True, "Community Checking check box is enabled");
 
-            Log("12.Check the Translate Suggestion field checkbox");
-            m_User.ClicksOn(ConnectProjectPage.TranslationSuggestionsClickTarget);
-
-            Log("13.Check the Community Checking check box");
-            checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
-            if (false == checkboxClass.Contains("checkbox-checked"))
-            {
-                m_User.ClicksOn(ConnectProjectPage.CommunityCheckingCheckbox);
-            }
-
-            Log("14.Click on the Connect button");
+            Log("12.Click on the Connect button");
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
-            Log("15.Verify the Paratext project is connected successfully");
+            Log("13.Verify the Paratext project is connected successfully");
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName).Contains(ProjectName));
 
-            Log("16.Verify the URL changes to the project URL");
+            Log("14.Verify the URL changes to the project URL");
             m_User.WaitsForUrl(ProjectsPage.UrlSuffix);
 
-            Log("17.Navigate to the “Settings” page");
+            Log("15.Navigate to the “Settings” page");
             m_User.ClicksOn(PageCommon.Settings);
 
-            Log("18.Select a non-DBL project in the \"Source text(optional)\" list box.");
+            Log("16.Select a non-DBL project in the \"Source text(optional)\" list box.");
+            ConnectProjectPage.GetSourceProjectDropdownReady(m_User);
             m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
 
-            Log("19.Verify the green tick appeared at the end of the \"Source text(optional)\" list box");
+            Log("17.Verify the green tick appeared at the end of the \"Source text(optional)\" list box");
+            m_User.WaitsForVisible(SettingsPage.SourceTextTickMark);
 
-            Log("20.Verify the selected project added in the project list box");
+            Log("18.Verify the selected project added in the project list box");
             string projectName = m_User.GetsInputValueOf(SettingsPage.SourceTextInput);
             Assert.That(string.IsNullOrEmpty(projectName), Is.False, "Source text contains project name");
 
-            Log("21.Verify the “Enable Translation Suggestion” check box appeared");
-            m_User.WaitsForVisible(SettingsPage.TranslateShareCheckbox);
+            Log("19.Verify the “Enable Translation Suggestion” check box appeared");
+            m_User.WaitsForVisible(SettingsPage.TranslationSuggestionsCheckbox);
 
-            Log("22.Checked the “Enable Translation Suggestion” box.");
+            Log("20.Checked the “Enable Translation Suggestion” box.");
+            m_User.SetCheckedState(SettingsPage.TranslationSuggestionsCheckbox, true);
 
             Log("23.Navigate to the synchronize page.");
             m_User.ClicksOn(PageCommon.Synchronize);
 
             Log("24.Verify the synchronize in progress with the newly selected project.");
+            m_User.WaitsForVisible(SynchronizePage.SyncProgressBar);
+
             Log("25.Verify the synchronize is complete and that a success message appeared in the snack bar.");
+            LocatorWaitForOptions options = new LocatorWaitForOptions();
+            options.Timeout = 60 * 1000;        // milliseconds
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
+            m_User.WaitsFor(() => false ==  m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
+
             Log("26.Click on the “ Draft & review” section from the navigation menu");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+
             Log("27.Verify the dropdown menu in the header should have a book");
             Log("28.Navigate to the book page");
-            Log("29.Verify the source project pane appeared on the left side of the browser screen.");
-            Log("30.Verify the source project content appeared in the source quill box.");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
 
+            Log("29.Verify the source project pane appeared on the left side of the browser screen.");
+            m_User.WaitsForVisible(TranslatePage.SourcePane);
+
+            Log("30.Verify the source project content appeared in the source quill box.");
+            string text = m_User.GetsTextOf(TranslatePage.SourceVerseText(1, 1));
+            Assert.That(string.IsNullOrEmpty(text), Is.False, "Source project has content");
 
             Log("#Cleanup");
             Log("   Done in TearDown");

@@ -4,19 +4,36 @@ namespace SFTests
     static class SettingsPage
     {
         public static string UrlSuffix = "/settings";
+        public static string Title = "//div[@class='mat-headline-4']";
 
         // The items under "Translate"
         public static string SourceTextInput = "//input[@type='text']";
+        public static string SourceTextTickMark = "//app-write-status[@id='based-on-status']/mat-icon[text()='done']";
+
         public static string TranslationSuggestionsCheckbox = "//input[@id='checkbox-translation-suggestions-input']";
         public static string TranslateShareCheckbox = "//label[@for='checkbox-translate-share-input']";
         public static string TranslateSpecificRadioButton = "//label[@for='radio-translateShareLevel-specific-input']";
+
         public static string EnableBiblicalTermsCheckbox = "//label[@for='checkbox-biblical-terms-input']";
+        public static string BiblicalTermsTickMark = "//app-write-status[@id='biblical-terms-status']/mat-icon[text()='done']";
 
         // The items under "Community Checking"
         public static string CommunityCheckingCheckbox = "//input[@id='checkbox-community-checking-input']";
+        public static string CommunityCheckingTickMark = "//app-write-status[@id='checking-status']/mat-icon[text()='done']";
+
         public static string CommunitySeeOthersCheckbox = "//input[@id='checkbox-see-others-responses-input']";
+        public static string CommunityHideScriptureCheckbox = "//input[@id='checkbox-hide-community-checking-text-input']";
+
+        // 26.Verify the “Danger Zone” pane appeared with the “Delete this project” button choices:
+        public static string FlaggedForReviewRadioButton = "//input[@id='radio-checkingExport-exportable-input']";
+        public static string AllAnswersRadioButton = "//input[@id='radio-checkingExport-exportable-input']";
+        public static string NoAnswersRadioButton = "//input[@id='radio-checkingExport-exportable-input']";
+
+
+        // The items under "User Invites"
+        public static string UserTranslateInviteCheckbox = "//input[@id='checkbox-translate-share-input']";
         public static string CommunityShareCheckbox = "//label[@for='checkbox-checking-share-input']";
-        public static string CommunitySpecificRadioButton = "//label[@for='radio-checkingShareLevel-specific-input']";
+
 
         // The delete button
         public static string DeleteProjectButton = "//button[@id='delete-btn']";
