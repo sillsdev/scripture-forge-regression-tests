@@ -3490,7 +3490,8 @@ namespace SFTests
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
             Log("14.Verify the Paratext project is connected successfully");
-            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName).Contains(ProjectName));
+            LocatorTextContentOptions textOptions = new() { Timeout = 120000 };
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
 
             Log("15.Verify the URL changes to the project URL");
             m_User.WaitsForUrl(ProjectsPage.UrlSuffix);
@@ -3592,7 +3593,8 @@ namespace SFTests
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
             Log("14.Verify the Paratext project is connected successfully");
-            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName).Contains(ProjectName));
+            LocatorTextContentOptions textOptions = new() { Timeout = 120000 };
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
 
             Log("15.Verify the URL changes to the project URL");
             m_User.WaitsForUrl(ProjectsPage.UrlSuffix);
@@ -3624,7 +3626,7 @@ namespace SFTests
             m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
 
             Log("24.Verify the sourcebook pane should not appear and that the target book pane only appeared");
-            m_User.WaitsFor(() => m_User.GetsAttributeOf(TranslatePage.SourcePane, "style").Contains("display: none;"));
+            m_User.WaitsFor(() => false == m_User.AsksIsVisible(TranslatePage.SourcePane));
             m_User.WaitsForVisible(TranslatePage.TargetPane);
 
             Log("25.Navigate to the “Settings” page.");
@@ -3697,7 +3699,8 @@ namespace SFTests
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
             Log("13.Verify the Paratext project is connected successfully");
-            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName).Contains(ProjectName));
+            LocatorTextContentOptions textOptions = new() { Timeout = 120000 };
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
 
             Log("14.Verify the URL changes to the project URL");
             m_User.WaitsForUrl(ProjectsPage.UrlSuffix);

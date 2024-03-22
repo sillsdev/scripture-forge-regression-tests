@@ -27,8 +27,8 @@ namespace SFTests
         public static string TranslatorSettings = "//button[@id='settings-btn']";
 
         // The major panes:
-        public static string SourcePane = "//div[@id='source-text-area']";
-        public static string TargetPane = "//div[@id='target-text-area']";
+        public static string SourcePane = "//*[@id='source-text-area']";
+        public static string TargetPane = "//*[@id='target-text-area']";
 
         public static string SourceVerseText(int chapter, int verse) => SourcePane + $"//usx-segment[@data-segment='verse_{chapter}_{verse}']";
         public static string TargetVerseText(int chapter, int verse) => TargetPane + $"//usx-segment[@data-segment='verse_{chapter}_{verse}']";
