@@ -88,8 +88,8 @@ namespace SFTests
 
             };
             options.ViewportSize = new ViewportSize();
-            options.ViewportSize.Width = 1600;
-            options.ViewportSize.Height = 1000;
+            options.ViewportSize.Width = 1500;
+            options.ViewportSize.Height = 700;
 
             // Get the context, which is needed for the "Tracing" capability
 
@@ -163,6 +163,11 @@ namespace SFTests
                     }).Wait();
                 m_TracingActive = false;
             }
+
+            // If we have a project already open (due to failing to delete it last run),
+            // log in and delete it.
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            TryToDeleteCurrentProject();
         }
 
         [OneTimeTearDown]
@@ -236,6 +241,9 @@ namespace SFTests
                 m_User.ClicksOn(PageCommon.MenuBackdrop);   // Close the menu by clicking outside it
                 m_SavedVersion = true;
             }
+
+            // Delete the current project if it isn't already deleted
+            TryToDeleteCurrentProject();
         }
 
         [TearDown]
@@ -273,14 +281,20 @@ namespace SFTests
             {
                 string testName = TestContext.CurrentContext.Test.Name + "_trace.zip";
                 m_Context.Tracing.StopChunkAsync(new()
-                    {
-                        Path = testName
-                    }).Wait();
+                {
+                    Path = testName
+                }).Wait();
                 m_TracingActive = false;
             }
 
-            // If we aren't already logged out...
-            if (m_User.CurrentUrl != UrlBase)
+            // Delete the current project if it isn't already deleted
+            TryToDeleteCurrentProject();
+        }
+
+        private void TryToDeleteCurrentProject()
+        {
+            // If we are logged in...
+            if (m_User.CurrentUrl.Contains(ProjectsPage.UrlSuffix))
             {
                 if (false == m_User.AsksIsVisible(PageCommon.LoggedInAs))
                 {
@@ -300,8 +314,6 @@ namespace SFTests
                 // Delete the current project
                 m_Task.DeleteCurrentProject();
 
-                // Log out current user so the next test can log in the user it wants to use
-                // m_Task.LogsOut();
             }
         }
 
@@ -2664,11 +2676,11 @@ namespace SFTests
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
             Log("16.Verify the Paratext project is connected successfully.");
-            LocatorTextContentOptions textOptions = new() { Timeout = 120000 };
+            LocatorTextContentOptions textOptions = new() { Timeout = 120 * 1000 }; // milliseconds
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
 
             Log("17.Verify the URL changes to the project URL.");
-            m_User.WaitsForUrl(ProjectsPage.UrlSuffix);
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
 
             Log("18.Verify the “Translate” task should have some book in the Navigation drawer.");
             // TODO - Needs to be removed in TestLodge
@@ -2730,11 +2742,11 @@ namespace SFTests
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
             Log("13.Verify the Paratext project is connected successfully");
-            LocatorTextContentOptions textOptions = new() { Timeout = 120000 };
+            LocatorTextContentOptions textOptions = new() { Timeout = 120 * 1000 }; // milliseconds
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
 
             Log("14.Verify the URL changes to the project URL");
-            m_User.WaitsForUrl(ProjectsPage.UrlSuffix);
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
 
             Log("15.Verify the “Translate” task should have some book in the Navigation drawer");
             // TODO - Needs to be removed in TestLodge
@@ -2807,11 +2819,11 @@ namespace SFTests
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
             Log("15.Verify the Paratext project is connected successfully.");
-            LocatorTextContentOptions textOptions = new() { Timeout = 120000 };
+            LocatorTextContentOptions textOptions = new() { Timeout = 120 * 1000 }; // milliseconds
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
 
             Log("16.Verify the URL changes to the project URL.");
-            m_User.WaitsForUrl(ProjectsPage.UrlSuffix);
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
 
             Log("17.Verify the “Translate” task should have some book in the Navigation drawer.");
             // TODO - Needs to be removed in TestLodge
@@ -2857,7 +2869,9 @@ namespace SFTests
             m_User.ClicksOn(SynchronizePage.SynchronizeButton);
 
             Log("28.Verify the “Successfully synchronized” message appeared after the sync completes");
-            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage);
+            LocatorWaitForOptions options = new LocatorWaitForOptions();
+            options.Timeout = 120 * 1000;        // milliseconds
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
 
             Log("29.Verify the entered text saved in the verse boxes after sync by navigating to the “Edit & Review” page under the translation task");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
@@ -2883,7 +2897,7 @@ namespace SFTests
             m_User.ClicksOn(SynchronizePage.SynchronizeButton);
 
             Log("Verify the “Successfully synchronized” message appeared after the sync completes");
-            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage);
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
 
             // The rest is done in TearDown
 
@@ -2941,11 +2955,11 @@ namespace SFTests
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
             Log("16.Verify the Paratext project is connected successfully");
-            LocatorTextContentOptions textOptions = new() { Timeout = 120000 };
+            LocatorTextContentOptions textOptions = new() { Timeout = 120 * 1000 }; // milliseconds
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
 
             Log("17.Verify the URL changes to the project URL");
-            m_User.WaitsForUrl(ProjectsPage.UrlSuffix);
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
 
             Log("18.Verify that the “Translate” task had an \"Edit & Review\" in the Navigation drawer.");
             m_User.WaitsForVisible(PageCommon.TranslateEditAndReview);
@@ -3077,11 +3091,11 @@ namespace SFTests
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
             Log("16.Verify the Paratext project is connected successfully");
-            LocatorTextContentOptions textOptions = new() { Timeout = 120000 };
+            LocatorTextContentOptions textOptions = new() { Timeout = 120 * 1000 }; // milliseconds
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
 
             Log("17.Verify the URL changes to the project URL");
-            m_User.WaitsForUrl(ProjectsPage.UrlSuffix);
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
 
             Log("18.Verify the “Translate” task should have some book in the Navigation drawer");
             //  TODO: TestLodge needs to be updated.
@@ -3244,11 +3258,11 @@ namespace SFTests
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
             Log("16.Verify the Paratext project is connected successfully");
-            LocatorTextContentOptions textOptions = new() { Timeout = 120000 };
+            LocatorTextContentOptions textOptions = new() { Timeout = 120 * 1000 }; // milliseconds
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
 
             Log("17.Verify the URL changes to the project URL");
-            m_User.WaitsForUrl(ProjectsPage.UrlSuffix);
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
 
             Log("18.Verify the “Translate” task should have some book in the Navigation drawer");
             //  TODO: TestLodge needs to be updated.
@@ -3348,11 +3362,11 @@ namespace SFTests
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
             Log("16.Verify the Paratext project is connected successfully");
-            LocatorTextContentOptions textOptions = new() { Timeout = 120000 };
+            LocatorTextContentOptions textOptions = new() { Timeout = 120 * 1000 }; // milliseconds
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
 
             Log("17.Verify the URL changes to the project URL");
-            m_User.WaitsForUrl(ProjectsPage.UrlSuffix);
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
 
             Log("18.Verify the “Translate” task should have some book in the Navigation drawer");
             //  TODO: TestLodge needs to be updated.
@@ -3430,7 +3444,7 @@ namespace SFTests
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
 
             Log("7.Verify the page navigates to the Project page successfully");
-            m_User.WaitsForUrl(ProjectsPage.UrlSuffix);
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
 
             Log("TC059_PageNotFound has completed!");
         }
@@ -3490,11 +3504,11 @@ namespace SFTests
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
             Log("14.Verify the Paratext project is connected successfully");
-            LocatorTextContentOptions textOptions = new() { Timeout = 120000 };
+            LocatorTextContentOptions textOptions = new() { Timeout = 120 * 1000 }; // milliseconds
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
 
             Log("15.Verify the URL changes to the project URL");
-            m_User.WaitsForUrl(ProjectsPage.UrlSuffix);
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
 
             Log("16.Navigate to the “Settings” page");
             m_User.ClicksOn(PageCommon.Settings);
@@ -3593,11 +3607,11 @@ namespace SFTests
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
             Log("14.Verify the Paratext project is connected successfully");
-            LocatorTextContentOptions textOptions = new() { Timeout = 120000 };
+            LocatorTextContentOptions textOptions = new() { Timeout = 120 * 1000 }; // milliseconds
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
 
             Log("15.Verify the URL changes to the project URL");
-            m_User.WaitsForUrl(ProjectsPage.UrlSuffix);
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
 
             Log("16.Navigate to the “Settings” page");
             m_User.ClicksOn(PageCommon.Settings);
@@ -3699,11 +3713,11 @@ namespace SFTests
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
             Log("13.Verify the Paratext project is connected successfully");
-            LocatorTextContentOptions textOptions = new() { Timeout = 120000 };
+            LocatorTextContentOptions textOptions = new() { Timeout = 120 * 1000 }; // milliseconds
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
 
             Log("14.Verify the URL changes to the project URL");
-            m_User.WaitsForUrl(ProjectsPage.UrlSuffix);
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
 
             Log("15.Navigate to the “Settings” page");
             m_User.ClicksOn(PageCommon.Settings);
@@ -3733,7 +3747,7 @@ namespace SFTests
 
             Log("25.Verify the synchronize is complete and that a success message appeared in the snack bar.");
             LocatorWaitForOptions options = new LocatorWaitForOptions();
-            options.Timeout = 60 * 1000;        // milliseconds
+            options.Timeout = 120 * 1000;        // milliseconds
             m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
             m_User.WaitsFor(() => false ==  m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
 

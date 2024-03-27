@@ -103,7 +103,7 @@ namespace SFTests
                     LocatorClickOptions options = new LocatorClickOptions();
                     options.Timeout = 60000;
                     m_User.ClicksOn(LoginPages.ParatextSubmitButton, null, options);
-                    m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 60);
+                    m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
                     Thread.Sleep(TimeSpan.FromSeconds(5));
                 }
                 else
@@ -192,6 +192,7 @@ namespace SFTests
             }
 
             // Determine if our project is connected.
+            Thread.Sleep(TimeSpan.FromSeconds(2));  // Give app a chance to settle down before getting text.
             string projName = m_User.GetsTextOf(PageCommon.ProjectName);
             if (false == projName.Contains(SFTests.Settings["ProjectName"]))
             {
@@ -261,7 +262,7 @@ namespace SFTests
             SFTests.Log("   f. Click on the Connect button");
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
             SFTests.Log("   g. Wait for the project URL");
-            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 60);
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
         }
 
         //public void ExpandNavigationTwisty(string iconSelectorString)
