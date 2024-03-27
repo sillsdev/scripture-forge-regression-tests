@@ -100,12 +100,27 @@ namespace SFTests
             return count;
         }
 
+        public void ClearTextOf(string selector, PageLocatorOptions? locateOptions = null, LocatorClearOptions? textOptions = null) =>
+            m_Page.Locator(selector, locateOptions).ClearAsync(textOptions).Wait();
+
+
         public void SetsTextOfTo(string selector, string text, PageLocatorOptions? locateOptions=null, LocatorFillOptions? textOptions = null) =>
             m_Page.Locator(selector, locateOptions).FillAsync(text, textOptions).Wait();
 
 
-        public void PressKeysOn(string selector, string text, PageLocatorOptions? locateOptions = null, LocatorPressSequentiallyOptions? textOptions = null) =>
-            m_Page.Locator(selector, locateOptions).PressSequentiallyAsync(text, textOptions).Wait();
+        // For some reason, the FillAsync quit working when entering scripture verse content,
+        // so this approach is being used.
+        public void PressKeysOn(string selector, string text, PageLocatorOptions? locateOptions = null, LocatorPressOptions? textOptions = null)
+        {
+            foreach (char c in text)
+            {
+                m_Page.Keyboard.DownAsync(c.ToString()).Wait();
+                m_Page.Keyboard.UpAsync(c.ToString()).Wait();
+            }
+            // Press a tab key so that the last few characters actually get entered.
+            m_Page.Keyboard.DownAsync("Tab").Wait();
+            m_Page.Keyboard.UpAsync("Tab").Wait();
+        }
 
 
         public void AddsTextTo(string selector, string text, PageLocatorOptions? locateOptions=null)

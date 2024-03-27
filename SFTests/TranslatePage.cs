@@ -52,8 +52,13 @@ namespace SFTests
             for (int i=0; i <verses.Length; i++)
             {
                 user.ClicksOn(TargetVerseText(chapter, i+1));
-                Thread.Sleep(TimeSpan.FromSeconds(2));
-                user.SetsTextOfTo(TargetVerseText(chapter, i+1), verses[i]);
+                Thread.Sleep(TimeSpan.FromSeconds(1));
+
+                // There might be existing text left over from a previous test, so clear it:
+                user.ClearTextOf(TranslatePage.TargetVerseText(2, i + 1));
+
+                // SetsTextOfTo quit working for setting scripture verse text, so use this:
+                user.PressKeysOn(TargetVerseText(chapter, i + 1), verses[i]);
             }
             return verses;
         }

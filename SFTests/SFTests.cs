@@ -225,9 +225,9 @@ namespace SFTests
             m_TracingActive = true;
 
             // If a previous test caused an error dialog to appear, try to close it.
-            if (m_User.AsksIsVisible(PageCommon.ProjectErrorDialogTitle))
+            if (m_User.AsksIsVisible(PageCommon.CloseButton))
             {
-                Log("There is an error dialog showing; we will try to close it...");
+                Log("There is some dialog showing; we will try to close it...");
                 m_User.ClicksOn(PageCommon.CloseButton);
             }
 
@@ -294,7 +294,8 @@ namespace SFTests
         private void TryToDeleteCurrentProject()
         {
             // If we are logged in...
-            if (m_User.CurrentUrl.Contains(ProjectsPage.UrlSuffix))
+            if ((m_User.CurrentUrl.Contains(ProjectsPage.UrlSuffix)) ||
+                (m_User.CurrentUrl.Contains(ConnectProjectPage.UrlSuffix)))
             {
                 if (false == m_User.AsksIsVisible(PageCommon.LoggedInAs))
                 {
@@ -2772,9 +2773,9 @@ namespace SFTests
         /// <testlodgedate>12/18/2023</testlodgedate>
         [Test]
         [Category("Daily")]
-        public void TC051_EnterVerseInQuilBox()
+        public void TC051_EnterVerseInQuillBox()
         {
-            Log("In TC051_EnterVerseInQuilBox...");
+            Log("In TC051_EnterVerseInQuillBox...");
 
             //Test steps:
             //Prerequisites: The PT server should have a project with admin permission for SF users.
@@ -2872,6 +2873,7 @@ namespace SFTests
             LocatorWaitForOptions options = new LocatorWaitForOptions();
             options.Timeout = 120 * 1000;        // milliseconds
             m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
+            m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
 
             Log("29.Verify the entered text saved in the verse boxes after sync by navigating to the “Edit & Review” page under the translation task");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
@@ -2886,7 +2888,7 @@ namespace SFTests
             for (int verse=1; verse <= verses.Length; verse++)
             {
                 m_User.ClicksOn(TranslatePage.TargetVerseText(2, verse));
-                m_User.SetsTextOfTo(TranslatePage.TargetVerseText(2, verse), "");
+                m_User.ClearTextOf(TranslatePage.TargetVerseText(2, verse));
             }
 
             Log("Navigate back to the “Synchronize” page");
@@ -2898,10 +2900,11 @@ namespace SFTests
 
             Log("Verify the “Successfully synchronized” message appeared after the sync completes");
             m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
+            m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
 
             // The rest is done in TearDown
 
-            Log("TC051_EnterVerseInQuilBox has completed!");
+            Log("TC051_EnterVerseInQuillBox has completed!");
         }
 
 
@@ -3142,15 +3145,15 @@ namespace SFTests
             Log("26.Verify the entered text saved in the verse boxes");
             string text;
             text = m_User.GetsTextOf(TranslatePage.TargetVerseText(2, 1));
-            Assert.That(text.Contains("Verse One"), "Text should be the same as what was entered");
+            Assert.That(text.Contains("Verse One"), $"Text should be 'Verse One' not '{text}'.");
             text = m_User.GetsTextOf(TranslatePage.TargetVerseText(2, 2));
-            Assert.That(text.Contains("Verse Two"), "Text should be the same as what was entered");
+            Assert.That(text.Contains("Verse Two"), $"Text should be 'Verse Two' not '{text}'.");
             text = m_User.GetsTextOf(TranslatePage.TargetVerseText(2, 3));
-            Assert.That(text.Contains("Verse Three"), "Text should be the same as what was entered");
+            Assert.That(text.Contains("Verse Three"), $"Text should be 'Verse Three' not '{text}'.");
             text = m_User.GetsTextOf(TranslatePage.TargetVerseText(2, 4));
-            Assert.That(text.Contains("Verse Four"), "Text should be the same as what was entered");
+            Assert.That(text.Contains("Verse Four"), $"Text should be 'Verse Four' not '{text}'.");
             text = m_User.GetsTextOf(TranslatePage.TargetVerseText(2, 5));
-            Assert.That(text.Contains("Verse Five"), "Text should be the same as what was entered");
+            Assert.That(text.Contains("Verse Five"), $"Text should be 'Verse Five' not '{text}'.");
 
             Log("27.Navigate to the “Overview” page under the translation task.");
             m_User.ClicksOn(PageCommon.TranslateOverview);
@@ -3648,7 +3651,7 @@ namespace SFTests
             m_User.WaitsForUrl(SettingsPage.UrlSuffix);
 
             Log("26.Uncheck the \"Enable Community Checking\" task.");
-            // If we try to click too soon, it does't take.
+            // If we try to click too soon, it doesn't take.
             m_User.WaitsForVisible(SettingsPage.CommunityCheckingCheckbox);
             Thread.Sleep(TimeSpan.FromSeconds(2));
             m_User.SetCheckedState(SettingsPage.CommunityCheckingCheckbox, false);
