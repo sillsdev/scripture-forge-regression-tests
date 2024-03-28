@@ -2882,26 +2882,6 @@ namespace SFTests
 
             Log("30.Logout from the Project Administrator");
             //We won't log out since we login in the Cleanup
-
-            Log("Cleanup steps");
-            Log("Delete the verse content we added");
-            for (int verse=1; verse <= verses.Length; verse++)
-            {
-                m_User.ClicksOn(TranslatePage.TargetVerseText(2, verse));
-                m_User.ClearTextOf(TranslatePage.TargetVerseText(2, verse));
-            }
-
-            Log("Navigate back to the “Synchronize” page");
-            m_User.ClicksOn(PageCommon.Synchronize);
-            m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
-
-            Log("Click the “Synchronize” button to clear out our text on the Paratext server");
-            m_User.ClicksOn(SynchronizePage.SynchronizeButton);
-
-            Log("Verify the “Successfully synchronized” message appeared after the sync completes");
-            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
-            m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
-
             // The rest is done in TearDown
 
             Log("TC051_EnterVerseInQuillBox has completed!");
@@ -3129,15 +3109,15 @@ namespace SFTests
             Log("24.Enter some text in the empty 1 to 5 verse boxes");
             m_User.ClicksOn(TranslatePage.TargetVerseText(2, 1));
             Thread.Sleep(TimeSpan.FromSeconds(2));
-            m_User.SetsTextOfTo(TranslatePage.TargetVerseText(2, 1), "Verse One");
+            m_User.PressKeysOn(TranslatePage.TargetVerseText(2, 1), "Verse One");
             m_User.ClicksOn(TranslatePage.TargetVerseText(2, 2));
-            m_User.SetsTextOfTo(TranslatePage.TargetVerseText(2, 2), "Verse Two");
+            m_User.PressKeysOn(TranslatePage.TargetVerseText(2, 2), "Verse Two");
             m_User.ClicksOn(TranslatePage.TargetVerseText(2, 3));
-            m_User.SetsTextOfTo(TranslatePage.TargetVerseText(2, 3), "Verse Three");
+            m_User.PressKeysOn(TranslatePage.TargetVerseText(2, 3), "Verse Three");
             m_User.ClicksOn(TranslatePage.TargetVerseText(2, 4));
-            m_User.SetsTextOfTo(TranslatePage.TargetVerseText(2, 4), "Verse Four");
+            m_User.PressKeysOn(TranslatePage.TargetVerseText(2, 4), "Verse Four");
             m_User.ClicksOn(TranslatePage.TargetVerseText(2, 5));
-            m_User.SetsTextOfTo(TranslatePage.TargetVerseText(2, 5), "Verse Five");
+            m_User.PressKeysOn(TranslatePage.TargetVerseText(2, 5), "Verse Five");
 
             Log("25.Refresh the page by pressing the F5 key");
             m_User.RefreshesPage();
@@ -3295,7 +3275,7 @@ namespace SFTests
             Thread.Sleep(TimeSpan.FromSeconds(10));
 
             Log("24.Remove the all words in the verse box");
-            m_User.SetsTextOfTo(TranslatePage.TargetVerseText(1, 1), "");
+            m_User.PressKeysOn(TranslatePage.TargetVerseText(1, 1), "");
 
             Log("25.Refresh the page by pressing the F5 key");
             m_User.RefreshesPage();
