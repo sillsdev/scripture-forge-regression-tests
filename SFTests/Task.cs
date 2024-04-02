@@ -198,12 +198,14 @@ namespace SFTests
             {
                 if (false == m_User.AsksIsVisible(PageCommon.ConnectToProject))
                 {
+                    Thread.Sleep(TimeSpan.FromSeconds(2));
                     m_User.ClicksOn(PageCommon.ProjectDropdown);
                 }
                 Thread.Sleep(TimeSpan.FromMilliseconds(500));
                 bool projectIsConnected = m_User.AsksIsVisible(PageCommon.ProjectSelect(SFTests.Settings["ProjectName"]));
                 if (false == projectIsConnected)
                 {
+                    SFTests.Log("It appears we are not connected to our project, so we don't need to delete it.");
                     // Close the dropdown:
                     m_User.ClicksOn(PageCommon.MenuBackdrop);
                     return;

@@ -164,9 +164,13 @@ namespace SFTests
                 m_TracingActive = false;
             }
 
-            // If we have a project already open (due to failing to delete it last run),
-            // log in and delete it.
+            // log in so we can do some initial cleanup
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            // Set UI language to English, if it isn't already
+            SetUiLanguageToEnglish();
+
+            // If we have a project already open (due to failing to delete it last run), delete it
             TryToDeleteCurrentProject();
         }
 
@@ -209,27 +213,26 @@ namespace SFTests
         {
             // Put a blank line between tests:
             Log("");
-            Log("In SetupForEachTest()");
-            
+            Log($"In SetupForEachTest() for {TestContext.CurrentContext.Test.Name}");
+
+            // If there is an error dialog showing, close it
+            CloseErrorDialog();
+
             // Check if Scripture Forge wants us to update ourselves:
             if (m_User.AsksIsVisible(PageCommon.UpdateMessage))
             {
                 Log("There is an update message; we will try to do the update.");
                 m_User.ClicksOn(PageCommon.UpdateButton);
-                m_User.WaitsFor(() => false == (m_User.AsksIsVisible(PageCommon.ProjectErrorDialogTitle)));
+                m_User.WaitsFor(() => false == (m_User.AsksIsVisible(PageCommon.UpdateMessage)));
                 Thread.Sleep(TimeSpan.FromSeconds(5));
             }
+
+            // Set UI language to English, if it isn't already
+            SetUiLanguageToEnglish();
 
             // Start new trace for this test case:
             m_Context.Tracing.StartChunkAsync().Wait();
             m_TracingActive = true;
-
-            // If a previous test caused an error dialog to appear, try to close it.
-            if (m_User.AsksIsVisible(PageCommon.CloseButton))
-            {
-                Log("There is some dialog showing; we will try to close it...");
-                m_User.ClicksOn(PageCommon.CloseButton);
-            }
 
             // Save the version, once
             if (!m_SavedVersion && m_User.AsksIsVisible(PageCommon.HelpMenu))
@@ -244,6 +247,45 @@ namespace SFTests
 
             // Delete the current project if it isn't already deleted
             TryToDeleteCurrentProject();
+        }
+
+        private void CloseErrorDialog()
+        {
+            // If a previous test caused an error dialog to appear, try to close it.
+            if (m_User.AsksIsVisible(PageCommon.ProjectErrorDialogTitle))
+            {
+                Log("There is some error dialog showing; we will try to close it...");
+                m_User.ClicksOn(PageCommon.CloseErrorButton);
+                Thread.Sleep(TimeSpan.FromSeconds(2));
+            }
+
+            // If there is some dialog up with a close button on it, close it.
+            if (m_User.AsksIsVisible(PageCommon.CloseButton))
+            {
+                Log("There is something with a close button showing; we will try to close it...");
+                m_User.ClicksOn(PageCommon.CloseButton);
+                Thread.Sleep(TimeSpan.FromSeconds(2));
+            }
+        }
+
+        private void SetUiLanguageToEnglish()
+        {
+            // Check if language is English
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            if (m_User.AsksIsVisible(PageCommon.TranslateSection))
+            {
+                string currentLanguage = m_User.GetsTextOf(PageCommon.TranslateSection);
+                if (false == currentLanguage.Contains("Translate"))
+                {
+                    // if not, set it to English
+                    Log($"Changing UI language from {currentLanguage} to US English");
+                    m_User.ClicksOn(PageCommon.LanguageMenu);
+                    m_User.WaitsForVisible(PageCommon.EnglishUS);
+                    Thread.Sleep(TimeSpan.FromSeconds(1));
+                    m_User.ClicksOn(PageCommon.EnglishUS);
+                    m_User.WaitsFor(() => false == m_User.AsksIsVisible(PageCommon.EnglishUS));
+                }
+            }
         }
 
         [TearDown]
@@ -263,7 +305,7 @@ namespace SFTests
 
             if (TestContext.CurrentContext.Result.Outcome.Status == NUnit.Framework.Interfaces.TestStatus.Failed)
             {
-                Log($"{TestContext.CurrentContext.Test.Name} failed.");
+                Log($"{TestContext.CurrentContext.Test.Name} failed so we will save a screenshot.");
                 string path = Path.GetRandomFileName();
                 path = Path.GetFileNameWithoutExtension(path) + "_" + TestContext.CurrentContext.Test.Name + ".png";
                 path = Path.Combine("Screenshots", path);
@@ -275,6 +317,8 @@ namespace SFTests
                 }).Result;
             }
 
+            // If there is an error dialog showing, close it
+            CloseErrorDialog();
 
             // Save the trace for this test case
             if (m_TracingActive)

@@ -61,7 +61,7 @@ namespace SFTests
 
         // These dialogs might show up:
         static public string ProjectDeletedDialogTitle = "//mat-dialog-title[contains(text(), 'project has been deleted')]";
-        static public string ProjectErrorDialogTitle = "//mat-dialog-title[contains(text(), 'error has occurred')]";
+        static public string ProjectErrorDialogTitle = "//*[contains(text(), 'error has occurred')]";
         static public string ProgressBar = "//mat-progress-bar";
         static public string InactiveProgressBar = "//mat-progress-bar[contains(@class, 'closed')]";
 
@@ -69,6 +69,7 @@ namespace SFTests
         public static string OkButton = "id=ok-button";
         public static string CloseButton = "//button[text()='Close']";
         public static string ShowDetailsButton = "//a[text()='Show details']";
+        public static string CloseErrorButton = "//button/span[contains(text(),'Close')]";
 
     }
 }
