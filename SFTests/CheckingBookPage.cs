@@ -9,7 +9,7 @@ namespace SFTests
         public static string AddQuestionButton = $"//div[@class='action-icons']/button[2]";
 
         public static string QuestionFilterDropdown = "//button[contains(@class,'active-question-scope-button')]";
-        public static string SelectAllBooks = "//button[contains(text(), 'All books')]";
+        public static string SelectAllBooks = "//button/span[contains(text(), 'All books')]";
 
         // Questions at top of page
         public static string QuestionListItems = $"//app-checking-questions//mat-list-item";
@@ -26,7 +26,7 @@ namespace SFTests
         public static string EditQuestionButton = "//button[contains(@class,'edit-question-button')]";
         public static string ArchiveQuestionButton = "//button[contains(@class,'archive-question-button')]";
         public static string AddAnswerButton = "//button[@id='add-answer']";
-        public static string AnswerTextArea = "//textarea[@formcontrolname='answerText']";
+        public static string AnswerTextArea = "//textarea[@formcontrolname='text']";
         public static string NumAnswersText = "//h3[@id='totalAnswersMessage']";
         public static string CancelAnswerButton = "//button[@id='cancel-answer']";
         public static string SaveAnswerButton = "//button[@id='save-answer']";

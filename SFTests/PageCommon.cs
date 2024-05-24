@@ -23,8 +23,8 @@ namespace SFTests
         static public string UpdateButton = UpdateMessage + "/following-sibling::button";
 
         // The Language menu items:
-        static public string EnglishUS = "//span[text()='English (US)']/parent::button";
-        static public string Spanish = "//span[text()='Español']/parent::button";
+        static public string EnglishUS = "//span[text()='English (US)']/ancestor::button";
+        static public string Spanish = "//span[text()='Español']/ancestor::button";
 
         // The Help menu items:
         static public string VersionText = "//div[@id='version-number']";
@@ -67,9 +67,9 @@ namespace SFTests
 
         // These appear in various places:
         public static string OkButton = "id=ok-button";
-        public static string CloseButton = "//button[text()='Close']";
+        public static string CloseButton = "//*[contains(text(),'Close')]";
         public static string ShowDetailsButton = "//a[text()='Show details']";
-        public static string CloseErrorButton = "//button/span[contains(text(),'Close')]";
+        public static string CloseErrorButton = "//ng-component//*[contains(text(), 'Close')]";
 
     }
 }

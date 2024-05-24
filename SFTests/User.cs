@@ -29,6 +29,7 @@ namespace SFTests
         {
             PageGotoOptions? options = new PageGotoOptions() { WaitUntil = WaitUntilState.DOMContentLoaded };
             IResponse? response= m_Page.GotoAsync(url, options).Result;
+            Thread.Sleep(TimeSpan.FromSeconds(0.5));
             if (shouldSucceed)
             {
                 Assert.IsNotNull(response, "Response should not be null when going to a web page.");
@@ -36,7 +37,18 @@ namespace SFTests
             }
         }
 
-        public void ClicksOn(string selector, PageLocatorOptions? locateOptions=null, LocatorClickOptions? clickOptions=null, bool first=false)
+        public void ClicksOn(string selector, PageLocatorOptions? locateOptions = null, LocatorClickOptions? clickOptions = null, bool first = false)
+        {
+            if (first)
+            {
+                m_Page.Locator(selector, locateOptions).First.ClickAsync(clickOptions).Wait();
+
+            }
+            m_Page.Locator(selector, locateOptions).ClickAsync(clickOptions).Wait();
+            Thread.Sleep(TimeSpan.FromSeconds(4));
+        }
+
+        public void QuickClicks(string selector, PageLocatorOptions? locateOptions=null, LocatorClickOptions? clickOptions=null, bool first=false)
         {
             if (first)
             {

@@ -34,10 +34,10 @@ namespace SFTests
         public static string CancelButton = "//button/span[contains(text(),'Cancel')]";
 
         // Project Stats area:
-        public static string QuestionCount = "//mat-card[1]/span[1]/div[1]";
-        public static string AnswerCount = "//mat-card[2]/span[1]/div[1]";
-        public static string CommentCount = "//mat-card[3]/span[1]/div[1]";
-        public static string LikeCount = "//mat-card[4]/span[1]/div[1]";
+        public static string QuestionCount = "//mat-card[1]//div[1]";
+        public static string AnswerCount = "//mat-card[2]//div[1]";
+        public static string CommentCount = "//mat-card[3]//div[1]";
+        public static string LikeCount = "//mat-card[4]//div[1]";
 
         // Archived Questions area
         private const string ArchivedArea = "//*[@id='text-with-archived-questions']";

@@ -125,7 +125,9 @@ namespace SFTests
             m_User.GoesToUrl(link);
             m_User.WaitsFor(() => (m_User.CurrentUrl.Contains(JoinProjectPage.UrlSuffix) || 
                 (m_User.CurrentUrl.Contains("/project") && false == m_User.CurrentUrl.Contains("sharing"))));
-            if (m_User.CurrentUrl.Contains("/project"))
+            string currentUrl = m_User.CurrentUrl;
+            SFTests.Log($"  b. Went to {currentUrl}");
+            if (currentUrl.Contains("/project"))
             {
                 SFTests.Log("    We are already logged in");
                 return;
@@ -173,6 +175,7 @@ namespace SFTests
             // "linked" user will be asked for confirmation:
             if (m_User.AsksIsVisible(LoginPages.LogoutConfirmButton))
             {
+                SFTests.Log("   Confirming logout of user who logged in with a link");
                 m_User.ClicksOn(LoginPages.LogoutConfirmButton);
             }
             m_User.WaitsForUrl(SFTests.UrlBase, true);
@@ -299,7 +302,7 @@ namespace SFTests
                 SFTests.Log("There is a project already open, so delete it");
                 DeleteCurrentProject();
                 m_User.WaitsForUrl( ProjectsPage.UrlSuffix );
-                Thread.Sleep(TimeSpan.FromMilliseconds(500));
+                Thread.Sleep(TimeSpan.FromMilliseconds(1000));
                 SFTests.Log("In SetupTestCase, after deleting the previous project, the URL is: " + m_User.CurrentUrl);
             }
 

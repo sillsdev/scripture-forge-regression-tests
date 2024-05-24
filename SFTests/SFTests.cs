@@ -252,19 +252,28 @@ namespace SFTests
         private void CloseErrorDialog()
         {
             // If a previous test caused an error dialog to appear, try to close it.
+            Log("Looking for error dialog");
             if (m_User.AsksIsVisible(PageCommon.ProjectErrorDialogTitle))
             {
                 Log("There is some error dialog showing; we will try to close it...");
                 m_User.ClicksOn(PageCommon.CloseErrorButton);
-                Thread.Sleep(TimeSpan.FromSeconds(2));
+                // Give dialog time to close before doing the next check
+                Thread.Sleep(TimeSpan.FromSeconds(5));
             }
 
+            Log("Looking for a dialog with a close button");
             // If there is some dialog up with a close button on it, close it.
             if (m_User.AsksIsVisible(PageCommon.CloseButton))
             {
-                Log("There is something with a close button showing; we will try to close it...");
-                m_User.ClicksOn(PageCommon.CloseButton);
+                // See if it goes away on its own, which it often does.
                 Thread.Sleep(TimeSpan.FromSeconds(2));
+                if (m_User.AsksIsVisible(PageCommon.CloseButton))
+                {
+                    Log("There is something with a close button showing; we will try to close it...");
+                    m_User.ClicksOn(PageCommon.CloseButton);
+                    // Give dialog time to close before we continue
+                    Thread.Sleep(TimeSpan.FromSeconds(2));
+                }
             }
         }
 
@@ -2928,6 +2937,22 @@ namespace SFTests
             //We won't log out since we login in the Cleanup
             // The rest is done in TearDown
 
+            Log("    Restore the project to all empty text.");
+            TranslatePage.EnterVerseText(2, m_User, true);
+
+            Log("    Navigate to the “Synchronize” page");
+            m_User.ClicksOn(PageCommon.Synchronize);
+            m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
+
+            Log("    Click the “Synchronize” button");
+            m_User.ClicksOn(SynchronizePage.SynchronizeButton);
+
+            Log("    Verify the “Successfully synchronized” message appeared after the sync completes");
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
+            m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
+
+
+
             Log("TC051_EnterVerseInQuillBox has completed!");
         }
 
@@ -3040,7 +3065,7 @@ namespace SFTests
             }
 
             Log("29.Click the “Retrain” button");
-            m_User.ClicksOn(TranslatePage.RetrainButton);
+            m_User.QuickClicks(TranslatePage.RetrainButton);
 
             Log("30.Verify the “Progress” appears in the “Suggestion Engine”");
             m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.RetrainButton).Contains("Training..."));
@@ -3202,7 +3227,7 @@ namespace SFTests
             // TODO
 
             Log("31.Click the “Retrain” button.");
-            m_User.ClicksOn(TranslatePage.RetrainButton);
+            m_User.QuickClicks(TranslatePage.RetrainButton);
 
             Log("32.Verify the “Progress” appeared in the “Suggestion Engine”.");
             m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.RetrainButton).Contains("Training..."));
@@ -3538,6 +3563,7 @@ namespace SFTests
             m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
 
             Log("16.Navigate to the “Settings” page");
+            Thread.Sleep(TimeSpan.FromSeconds(2));
             m_User.ClicksOn(PageCommon.Settings);
 
             Log("17.Verify the \"Source text(optional)\" list appeared");

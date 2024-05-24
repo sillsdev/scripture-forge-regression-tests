@@ -33,7 +33,7 @@ namespace SFTests
         public static string SourceVerseText(int chapter, int verse) => SourcePane + $"//usx-segment[@data-segment='verse_{chapter}_{verse}']";
         public static string TargetVerseText(int chapter, int verse) => TargetPane + $"//usx-segment[@data-segment='verse_{chapter}_{verse}']";
 
-        public static string[] EnterVerseText(int chapter, User user)
+        public static string[] EnterVerseText(int chapter, User user, bool erase=false)
         {
             string[] verses = {
                 "Now when Jesus was born in Bethlehem of Judaea in the days of Herod the king, behold, there came wise men from the east to Jerusalem,",
@@ -58,7 +58,14 @@ namespace SFTests
                 user.ClearTextOf(TranslatePage.TargetVerseText(2, i + 1));
 
                 // SetsTextOfTo quit working for setting scripture verse text, so use this:
-                user.PressKeysOn(TargetVerseText(chapter, i + 1), verses[i]);
+                if (erase)
+                {
+                    user.ClearTextOf(TargetVerseText(chapter, i + 1));
+                }
+                else
+                {
+                    user.PressKeysOn(TargetVerseText(chapter, i + 1), verses[i]);
+                }
             }
             return verses;
         }
