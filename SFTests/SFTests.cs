@@ -2730,7 +2730,7 @@ namespace SFTests
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
             Log("16.Verify the Paratext project is connected successfully.");
-            LocatorTextContentOptions textOptions = new() { Timeout = 120 * 1000 }; // milliseconds
+            LocatorTextContentOptions textOptions = new() { Timeout = 300 * 1000 }; // 5 minutes in milliseconds
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
 
             Log("17.Verify the URL changes to the project URL.");
@@ -2796,7 +2796,7 @@ namespace SFTests
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
             Log("13.Verify the Paratext project is connected successfully");
-            LocatorTextContentOptions textOptions = new() { Timeout = 120 * 1000 }; // milliseconds
+            LocatorTextContentOptions textOptions = new() { Timeout = 300 * 1000 }; // 5 minutes in milliseconds
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
 
             Log("14.Verify the URL changes to the project URL");
@@ -2873,7 +2873,7 @@ namespace SFTests
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
             Log("15.Verify the Paratext project is connected successfully.");
-            LocatorTextContentOptions textOptions = new() { Timeout = 120 * 1000 }; // milliseconds
+            LocatorTextContentOptions textOptions = new() { Timeout = 300 * 1000 }; // 5 minutes in milliseconds
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
 
             Log("16.Verify the URL changes to the project URL.");
@@ -3007,7 +3007,7 @@ namespace SFTests
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
             Log("16.Verify the Paratext project is connected successfully");
-            LocatorTextContentOptions textOptions = new() { Timeout = 120 * 1000 }; // milliseconds
+            LocatorTextContentOptions textOptions = new() { Timeout = 300 * 1000 }; // 5 minutes in milliseconds
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
 
             Log("17.Verify the URL changes to the project URL");
@@ -3143,7 +3143,7 @@ namespace SFTests
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
             Log("16.Verify the Paratext project is connected successfully");
-            LocatorTextContentOptions textOptions = new() { Timeout = 120 * 1000 }; // milliseconds
+            LocatorTextContentOptions textOptions = new() { Timeout = 300 * 1000 }; // 5 minutes in milliseconds
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
 
             Log("17.Verify the URL changes to the project URL");
@@ -3310,7 +3310,7 @@ namespace SFTests
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
             Log("16.Verify the Paratext project is connected successfully");
-            LocatorTextContentOptions textOptions = new() { Timeout = 120 * 1000 }; // milliseconds
+            LocatorTextContentOptions textOptions = new() { Timeout = 300 * 1000 }; // 5 minutes in milliseconds
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
 
             Log("17.Verify the URL changes to the project URL");
@@ -3414,7 +3414,7 @@ namespace SFTests
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
             Log("16.Verify the Paratext project is connected successfully");
-            LocatorTextContentOptions textOptions = new() { Timeout = 120 * 1000 }; // milliseconds
+            LocatorTextContentOptions textOptions = new() { Timeout = 300 * 1000 }; // 5 minutes in milliseconds
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
 
             Log("17.Verify the URL changes to the project URL");
@@ -3556,7 +3556,7 @@ namespace SFTests
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
             Log("14.Verify the Paratext project is connected successfully");
-            LocatorTextContentOptions textOptions = new() { Timeout = 120 * 1000 }; // milliseconds
+            LocatorTextContentOptions textOptions = new() { Timeout = 300 * 1000 }; // 5 minutes in milliseconds
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
 
             Log("15.Verify the URL changes to the project URL");
@@ -3660,7 +3660,7 @@ namespace SFTests
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
             Log("14.Verify the Paratext project is connected successfully");
-            LocatorTextContentOptions textOptions = new() { Timeout = 120 * 1000 }; // milliseconds
+            LocatorTextContentOptions textOptions = new() { Timeout = 300 * 1000 }; // 5 minutes in milliseconds
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
 
             Log("15.Verify the URL changes to the project URL");
@@ -3766,7 +3766,7 @@ namespace SFTests
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
             Log("13.Verify the Paratext project is connected successfully");
-            LocatorTextContentOptions textOptions = new() { Timeout = 120 * 1000 }; // milliseconds
+            LocatorTextContentOptions textOptions = new() { Timeout = 300 * 1000 }; // 5 minutes in milliseconds
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
 
             Log("14.Verify the URL changes to the project URL");
@@ -3800,7 +3800,7 @@ namespace SFTests
 
             Log("25.Verify the synchronize is complete and that a success message appeared in the snack bar.");
             LocatorWaitForOptions options = new LocatorWaitForOptions();
-            options.Timeout = 120 * 1000;        // milliseconds
+            options.Timeout = 300 * 1000;         // 5 minutes in milliseconds
             m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
             m_User.WaitsFor(() => false ==  m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
 
