@@ -39,18 +39,16 @@ namespace SFTests
             if (m_User.AsksIsVisible(PageCommon.ProgressBar))
             {
                 bool closed = false;
-                int i = 0;
-                for (i=0; i<3000; i++)   // Give progress bar 5 minutes (5*60*10 0.1 seconds) to go away
+                for (double timeToGoAway=0.0; timeToGoAway < 3000; timeToGoAway++)   // Give progress bar 5 minutes (5*60*10 0.1 seconds) to go away
                 {
                     if (m_User.AsksIsVisible(PageCommon.InactiveProgressBar))
                     {
+                        SFTests.Log($"It took {timeToGoAway / 10.0} seconds for the progress bar to go away.");
                         closed = true;
                         break;
                     }
                     Thread.Sleep(TimeSpan.FromMilliseconds(100));
                 }
-                SFTests.Log($"It took {i / 10.0} seconds for the progress bar to go away.");
-                SFTests.Log($"The time is {DateTime.Now.ToUniversalTime()} UTC");
                 if (!closed)
                 {
                     Assert.Fail("Progress bar did not go away");
@@ -147,12 +145,6 @@ namespace SFTests
         public void LogsOut()
         {
             // Log out
-            var options = new LocatorClickOptions();
-            // Sometimes the icon is almost off the screen, so specify a position instead of using the middle.
-            //options.Position = new Position();
-            //options.Position.X = 2;
-            //options.Position.Y = 5;
-            //m_User.ClicksOn(PageCommon.UserMenu, null, options);
             // Sometimes the menu is going away when entering this function, so
             // give it time to complete going away before we try to reopen it.
             Thread.Sleep(TimeSpan.FromMilliseconds(1000));
@@ -217,6 +209,7 @@ namespace SFTests
             }
 
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            SFTests.Log("We have a project open, so we will delete it");
             // Only the Admin user can delete the project
             if (false == m_User.AsksIsVisible(PageCommon.LoggedInAs))
             {
@@ -266,8 +259,9 @@ namespace SFTests
             m_User.ClicksOn(ConnectProjectPage.SelectProject(projectName));
             SFTests.Log("   f. Click on the Connect button");
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
-            SFTests.Log("   g. Wait for the project URL");
-            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
+            SFTests.Log("   g. Wait for the project name to show up");
+            //m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
+            Assert.That(ConnectProjectPage.VerifyProjectConnected(m_User, projectName), Is.True, "Should successfully connect");
         }
 
         //public void ExpandNavigationTwisty(string iconSelectorString)

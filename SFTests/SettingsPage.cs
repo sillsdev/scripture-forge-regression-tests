@@ -42,7 +42,7 @@ namespace SFTests
         public static string DeleteProjectNameInput = "//mat-dialog-content//input";
         public static string DeleteCancelButton = "//button[@id='cancel-btn']";
         public static string ReallyDeleteButton = "//button[@id='project-delete-btn']";
-        public static string DeletedNotification = "//*[contains(@id, 'mat-dialog-title')]";
+        public static string DeletedNotification = "//*[contains(text(),'project has been deleted')]";
         public static string CloseNotificationButton = "//*[contains(text(), 'Close')]";
     }
 }

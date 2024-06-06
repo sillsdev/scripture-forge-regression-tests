@@ -147,13 +147,13 @@ namespace SFTests
         public void WaitsForUrl(string urlSubset, bool exactMatch = false, int waitSeconds=30)
         {
             string desiredUrl = urlSubset.ToLower();
-            for (int i=0; i<waitSeconds*10; i++)
+            for (double timeToAppear=0; timeToAppear < waitSeconds*10; timeToAppear++)
             {
                 string currentUrl = CurrentUrl.ToLower();
                 bool match = exactMatch ? (currentUrl == desiredUrl) : (currentUrl.Contains(desiredUrl));
                 if (match)
                 {
-                    SFTests.Log($"     It took {i/10.0F} seconds for URL {urlSubset} to appear.");
+                    SFTests.Log($"     It took {timeToAppear / 10.0} seconds for URL {urlSubset} to appear.");
                     return;
                 }
 
@@ -168,11 +168,11 @@ namespace SFTests
         public void WaitsFor(Func<bool> f)
         {
             // Wait up to 30 seconds, checking every 1/10 second
-            for (int i=0; i < 300; i++)
+            for (double timeToBeMet=0.0; timeToBeMet < 300.0; timeToBeMet++)
             {
                 if (f())
                 {
-                    SFTests.Log($"     It took {i/10.0F} seconds for condition to be met.");
+                    SFTests.Log($"     It took {timeToBeMet/10.0} seconds for condition to be met.");
                     return;
                 }
                 Thread.Sleep(TimeSpan.FromMilliseconds(100));

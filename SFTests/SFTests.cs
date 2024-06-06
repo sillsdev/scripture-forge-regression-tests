@@ -490,6 +490,9 @@ namespace SFTests
             var hiddenOption = new LocatorWaitForOptions{State = WaitForSelectorState.Hidden};
             m_User.WaitsForVisible(CheckingBookPage.NumAnswersText, null, hiddenOption);
 
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
             Log("TC006_DeleteTextAnswer has completed!");
         }
 
@@ -621,6 +624,9 @@ namespace SFTests
             Log("22.  Verified the comment is saved successfully and it displayed correctly");
             m_User.WaitsFor(() => m_User.GetsTextOf(CheckingBookPage.CommentText(1)) == newCommentText);
 
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
             Log("TC017_EditCommentUnderAnswer has completed!");
         }
 
@@ -746,6 +752,9 @@ namespace SFTests
 
             Log("22.  Verified the comment is deleted successfully and it does not displayed in the comment section");
             m_User.WaitsFor(() => m_User.AsksIsVisible(CheckingBookPage.CommentText(1)) == false);
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
 
             Log("TC018_DeleteCommentUnderAnswer has completed!");
         }
@@ -937,6 +946,9 @@ namespace SFTests
             Log("23.  Verify the like color is turned from blue to black");
             m_User.WaitsFor(() => false == m_User.GetsAttributeOf(CheckingBookPage.AnswerLikeButton(2), "class").Contains("liked"));
 
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
             Log("TC020_LikeUnlikeOtherUserAnswer has completed!");
         }
 
@@ -1012,6 +1024,8 @@ namespace SFTests
             questionFromSf = m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 1, 1));
             Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText + addedText), "Question matches what was set.");
 
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
 
             Log("TC028_AddAndEditQuestionOnOverviewPage has completed!");
         }
@@ -1103,6 +1117,9 @@ namespace SFTests
             m_Task.ExpandSelectionTwisty(ManageQuestionsPage.ArchivedChapterIcon(2));
 
             m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.ArchivedQuestionText(2, 1)) == secondQuestion);
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
 
             Log("TC030_ArchivedQuestionsOnOverviewPage has completed!");
         }
@@ -1220,6 +1237,9 @@ namespace SFTests
             questionFromSf = m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 1, 2));
             Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
 
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
             Log("TC034_AddAndEditQuestionOnBookPage has completed!");
         }
 
@@ -1322,6 +1342,9 @@ namespace SFTests
             m_Task.ExpandSelectionTwisty(ManageQuestionsPage.ArchivedChapterIcon(1));
 
             m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.ArchivedQuestionText(1, 1)) == desiredQuestionText);
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
 
             Log("TC035_ArchivedQuestionsOnBookPage has completed!");
         }
@@ -1430,6 +1453,9 @@ namespace SFTests
             Log("  Verify there is no answer");
             Assert.That(m_User.AsksIsVisible(CheckingBookPage.NumAnswersText), Is.False,
                 "There should be no answers since it was deleted.");
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
 
             Log("TC036_DeleteCheckerAnswer has completed!");
         }
@@ -1607,6 +1633,8 @@ namespace SFTests
             Log("3. Verify the translator user comment is displayed under the Checker user’s answer");
             m_User.WaitsFor(() => m_User.GetsTextOf(CheckingBookPage.CommentText(1)) == myText);
 
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
 
             Log("TC037_AddCommentUnderOtherUserAnswer has completed!");
         }
@@ -1749,6 +1777,9 @@ namespace SFTests
 
             Log("#Cleanup");
             // Done in TearDown
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
 
             Log("TC038_DeleteTheCheckersComment has completed!");
         }
@@ -1903,8 +1934,8 @@ namespace SFTests
             Log("10. Verify the question state turns white into grey color.");
             m_User.WaitsForVisible(CheckingBookPage.QuestionIsSelected(2));
 
-            Log("#Cleanup");
-            // Done in TearDown
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
 
             Log("TC039_NewAnswerIsHighlighted has completed!");
         }
@@ -2061,7 +2092,8 @@ namespace SFTests
             m_User.WaitsForVisible(CheckingBookPage.QuestionIsSelected(2));
 
             Log("#Cleanup");
-            // Done in TearDown
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
 
             Log("TC040_CheckCountsOnMessageIcon has completed!");
         }
@@ -2145,7 +2177,8 @@ namespace SFTests
             Assert.That(visible, Is.False, "There should not be a second question");
 
             Log("#Cleanup");
-            // Done in TearDown
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
 
             Log("TC041_CreateQforBook2FromBook1 has completed!");
         }
@@ -2258,7 +2291,8 @@ namespace SFTests
             m_Task.LogsOut();
 
             Log("#Cleanup");
-            // Done in TearDown
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
 
             Log("TC042_CheckMessageWhenClickingLike has completed!");
         }
@@ -2431,7 +2465,8 @@ namespace SFTests
             // Not doing because we just login in cleanup
 
             Log("#Cleanup");
-            // Done in TearDown
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
 
             Log("TC043_CheckCountsAfterResponses has completed!");
         }
@@ -2573,7 +2608,9 @@ namespace SFTests
 
 
             Log("#Cleanup");
-            // Done in TearDown
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
 
             Log("TC045_CheckCountsInBookRow has completed!");
         }
@@ -2671,7 +2708,8 @@ namespace SFTests
             // We won't log out since we login in the Cleanup
 
             Log("#Cleanup");
-            // Done in TearDown
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
 
             Log("TC047_RepublishQuestions has completed!");
         }
@@ -3081,7 +3119,14 @@ namespace SFTests
             }
 
             Log("31.Verify the retrained counts increased in the “Suggestion Engine”");
-            m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.TrainedSegmentCount) != trainedSegmentsCount);
+            try
+            {
+                m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.TrainedSegmentCount) != trainedSegmentsCount);
+            }
+            catch
+            {
+                Assert.Fail("The trained counts did not increase when retrained. See SF-2740");
+            }
 
             Log("32.Logout from the Project Administrator");
             // We won't log out since we login in the Cleanup
@@ -3243,7 +3288,14 @@ namespace SFTests
             }
 
             Log("33.Verify the retrained counts increased in the “Suggestion Engine”.");
-            m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.TrainedSegmentCount) != trainedSegmentsCount);
+            try
+            {
+                m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.TrainedSegmentCount) != trainedSegmentsCount);
+            }
+            catch
+            {
+                Assert.Fail("The trained counts did not increase when retrained. See SF-2740");
+            }
 
             Log("34.Verify the edited book count segment in the “Progress” pane.");
             Assert.That(m_User.GetsTextOf(TranslatePage.BookStatus(1)), Is.EqualTo(countText), "Progress should match after retraining");
@@ -3310,8 +3362,9 @@ namespace SFTests
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
             Log("16.Verify the Paratext project is connected successfully");
-            LocatorTextContentOptions textOptions = new() { Timeout = 300 * 1000 }; // 5 minutes in milliseconds
-            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
+            //LocatorTextContentOptions textOptions = new() { Timeout = 300 * 1000 }; // 5 minutes in milliseconds
+            //m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
+            Assert.That(ConnectProjectPage.VerifyProjectConnected(m_User, Settings["ProjectName"]), Is.True, "Should successfully connect");
 
             Log("17.Verify the URL changes to the project URL");
             m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);

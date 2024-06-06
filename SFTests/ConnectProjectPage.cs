@@ -46,7 +46,7 @@ namespace SFTests
             user.ClicksOn(ConnectProjectPage.SelectProject(projectName));
 
             // Wait for dropdown to go away, so Playwright doesn't see two "mat-option[1]" elements later:
-            LocatorWaitForOptions hidden = new LocatorWaitForOptions() { State = WaitForSelectorState.Hidden };
+            LocatorWaitForOptions hidden = new LocatorWaitForOptions() { State = WaitForSelectorState.Hidden, Timeout = 120 * 1000 };
             user.WaitsForVisible(ConnectProjectPage.SelectProject(projectName), null, hidden);
 
             SFTests.Log("   Verify the Project Settings section is displayed");
@@ -85,6 +85,31 @@ namespace SFTests
                 user.ClicksOn(ConnectProjectPage.ProjectSettingsHeader);
             }
             Assert.That(readyToClick, Is.True, "Source project shows up");
+        }
+
+        static public bool VerifyProjectConnected(User user, string projectName)
+        {
+            bool projectLoaded = false;
+            for (double timeToAppear = 0.0; timeToAppear < 600 * 10; timeToAppear++)      // 10 minutes in 100 ms
+            {
+                if (user.AsksIsVisible(PageCommon.ProjectName))
+                {
+                    if (user.GetsTextOf(PageCommon.ProjectName).Contains(projectName))
+                    {
+                        SFTests.Log($"   It took {timeToAppear / 10.0} seconds to connect to the project.");
+                        projectLoaded = true;
+                        break;
+                    }
+                }
+                Thread.Sleep(TimeSpan.FromMilliseconds(100));
+            }
+
+            if (false == projectLoaded)
+            {
+                SFTests.Log("We waiting 10 minutes and the project never connected.");
+            }
+
+            return projectLoaded;
         }
 
     }
