@@ -305,11 +305,15 @@ namespace SFTests
             // A failure might be caused by an unexpected error showing up
             if (m_User.AsksIsVisible(PageCommon.ProjectErrorDialogTitle))
             {
-                Log("We see unexpected error notification; showing details");
-                m_User.ClicksOn(PageCommon.ShowDetailsButton);
+                Log("We see unexpected error notification");
+                if (m_User.AsksIsVisible(PageCommon.ShowDetailsButton))
+                {
+                    Log("Asking to see error details");
+                    m_User.ClicksOn(PageCommon.ShowDetailsButton);
 
-                // Give time for details to show up before taking the screenshot:
-                Thread.Sleep(TimeSpan.FromMilliseconds(1000));
+                    // Give time for details to show up before taking the screenshot:
+                    Thread.Sleep(TimeSpan.FromMilliseconds(1000));
+                }
             }
 
             if (TestContext.CurrentContext.Result.Outcome.Status == NUnit.Framework.Interfaces.TestStatus.Failed)
@@ -317,7 +321,7 @@ namespace SFTests
                 Log($"{TestContext.CurrentContext.Test.Name} failed so we will save a screenshot.");
                 string path = Path.GetRandomFileName();
                 path = Path.GetFileNameWithoutExtension(path) + "_" + TestContext.CurrentContext.Test.Name + ".png";
-                path = Path.Combine("Screenshots", path);
+                path = Path.Combine(@"..\..\..\Screenshots", path);
                 Log("Saving screenshot at " + path);
                 var _ = m_Page.ScreenshotAsync(new()
                 {

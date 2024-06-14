@@ -31,7 +31,7 @@ namespace SFTests
         public static string CancelAnswerButton = "//button[@id='cancel-answer']";
         public static string SaveAnswerButton = "//button[@id='save-answer']";
         public static string DeleteAnswerButton = "//*[contains(@class,'answer-delete')]";
-        public static string DeleteConfirmTitle = "//*[@id='mat-dialog-title-0']";
+        public static string DeleteConfirmTitle = "//*[@mat-dialog-title]";
         public static string DeleteConfirmButton = "//div[contains(@id,'cdk-overlay')]//span[contains(text(),'Delete')]";
         public static string DeleteCancelButton = "//span[contains(text(), 'Cancel')]";
         public static string ConfirmNameTitle = "//h1[contains(text(),'Confirm your name')]";
@@ -44,7 +44,7 @@ namespace SFTests
         public static string CommentText(int question, int comment) => $"//div[contains(@class,'answer ')][{question}]//app-checking-comments/div[{comment}]//span[@class='comment-text']";
         public static string EditCommentButton = "//button[contains(@class,'comment-edit')]";
         public static string DeleteCommentButton = "//button[contains(@class,'comment-delete')]";
-        public static string DeleteCommentConfirmTitle = "//h2[@class='mat-dialog-title']";
+        public static string DeleteCommentConfirmTitle = "//*[@mat-dialog-title]";
         public static string AnswerScope(int answer) => $"//div[contains(@class,'answer ')][{answer}]";
         public static string HighlightedAnswer(int answer) => AnswerScope(answer) + "[contains(@class,'attention')]";
         public static string AnswerText(int answer) => AnswerScope(answer) + "//div[contains(@class,'answer-text')]";
