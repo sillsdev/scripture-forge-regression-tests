@@ -10,6 +10,6 @@
         static public string ParatextEmailInput = "id=email";
         static public string ParatextSubmitButton = "//form[@id='login-form']//button[@type='submit']";
         static public string GoogleUserButton(string user) => $"//div[text()='{user}']";
-        static public string LogoutConfirmButton = "//*[contains(text(),'Yes, logout')]";
+        static public string LogoutConfirmButton = "//*[contains(text(),'Yes, log out')]";
     }
 }
