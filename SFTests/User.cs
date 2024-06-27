@@ -45,7 +45,7 @@ namespace SFTests
 
             }
             m_Page.Locator(selector, locateOptions).ClickAsync(clickOptions).Wait();
-            Thread.Sleep(TimeSpan.FromSeconds(4));
+            Thread.Sleep(TimeSpan.FromSeconds(0.5));
         }
 
         public void QuickClicks(string selector, PageLocatorOptions? locateOptions=null, LocatorClickOptions? clickOptions=null, bool first=false)
