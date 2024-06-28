@@ -11,8 +11,8 @@ namespace SFTests
 
         // Overview
         public static string ProgressArea = "//mat-card[1]";
-        public static string BookName(int bookNum) => ProgressArea + $"//mat-list-item[{bookNum}]/span/span/span[1]";
-        public static string BookStatus(int bookNum) => ProgressArea + $"//mat-list-item[{bookNum}]/span/span/span[2]";
+        public static string BookName(int bookNum) => ProgressArea + $"//mat-list-item[{bookNum}]/span/span[1]";
+        public static string BookStatus(int bookNum) => ProgressArea + $"//mat-list-item[{bookNum}]/span/span[2]";
 
         public static string SuggestionEngineArea = "//mat-card[2]";
         public static string TrainedSegmentCount = "//span[@class='engine-card-segments-count']";

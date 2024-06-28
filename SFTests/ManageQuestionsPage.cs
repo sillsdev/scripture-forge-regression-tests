@@ -25,9 +25,9 @@ namespace SFTests
 
         public static string QuestionsAreaQuestions(string book, int chapter) => ChapterQuestionsArea(book, chapter) + "/following-sibling::div//mat-list-item";
         private static string QuestionSelector(string book, int chapter, int question) => ChapterQuestionsArea(book, chapter) + $"/following-sibling::div//mat-list-item[{question}]";
-        public static string QuestionText(string book, int chapter, int question) => $"{QuestionSelector(book, chapter, question)}/span/div/span[1]";
+        public static string QuestionText(string book, int chapter, int question) => $"{QuestionSelector(book, chapter, question)}//div/span/span[1]";
         public static string EditQuestionButton(string book, int chapter, int question) => $"{QuestionSelector(book, chapter, question)}//button[contains(@class,'edit-btn')]";
-        public static string QuestionAnswersCount(string book, int chapter, int question) => $"{QuestionSelector(book, chapter, question)}/span/div/span[2]";
+        public static string QuestionAnswersCount(string book, int chapter, int question) => $"{QuestionSelector(book, chapter, question)}//div/span[2]";
         public static string ArchiveQuestionButton(string book, int chapter, int question) => $"{QuestionSelector(book, chapter, question)}//button[contains(@class,'archive-btn')]";
 
         public static string ConfirmArchiveButton = "//button/span[contains(text(),'Archive')]";
