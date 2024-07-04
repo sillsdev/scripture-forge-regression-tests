@@ -165,7 +165,14 @@ namespace SFTests
             }
 
             // log in so we can do some initial cleanup
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            try
+            {
+                m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            }
+            catch
+            {
+                Assert.Fail("Unable to log into Scripture Forge");
+            }
 
             // Set UI language to English, if it isn't already
             SetUiLanguageToEnglish();

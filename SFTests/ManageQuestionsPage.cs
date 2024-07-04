@@ -7,8 +7,9 @@ namespace SFTests
         public static string ImportButton = "//button[@id='import-btn']";
         public static string ImportSpreadsheetButton = "//span[contains(text(),'Import from spreadsheet')]";
         public static string ImportTransButton = "//span[contains(text(),'Import from Transcelerator')]";
-        public static string AddQuestionButton = "//button[@id='add-question-button']";
-        
+        //public static string AddQuestionButton = "//button[@id='add-question-button']";
+        public static string AddQuestionButton = "//span[@class='mdc-button__label']/span[text()='Add Question']";
+
         // Manage Questions area
         private const string QuestionsArea = "//*[@id='text-with-questions-list']";
 
