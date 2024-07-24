@@ -7,8 +7,12 @@ namespace SFTests
         public static string ImportButton = "//button[@id='import-btn']";
         public static string ImportSpreadsheetButton = "//span[contains(text(),'Import from spreadsheet')]";
         public static string ImportTransButton = "//span[contains(text(),'Import from Transcelerator')]";
-        //public static string AddQuestionButton = "//button[@id='add-question-button']";
-        public static string AddQuestionButton = "//span[@class='mdc-button__label']/span[text()='Add Question']";
+        
+        // The following is not a standard XPath, but is something Playwright allows.
+        // It is asking for a button with the class of add-question-button that is visible.
+        // I needed to do this since there are two buttons with that class, one for browsers and one
+        // for mobile, but only one is visible at a time.
+        public static string AddQuestionButton = "button.add-question-button:visible";
 
         // Manage Questions area
         private const string QuestionsArea = "//*[@id='text-with-questions-list']";
