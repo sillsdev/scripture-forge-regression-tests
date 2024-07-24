@@ -7,7 +7,7 @@ namespace SFTests
     static class PageCommon
     {
         // The buttons on the top bar:
-        static public string SFLogo = "//span[@class='title']";
+        static public string SFLogo = "//*[@id='sf-logo-button']";
         static public string LanguageMenu = "//mat-toolbar-row/button[1]";
         static public string HelpMenu = "//mat-toolbar-row/button[2]";
         static public string UserMenu = "//mat-toolbar-row/button[3]";
@@ -35,7 +35,7 @@ namespace SFTests
         static public string LogoutButton = "//button[@id='log-out-link']";
 
         // The items along the left edge
-        static public string ProjectName = "//*[@id='menu-drawer']//*[contains(@class,'mat-mdc-select-value-text')]/span";
+        static public string ProjectName = "//span[contains(@class,'project-name-wrapper')]/span[@class='project-name']";
         static public string ProjectDropdown = "//mat-select[@panelclass='app-navigation-project-selector-panel']";
 
         // On the project dropdown:

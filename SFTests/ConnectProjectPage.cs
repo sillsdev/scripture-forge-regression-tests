@@ -26,13 +26,21 @@ namespace SFTests
         static public void NavigateToConnectToProject(User user)
         {
             SFTests.Log("   a.Verify the URL included as “Connect - Project” or existing “project” page");
-            user.WaitsForUrl("/projects/");
+            user.WaitsFor(() => user.CurrentUrl.EndsWith(ProjectsPage.UrlSuffix));
 
-            SFTests.Log("   b.Click the project selection dropdown");
-            user.ClicksOn(PageCommon.ProjectDropdown);
-            Thread.Sleep(TimeSpan.FromSeconds(1));
-            SFTests.Log("   c.Click the \"Connect to Project\" choice");
-            user.ClicksOn(PageCommon.ConnectToProject);
+            //SFTests.Log("   b.Click the project selection dropdown");
+            //user.ClicksOn(PageCommon.ProjectDropdown);
+            //Thread.Sleep(TimeSpan.FromSeconds(1));
+            //SFTests.Log("   c.Click the \"Connect to Project\" choice");
+            //user.ClicksOn(PageCommon.ConnectToProject);
+            if (user.AsksIsVisible(ProjectsPage.ConnectProjectButton))
+            {
+                user.ClicksOn(ProjectsPage.ConnectProjectButton);
+            }
+            else
+            {
+                user.ClicksOn(ProjectsPage.OpenProjectButton(1));
+            }
             user.WaitsForUrl(ConnectProjectPage.UrlSuffix);
         }
 

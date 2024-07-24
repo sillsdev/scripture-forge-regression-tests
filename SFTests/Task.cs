@@ -177,39 +177,61 @@ namespace SFTests
 
         public void DeleteCurrentProject()
         {
-            // If we are in the middle of connecting to a project, just return
-            if (m_User.CurrentUrl.Contains(ConnectProjectPage.UrlSuffix))
-            {
-                SFTests.Log($"We were connecting to a project so we don't need to delete it.");
-                m_User.ClicksOn(PageCommon.SFLogo);
-                m_User.WaitsForUrl("/projects/");
-                return;
-            }
+            // A project can be in one of three states:
+            // Disconnected
+            // Connected
+            // Open
 
-            // Determine if our project is connected.
             Thread.Sleep(TimeSpan.FromSeconds(2));  // Give app a chance to settle down before getting text.
-            string projName = m_User.GetsTextOf(PageCommon.ProjectName);
-            if (false == projName.Contains(SFTests.Settings["ProjectName"]))
+
+            string currentUrl = m_User.CurrentUrl;
+            if (currentUrl.EndsWith(ProjectsPage.UrlSuffix))
             {
-                if (false == m_User.AsksIsVisible(PageCommon.ConnectToProject))
+                SFTests.Log("We are on the list of projects.");
+
+                m_User.WaitsForVisible(ProjectsPage.ProjectName(SFTests.Settings["ProjectName"]));
+
+                // If there is a Connect button, then the project is disconnected, otherwise open it so it can be deleted
+                bool connectable = m_User.AsksIsVisible(ProjectsPage.ConnectProjectButton);
+                if (connectable)
                 {
-                    Thread.Sleep(TimeSpan.FromSeconds(2));
-                    m_User.ClicksOn(PageCommon.ProjectDropdown);
-                }
-                Thread.Sleep(TimeSpan.FromMilliseconds(500));
-                bool projectIsConnected = m_User.AsksIsVisible(PageCommon.ProjectSelect(SFTests.Settings["ProjectName"]));
-                if (false == projectIsConnected)
-                {
-                    SFTests.Log("It appears we are not connected to our project, so we don't need to delete it.");
-                    // Close the dropdown:
-                    m_User.ClicksOn(PageCommon.MenuBackdrop);
+                    SFTests.Log("The project is not connected, so we don't need to delete it");
                     return;
                 }
-                m_User.ClicksOn(PageCommon.ProjectSelect(SFTests.Settings["ProjectName"]));
+                SFTests.Log("Open the project so we can delete it");
+                m_User.ClicksOn(ProjectsPage.OpenProjectButton(1));
+                SFTests.Log("Wait for the project to show");
+                m_User.WaitsForVisible(PageCommon.ProjectName);
+                Thread.Sleep(TimeSpan.FromSeconds(1));
+            }
+            else
+            {
+                SFTests.Log("We have a project open already.");
+                string projName = m_User.GetsTextOf(PageCommon.ProjectName);
+                if (false == projName.Contains(SFTests.Settings["ProjectName"]))
+                {
+                    SFTests.Log("The open project is not our project, so close it.");
+                    m_User.ClicksOn(PageCommon.SFLogo);
+                    m_User.WaitsFor(() => m_User.CurrentUrl.EndsWith("/projects"));
+
+                    m_User.WaitsForVisible(ProjectsPage.ProjectName(SFTests.Settings["ProjectName"]));
+
+                    // If there is a Connect button, then the project is disconnected, otherwise open it so it can be deleted
+                    bool connectable = m_User.AsksIsVisible(ProjectsPage.ConnectProjectButton);
+                    if (connectable)
+                    {
+                        SFTests.Log("Our project is not connected, so we don't need to delete it");
+                        return;
+                    }
+                    SFTests.Log("Open the project so we can delete it");
+                    m_User.ClicksOn(ProjectsPage.ConnectProjectButton);
+                    SFTests.Log("Wait for the project to show");
+                    m_User.WaitsForVisible(PageCommon.ProjectName);
+                    Thread.Sleep(TimeSpan.FromSeconds(1));
+                }
             }
 
-            Thread.Sleep(TimeSpan.FromMilliseconds(500));
-            SFTests.Log("We have a project open, so we will delete it");
+            SFTests.Log("We have our project open, so we will delete it");
             // Only the Admin user can delete the project
             if (false == m_User.AsksIsVisible(PageCommon.LoggedInAs))
             {
@@ -243,37 +265,24 @@ namespace SFTests
             {
                 SFTests.Log($"   b. \"{username}\" is not allowed to delete the project");
             }
+
         }
 
         public void ConnectToProject(string projectName)
         {
-            SFTests.Log("   a. Click list of projects dropdown");
-            m_User.ClicksOn(PageCommon.ProjectDropdown);
-            SFTests.Log("   b. Click \"Connect Project\"");
-            m_User.ClicksOn(PageCommon.ConnectToProject);
-            SFTests.Log("   c. Wait for URL to appear");
+            // Assumes we are on "My Projects" page
+            SFTests.Log("   a. Wait for \"Connect\" button to show");
+            m_User.WaitsForVisible(ProjectsPage.ConnectProjectButton);
+            SFTests.Log("   b. Click the \"Connect\" button");
+            m_User.ClicksOn(ProjectsPage.ConnectProjectButton);
+            SFTests.Log("   c. Wait for Connect Paratext Project page to appear");
             m_User.WaitsForUrl(ConnectProjectPage.UrlSuffix);
-            SFTests.Log("   d. Click the project dropdown");
-            m_User.ClicksOn(ConnectProjectPage.ProjectDropdown);
-            SFTests.Log("   e. Click on the project name");
-            m_User.ClicksOn(ConnectProjectPage.SelectProject(projectName));
-            SFTests.Log("   f. Click on the Connect button");
+            SFTests.Log("   d. Click on the Connect button");
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
-            SFTests.Log("   g. Wait for the project name to show up");
+            SFTests.Log("   e. Wait for the project name to show up");
             //m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
             Assert.That(ConnectProjectPage.VerifyProjectConnected(m_User, projectName), Is.True, "Should successfully connect");
         }
-
-        //public void ExpandNavigationTwisty(string iconSelectorString)
-        //{
-        //    string twistState = m_User.GetsTextOf(iconSelectorString); ;
-        //    if (false == twistState.Contains("down"))
-        //    {
-        //        m_User.ClicksOn(iconSelectorString);
-        //        m_User.WaitsFor(() => m_User.GetsTextOf(iconSelectorString).Contains("down"));
-        //        Thread.Sleep(TimeSpan.FromMilliseconds(500));
-        //    }
-        //}
 
         public void ExpandSelectionTwisty(string iconSelectorString)
         {
@@ -388,19 +397,29 @@ namespace SFTests
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
             m_User.ClicksOn(ShareDialog.AnyoneChoice);
 
-            SFTests.Log("  e. Click on Copy Link button");
+            SFTests.Log("  e. Select Language");
+            m_User.WaitsForVisible(ShareDialog.ChangeLanguageButton);
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            m_User.ClicksOn(ShareDialog.ChangeLanguageButton);
+
+            SFTests.Log("  f. Select English");
+            m_User.WaitsForVisible(ShareDialog.EnglishUSChoice);
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            m_User.ClicksOn(ShareDialog.EnglishUSChoice);
+
+            SFTests.Log("  g. Click on Copy Link button");
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
             m_User.ClicksOn(ShareDialog.CopyLinkButton);
 
-            SFTests.Log("  f. Get link from clipboard");
+            SFTests.Log("  h. Get link from clipboard");
             string? link = ClipboardService.GetText();
             Assert.NotNull(link);
             SFTests.Log("     Link retrieved from clipboard: " + link);
 
-            SFTests.Log("  g. Click the Share dialog close button");
+            SFTests.Log("  i. Click the Share dialog close button");
             m_User.ClicksOn(ShareDialog.CloseButton);
 
-            SFTests.Log("  h. Wait for dialog to close");
+            SFTests.Log("  j. Wait for dialog to close");
             m_User.WaitsFor(() => false == m_User.AsksIsVisible(ShareDialog.DialogTitle));
             return link;
         }

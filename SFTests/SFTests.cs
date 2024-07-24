@@ -445,8 +445,7 @@ namespace SFTests
 
             Log("7.  Verify the project added to the checker user.");
             m_User.WaitsForVisible(PageCommon.ProjectName);
-            string expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
-            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == expected);
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == Settings["ProjectName"]);
 
             Log("8.  Verify the community checking task appears.");
             m_User.WaitsForVisible(PageCommon.CommunityQandA);
@@ -566,8 +565,7 @@ namespace SFTests
 
             Log("6.  Verify the project added to the checker user.");
             m_User.WaitsForVisible(PageCommon.ProjectName);
-            string expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
-            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == expected);
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == Settings["ProjectName"]);
 
             Log("7.  Verify the community checking task appears.");
             Log("8.  Verify the “Manage questions” and “Questions & Answers” appeared in the navigation drawer.");
@@ -699,8 +697,7 @@ namespace SFTests
 
             Log("6.  Verify the project added to the checker user.");
             m_User.WaitsForVisible(PageCommon.ProjectName);
-            string expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
-            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == expected);
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == Settings["ProjectName"]);
 
             Log("7.  Verify the community checking task appears.");
             Log("8.  Verify the “Manage questions” and “Questions & Answers” appeared in the navigation drawer.");
@@ -830,8 +827,7 @@ namespace SFTests
 
             Log("6.  Verify the project added to the checker user.");
             m_User.WaitsForVisible(PageCommon.ProjectName);
-            string expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
-            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == expected);
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == Settings["ProjectName"]);
 
             Log("7.  Verify the community checking task appears.");
             Log("8.  Verify the “Manage questions” and “Questions & Answers” appeared in the navigation drawer.");
@@ -892,8 +888,7 @@ namespace SFTests
 
             Log("7.  Verify the project added to the checker user.");
             m_User.WaitsForVisible(PageCommon.ProjectName);
-            expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
-            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == expected);
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == Settings["ProjectName"]);
 
             Log("8.  Verify the community checking task appears.");
             Log("9.  Verify the “Manage questions” and “Questions & Answers” appeared in the navigation drawer.");
@@ -1552,8 +1547,7 @@ namespace SFTests
 
             Log("    Verify the project added to the checker or Reviewer user.");
             m_User.WaitsForVisible(PageCommon.ProjectName);
-            string expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
-            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == expected);
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == Settings["ProjectName"]);
 
             Log("8. Select the project which already has a question");
             Log("   Verify the book appears in the navigation drawer. ");
@@ -1594,8 +1588,7 @@ namespace SFTests
 
             Log("      Verify the project added to the checker user.");
             m_User.WaitsForVisible(PageCommon.ProjectName);
-            expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
-            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == expected);
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == Settings["ProjectName"]);
 
             Log("8. Select the project which already has a question");
             Log("     Verify the book appears in the navigation drawer. ");
@@ -1708,8 +1701,7 @@ namespace SFTests
 
             Log("      Verify the project added to the checker user.");
             m_User.WaitsForVisible(PageCommon.ProjectName);
-            string expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
-            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == expected);
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == Settings["ProjectName"]);
 
             Log("      Verify the community checking task appears.");
             m_User.WaitsForVisible(PageCommon.CommunityQandA);
@@ -1763,8 +1755,7 @@ namespace SFTests
 
             Log("5.  Navigate to the project page which is already shared with checker/ reviewer users.");
             m_User.WaitsForVisible(PageCommon.ProjectName);
-            expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
-            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == expected);
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == Settings["ProjectName"]);
 
             Log("6.  Verify the community checking task appears.");
             //m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
@@ -1854,8 +1845,7 @@ namespace SFTests
 
             Log("      Verify the project added to the checker user.");
             m_User.WaitsForVisible(PageCommon.ProjectName);
-            string expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
-            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == expected);
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == Settings["ProjectName"]);
 
             Log("      Verify the community checking task appears.");
             m_User.WaitsForVisible(PageCommon.CommunityQandA);
@@ -1921,8 +1911,7 @@ namespace SFTests
 
             Log("5.  Navigate to the project page which is already shared with checker/ reviewer users.");
             m_User.WaitsForVisible(PageCommon.ProjectName);
-            expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
-            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == expected);
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == Settings["ProjectName"]);
 
             Log("6.  Verify the community checking task appears.");
             //m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
@@ -2066,8 +2055,7 @@ namespace SFTests
 
             Log("5.  Navigate to the project page which is already shared with checker/ reviewer users.");
             m_User.WaitsForVisible(PageCommon.ProjectName);
-            string expected = Settings["ProjectShortName"] + " - " + Settings["ProjectName"];
-            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == expected);
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == Settings["ProjectName"]);
 
             Log("6.  Verify the community checking task appears.");
             //m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
@@ -2461,6 +2449,10 @@ namespace SFTests
             Log("4.  Enter the project admin credentials. ");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
 
+            Log("X.  Open project");
+            m_User.ClicksOn(ProjectsPage.OpenProjectButton(1));
+            m_User.WaitsForVisible(PageCommon.ProjectName);
+
             Log("5.  Navigate to the overview page under the Community Checking task.");
             //m_Task.ExpandNavigationTwisty(PageCommon.CommunityCheckingTwisty);
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
@@ -2581,6 +2573,10 @@ namespace SFTests
             Log("4.  Enter the project admin credentials. ");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
 
+            Log("X.  Open project");
+            m_User.ClicksOn(ProjectsPage.OpenProjectButton(1));
+            m_User.WaitsForVisible(PageCommon.ProjectName);
+
             Log("5.  Navigate to the project page.");
             // We are already there...
 
@@ -2662,6 +2658,10 @@ namespace SFTests
             Log("3.  Click the “Log In With Paratext” button.");
             Log("4.  Enter the project admin credentials. ");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("X.  Open project");
+            m_User.ClicksOn(ProjectsPage.OpenProjectButton(1));
+            m_User.WaitsForVisible(PageCommon.ProjectName);
 
             Log("5.  Navigate to the project page.");
             // We are already there
