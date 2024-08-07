@@ -28,19 +28,22 @@ namespace SFTests
             SFTests.Log("   a.Verify the URL included as “Connect - Project” or existing “project” page");
             user.WaitsFor(() => user.CurrentUrl.EndsWith(ProjectsPage.UrlSuffix));
 
-            //SFTests.Log("   b.Click the project selection dropdown");
-            //user.ClicksOn(PageCommon.ProjectDropdown);
-            //Thread.Sleep(TimeSpan.FromSeconds(1));
-            //SFTests.Log("   c.Click the \"Connect to Project\" choice");
-            //user.ClicksOn(PageCommon.ConnectToProject);
+            SFTests.Log("   b.Wait for our project to show up.");
+            user.WaitsForVisible(ProjectsPage.ProjectName(SFTests.Settings["ProjectName"]));
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            SFTests.Log("   c.Determine if our project is connected or not");
             if (user.AsksIsVisible(ProjectsPage.ConnectProjectButton))
             {
+                SFTests.Log("   d.Connect to our project");
                 user.ClicksOn(ProjectsPage.ConnectProjectButton);
             }
             else
             {
+                SFTests.Log("   d.Open our already connected project");
                 user.ClicksOn(ProjectsPage.OpenProjectButton(1));
             }
+            SFTests.Log("   e.Wait for the connect page to open");
             user.WaitsForUrl(ConnectProjectPage.UrlSuffix);
         }
 
