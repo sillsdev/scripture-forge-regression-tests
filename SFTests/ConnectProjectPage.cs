@@ -47,19 +47,8 @@ namespace SFTests
             user.WaitsForUrl(ConnectProjectPage.UrlSuffix);
         }
 
-        static public void SelectSourceProject(User user, string projectName, bool alsoDropdown = true)
+        static public void SelectSourceProject(User user, bool alsoDropdown = true)
         {
-            SFTests.Log("   Select a project from the “Paratext Project” list box");
-            SFTests.Log("   Verify the Dropdown list box is displayed with a list of projects");
-            user.ClicksOn(ConnectProjectPage.ProjectDropdown);
-
-            SFTests.Log("   Select the Paratext project in the dropdown list box");
-            user.ClicksOn(ConnectProjectPage.SelectProject(projectName));
-
-            // Wait for dropdown to go away, so Playwright doesn't see two "mat-option[1]" elements later:
-            LocatorWaitForOptions hidden = new LocatorWaitForOptions() { State = WaitForSelectorState.Hidden, Timeout = 120 * 1000 };
-            user.WaitsForVisible(ConnectProjectPage.SelectProject(projectName), null, hidden);
-
             SFTests.Log("   Verify the Project Settings section is displayed");
             user.WaitsFor(() => user.GetsTextOf(ConnectProjectPage.ProjectSettingsHeader) == "Project Settings");
 

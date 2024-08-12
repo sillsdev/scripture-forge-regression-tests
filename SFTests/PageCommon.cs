@@ -36,7 +36,6 @@ namespace SFTests
 
         // The items along the left edge
         static public string ProjectName = "//span[contains(@class,'project-name-wrapper')]/span[@class='project-name']";
-        static public string ProjectDropdown = "//mat-select[@panelclass='app-navigation-project-selector-panel']";
 
         // On the project dropdown:
         static public string ProjectSelect(string projectName) => $"//div[@role='listbox']/mat-option/span[contains(text(), '{projectName}')]";

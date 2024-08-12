@@ -2753,7 +2753,7 @@ namespace SFTests
             Log("8.Select the Paratext project in the dropdown list box.");
             Log("9.Verify the Project Settings section is displayed.");
             Log("10.Verify the Source text field is displayed.");
-            ConnectProjectPage.SelectSourceProject(m_User, ProjectName);
+            ConnectProjectPage.SelectSourceProject(m_User);
 
             Log("11.Select the source Project in the Source text field.");
             Thread.Sleep(TimeSpan.FromSeconds(1));
@@ -2829,7 +2829,7 @@ namespace SFTests
             Log("8.Select the Paratext project in the dropdown list box");
             Log("9.Verify the Project Settings section is displayed");
             Log("10.Verify the Source text field is displayed");
-            ConnectProjectPage.SelectSourceProject(m_User, ProjectName);
+            ConnectProjectPage.SelectSourceProject(m_User);
 
             Log("   Select the source Project in the Source text field");
             m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
@@ -2899,7 +2899,7 @@ namespace SFTests
             Log("7.Select the Paratext project in the dropdown list box.");
             Log("8.Verify the Project Settings section is displayed.");
             Log("9.Verify the Source text field is displayed.");
-            ConnectProjectPage.SelectSourceProject(m_User, ProjectName);
+            ConnectProjectPage.SelectSourceProject(m_User);
 
             Log("10.Select the source Project in the Source text field.");
             m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
@@ -3033,7 +3033,7 @@ namespace SFTests
             Log("8.Select the Paratext project in the dropdown list box");
             Log("9.Verify the Project Settings section is displayed");
             Log("10.Verify the Source text field is displayed");
-            ConnectProjectPage.SelectSourceProject(m_User, ProjectName);
+            ConnectProjectPage.SelectSourceProject(m_User);
 
             Log("11.Select the source Project in the Source text field");
             m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
@@ -3176,7 +3176,7 @@ namespace SFTests
             Log("8.Select the Paratext project in the dropdown list box");
             Log("9.Verify the Project Settings section is displayed");
             Log("10.Verify the Source text field is displayed");
-            ConnectProjectPage.SelectSourceProject(m_User, ProjectName);
+            ConnectProjectPage.SelectSourceProject(m_User);
 
             Log("11.Select the source Project in the Source text field");
             m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
@@ -3350,7 +3350,7 @@ namespace SFTests
             Log("8.Select the Paratext project in the dropdown list box.");
             Log("9.Verify the Project Settings section is displayed.");
             Log("10.Verify the Source text field is displayed.");
-            ConnectProjectPage.SelectSourceProject(m_User, ProjectName);
+            ConnectProjectPage.SelectSourceProject(m_User);
 
             Log("11.Select the source Project in the Source text field.");
             m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
@@ -3455,7 +3455,7 @@ namespace SFTests
             Log("8.Select the Paratext project in the dropdown list box");
             Log("9.Verify the Project Settings section is displayed");
             Log("10.Verify the Source text field is displayed");
-            ConnectProjectPage.SelectSourceProject(m_User, ProjectName);
+            ConnectProjectPage.SelectSourceProject(m_User);
 
             Log("11.Select the source Project in the Source text field");
             m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
@@ -3600,7 +3600,7 @@ namespace SFTests
             Log("7.Verify the Dropdown list box is displayed with a list of projects");
             Log("8.Select the Paratext project in the dropdown list box");
             Log("9.Verify the Source text field is displayed");
-            ConnectProjectPage.SelectSourceProject(m_User, ProjectName);
+            ConnectProjectPage.SelectSourceProject(m_User);
 
             Log("10.Select the source Project in the Source text field");
             m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
@@ -3700,11 +3700,11 @@ namespace SFTests
 
             Log("7.Verify the Dropdown list box is displayed with a list of projects");
             Log("8.Select the Paratext project in the dropdown list box");
-            ConnectProjectPage.SelectSourceProject(m_User, ProjectName);
+            ConnectProjectPage.SelectSourceProject(m_User);
             m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
 
             Log("9.Verify the Source text field is displayed");
-            ConnectProjectPage.SelectSourceProject(m_User, ProjectName);
+            ConnectProjectPage.SelectSourceProject(m_User);
 
             Log("10.Select the source Project in the Source text field");
             m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
@@ -3820,7 +3820,7 @@ namespace SFTests
             Log("8.Select the Paratext project in the dropdown list box");
             Log("9.Verify the Project Settings section is displayed");
             Log("10.Verify the Source text field is displayed");
-            ConnectProjectPage.SelectSourceProject(m_User, ProjectName, false);
+            ConnectProjectPage.SelectSourceProject(m_User, false);
 
             Log("11.Verify the Community Checking check box is enabled by default.");
             string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
