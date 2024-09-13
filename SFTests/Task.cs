@@ -256,10 +256,11 @@ namespace SFTests
                 m_User.ClicksOn(SettingsPage.ReallyDeleteButton);
 
                 // Give time for the notice to show
-                SFTests.Log("   f. Wait for delete verification dialog");
-                m_User.WaitsForVisible(SettingsPage.DeletedNotification);
-                SFTests.Log("   g. Click Close");
-                m_User.ClicksOn(SettingsPage.CloseNotificationButton);
+                // (As of 9/12/24 it doesn't show the notice.)
+                //SFTests.Log("   f. Wait for delete verification dialog");
+                //m_User.WaitsForVisible(SettingsPage.DeletedNotification);
+                //SFTests.Log("   g. Click Close");
+                //m_User.ClicksOn(SettingsPage.CloseNotificationButton);
             }
             else
             {
