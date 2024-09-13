@@ -8,7 +8,7 @@ namespace SFTests
         public const string UrlSuffix = "/projects";
         
         public static string ConnectProjectButton = "//span[contains(text(), 'Connect')]";
-        public static string OpenProjectButton(int n) => $"//mat-card[{n}]//a";
+        public static string OpenProjectButton(int n) => $"//mat-card[{n}]";
 
         public static string ProjectName(string name) => $"//span[contains(text(), '{name}')]";
 
