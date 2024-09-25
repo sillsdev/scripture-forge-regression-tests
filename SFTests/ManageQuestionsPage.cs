@@ -19,13 +19,13 @@ namespace SFTests
 
         public static string BookQuestionsArea(string book) => QuestionsArea + $"//span[text()='{book}']//ancestor::mat-expansion-panel-header";
         public static string BookIcon(string book) => BookQuestionsArea(book) + "//*[contains(@class,'mat-expansion-indicator')]";
-        public static string BookQuestionsCount(string book) => BookQuestionsArea(book) + "//span[@class='questions-count']";
+        public static string BookQuestionsCount(string book) => BookQuestionsArea(book) + "//span[contains(@class,'questions-count')]";
         public static string BookAnswersCount(string book) => BookQuestionsCount(book) + "/following-sibling::span[1]";
         public static string ArchiveBookButton(string book) => BookQuestionsArea(book) + "//button[contains(@class,'archive-btn')]";
 
         public static string ChapterQuestionsArea(string book, int chapter) => QuestionsArea + $"//span[text()='{book} {chapter} ']//ancestor::mat-expansion-panel-header";
         public static string ChapterIcon(string book, int chapter) => ChapterQuestionsArea(book, chapter) + "//*[contains(@class,'mat-expansion-indicator')]";
-        public static string ChapterQuestionsCount(string book, int chapter) => ChapterQuestionsArea(book, chapter) + "//span[@class='questions-count']";
+        public static string ChapterQuestionsCount(string book, int chapter) => ChapterQuestionsArea(book, chapter) + "//span[contains(@class,'questions-count')]";
         public static string ChapterAnswersCount(string book, int chapter) => ChapterQuestionsCount(book, chapter) + "/following-sibling::span[1]";
 
         public static string QuestionsAreaQuestions(string book, int chapter) => ChapterQuestionsArea(book, chapter) + "/following-sibling::div//mat-list-item";
