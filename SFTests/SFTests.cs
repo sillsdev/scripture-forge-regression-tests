@@ -14,9 +14,9 @@ namespace SFTests
 {
     public class SFTests
     {
-        public static string UrlBase;
-        public static string ProjectName;
-        public static Dictionary<string, string> Settings;
+        public static string UrlBase = "";
+        public static string ProjectName = "";
+        public static Dictionary<string, string> Settings = new();
 
         private IBrowserContext m_Context;
 
@@ -3887,6 +3887,83 @@ namespace SFTests
             Log("   Done in TearDown");
 
             Log("TC090_SelectSourceProject has completed!");
+        }
+
+
+        /// <testlodgedate>12/18/23</testlodgedate>
+        [Test]
+        [Category("New")]
+        public void TC096_BulkImport()
+        {
+            Log("In TC096_BulkImport");
+
+            Log("#Action steps");
+            Log("1. Launch the Chrome browser.");
+            Log("2. Navigate to the https://qa.scriptureforge.org/");
+            Log("3. Click the Login button on the “landing” page.");
+            Log("4. Click the “Log In With Paratext” button.");
+            Log("5. Enter the project admin credentials.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("6. Navigate to the “Connect-Project” page");
+            ConnectProjectPage.NavigateToConnectToProject(m_User);
+
+            Log("7. Verify the Dropdown list box is displayed with a list of projects");
+            Log("8. Select the Paratext project in the dropdown list box");
+            Log("9. Verify the Project Settings section is displayed");
+            Log("10. Verify the Source text field is displayed");
+            ConnectProjectPage.SelectSourceProject(m_User);
+
+            Log("11. Select the source Project in the Source text field");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+            m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+
+            Log("12. Verify the translation suggestions checkbox is displayed as unchecked");
+            string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.TranslationSuggestionsCheckState, "class");
+            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
+
+            Log("13. Check the Translate Suggestion field checkbox");
+            m_User.ClicksOn(ConnectProjectPage.TranslationSuggestionsClickTarget);
+
+            Log("14. Check the Community Checking check box");
+            checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
+            if (false == checkboxClass.Contains("checkbox-checked"))
+            {
+                m_User.ClicksOn(ConnectProjectPage.CommunityCheckingCheckbox);
+            }
+
+            Log("15. Click on the Connect button");
+            m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
+
+            Log("16. Verify the Paratext project is connected successfully");
+            LocatorTextContentOptions textOptions = new() { Timeout = 300 * 1000 }; // 5 minutes in milliseconds
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
+
+            Log("17. Verify the URL changes to the project URL");
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
+
+            Log("18. Click on the “Manage questions” section under the community checking task");
+            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+
+            Log("19. Click on the “Bulk Import” button");
+            m_User.ClicksOn(ManageQuestionsPage.ImportButton);
+
+            Log("20. Verify the dialog box opened for “Import Questions”");
+            m_User.WaitsForVisible(ImportDialog.Title);
+
+            Log("21. Verify the dialog should have “Import from Transcelerator” and “Import from CSV” file buttons");
+            m_User.WaitsForVisible(ImportDialog.ImportFromTransceleratorButton);
+
+            Log("22. Verify the “Learn More” and link button appeared on the dialog");
+            m_User.WaitsForVisible(ImportDialog.TransceleratorLearnMore);
+            m_User.WaitsForVisible(ImportDialog.SpreadsheetLearnMore);
+
+            Log("23. Verify the dialog should close when clicking outside of the dialog");
+            m_User.ClicksOn(ImportDialog.CloseButton);
+            m_User.WaitsFor(() => false == (m_User.AsksIsVisible(ImportDialog.Title)));
+
+            Log("TC096_BulkImport has completed!");
         }
 
 

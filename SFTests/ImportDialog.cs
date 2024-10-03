@@ -1,0 +1,19 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace SFTests
+{
+    internal class ImportDialog
+    {
+        public static string Title = "//*[@id='mat-mdc-dialog-title-0']";
+
+        public static string ImportFromTransceleratorButton = "//button//*[contains(text(),'Transcelerator')]";
+        public static string ImportFromSpreadsheetButton = "//button//*[contains(text(),'spreadsheet')]";
+        public static string TransceleratorLearnMore = "//button//*[contains(text(),'Transcelerator')]//ancestor::button//following-sibling::a";
+        public static string SpreadsheetLearnMore = "//button//*[contains(text(),'spreadsheet')]//ancestor::button//following-sibling::a";
+        public static string CloseButton = "//button[@mat-dialog-close]";
+    }
+}

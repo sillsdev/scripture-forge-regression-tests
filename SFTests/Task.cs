@@ -18,6 +18,7 @@ namespace SFTests
         // Default constructor is private to avoid it being used.
         private Task()
         {
+            m_User = new(null);
         }
 
         // Provide the user who will be performing these tasks

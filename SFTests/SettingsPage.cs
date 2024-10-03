@@ -32,7 +32,9 @@ namespace SFTests
 
         // The items under "User Invites"
         public static string UserTranslateInviteCheckbox = "//input[@id='checkbox-translate-share-input']";
+        public static string UserTranslateInviteCheckboxTickMark = "//*[@id='checking-status']/mat-icon";
         public static string CommunityShareCheckbox = "//label[@for='checkbox-checking-share-input']";
+        public static string CommunityShareCheckboxTickMark = "//*[@id='checking-share-status']/mat-icon";
 
 
         // The delete button
