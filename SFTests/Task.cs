@@ -188,22 +188,35 @@ namespace SFTests
             string currentUrl = m_User.CurrentUrl;
             if (currentUrl.EndsWith(ProjectsPage.UrlSuffix))
             {
+
                 SFTests.Log("We are on the list of projects.");
 
-                m_User.WaitsForVisible(ProjectsPage.ProjectName(SFTests.Settings["ProjectName"]));
-
-                // If there is a Connect button, then the project is disconnected, otherwise open it so it can be deleted
-                bool connectable = m_User.AsksIsVisible(ProjectsPage.ConnectProjectButton);
-                if (connectable)
+                bool present = true;
+                try
                 {
-                    SFTests.Log("The project is not connected, so we don't need to delete it");
-                    return;
+                    m_User.WaitsForVisible(ProjectsPage.ProjectName(SFTests.Settings["ProjectName"]));
                 }
-                SFTests.Log("Open the project so we can delete it");
-                m_User.ClicksOn(ProjectsPage.OpenProjectButton(1));
-                SFTests.Log("Wait for the project to show");
-                m_User.WaitsForVisible(PageCommon.ProjectName);
-                Thread.Sleep(TimeSpan.FromSeconds(1));
+                catch
+                {
+                    SFTests.Log("Our project is NOT on the list of projects.");
+                    present = false;
+                }
+
+                if (present)
+                {
+                    // If there is a Connect button, then the project is disconnected, otherwise open it so it can be deleted
+                    bool connectable = m_User.AsksIsVisible(ProjectsPage.ConnectProjectButton);
+                    if (connectable)
+                    {
+                        SFTests.Log("The project is not connected, so we don't need to delete it");
+                        return;
+                    }
+                    SFTests.Log("Open the project so we can delete it");
+                    m_User.ClicksOn(ProjectsPage.OpenProjectButton(1));
+                    SFTests.Log("Wait for the project to show");
+                    m_User.WaitsForVisible(PageCommon.ProjectName);
+                    Thread.Sleep(TimeSpan.FromSeconds(1));
+                }
             }
             else
             {

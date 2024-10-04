@@ -52,6 +52,8 @@ namespace SFTests
         public static string AnswerIsLiked(int answer) => AnswerScope(answer) + "//button[contains(@class,'liked')]";
         public static string AnswerLikeCounts(int answer) => AnswerScope(answer) + "//span[contains(@class,'like-count')]";
         public static string AddCommentButton(int answer) => AnswerScope(answer) + "//*[contains(text(),' Add a comment ')]";
+        public static string AnswerAuthor(int answer) => AnswerScope(answer) + "//div[@class='name']";
+
         public static string LikeError = "//div[@role=\"status\"][contains(text(),'Only Community Checkers can like answers')]";
 
     }

@@ -3892,7 +3892,203 @@ namespace SFTests
 
         /// <testlodgedate>12/18/23</testlodgedate>
         [Test]
-        [Category("New")]
+        [Category("Daily")]
+        public void TC093_SeeOthersAnswers()
+        {
+            Log("In TC093_SeeOthersAnswers...");
+
+            //1.Open the Paratext application");
+            Log("2.Create a new project as “TamilProj7” by clicking the Project/ New Project.");
+            Log("3.Create a new book by clicking the \"Project/Manage Books/Create books\"");
+            Log("4.Choose the books “Matthew” and “1 Peter” from the Create Books dialog");
+            Log("5.Select the “Create with all chapters and verse numbers” option");
+            Log("6.Click Ok button");
+            Log("7.Verify that the newly created book(“Matthew” and “1 Peter”) has been added to the paratext application");
+            Log("8.Sync with the PT server by clicking the project menu / Send - Receive this project.");
+            Log("9.Verify that the progress bar is loading with the cancel button");
+            Log("10.Verify that the “Changes sent and Received” dialog box  appeared after the successful sync");
+            Log("11.Verify that the dialog box has the message “Paratext sent the entire project” ");
+            Log("12.Close the dialog box by clicking the “Close” button");
+            Log("   Automation does none of the above and uses an existing project");
+
+            Log("Actions:");
+            Log("As project admin: dinakaran @ecgroup-intl.com");
+            Log("1.Launch the Chrome browser.");
+            Log("2.Navigate to the https://qa.scriptureforge.org/");
+            Log("3.Click the Login button on the “landing” page.");
+            Log("4.Click the “Log In With Paratext” button.");
+            Log("5.Enter the project admin credentials.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("6.Navigate to the “Connect - Project” page");
+            ConnectProjectPage.NavigateToConnectToProject(m_User);
+
+            Log("7.Verify the Dropdown list box is displayed with a list of projects");
+            Log("8.Select the Paratext project in the dropdown list box");
+            Log("9.Verify the Project Settings section is displayed");
+            Log("10.Verify the Source text field is displayed");
+            ConnectProjectPage.SelectSourceProject(m_User);
+
+            Log("11.Select the source Project in the Source text field");
+            m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
+
+            Log("12.Verify the translation suggestions checkbox is displayed as unchecked");
+            m_User.WaitsForVisible(ConnectProjectPage.CommunityCheckingCheckbox);
+            string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
+            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.True, "Community Checking check box is enabled");
+
+            Log("13.Check the Translate Suggestion field checkbox");
+            m_User.WaitsForVisible(ConnectProjectPage.TranslationSuggestionsClickTarget);
+            m_User.ClicksOn(ConnectProjectPage.TranslationSuggestionsClickTarget);
+
+            Log("14.Check the Community Checking check box");
+            checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
+            if (false == checkboxClass.Contains("checkbox-checked"))
+            {
+                m_User.ClicksOn(ConnectProjectPage.CommunityCheckingCheckbox);
+            }
+
+            Log("15.Click on the Connect button");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+            m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
+
+            Log("16.Verify the Paratext project is connected successfully");
+            LocatorTextContentOptions textOptions = new() { Timeout = 300 * 1000 }; // 5 minutes in milliseconds
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
+
+            Log("17.Verify the URL changes to the project URL");
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
+
+            Log("18.Verify the “Community Checking” task should appear in the Navigation drawer");
+            m_User.WaitsForVisible(PageCommon.CommunityCheckingSection);
+
+            Log("19.Navigate to the \"Manage Questions\" page under the \"Community checking\" task");
+            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+
+            Log("20.Verify the \"Add question\" button appeared.");
+            m_User.WaitsForVisible(ManageQuestionsPage.AddQuestionButton);
+
+            Log("21.Create two or three questions by clicking \"Add Question\" for a book.");
+            string questionOneText = "The first question?";
+            string questionTwoText = "The second question?";
+            m_Task.AddQuestion("MAT 2:10", "MAT 2:10", questionOneText);
+            m_Task.AddQuestion("MAT 2:12", "MAT 2:13", questionTwoText);
+
+            Log("22.Navigate to the \"Settings\" page.");
+            m_User.ClicksOn(PageCommon.Settings);
+
+            Log("23.Verify the \"Allow checkers to see each other's answers and comments\" check box should enable the state");
+            m_User.WaitsFor(() => m_User.AsksIsChecked(SettingsPage.CommunitySeeOthersCheckbox));
+
+            Log("24.Check the \"Allow users of Community Checking to invite others\" box under the User Invites task");
+            Log("25.Verify the green tick appeared.");
+            m_User.SetCheckedState(SettingsPage.TranslateShareCheckbox, true);
+            m_User.SetCheckedState(SettingsPage.CommunityShareCheckbox, true);
+
+            Log("26.Navigate to the \"Users\" page.");
+            m_User.ClicksOn(PageCommon.Users);
+
+            Log("27.Open the Share dialog by clicking the \"Share\" button");
+            Log("28.Click the \"Change\" button and then select \"Community Checker\" in the Public.");
+            Log("29.Click the \"Change\" button and then select \"Anyone with the link\" in the Group");
+            Log("30.Copy the shared URL by clicking the “Copy Link” button");
+            Log("31.Close the share dialog by clicking the \"X\" button");
+            Log("32.Share the \"Copy Link\" URL to the checker user");
+            string link = m_Task.GetLink();
+
+            Log("33.Log out from the Project Administrator.");
+            m_Task.LogsOut();
+
+
+            Log("As checker user1: testscriptureforge3@yahoo.com");
+            Log("Open the Firefox browser");
+            Log("We will keep using Chrome");
+
+            Log("Paste the project - sharing link in the address bar");
+            Log("Verify the page directed to the Join a Project page");
+            Log("Click on the login button on the Join a Project page");
+            Log("Verify that the page is redirected to the login page");
+            Log("Enter the checker credentials and then click the \"Log in\" button. (e.g.testscriptureforge3@yahoo.com)");
+            m_Task.LogsInWithLink(Settings["CheckerName"], link);
+
+            Log("Verify the project added to the checker user.");
+            m_User.WaitsForVisible(PageCommon.ProjectName);
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == Settings["ProjectName"]);
+
+            Log("Verify the “Community Checking” task should appear in the Navigation drawer.");
+            m_User.WaitsForVisible(PageCommon.CommunityQandA);
+
+            Log("Click on the “ Questions & answers ” section in the Navigation drawer.");
+            m_User.ClicksOn(PageCommon.CommunityQandA);
+
+            Log("Verify that the questions added by the admin user appear in the question pane");
+            m_User.WaitsForVisible(CheckingBookPage.SelectQuestion(1));
+
+            Log("Select a question and add a text answer by clicking the \"Add Answer\" button.");
+            m_User.ClicksOn(CheckingBookPage.SelectQuestion(1));
+            m_User.ClicksOn(CheckingBookPage.AddAnswerButton);
+            m_User.FillsInputWith(CheckingBookPage.AnswerTextArea, "This is my final answer");
+            m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
+            m_User.WaitsForVisible(CheckingBookPage.NumAnswersText);
+
+            Log("Logout from the checker user");
+            m_Task.LogsOut();
+
+            Log("As checker user2: testscriptureforge2@yahoo.com");
+            Log("Open the Chromium browser");
+            Log("Paste the project - sharing link in the address bar");
+            Log("Verify the page directed to the Join a Project page");
+            Log("Click on the login button on the Join a Project page");
+            Log("Verify that the page is redirected to the login page");
+            Log("Enter the checker credentials and then click the \"Log in\" button. (e.g.testscriptureforge2@yahoo.com)");
+            m_Task.LogsInWithLink(Settings["NonuserName"], link);
+
+            Log("Verify the project added to the checker user2");
+            m_User.WaitsForVisible(PageCommon.ProjectName);
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == Settings["ProjectName"]);
+
+            Log("Verify the “Community Checking” task should appear in the Navigation drawer.");
+            m_User.WaitsForVisible(PageCommon.CommunityQandA);
+
+            Log("Click on the “ Questions & answers ” section in the Navigation drawer.");
+            m_User.ClicksOn(PageCommon.CommunityQandA);
+
+            Log("Verify that the questions added by the admin user appear in the question pane");
+            m_User.WaitsForVisible(CheckingBookPage.SelectQuestion(1));
+
+            Log("Select a question and add a text answer by clicking the \"Add Answer\" button.");
+            m_User.ClicksOn(CheckingBookPage.SelectQuestion(1));
+            m_User.ClicksOn(CheckingBookPage.AddAnswerButton);
+            m_User.FillsInputWith(CheckingBookPage.AnswerTextArea, "This is my best answer");
+            m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
+
+            Log("Verify green highlighter appeared on the other user's answers.");
+            // It goes away too fast to catch the XPath.
+
+            Log("Verify there are two answers");
+            m_User.WaitsForVisible(CheckingBookPage.NumAnswersText);
+            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingBookPage.NumAnswersText).Contains("2 Answers"));
+
+            Log("Verify the checker user1 answer appeared.");
+            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingBookPage.AnswerAuthor(1)).Contains("Me"));
+
+            Log("Verify the checker user2 answer appeared.");
+            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingBookPage.AnswerAuthor(2)).Contains(Settings["CheckerName"]));
+
+            Log("Logout from the checker user2");
+            m_Task.LogsOut();
+
+            Log("Cleanup steps::");
+            Log("   Done in TearDown");
+
+
+            Log("TC093_SeeOthersAnswers has completed!");
+        }
+
+
+        /// <testlodgedate>12/18/23</testlodgedate>
+        [Test]
+        [Category("Daily")]
         public void TC096_BulkImport()
         {
             Log("In TC096_BulkImport");
