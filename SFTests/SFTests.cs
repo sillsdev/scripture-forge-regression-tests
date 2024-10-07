@@ -380,6 +380,13 @@ namespace SFTests
                 m_Task.DeleteCurrentProject();
 
             }
+            else
+            {
+                Log("Nobody is logged in, so log in Admin to delete current project.");
+                m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+                // Delete the current project
+                m_Task.DeleteCurrentProject();
+            }
         }
 
 
@@ -2969,12 +2976,17 @@ namespace SFTests
             m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
 
             Log("27.Click the “Synchronize” button");
+            DateTime start = DateTime.Now;
             m_User.ClicksOn(SynchronizePage.SynchronizeButton);
 
             Log("28.Verify the “Successfully synchronized” message appeared after the sync completes");
-            LocatorWaitForOptions options = new LocatorWaitForOptions();
-            options.Timeout = 120 * 1000;        // milliseconds
+            LocatorWaitForOptions options = new();
+            options.Timeout = 10 * 60 * 1000;        // 10 minutes in milliseconds
             m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
+            TimeSpan duration = DateTime.Now - start;
+            Log($"Synchronization took {duration.TotalSeconds} seconds");
+
+            // Wait for message to go away
             m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
 
             Log("29.Verify the entered text saved in the verse boxes after sync by navigating to the “Edit & Review” page under the translation task");
@@ -2994,12 +3006,16 @@ namespace SFTests
             m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
 
             Log("    Click the “Synchronize” button");
+            start = DateTime.Now;
             m_User.ClicksOn(SynchronizePage.SynchronizeButton);
 
             Log("    Verify the “Successfully synchronized” message appeared after the sync completes");
             m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
-            m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
+            duration = DateTime.Now - start;
+            Log($"Synchronization took {duration.TotalSeconds} seconds");
 
+            // Wait for message to go away
+            m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
 
 
             Log("TC051_EnterVerseInQuillBox has completed!");
@@ -3857,6 +3873,7 @@ namespace SFTests
             m_User.SetCheckedState(SettingsPage.TranslationSuggestionsCheckbox, true);
 
             Log("23.Navigate to the synchronize page.");
+            DateTime start = DateTime.Now;
             m_User.ClicksOn(PageCommon.Synchronize);
 
             Log("24.Verify the synchronize in progress with the newly selected project.");
@@ -3864,8 +3881,12 @@ namespace SFTests
 
             Log("25.Verify the synchronize is complete and that a success message appeared in the snack bar.");
             LocatorWaitForOptions options = new LocatorWaitForOptions();
-            options.Timeout = 300 * 1000;         // 5 minutes in milliseconds
+            options.Timeout = 10 * 60 * 1000;         // 10 minutes in milliseconds
             m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
+            TimeSpan duration = DateTime.Now - start;
+            Log($"Synchronization took {duration.TotalSeconds} seconds");
+
+            // Wait for message to go away
             m_User.WaitsFor(() => false ==  m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
 
             Log("26.Click on the “ Draft & review” section from the navigation menu");

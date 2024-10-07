@@ -40,8 +40,7 @@ namespace SFTests
             }
             else
             {
-                SFTests.Log("   d.Open our already connected project");
-                user.ClicksOn(ProjectsPage.OpenProjectButton(1));
+                Assert.Fail("We should not already have a project open");
             }
             SFTests.Log("   e.Wait for the connect page to open");
             user.WaitsForUrl(ConnectProjectPage.UrlSuffix);
