@@ -3581,6 +3581,143 @@ namespace SFTests
             Log("TC059_PageNotFound has completed!");
         }
 
+        /// <dokimiondate>10/4/24</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void TC063_SyncCancel()
+        {
+            // Dokimion ID 3
+
+            Log("In TC063_SyncCancel...");
+
+            Log("Setup:");
+            Log("1.Open the Paratext application.");
+            Log("2.Create a new project as “FrenchProj” by clicking the Project/ New Project.");
+            Log("3.Create a new book by clicking the \"Project/Manage Books/Create books\"");
+            Log("4.Choose the book “Matthew” from the Create Books dialog");
+            Log("5.Select the “Create with all chapters and verse numbers” option");
+            Log("6.Click Ok button");
+            Log("7.Verify that the newly created book(Matthew) has been added to the paratext application");
+            Log("8.Sync with the PT server by clicking the project menu / Send-Receive this project.");
+            Log("9.Verify that the progress bar is loading with the cancel button");
+            Log("10.Verify that the “Changes sent and Received” dialog box  appeared after the successful sync");
+            Log("11.Verify that the dialog box has the message “Paratext sent the entire project” ");
+            Log("12.Close the dialog box by clicking the “Close” button");
+            Log("   Automation does none of the above and uses an existing project");
+
+            Log("Action steps:");
+            Log("As project admin: dinakaran @ecgroup-intl.com");
+            Log("1.Launch the Chrome browser.");
+            Log("2.Navigate to the https://qa.scriptureforge.org/");
+            Log("3.Click the Login button on the “landing” page.");
+            Log("4.Click the “Log In With Paratext” button.");
+            Log("5.Enter the project admin credentials.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("6.Navigate to the “Connect - Project” page");
+            ConnectProjectPage.NavigateToConnectToProject(m_User);
+
+            Log("7.Verify the Dropdown list box is displayed with a list of projects");
+            Log("8.Select a \"FrenchProj\" project from the “Paratext Project” list box.");
+            Log("9.Verify the Project Settings section is displayed");
+            Log("10.Verify the Source text field is displayed");
+            ConnectProjectPage.SelectSourceProject(m_User);
+
+            Log("11.Select the source Project in the Source text field");
+            m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
+
+            Log("12.Verify the translation suggestions checkbox is displayed as unchecked");
+            m_User.WaitsForVisible(ConnectProjectPage.CommunityCheckingCheckbox);
+            string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
+            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.True, "Community Checking check box is enabled");
+
+            Log("13.Check the Translate Suggestion field checkbox");
+            m_User.WaitsForVisible(ConnectProjectPage.TranslationSuggestionsClickTarget);
+            m_User.ClicksOn(ConnectProjectPage.TranslationSuggestionsClickTarget);
+
+            Log("14.Check the Community Checking check box");
+            checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
+            if (false == checkboxClass.Contains("checkbox-checked"))
+            {
+                m_User.ClicksOn(ConnectProjectPage.CommunityCheckingCheckbox);
+            }
+
+            Log("15.Click on the Connect button");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+            m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
+
+            Log("16.Verify the Paratext project is connected successfully");
+            LocatorTextContentOptions textOptions = new() { Timeout = 300 * 1000 }; // 5 minutes in milliseconds
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
+
+            Log("17.Verify the URL changes to the project URL");
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
+
+            Log("18.Click on the “Edit & review” section from the navigation menu");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+
+            Log("19.Select the book and chapter from the dropdown in the header");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
+            m_User.ClicksOn(TranslatePage.ChapterSelector);
+            m_User.ClicksOn(TranslatePage.SelectChapter(1));
+
+            // Give JavaScript for the page time to load...
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            Log("20.Click on the empty verse");
+            Log("21.Enter some text in the empty verse boxes(v5 to v15)");
+            string[] verses = { "This is verse 1.", "This is verse two." };
+            m_User.ClicksOn(TranslatePage.TargetVerseText(1, 1));
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+            // There might be existing text left over from a previous test, so clear it:
+            m_User.ClearTextOf(TranslatePage.TargetVerseText(1, 1));
+            m_User.PressKeysOn(TranslatePage.TargetVerseText(1, 1), verses[0]);
+
+            m_User.ClicksOn(TranslatePage.TargetVerseText(1, 2));
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+            // There might be existing text left over from a previous test, so clear it:
+            m_User.ClearTextOf(TranslatePage.TargetVerseText(1, 2));
+            m_User.PressKeysOn(TranslatePage.TargetVerseText(1, 2), verses[1]);
+
+            Log("22.Verify the text saved in the verse boxes when moving the mouse cursor in empty verse boxes");
+            m_User.ClicksOn(TranslatePage.TargetVerseText(1, 3));
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+            TranslatePage.CheckVerses(m_User, 1, verses);
+
+            Log("23.Navigate to the Synchronize page");
+            m_User.ClicksOn(PageCommon.Synchronize);
+            m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
+
+            Log("24.Click on the Synchronize button");
+            DateTime start = DateTime.Now;
+            m_User.ClicksOn(SynchronizePage.SynchronizeButton);
+
+            Log("25.Verify the progress bar is running");
+            m_User.WaitsForVisible(SynchronizePage.SyncProgressBar);
+
+            Log("26.Verify the message is displayed as “Your project is being synchronized”");
+            m_User.WaitsFor(() => m_User.GetsTextOf(SynchronizePage.SynchronizeMessage).Contains("Your project is being synchronized"));
+
+            Log("27.Verify the cancel button is displayed");
+            m_User.WaitsForVisible(SynchronizePage.CancelButton);
+
+            Log("28.Verify the message appeared as “Successfully synchronized FrenchProj with Paratext.” after synchronized");
+            LocatorWaitForOptions options = new();
+            options.Timeout = 10 * 60 * 1000;        // 10 minutes in milliseconds
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
+            TimeSpan duration = DateTime.Now - start;
+            Log($"Synchronization took {duration.TotalSeconds} seconds");
+
+            Log("Cleanup Steps:");
+            // Done in TearDown
+
+            Log("TC063_SyncCancel has completed!");
+        }
+
+
+
+
         /// <testlodgedate>2/27/2024</testlodgedate>
         [Test]
         [Category("Daily")]
