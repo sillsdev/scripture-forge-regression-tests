@@ -30,7 +30,7 @@ namespace SFTests
 
         public static string QuestionsAreaQuestions(string book, int chapter) => ChapterQuestionsArea(book, chapter) + "/following-sibling::div//mat-list-item";
         private static string QuestionSelector(string book, int chapter, int question) => ChapterQuestionsArea(book, chapter) + $"/following-sibling::div//mat-list-item[{question}]";
-        public static string QuestionText(string book, int chapter, int question) => $"{QuestionSelector(book, chapter, question)}//div/span/span[1]";
+        public static string QuestionText(string book, int chapter, int question) => $"{QuestionSelector(book, chapter, question)}//div/span[1]";
         public static string EditQuestionButton(string book, int chapter, int question) => $"{QuestionSelector(book, chapter, question)}//button[contains(@class,'edit-btn')]";
         public static string QuestionAnswersCount(string book, int chapter, int question) => $"{QuestionSelector(book, chapter, question)}//div/span[2]";
         public static string ArchiveQuestionButton(string book, int chapter, int question) => $"{QuestionSelector(book, chapter, question)}//button[contains(@class,'archive-btn')]";
@@ -52,7 +52,7 @@ namespace SFTests
         private static string ArchivedChapterArea(int c) => $"{ArchivedArea}/mat-expansion-panel/div//mat-expansion-panel[{c}]";
         public static string ArchivedChapterIcon(int c) => $"{ArchivedChapterArea(c)}//*[contains(@class,'mat-expansion-indicator')]";
         private static string ArchivedQuestionSelector(int c, int q) => $"{ArchivedChapterArea(c)}//mat-list-item[{q}]";
-        public static string ArchivedQuestionText(int c, int q) => $"{ArchivedQuestionSelector(c, q)}//*[@class='ng-star-inserted']";
+        public static string ArchivedQuestionText(int c, int q) => $"{ArchivedQuestionSelector(c, q)}//*[@class='overflow-ellipsis']";
         public static string RepublishButton(int row) => $"{ArchivedArea}//mat-list-item[{row}]//button";
         public static string ConfirmRepublishButton = "//span[contains(text(),'Republish')]";
     }
