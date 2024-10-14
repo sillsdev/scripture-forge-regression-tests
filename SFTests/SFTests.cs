@@ -2749,12 +2749,13 @@ namespace SFTests
         }
 
 
-        /// <testlodgedate>12/18/23</testlodgedate>
+        /// <dokimiondate>6/27/24</dokimiondate>
         [Test]
         [Category("Daily")]
-        public void TC093_SeeOthersAnswers()
+        public void DOK216_SeeOthersAnswers()
         {
-            Log("In TC093_SeeOthersAnswers...");
+            // Was TestLodge TC93
+            Log("In DOK216_SeeOthersAnswers...");
 
             //1.Open the Paratext application");
             Log("2.Create a new project as “TamilProj7” by clicking the Project/ New Project.");
@@ -2941,16 +2942,17 @@ namespace SFTests
             Log("   Done in TearDown");
 
 
-            Log("TC093_SeeOthersAnswers has completed!");
+            Log("DOK216_SeeOthersAnswers has completed!");
         }
 
 
-        /// <testlodgedate>12/18/23</testlodgedate>
+        /// <dokimiondate>8/23/24</dokimiondate>
         [Test]
         [Category("Daily")]
-        public void TC096_BulkImport()
+        public void DOK219_BulkImport()
         {
-            Log("In TC096_BulkImport");
+            // Was TestLodge TC96
+            Log("In DOK219_BulkImport");
 
             Log("#Action steps");
             Log("1. Launch the Chrome browser.");
@@ -3018,7 +3020,7 @@ namespace SFTests
             m_User.ClicksOn(ImportDialog.CloseButton);
             m_User.WaitsFor(() => false == (m_User.AsksIsVisible(ImportDialog.Title)));
 
-            Log("TC096_BulkImport has completed!");
+            Log("DOK219_BulkImport has completed!");
         }
 
 
