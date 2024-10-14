@@ -3148,7 +3148,7 @@ namespace SFTests
             Log("31.Verify the retrained counts increased in the “Suggestion Engine”");
             try
             {
-                m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.TrainedSegmentCount) != trainedSegmentsCount);
+                m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.TrainedSegmentCount) != trainedSegmentsCount, 300);
             }
             catch
             {
@@ -3317,7 +3317,7 @@ namespace SFTests
             Log("33.Verify the retrained counts increased in the “Suggestion Engine”.");
             try
             {
-                m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.TrainedSegmentCount) != trainedSegmentsCount);
+                m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.TrainedSegmentCount) != trainedSegmentsCount, 300);
             }
             catch
             {

@@ -165,10 +165,10 @@ namespace SFTests
         public void WaitsForVisible(string selector, PageLocatorOptions? locateOptions=null, LocatorWaitForOptions? options = null) =>
             m_Page.Locator(selector, locateOptions).WaitForAsync(options).Wait();
 
-        public void WaitsFor(Func<bool> f)
+        public void WaitsFor(Func<bool> f, int timeoutSeconds = 30)
         {
             // Wait up to 30 seconds, checking every 1/10 second
-            for (double timeToBeMet=0.0; timeToBeMet < 300.0; timeToBeMet++)
+            for (double timeToBeMet=0.0; timeToBeMet < (timeoutSeconds * 10); timeToBeMet++)
             {
                 if (f())
                 {
