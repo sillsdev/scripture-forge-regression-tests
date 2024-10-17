@@ -64,9 +64,6 @@ namespace SFTests
         public void ScrollTo(string selector, PageLocatorOptions? locateOptions=null, LocatorScrollIntoViewIfNeededOptions? scrollOptions=null) =>
             m_Page.Locator(selector, locateOptions).ScrollIntoViewIfNeededAsync(scrollOptions).Wait();
 
-        public void FillsInputWith(string selector, string text, PageLocatorOptions? locateOptions=null, LocatorFillOptions? fillOptions = null) =>
-            m_Page.Locator(selector, locateOptions).FillAsync(text, fillOptions);
-
         public bool AsksIsChecked(string selector, PageLocatorOptions? locateOptions=null, LocatorIsCheckedOptions? checkedOptions = null) =>
             m_Page.Locator(selector, locateOptions).IsCheckedAsync(checkedOptions).Result;
 

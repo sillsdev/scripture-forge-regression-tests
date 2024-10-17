@@ -5,8 +5,22 @@ namespace SFTests
     {
         public static string UrlSuffix = "/users";
 
-        public static string EmailInput = "//input[@id='mat-input-1']";
+        public static string UserRows = "//tr";
+        public static string NewUserStatus = "//tr[2]/td[2]/div[1]";
+        public static string NewUserRole = "//tr[2]/td[6]";
+        public static string NewUserOptions = "//tr[2]/td[7]/button";
+        public static string NewUserCancelInvite = "//button/span[contains(text(),'Cancel invite')]";
+
+        public static string EmailInput = "//input[@type='email']";
+        public static string RoleSelector = "//mat-form-field[@id='invitation-role']";
+        public static string ChooseCommChecker = "//mat-option//div[contains(text(),'Community Checker')]";
+
+        public static string InviteLanguage = "//mat-form-field[@id='invitation-language']";
+        public static string ChooseEnglish = "//mat-option/span[contains(text(),'English (US)')]";
         public static string SendButton = "//*[@id='send-btn']";
+
+        public static string SnackBar = "//simple-snack-bar/div";
+
         public static string ShareLinkButton = "//app-share-button";
         public static string RemoveUserButton(int row) => $"//tr[{row}]//button";
         public static string ConfirmRemoveUserButton = "//div[@id='cdk-overlay-0']//button[2]";

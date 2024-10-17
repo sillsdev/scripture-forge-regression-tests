@@ -489,7 +489,7 @@ namespace SFTests
             m_User.ClicksOn(CheckingBookPage.AddAnswerButton);
 
             Log("15.  Enter the Answer in “Your Answer” field ");
-            m_User.FillsInputWith(CheckingBookPage.AnswerTextArea, "This is my final answer");
+            m_User.SetsTextOfTo(CheckingBookPage.AnswerTextArea, "This is my final answer");
 
             Log("16.  Click on the Save Button");
             m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
@@ -603,7 +603,7 @@ namespace SFTests
             m_User.ClicksOn(CheckingBookPage.AddAnswerButton);
 
             Log("13.  Enter the Answer in “Your Answer” field ");
-            m_User.FillsInputWith(CheckingBookPage.AnswerTextArea, "I dunno!");
+            m_User.SetsTextOfTo(CheckingBookPage.AnswerTextArea, "I dunno!");
 
             Log("14.  Click on the Save Answer Button");
             m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
@@ -621,7 +621,7 @@ namespace SFTests
 
             Log("16.  Enter the “comments” in your comment field");
             string myText = "My wonderful comment.";
-            m_User.FillsInputWith(CheckingBookPage.CommentInput, myText);
+            m_User.SetsTextOfTo(CheckingBookPage.CommentInput, myText);
 
             Log("17.  Click on the Save Comment button");
             m_User.ClicksOn(CheckingBookPage.SaveCommentButton);
@@ -637,7 +637,7 @@ namespace SFTests
             Log("20.  Update the “comments” in your comment field");
             string newCommentText = "My improved comment.";
             m_User.WaitsForVisible(CheckingBookPage.EditCommentInput);
-            m_User.FillsInputWith(CheckingBookPage.EditCommentInput, newCommentText);
+            m_User.SetsTextOfTo(CheckingBookPage.EditCommentInput, newCommentText);
 
             Log("21.  Click on the Save Comment button");
             m_User.ClicksOn(CheckingBookPage.SaveCommentButton);
@@ -736,7 +736,7 @@ namespace SFTests
             m_User.ClicksOn(CheckingBookPage.AddAnswerButton);
 
             Log("13.  Enter the Answer in “Your Answer” field ");
-            m_User.FillsInputWith(CheckingBookPage.AnswerTextArea, "I won't say!");
+            m_User.SetsTextOfTo(CheckingBookPage.AnswerTextArea, "I won't say!");
 
             Log("14.  Click on the \"Save Answer\" Button");
             m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
@@ -754,7 +754,7 @@ namespace SFTests
 
             Log("16.  Enter the “comments” in your comment field");
             string myText = "I'm not surprised.";
-            m_User.FillsInputWith(CheckingBookPage.CommentInput, myText);
+            m_User.SetsTextOfTo(CheckingBookPage.CommentInput, myText);
 
             Log("17.  Click on the “Save Comment” button");
             m_User.ClicksOn(CheckingBookPage.SaveCommentButton);
@@ -874,7 +874,7 @@ namespace SFTests
             m_User.ClicksOn(CheckingBookPage.AddAnswerButton);
 
             Log("13.  Enter the answers in \"Your Answer\" Field");
-            m_User.FillsInputWith(CheckingBookPage.AnswerTextArea, "That is a good question.");
+            m_User.SetsTextOfTo(CheckingBookPage.AnswerTextArea, "That is a good question.");
 
             Log("14.  Click on the \"Save Answer\" button");
             m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
@@ -930,7 +930,7 @@ namespace SFTests
             m_User.ClicksOn(CheckingBookPage.AddAnswerButton);
 
             Log("15.  Enter the answers in Answer Field");
-            m_User.FillsInputWith(CheckingBookPage.AnswerTextArea, "Ask Joe.");
+            m_User.SetsTextOfTo(CheckingBookPage.AnswerTextArea, "Ask Joe.");
 
             Log("16.  Click on the Save Answer button");
             m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
@@ -2890,7 +2890,7 @@ namespace SFTests
             Log("Select a question and add a text answer by clicking the \"Add Answer\" button.");
             m_User.ClicksOn(CheckingBookPage.SelectQuestion(1));
             m_User.ClicksOn(CheckingBookPage.AddAnswerButton);
-            m_User.FillsInputWith(CheckingBookPage.AnswerTextArea, "This is my final answer");
+            m_User.SetsTextOfTo(CheckingBookPage.AnswerTextArea, "This is my final answer");
             m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
             m_User.WaitsForVisible(CheckingBookPage.NumAnswersText);
 
@@ -2922,7 +2922,7 @@ namespace SFTests
             Log("Select a question and add a text answer by clicking the \"Add Answer\" button.");
             m_User.ClicksOn(CheckingBookPage.SelectQuestion(1));
             m_User.ClicksOn(CheckingBookPage.AddAnswerButton);
-            m_User.FillsInputWith(CheckingBookPage.AnswerTextArea, "This is my best answer");
+            m_User.SetsTextOfTo(CheckingBookPage.AnswerTextArea, "This is my best answer");
             m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
 
             Log("Verify green highlighter appeared on the other user's answers.");
@@ -3025,6 +3025,122 @@ namespace SFTests
 
             Log("DOK219_BulkImport has completed!");
         }
+
+        /// <dokimiondate>10/4/24</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK226_CancelInvite()
+        {
+            // Was TestLodge TC106
+            Log("In DOK226_CancelInvite...");
+
+            Log("Setup");
+            Log("1.Open the Paratext application");
+            Log("2.Create a new project as “GermanyProj” by clicking the Project/ New Project.");
+            Log("3.Create a new book by clicking the \"Project/Manage Books/Create books\"");
+            Log("4.Choose the books “Matthew” and “1 Peter” from the Create Books dialog");
+            Log("5.Select the “Create with all chapters and verse numbers” option");
+            Log("6.Click Ok button");
+            Log("7.Verify that the newly created book(“Matthew” and “1 Peter”) has been added to the paratext application");
+            Log("8.Sync with the PT server by clicking the project menu / Send - Receive this project.");
+            Log("9.Verify that the progress bar is loading with the cancel button");
+            Log("10.Verify that the “Changes sent and Received” dialog box  appeared after the successful sync");
+            Log("11.Verify that the dialog box has the message “Paratext sent the entire project” ");
+            Log("12.Close the dialog box by clicking the “Close” button");
+            Log("   Automation does none of the above and uses an existing project");
+
+            Log("Action steps");
+            Log("1.Launch the Chrome browser.");
+            Log("2.Navigate to the https://qa.scriptureforge.org/");
+            Log("3.Click the Login button on the “landing” page.");
+            Log("4.Click the “Log In With Paratext” button.");
+            Log("5.Enter the project admin credentials.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("6.Navigate to the “Connect - Project” page");
+            ConnectProjectPage.NavigateToConnectToProject(m_User);
+
+            Log("7.Verify the Dropdown list box is displayed with a list of projects");
+            Log("8.Select the Paratext project in the dropdown list box");
+            Log("9.Verify the Project Settings section is displayed");
+            Log("10.Verify the Source text field is displayed");
+            ConnectProjectPage.SelectSourceProject(m_User);
+
+            Log("11.Select the source Project in the Source text field");
+            m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
+
+            Log("12.Verify the translation suggestions checkbox is displayed as unchecked");
+            string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.TranslationSuggestionsCheckState, "class");
+            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
+
+            Log("13.Check the Translate Suggestion field checkbox");
+            m_User.ClicksOn(ConnectProjectPage.TranslationSuggestionsClickTarget);
+
+            Log("14.Check the Community Checking check box");
+            checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
+            if (false == checkboxClass.Contains("checkbox-checked"))
+            {
+                m_User.ClicksOn(ConnectProjectPage.CommunityCheckingCheckbox);
+            }
+
+            Log("15.Click on the Connect button");
+            m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
+
+            Log("16.Verify the Paratext project is connected successfully");
+            LocatorTextContentOptions textOptions = new() { Timeout = 300 * 1000 }; // 5 minutes in milliseconds
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
+
+            Log("17.Verify the URL changes to the project URL");
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
+
+            Log("18.Navigate to the Users page by clicking on the Users menu");
+            m_User.ClicksOn(PageCommon.Users);
+
+            Log("19.Enter the email id of the checker user in the Email box under the “Invite people” section");
+            m_User.SetsTextOfTo(UsersPage.EmailInput, "foo@example.com");
+
+            Log("20.Select the “Community checker” in the “Role” list box");
+            m_User.ClicksOn(UsersPage.RoleSelector);
+            m_User.ClicksOn(UsersPage.ChooseCommChecker);
+
+            Log("21.Select the language as English in the “Invitation language” list box");
+            m_User.ClicksOn(UsersPage.InviteLanguage);
+            m_User.ClicksOn(UsersPage.ChooseEnglish);
+
+            Log("22.Click on the Send button");
+            m_User.ClicksOn(UsersPage.SendButton);
+
+            Log("23.Verify the message “An invitation email has been sent to “Email address” is displayed on the “snack bar”");
+            m_User.WaitsForVisible(UsersPage.SnackBar);
+            Assert.That(m_User.GetsTextOf(UsersPage.SnackBar), Contains.Substring("An invitation email has been sent"), "Invite sent message should be sent");
+
+            Log("24.Verify the user’s status is displayed as “Awaiting response from “Email address” has added in the user’s list");
+            m_User.WaitsFor(() => m_User.GetsTextOf(UsersPage.NewUserStatus).Contains("Awaiting response"));
+
+            Log("25.Verify the user’s role is displayed as “Community checker”");
+            m_User.WaitsFor(() => m_User.GetsTextOf(UsersPage.NewUserRole).Contains("Community Checker"));
+
+            Log("26.Click on the three - dot menu option");
+            m_User.ClicksOn(UsersPage.NewUserOptions);
+
+            Log("27.Verify the Cancel Invite button is displayed");
+            m_User.WaitsForVisible(UsersPage.NewUserCancelInvite);
+
+            Log("28.Click on the Cancel button for invited users");
+            m_User.ClicksOn(UsersPage.NewUserCancelInvite);
+
+            Log("29.Verify the Invitation has been removed for the checker user from the User’s page");
+            m_User.WaitsFor(() => m_User.GetsCountOf(UsersPage.UserRows) == 1);
+
+            Log("30.Logout from the Project Administrator");
+            // Don't; we use Administrator to do the cleanup in TearDown
+
+            Log("Cleanup steps");
+            Log(" Done in TearDown");
+
+            Log("DOK226_CancelInvite has completed!");
+        }
+
 
 
         /// <dokimiondate>1/1/01</dokimiondate>
