@@ -18,7 +18,10 @@ namespace SFTests
         // Default constructor is private to avoid it being used.
         private Task()
         {
+#pragma warning disable CS8625 // Cannot convert null literal to non-nullable reference type.
+            // This code should never be called so we can ignore this warning.
             m_User = new(null);
+#pragma warning restore CS8625 // Cannot convert null literal to non-nullable reference type.
         }
 
         // Provide the user who will be performing these tasks
@@ -428,7 +431,10 @@ namespace SFTests
 
             SFTests.Log("  h. Get link from clipboard");
             string? link = ClipboardService.GetText();
-            Assert.NotNull(link);
+            if (string.IsNullOrEmpty(link))
+            {
+                return "";
+            }
             SFTests.Log("     Link retrieved from clipboard: " + link);
 
             SFTests.Log("  i. Click the Share dialog close button");

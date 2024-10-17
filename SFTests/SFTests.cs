@@ -52,7 +52,10 @@ namespace SFTests
             try
             {
                 string json = File.ReadAllText(setupPath);
+#pragma warning disable CS8601 // Possible null reference assignment.
+                // We verify that "Settings" is not null below so we can ignore this warning.
                 Settings = JsonConvert.DeserializeObject<Dictionary<string, string>>(json);
+#pragma warning restore CS8601 // Possible null reference assignment.
             }
             catch
             {

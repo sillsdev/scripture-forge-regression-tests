@@ -32,8 +32,11 @@ namespace SFTests
             Thread.Sleep(TimeSpan.FromSeconds(0.5));
             if (shouldSucceed)
             {
-                Assert.IsNotNull(response, "Response should not be null when going to a web page.");
+                Assert.That(response, Is.Not.Null, "Response should not be null when going to a web page.");
+#pragma warning disable CS8602 // Dereference of a possibly null reference.
+                // We verify that "response" is not null in the line above, so we can ignore this warning.
                 Assert.That(response.Ok, Is.True, $"Successfully went to desired URL: {url}");
+#pragma warning restore CS8602 // Dereference of a possibly null reference.
             }
         }
 
@@ -140,7 +143,7 @@ namespace SFTests
             var locator = m_Page.Locator(selector, locateOptions);
             locator.ClickAsync().Wait();
             locator.PressAsync("End").Wait();
-            locator.TypeAsync(text).Wait();
+            locator.PressSequentiallyAsync(text).Wait();
         }
 
 
