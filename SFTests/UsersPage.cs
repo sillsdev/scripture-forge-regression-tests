@@ -5,7 +5,13 @@ namespace SFTests
     {
         public static string UrlSuffix = "/users";
 
+        public static string AllTab = "//div[@role='tab']//span[contains(text(),'All')]";
+        public static string MembersTab = "//div[@role='tab']//span[contains(text(),'Paratext Members')]";
+        public static string GuestsTab = "//div[@role='tab']//span[contains(text(),'Project Guests')]";
+        public static string FilterInput = "//input[@formcontrolname='filter']";
+
         public static string UserRows = "//tr";
+        public static string OldUserName = "//tr[1]/td[2]/div[1]";
         public static string NewUserStatus = "//tr[2]/td[2]/div[1]";
         public static string NewUserRole = "//tr[2]/td[6]";
         public static string NewUserOptions = "//tr[2]/td[7]/button";

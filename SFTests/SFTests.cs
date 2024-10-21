@@ -471,7 +471,6 @@ namespace SFTests
             m_User.ClicksOn(CheckingBookPage.QuestionFilterDropdown);
             m_User.ClicksOn(CheckingBookPage.SelectAllBooks);
 
-
             Log("12.  Verify that the admin-added questions appear in the questions pane.");
             string questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(1));
             Assert.That(questionFromSf, Is.EqualTo(questionOneText), "Question matches what was set.");
@@ -3142,12 +3141,614 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>8/23/24</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK229_FilterUsers()
+        {
+            // Was TestLodge TC110
+            
+            Log("In DOK229_FilterUsers...");
+            
+            Log("# Setup");
+            Log("1.Launch the chrome browser.");
+            Log("2.Navigate to the https://qa.scriptureforge.org/");
+            // Done in Setup
+
+            Log("3.Click the Login button on the “landing” page.");
+            Log("4.Click the “Log In With Paratext” button.");
+            Log("5.Enter the project admin credentials.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("6.Select the Paratext project which already has a community checker task and Translate task feature.");
+            m_Task.SetUpTestCase(true);
+
+            Log("#Action steps");
+            Log("1.Navigate to the Users page by clicking on the Users menu.");
+            m_User.ClicksOn(PageCommon.Users);
+
+            Log("2.Move to the “Users” pane.");
+            Log("3.Click on the “All” tab.");
+            m_User.ClicksOn(UsersPage.AllTab);
+
+            Log("4.Observe the existing users under the “Filter Users” text box.");
+            Log("5.Enter the username in the “Filter users” box which users have already added to the project.");
+            m_User.SetsTextOfTo(UsersPage.FilterInput, "TesterA");
+            // For some reason, SF doesn't process the filter when automation enters it
+            m_User.PressKeysOn(UsersPage.FilterInput, "\r");
+
+            Log("6.Verify the username displayed under the “Filter users” box.");
+            m_User.WaitsFor(() => m_User.GetsCountOf(UsersPage.UserRows) == 1);
+            m_User.WaitsFor(() => m_User.GetsTextOf(UsersPage.OldUserName).Contains(Settings["AdminName"]));
+
+            Log("7.Enter the username in the “Filter users” box which users do not add to the project.");
+            m_User.SetsTextOfTo(UsersPage.FilterInput, "TesterB");
+            // For some reason, SF doesn't process the filter when automation enters it
+            m_User.PressKeysOn(UsersPage.FilterInput, "\r");
+
+            Log("8.Verify the username does not display under the “Filter users” box.");
+            m_User.WaitsFor(() => m_User.GetsCountOf(UsersPage.UserRows) == 0);
+
+            Log("Cleanup steps");
+            Log(" Done in TearDown");
+
+            Log("DOK229_FilterUsers has completed!");
+        }
+
+
+        /// <dokimiondate>10/4/24</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK230_ShareFeatureTranslator()
+        {
+            // Was TestLodge TC111
+            Log("In DOK230_ShareFeatureTranslator...");
+            Log("Setup");
+            Log("1.Open the Paratext application.");
+            Log("2.Create a new project as “ProjectTamil” by clicking the Project/ New Project.");
+            Log("3.Create a new book by clicking the \"Project/Manage Books/Create books\"");
+            Log("4.Choose the book “Matthew” from the Create Books dialog");
+            Log("5.Select the “Create with all chapters and verse numbers” option");
+            Log("6.Click Ok button");
+            Log("7.Verify that the newly created book(Matthew) has been added to the paratext application");
+            Log("8.Sync with the PT server by clicking the project menu / Send - Receive this project.");
+            Log("9.Verify that the progress bar is loading with the cancel button");
+            Log("10.Verify that the “Changes sent and Received” dialog box appeared after the successful sync");
+            Log("11.Verify that the dialog box has the message “Paratext sent the entire project”");
+            Log("12.Close the dialog box by clicking the “Close” button");
+            Log("   Automation does none of the above and uses an existing project");
+
+            Log("Action steps");
+            Log("1.Launch the Chrome browser.");
+            Log("2.Navigate to the https://qa.scriptureforge.org/");
+            Log("3.Click the Login button on the “landing” page.");
+            Log("4.Click the “Log In With Paratext” button.");
+            Log("5.Enter the project admin credentials.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("6.Navigate to the “Connect - Project” page");
+            ConnectProjectPage.NavigateToConnectToProject(m_User);
+
+            Log("7.Verify the Dropdown list box is displayed with a list of projects");
+            Log("8.Select a \"ProjectTamil\" project from the “Paratext Project” list box.");
+            Log("9.Verify the Project Settings section is displayed");
+            Log("10.Verify the Source text field is displayed");
+            ConnectProjectPage.SelectSourceProject(m_User);
+
+            Log("11.Select the source Project in the Source text field");
+            m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
+
+            Log("12.Verify the translation suggestions checkbox is displayed as unchecked");
+            string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.TranslationSuggestionsCheckState, "class");
+            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
+
+            Log("13.Check the Translate Suggestion field checkbox");
+            m_User.ClicksOn(ConnectProjectPage.TranslationSuggestionsClickTarget);
+
+            Log("14.Check the Community Checking check box");
+            checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
+            if (false == checkboxClass.Contains("checkbox-checked"))
+            {
+                m_User.ClicksOn(ConnectProjectPage.CommunityCheckingCheckbox);
+            }
+
+            Log("15.Click on the Connect button");
+            m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
+
+            Log("16.Verify the Paratext project is connected successfully");
+            LocatorTextContentOptions textOptions = new() { Timeout = 300 * 1000 }; // 5 minutes in milliseconds
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
+
+            Log("17.Verify the URL changes to the project URL");
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
+
+            Log("18.Navigate to the Setting page.");
+            m_User.ClicksOn(PageCommon.Settings);
+
+            Log("19.Check the “Allow users of Translate to invite others” box under “User Invites” section");
+            m_User.ClicksOn(SettingsPage.UserTranslateInviteCheckbox);
+
+            Log("20.Verify the green tick mark is displayed.");
+            m_User.WaitsForVisible(SettingsPage.UserTranslateInviteCheckboxTickMark);
+
+            Log("21.Navigate to the Users page by clicking on the Users menu.");
+            m_User.ClicksOn(PageCommon.Users);
+
+            Log("22.Open the Share dialog by clicking the \"Share\" button.");
+            m_User.ClicksOn(UsersPage.ShareLinkButton);
+            m_User.WaitsForVisible(ShareDialog.DialogTitle);
+            // If I fly through these steps, sometimes the link can't be used by multiple people
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+
+            Log("23.Click the \"Change\" button and then select \"Viewer\" in the Public.");
+            m_User.ClicksOn(ShareDialog.ChangeRoleButton);
+            m_User.WaitsForVisible(ShareDialog.ViewerChoice);
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            m_User.ClicksOn(ShareDialog.ViewerChoice);
+
+            Log("24.Click the \"Change\" button and then select \"Anyone with the link\" in the Group.");
+            m_User.ClicksOn(ShareDialog.ChangeNumLinkUsersButton);
+            m_User.WaitsForVisible(ShareDialog.AnyoneChoice);
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            m_User.ClicksOn(ShareDialog.AnyoneChoice);
+
+            Log("25.Verify the “App notice” message should not appear about the URL information");
+            m_User.WaitsFor(() => m_User.AsksIsVisible(ShareDialog.AppNotice) == false);
+
+            Log("26.Click the \"Change\" button and then select \"only the recipient\" in the Group.");
+            m_User.ClicksOn(ShareDialog.ChangeNumLinkUsersButton);
+            m_User.WaitsForVisible(ShareDialog.OnlyRecipientChoice);
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            m_User.ClicksOn(ShareDialog.OnlyRecipientChoice);
+
+            Log("27.Verify the “App notice” message should appear about the URL information");
+            m_User.WaitsForVisible(ShareDialog.AppNotice);
+
+            Log("28.Close the share dialog by clicking the \"X\" button.");
+            m_User.ClicksOn(ShareDialog.CloseButton);
+
+            Log("Cleanup steps");
+            Log(" Done in TearDown");
+
+            Log("DOK230_ShareFeatureTranslator has completed!");
+        }
+
+
+        // BROKEN: Action step #34: The change button is enabled.  #35: What is "Public"?  #36: What "group"?
+        /// <dokimiondate>10/4/24</dokimiondate>
+        [Test]
+        [Category("Broken")]
+        public void DOK231_ShareFeatureCommunity()
+        {
+            // Was TestLodge TC112
+            Log("In DOK231_ShareFeatureCommunity...");
+
+            Log("Setup");
+            Log("1.Open the Paratext application.");
+            Log("2.Create a new project as “ProjectTest” by clicking the Project/ New Project.");
+            Log("3.Create a new book by clicking the \"Project/Manage Books/Create books\"");
+            Log("4.Choose the book “Matthew” from the Create Books dialog");
+            Log("5.Select the “Create with all chapters and verse numbers” option");
+            Log("6.Click Ok button");
+            Log("7.Verify that the newly created book(Matthew) has been added to the paratext application");
+            Log("8.Sync with the PT server by clicking the project menu / Send - Receive this project.");
+            Log("9.Verify that the progress bar is loading with the cancel button");
+            Log("10.Verify that the “Changes sent and Received” dialog box  appeared after the successful sync");
+            Log("11.Verify that the dialog box has the message “Paratext sent the entire project” ");
+            Log("12.Close the dialog box by clicking the “Close” button");
+            Log("   Automation does none of the above and uses an existing project");
+
+            Log("Action steps");
+            Log("1.Launch the Chrome browser.");
+            Log("2.Navigate to the https://qa.scriptureforge.org/");
+            Log("3.Click the Login button on the “landing” page.");
+            Log("4.Click the “Log In With Paratext” button.");
+            Log("5.Enter the project admin credentials.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("6.Navigate to the “Connect - Project” page");
+            ConnectProjectPage.NavigateToConnectToProject(m_User);
+
+            Log("7.Verify the Dropdown list box is displayed with a list of projects");
+            Log("8.Select a \"ProjectTest\" project from the “Paratext Project” list box.");
+            Log("9.Verify the Project Settings section is displayed");
+            Log("10.Verify the Source text field is displayed");
+            ConnectProjectPage.SelectSourceProject(m_User);
+
+            Log("11.Select the source Project in the Source text field");
+            m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
+
+            Log("12.Verify the translation suggestions checkbox is displayed as unchecked");
+            string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.TranslationSuggestionsCheckState, "class");
+            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
+
+            Log("13.Check the Translate Suggestion field checkbox");
+            m_User.ClicksOn(ConnectProjectPage.TranslationSuggestionsClickTarget);
+
+            Log("14.Check the Community Checking check box");
+            checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
+            if (false == checkboxClass.Contains("checkbox-checked"))
+            {
+                m_User.ClicksOn(ConnectProjectPage.CommunityCheckingCheckbox);
+            }
+
+            Log("15.Click on the Connect button");
+            m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
+
+            Log("16.Verify the Paratext project is connected successfully");
+            LocatorTextContentOptions textOptions = new() { Timeout = 300 * 1000 }; // 5 minutes in milliseconds
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
+
+            Log("17.Verify the URL changes to the project URL");
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
+
+            Log("18.Navigate to the Setting page.");
+            m_User.ClicksOn(PageCommon.Settings);
+
+            Log("19.Check the “Allow users of Community Checking to invite others” box under “User Invites” section");
+            m_User.ClicksOn(SettingsPage.CommunityShareCheckbox);
+
+            Log("20.Verify the green tick mark is displayed.");
+            m_User.WaitsForVisible(SettingsPage.CommunityShareCheckboxTickMark);
+
+            Log("21.Navigate to the Users page by clicking on the Users menu.");
+            m_User.ClicksOn(PageCommon.Users);
+
+            Log("22.Open the Share dialog by clicking the \"Share\" button.");
+            m_User.ClicksOn(UsersPage.ShareLinkButton);
+            m_User.WaitsForVisible(ShareDialog.DialogTitle);
+            // If I fly through these steps, sometimes the link can't be used by multiple people
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+
+            Log("23.Click the \"Change\" button and then select \"Community checker\" in the Public.");
+            m_User.ClicksOn(ShareDialog.ChangeRoleButton);
+            m_User.WaitsForVisible(ShareDialog.CheckerChoice);
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            m_User.ClicksOn(ShareDialog.CheckerChoice);
+
+            Log("24.Click the \"Change\" button and then select \"Anyone with the link\" in the Group.");
+            m_User.ClicksOn(ShareDialog.ChangeNumLinkUsersButton);
+            m_User.WaitsForVisible(ShareDialog.AnyoneChoice);
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            m_User.ClicksOn(ShareDialog.AnyoneChoice);
+
+            Log("25.Verify the “App notice” message should not appear about the URL information");
+            m_User.WaitsFor(() => m_User.AsksIsVisible(ShareDialog.AppNotice) == false);
+
+            Log("26.Click the \"Change\" button and then select \"only the recipient\" in the Group.");
+            m_User.ClicksOn(ShareDialog.ChangeNumLinkUsersButton);
+            m_User.WaitsForVisible(ShareDialog.OnlyRecipientChoice);
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            m_User.ClicksOn(ShareDialog.OnlyRecipientChoice);
+
+            Log("27.Verify the “App notice” message should appear about the URL information");
+            m_User.WaitsForVisible(ShareDialog.AppNotice);
+
+            Log("28.Close the share dialog by clicking the \"X\" button.");
+            m_User.ClicksOn(ShareDialog.CloseButton);
+
+            Log("29.Navigate to the Setting page.");
+            m_User.ClicksOn(PageCommon.Settings);
+
+            Log("30.Uncheck the “Allow users of Community Checking to invite others” box under “User Invites” section");
+            m_User.ClicksOn(SettingsPage.CommunityShareCheckbox);
+
+            Log("31.Verify the green tick mark is displayed");
+            m_User.WaitsForVisible(SettingsPage.CommunityShareCheckboxTickMark);
+
+            Log("32.Navigate to the Users page by clicking on the Users menu.");
+            m_User.ClicksOn(PageCommon.Users);
+
+            Log("33.Open the Share dialog by clicking the \"Share\" button");
+            m_User.ClicksOn(UsersPage.ShareLinkButton);
+            m_User.WaitsForVisible(ShareDialog.DialogTitle);
+            // If I fly through these steps, sometimes the link can't be used by multiple people
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+
+            Log("34.Verify the “(Change)” button should not appear after the “Link can be used by only the recipient”");
+            m_User.WaitsFor(() => m_User.AsksIsVisible(ShareDialog.ChangeNumLinkUsersButton) == false);
+
+            Log("35.Click the \"Change\" button and then select  \"Community Checker\" in the Public");
+            ;
+
+            Log("36.Verify the “only the recipient can” appeared in the group");
+            ;
+
+            Log("37.Verify the “App notice” message should appear about the URL information");
+            m_User.WaitsForVisible(ShareDialog.AppNotice);
+
+            Log("38.Close the share dialog by clicking the \"X\" button.");
+            m_User.ClicksOn(ShareDialog.CloseButton);
+
+            Log("Cleanup steps");
+            Log(" Done in TearDown");
+
+            Log("DOK231_ShareFeatureCommunity has completed!");
+        }
+
+
+        // BROKEN: I need a definition of "Canonical".  Questions sent to Santhosh on 10/18/24
+        /// <dokimiondate>10/4/24</dokimiondate>
+        [Test]
+        [Category("Broken")]
+        public void DOK232_SortQuestions()
+        {
+            // Was TestLodge TC114
+            Log("In DOK232_SortQuestions...");
+
+            Log("Set up:");
+            Log("1.Open the Paratext application.");
+            Log("2.Create a new project as “ProjectTest15” by clicking the Project/ New Project.");
+            Log("3.Create a new book by clicking the \"Project/Manage Books/Create books\"");
+            Log("4.Choose the book “Matthew” from the Create Books dialog");
+            Log("5.Select the “Create with all chapters and verse numbers” option");
+            Log("6.Click Ok button");
+            Log("7.Verify that the newly created book(Matthew) has been added to the paratext application");
+            Log("8.Sync with the PT server by clicking the project menu / Send - Receive this project.");
+            Log("9.Verify that the progress bar is loading with the cancel button");
+            Log("10.Verify that the “Changes sent and Received” dialog box  appeared after the successful sync");
+            Log("11.Verify that the dialog box has the message “Paratext sent the entire project” ");
+            Log("12.Close the dialog box by clicking the “Close” button");
+            Log("   Automation does none of the above and uses an existing project");
+
+            Log("Action steps:");
+            Log("1.Launch the Chrome browser.");
+            Log("2.Navigate to the https://qa.scriptureforge.org/");
+            Log("3.Click the Login button on the “landing” page.");
+            Log("4.Click the “Log In With Paratext” button.");
+            Log("5.Enter the project admin credentials.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("6.Navigate to the “Connect - Project” page");
+            ConnectProjectPage.NavigateToConnectToProject(m_User);
+
+            Log("7.Verify the Dropdown list box is displayed with a list of projects");
+            Log("8.Select a \"ProjectTest\" project from the “Paratext Project” list box.");
+            Log("9.Verify the Project Settings section is displayed");
+            Log("10.Verify the Source text field is displayed");
+            ConnectProjectPage.SelectSourceProject(m_User);
+
+            Log("11.Select the source Project in the Source text field");
+            m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
+
+            Log("12.Verify the translation suggestions checkbox is displayed as unchecked");
+            string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.TranslationSuggestionsCheckState, "class");
+            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
+
+            Log("13.Check the Translate Suggestion field checkbox");
+            m_User.ClicksOn(ConnectProjectPage.TranslationSuggestionsClickTarget);
+
+            Log("14.Check the Community Checking check box");
+            checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
+            if (false == checkboxClass.Contains("checkbox-checked"))
+            {
+                m_User.ClicksOn(ConnectProjectPage.CommunityCheckingCheckbox);
+            }
+
+            Log("15.Click on the Connect button");
+            m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
+
+            Log("16.Verify the Paratext project is connected successfully");
+            LocatorTextContentOptions textOptions = new() { Timeout = 300 * 1000 }; // 5 minutes in milliseconds
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["ProjectName"]));
+
+            Log("17.Verify the URL changes to the project URL");
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
+
+            Log("18.Click on the “Manage questions” section under the community checking task");
+            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+
+            Log("19.Click on the Add Question icon");
+            Log("20.Verify the question dialog is displayed");
+            Log("21.Create 3 different questions by selecting the same book, chapter, and verse in the Scripture reference dropdown box");
+            Log("22.Enter the question text in the text box");
+            Log("23.Click on the save button in the question dialog box");
+            string questionOneText = "The first question?";
+            string questionTwoText = "The second question?";
+            string questionThreeText = "The third question?";
+            m_Task.AddQuestion("MAT 2:10", "MAT 2:10", questionOneText);
+            m_Task.AddQuestion("MAT 2:10", "MAT 2:10", questionTwoText);
+            m_Task.AddQuestion("MAT 2:10", "MAT 2:10", questionThreeText);
+
+            Log("24.Verify that the 3 sets of questions are sorted in canonical order");
+            ;
+
+            Log("25.Verify the 3 sets of questions are displayed in ascending order as a group");
+            ;
+
+            Log("26.Click on the Add Question icon");
+            Log("27.Verify the question dialog is displayed");
+            Log("28.Add 1 more question in the same verse as a 4th question");
+            string questionFourText = "The fourth question?";
+            m_Task.AddQuestion("MAT 2:10", "MAT 2:10", questionFourText);
+
+            Log("29.Verify the 4th question are displayed under the 3 sets of question as a group");
+            ;
+
+            Log("30.Click on the Add Question icon");
+            Log("31.Question dialog is displayed");
+            Log("32.Again Add 1 more question in a different chapter as a 5th question");
+            string questionFiveText = "The fifth question?";
+            m_Task.AddQuestion("MAT 3:1", "MAT 3:1", questionFiveText);
+
+            Log("33.Verify the 5th question should not be placed under the 4 sets of question");
+            ;
+
+            Log("Cleanup steps");
+            Log(" Done in TearDown");
+
+            Assert.Fail("This test is incomplete");
+
+            Log("DOK232_SortQuestions has completed!");
+        }
+
+
+        /// <dokimiondate>8/23/24</dokimiondate>
+        [Test]
+        [Category("New")]
+        public void DOK233_CheckManageQuestionsCounts()
+        {
+            // Was TestLodge TC115
+            Log("In DOK233_CheckManageQuestionsCounts...");
+
+
+
+
+            Log("Test steps");
+            Log("#Setup for the admin user");
+            Log("1.Launch the chrome browser.");
+            Log("2.Navigate to the https://qa.scriptureforge.org/");
+            Log("3.Click the Login button on the “landing” page.");
+            Log("4.Click the “Log In With Paratext” button.");
+            Log("5.Enter the project admin credentials.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("6.Select the project which already has a community checker task and transcelerator import dialog.");
+            m_Task.SetUpTestCase(true);
+
+            Log("7.Navigate to the “Manage Questions” page under Community Checking.");
+            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+
+            Log("8.Add five questions by clicking on the “Bulk Import”/”Import from transcelerator” buttons.");
+            string questionOneText = "The first question?";
+            string questionTwoText = "The second question?";
+            string questionThreeText = "The third question?";
+            string questionFourText = "The fourth question?";
+            string questionFiveText = "The fifth question?";
+            m_Task.AddQuestion("MAT 2:10", "MAT 2:10", questionOneText);
+            m_Task.AddQuestion("MAT 2:11", "MAT 2:11", questionTwoText);
+            m_Task.AddQuestion("MAT 2:12", "MAT 2:12", questionThreeText);
+            m_Task.AddQuestion("MAT 2:13", "MAT 2:13", questionFourText);
+            m_Task.AddQuestion("MAT 2:14", "MAT 2:14", questionFiveText);
+
+            Log("9.Navigate to the “Settings” page.");
+            m_User.ClicksOn(PageCommon.Settings);
+
+            Log("10.Enable the “Allow users of Community Checking to invite others to help” check box.");
+            m_User.SetCheckedState(SettingsPage.CommunityShareCheckbox, true);
+
+            Log("11.Navigate to the user’s page.");
+            m_User.ClicksOn(PageCommon.Users);
+
+            Log("12.Open the Share dialog by clicking the \"Share\" button.");
+            Log("13.Click the \"Change\" button and then select \"Anyone with the link\" in the Group.");
+            Log("14.Click the \"Change\" button and then select \"Community checker\" in the Public.");
+            Log("15.Copy the share URL by clicking the “Copy Link” button.");
+            Log("16.Close the share dialog by clicking the \"X\" button.");
+            Log("17.Share the \"Copy Link\" URL to the checker 1 & 2 users via Slack / skype / mail.");
+            string link = m_Task.GetLink();
+
+            Log("18.Log out from the Project Administrator.");
+            m_Task.LogsOut();
+
+            Log("Action steps:");
+            Log("Setup for checker user1:");
+            Log("1.Launch the Chromium browser.");
+            Log("2.Paste the project URL in the address bar and press enter key.");
+            Log("3.Verify the navigation takes you to the sign or login page.");
+            Log("4.Login as a checker 1 user.");
+            m_Task.LogsInWithLink(Settings["CheckerEmail"], link);
+
+            Log("5.Verify the project added to the checker user.");
+            m_User.WaitsForVisible(PageCommon.ProjectName);
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == Settings["ProjectName"]);
+
+            Log("6.Verify the community checking task appeared.");
+            m_User.WaitsForVisible(PageCommon.CommunityQandA);
+
+            Log("7.Verify the book appeared in the navigation drawer.");
+            ;
+
+            Log("8.Click the “Questions & Answers” in the navigation drawer under community checking.");
+            m_User.ClicksOn(PageCommon.CommunityQandA);
+
+            Log("9.Select a book by clicking the book list box that has a question.");
+            m_User.ClicksOn(CheckingBookPage.QuestionFilterDropdown);
+            m_User.ClicksOn(CheckingBookPage.SelectAllBooks);
+
+            Log("10.Select the chapter by clicking the “Chapter” list box.");
+            // Since all my questions are in the same chapter, this is not selectable.
+
+            Log("11.Verify some questions appear in the questions pane.");
+            int numQs = m_User.GetsCountOf(CheckingBookPage.QuestionListItems);
+            Assert.That(numQs, Is.EqualTo(5), "We should see the 5 questions we entered.");
+
+            Log("12.Verify the question turns grey color into white color.");
+            // Can't
+
+            Log("13.Click the “Add answer” button.");
+            m_User.ClicksOn(CheckingBookPage.AddAnswerButton);
+
+            Log("14.Enter some text in the “Your answer” text box.");
+            m_User.SetsTextOfTo(CheckingBookPage.AnswerTextArea, "The answer to the first question");
+
+            Log("15.Verify there is no error appearing after entering the text.");
+            Log("16.Click the \"Save answer\" button.");
+            Log("17.Verify the “Confirm your name” dialog box appeared. (This dialog appeared if the user is adding an answer for the first time)");
+            Log("18.Click the “Confirm” button.");
+            Log("19.Verify the “Confirm your name” dialog box should close.");
+            Log("20.Verify the highlighter appeared in green color for the answer background.");
+            Log("21.Verify the “1 answer” text appeared under the question.");
+            Log("22.Click on the Add a comment button.");
+            Log("23.Enter the “comments” in your comment field.");
+            Log("24.Click on the Save Comment button.");
+            Log("25.Verified the comment is saved successfully and displayed correctly.");
+            Log("Setup for checker user2:");
+            Log("1.Launch the Firefox browser.");
+            Log("2.Paste the project URL in the address bar and press enter key.");
+            Log("3.Verify the navigation takes you to the sign or login page.");
+            Log("4.Login as a checker 2 user.");
+            Log("5.Verify the project added to the checker user.");
+            Log("6.Verify the community checking task appeared.");
+            Log("7.Verify the book appeared in the navigation drawer.");
+            Log("8.Click the “Questions & Answers” in the navigation drawer.");
+            Log("9.Select a book by clicking the book list box that has a question.");
+            Log("10.Verify some questions appear in the questions pane.");
+            Log("11.Verify the question turns from grey color into white color.");
+            Log("12.Click the “Add answer” button.");
+            Log("13.Verify the focus moves to the “Answer” tab.");
+            Log("14.Verify the “Your answer” text box appeared");
+            Log("15.Enter some text in the “Your answer” text box.");
+            Log("16.Verify there is no error appearing after entering the text.");
+            Log("17.Click the “Save Answer” button.");
+            Log("18.Verify the “Confirm your name” dialog box appeared. (This dialog appeared if the user is adding an answer for the first time)");
+            Log("19.Click the “Confirm” button.");
+            Log("20.Verify the “Confirm your name” dialog box should close.");
+            Log("21.Verify the highlighter appeared in green color for the answer background.");
+            Log("22.Verify the “2 answers” text appeared under the question.");
+            Log("23.Verify the green color appeared on the progress circle.");
+            Log("24.Verify the green color appeared as a vertical bar on the question.");
+            Log("25.Click on the Add a comment button.");
+            Log("26.Enter the “comments” in your comment field.");
+            Log("27.Click on the Save Comment button.");
+            Log("28.Verified the comment is saved successfully and displayed correctly.");
+            Log("29.Click the Like button on other users' answers.");
+            Log("30.Verify It turned into a blue color.");
+            Log("31.Mouse hover on the liked icon");
+            Log("32.Verify the like icon appeared in green color when the mouse hovers.");
+            Log("33.Navigate to the “Manage Questions” page under Community Checking.");
+            Log("34.Verify the question count displays more than 1 count.");
+            Log("35.Verify the comments count displays more than 1 count.");
+            Log("36.Verify the answer count displays more than 1 count.");
+            Log("37.Verify the likes count displays more than 1 count.");
+
+
+
+
+
+
+            Assert.Fail("This test is incomplete");
+
+            Log("DOK233_CheckManageQuestionsCounts has completed!");
+        }
+
 
         /// <dokimiondate>1/1/01</dokimiondate>
         //[Test]
         [Category("Old")]
-        public void TCxxx_FailingTest()
+        public void DOKxxx_FailingTest()
         {
+            // Was TestLodge TCxxx
             Log("In TCxxx_FailingTest...");
 
             Assert.Fail("This test is designed to fail to make sure failures are properly reported");
