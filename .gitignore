@@ -8,6 +8,8 @@ LocalTestSetup.json
 QaTestSetup.json
 actualconfig.json
 TestSetup.json
+CheckDates.json
+TestDates.csv
 *.html
 Results/*.*
 Screenshots/

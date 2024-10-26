@@ -2519,7 +2519,7 @@ namespace SFTests
             Log("DOK213_CheckSettingsAfterNavigaton has completed!");
         }
 
-        /// <dokimiondate>8/29/24</dokimiondate>
+        /// <dokimiondate>8/23/24</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK214_TaskStateWhenSettingsChange()
@@ -2751,7 +2751,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>6/27/24</dokimiondate>
+        /// <dokimiondate>10/4/24</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK216_SeeOthersAnswers()
@@ -2759,7 +2759,7 @@ namespace SFTests
             // Was TestLodge TC93
             Log("In DOK216_SeeOthersAnswers...");
 
-            //1.Open the Paratext application");
+            Log("1.Open the Paratext application");
             Log("2.Create a new project as “TamilProj7” by clicking the Project/ New Project.");
             Log("3.Create a new book by clicking the \"Project/Manage Books/Create books\"");
             Log("4.Choose the books “Matthew” and “1 Peter” from the Create Books dialog");
@@ -2871,6 +2871,7 @@ namespace SFTests
             Log("Click on the login button on the Join a Project page");
             Log("Verify that the page is redirected to the login page");
             Log("Enter the checker credentials and then click the \"Log in\" button. (e.g.testscriptureforge3@yahoo.com)");
+            // We do not do the login, but use the link as a guest.
             m_Task.LogsInWithLink(Settings["CheckerName"], link);
 
             Log("Verify the project added to the checker user.");
@@ -2903,6 +2904,7 @@ namespace SFTests
             Log("Click on the login button on the Join a Project page");
             Log("Verify that the page is redirected to the login page");
             Log("Enter the checker credentials and then click the \"Log in\" button. (e.g.testscriptureforge2@yahoo.com)");
+            // We do not do the login, but use the link as a guest.
             m_Task.LogsInWithLink(Settings["NonuserName"], link);
 
             Log("Verify the project added to the checker user2");
@@ -2948,13 +2950,27 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>8/23/24</dokimiondate>
+        /// <dokimiondate>10/4/24</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK219_BulkImport()
         {
             // Was TestLodge TC96
             Log("In DOK219_BulkImport");
+
+            Log("1.Open the Paratext application");
+            Log("2.Create a new project as “TamilProj7” by clicking the Project/ New Project.");
+            Log("3.Create a new book by clicking the \"Project/Manage Books/Create books\"");
+            Log("4.Choose the books “Matthew” and “1 Peter” from the Create Books dialog");
+            Log("5.Select the “Create with all chapters and verse numbers” option");
+            Log("6.Click Ok button");
+            Log("7.Verify that the newly created book(“Matthew” and “1 Peter”) has been added to the paratext application");
+            Log("8.Sync with the PT server by clicking the project menu / Send - Receive this project.");
+            Log("9.Verify that the progress bar is loading with the cancel button");
+            Log("10.Verify that the “Changes sent and Received” dialog box  appeared after the successful sync");
+            Log("11.Verify that the dialog box has the message “Paratext sent the entire project” ");
+            Log("12.Close the dialog box by clicking the “Close” button");
+            Log("   Automation does none of the above and uses an existing project");
 
             Log("#Action steps");
             Log("1. Launch the Chrome browser.");
@@ -3674,7 +3690,7 @@ namespace SFTests
             Assert.That(numQs, Is.EqualTo(5), "We should see the 5 questions we entered.");
 
             Log("12.Verify the question turns grey color into white color.");
-            // Can't
+            // Can't see colors.  We can see CSS classes, but we don't know if the class is colored correctly.
 
             Log("13.Click the “Add answer” button.");
             m_User.ClicksOn(CheckingBookPage.AddAnswerButton);
@@ -3683,16 +3699,39 @@ namespace SFTests
             m_User.SetsTextOfTo(CheckingBookPage.AnswerTextArea, "The answer to the first question");
 
             Log("15.Verify there is no error appearing after entering the text.");
+            // TODO
+
             Log("16.Click the \"Save answer\" button.");
+            m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
+
             Log("17.Verify the “Confirm your name” dialog box appeared. (This dialog appeared if the user is adding an answer for the first time)");
+            m_User.WaitsForVisible(CheckingBookPage.ConfirmNameTitle);
+
             Log("18.Click the “Confirm” button.");
+            m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
+
             Log("19.Verify the “Confirm your name” dialog box should close.");
+            m_User.WaitsFor( () => m_User.AsksIsVisible(CheckingBookPage.ConfirmNameTitle) == false);
+
             Log("20.Verify the highlighter appeared in green color for the answer background.");
+            // TODO
+
             Log("21.Verify the “1 answer” text appeared under the question.");
+            ;
+
             Log("22.Click on the Add a comment button.");
+            m_User.ClicksOn(CheckingBookPage.AddCommentButton(1));
+
             Log("23.Enter the “comments” in your comment field.");
+            m_User.SetsTextOfTo(CheckingBookPage.CommentText(1), "The answer seems good to me!");
+
             Log("24.Click on the Save Comment button.");
+            m_User.ClicksOn(CheckingBookPage.SaveCommentButton);
+
             Log("25.Verified the comment is saved successfully and displayed correctly.");
+            ;
+
+
             Log("Setup for checker user2:");
             Log("1.Launch the Firefox browser.");
             Log("2.Paste the project URL in the address bar and press enter key.");
