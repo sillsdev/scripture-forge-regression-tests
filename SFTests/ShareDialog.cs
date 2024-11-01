@@ -18,6 +18,6 @@
         public static string ChangeLanguageButton = "//a[contains(@title, 'invitation language')]";
         public static string EnglishUSChoice = "//span[contains(text(),'English (US)')]";
 
-        public static string AppNotice = "//div[@class='mdc-dialog__container']//app-notice";
+        public static string AppNotice = "//div[contains(@class,'mdc-dialog__container')]//app-notice";
     }
 }

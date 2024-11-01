@@ -96,8 +96,10 @@ namespace SFTests
                     SFTests.Log("No one is logged in");
                     SFTests.Log("Click Log in with Paratext");
                     m_User.ClicksOn(LoginPages.WithParatextButton);
-                    m_User.WaitsForUrl("paratext.org");
-                    m_User.WaitsForVisible(LoginPages.ParatextEmailInput);
+                    m_User.WaitsForUrl("paratext.org", false, 120);
+                    LocatorWaitForOptions waitForOptions = new();
+                    waitForOptions.Timeout = 300 * 1000;        // Milliseconds
+                    m_User.WaitsForVisible(LoginPages.ParatextEmailInput, null, waitForOptions);
                     Thread.Sleep(TimeSpan.FromMilliseconds(500));
                     SFTests.Log("Enter User email");
                     m_User.SetsTextOfTo(LoginPages.ParatextEmailInput, userEmail);
