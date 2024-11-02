@@ -105,7 +105,7 @@ namespace SFTests
                     m_User.SetsTextOfTo(LoginPages.ParatextEmailInput, userEmail);
                     SFTests.Log("Click Submit");
                     LocatorClickOptions options = new LocatorClickOptions();
-                    options.Timeout = 60000;
+                    options.Timeout = 120*1000;
                     m_User.ClicksOn(LoginPages.ParatextSubmitButton, null, options);
                     m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
                     Thread.Sleep(TimeSpan.FromSeconds(5));
@@ -196,31 +196,31 @@ namespace SFTests
 
                 SFTests.Log("We are on the list of projects.");
 
-                bool present = true;
-                try
+                bool active = m_User.AsksIsVisible(ProjectsPage.ActiveProjectButton);
+                if (active)
                 {
-                    m_User.WaitsForVisible(ProjectsPage.ProjectName(SFTests.Settings["ProjectName"]));
-                }
-                catch
-                {
-                    SFTests.Log("Our project is NOT on the list of projects.");
-                    present = false;
-                }
-
-                if (present)
-                {
-                    // If there is a Connect button, then the project is disconnected, otherwise open it so it can be deleted
-                    bool connectable = m_User.AsksIsVisible(ProjectsPage.ConnectProjectButton);
-                    if (connectable)
-                    {
-                        SFTests.Log("The project is not connected, so we don't need to delete it");
-                        return;
-                    }
-                    SFTests.Log("Open the project so we can delete it");
-                    m_User.ClicksOn(ProjectsPage.OpenProjectButton(1));
+                    SFTests.Log("Open the active project so we can delete it");
+                    m_User.ClicksOn(ProjectsPage.ActiveProjectButton);
                     SFTests.Log("Wait for the project to show");
                     m_User.WaitsForVisible(PageCommon.ProjectName);
                     Thread.Sleep(TimeSpan.FromSeconds(1));
+                }
+                else
+                {
+                    int count = m_User.GetsCountOf(ProjectsPage.ConnectedProjects);
+                    if (count > 0)
+                    {
+                        SFTests.Log("Open the first connected project so we can delete it");
+                        m_User.ClicksOn(ProjectsPage.OpenProjectButton(1));
+                        SFTests.Log("Wait for the project to show");
+                        m_User.WaitsForVisible(PageCommon.ProjectName);
+                        Thread.Sleep(TimeSpan.FromSeconds(1));
+                    }
+                    else
+                    {
+                        SFTests.Log("No project is connected, so we don't need to delete it");
+                        return;
+                    }
                 }
             }
             else
@@ -265,12 +265,13 @@ namespace SFTests
             }
             if (username == SFTests.Settings["AdminName"])
             {
+                string projectName = m_User.GetsTextOf(PageCommon.ProjectName);
                 SFTests.Log($"   b. \"{username}\" is deleting the project");
                 m_User.ClicksOn(PageCommon.Settings);
                 SFTests.Log("   c. Click Delete Project button");
                 m_User.ClicksOn(SettingsPage.DeleteProjectButton);
                 SFTests.Log("   d. Enter project name");
-                m_User.SetsTextOfTo(SettingsPage.DeleteProjectNameInput, SFTests.ProjectName);
+                m_User.SetsTextOfTo(SettingsPage.DeleteProjectNameInput,projectName);
                 SFTests.Log("   e. Click Delete button");
                 m_User.ClicksOn(SettingsPage.ReallyDeleteButton);
 
