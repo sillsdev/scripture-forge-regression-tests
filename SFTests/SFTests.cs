@@ -271,6 +271,8 @@ namespace SFTests
 
             // Delete the current project if it isn't already deleted
             TryToDeleteCurrentProject();
+            TryToDeleteCurrentProject();
+            TryToDeleteCurrentProject();
         }
 
         private void CloseErrorDialog()
@@ -369,7 +371,8 @@ namespace SFTests
             }
 
             // Delete the current project if it isn't already deleted
-            TryToDeleteCurrentProject();
+            // Don't delete so project remains for others to look at it after test has completed.
+            // TryToDeleteCurrentProject();
         }
 
         private void TryToDeleteCurrentProject()
