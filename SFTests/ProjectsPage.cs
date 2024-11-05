@@ -10,7 +10,9 @@ namespace SFTests
         public static string ConnectProjectButton = $"//div[@data-pt-project-id='{SFTests.ProjectGuid}']//span[contains(text(),'Connect')]";
         public static string ConnectDraftingProjectButton = $"//div[@data-pt-project-id='{SFTests.DraftingProjectGuid}']//span[contains(text(),'Connect')]";
         public static string OpenProjectButton(int n) => $"//mat-card[{n}]";
+        public static string OpenProjectName(int n) => OpenProjectButton(n) + "//span[contains(@class,'project-name')]";
         public static string ActiveProjectButton = "//mat-card[contains(@class,'active-project')]";
+        public static string ActiveProjectName = ActiveProjectButton + "//span[contains(@class,'project-name')]";
         public static string ConnectedProjects = "//mat-card[contains(@class,'user-connected-project')]";
 
         public static string ProjectName(string name) => $"//span[contains(text(), '{name}')]";

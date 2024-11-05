@@ -271,8 +271,6 @@ namespace SFTests
 
             // Delete the current project if it isn't already deleted
             TryToDeleteCurrentProject();
-            TryToDeleteCurrentProject();
-            TryToDeleteCurrentProject();
         }
 
         private void CloseErrorDialog()
@@ -3807,7 +3805,9 @@ namespace SFTests
             Log("In DOK999_UseCase1...");
 
             Log("Setup Steps:");
-            Log("We will use a pre-configured project that is already on the Paratext server:");
+            Log("We will use a pre-configured Paratext project that is already on the Paratext server:");
+            Log("Delete our project so we start clean");
+            m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
 
             Log("Action Steps:");
             Log("1.Launch the Chrome browser.");

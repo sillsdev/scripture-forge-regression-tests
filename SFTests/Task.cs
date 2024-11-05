@@ -181,12 +181,17 @@ namespace SFTests
         }
 
 
-        public void DeleteCurrentProject()
+        public void DeleteCurrentProject(string? projectName = null)
         {
             // A project can be in one of three states:
             // Disconnected
             // Connected
             // Open
+
+            if (projectName == null)
+            {
+                projectName = SFTests.Settings["ProjectName"];
+            }
 
             Thread.Sleep(TimeSpan.FromSeconds(2));  // Give app a chance to settle down before getting text.
 
@@ -197,7 +202,12 @@ namespace SFTests
                 SFTests.Log("We are on the list of projects.");
 
                 bool active = m_User.AsksIsVisible(ProjectsPage.ActiveProjectButton);
+                string theActiveProjectName ="";
                 if (active)
+                {
+                    theActiveProjectName = m_User.GetsTextOf(ProjectsPage.ActiveProjectName);
+                }
+                if (active && theActiveProjectName.Contains(projectName))
                 {
                     SFTests.Log("Open the active project so we can delete it");
                     m_User.ClicksOn(ProjectsPage.ActiveProjectButton);
@@ -208,17 +218,25 @@ namespace SFTests
                 else
                 {
                     int count = m_User.GetsCountOf(ProjectsPage.ConnectedProjects);
-                    if (count > 0)
+                    bool found = false;
+                    for (int i = 1; i <= count; i++)
                     {
-                        SFTests.Log("Open the first connected project so we can delete it");
-                        m_User.ClicksOn(ProjectsPage.OpenProjectButton(1));
-                        SFTests.Log("Wait for the project to show");
-                        m_User.WaitsForVisible(PageCommon.ProjectName);
-                        Thread.Sleep(TimeSpan.FromSeconds(1));
+                        string theConnectedProjectName = m_User.GetsTextOf(ProjectsPage.OpenProjectName(i));
+                        if (theConnectedProjectName.Contains(projectName))
+                        {
+                            SFTests.Log("Open the connected project so we can delete it");
+                            m_User.ClicksOn(ProjectsPage.OpenProjectButton(i));
+                            SFTests.Log("Wait for the project to show");
+                            m_User.WaitsForVisible(PageCommon.ProjectName);
+                            Thread.Sleep(TimeSpan.FromSeconds(1));
+                            found = true;
+                            break;
+                        }
                     }
-                    else
+
+                    if (false == found)
                     {
-                        SFTests.Log("No project is connected, so we don't need to delete it");
+                        SFTests.Log($"Project \"{projectName}\" is not connected, so we don't need to delete it");
                         return;
                     }
                 }
@@ -226,20 +244,20 @@ namespace SFTests
             else
             {
                 SFTests.Log("We have a project open already.");
-                string projName = m_User.GetsTextOf(PageCommon.ProjectName);
-                if (false == projName.Contains(SFTests.Settings["ProjectName"]))
+                string theOpenProjectName = m_User.GetsTextOf(PageCommon.ProjectName);
+                if (false == theOpenProjectName.Contains(projectName))
                 {
                     SFTests.Log("The open project is not our project, so close it.");
                     m_User.ClicksOn(PageCommon.SFLogo);
                     m_User.WaitsFor(() => m_User.CurrentUrl.EndsWith("/projects"));
 
-                    m_User.WaitsForVisible(ProjectsPage.ProjectName(SFTests.Settings["ProjectName"]));
+                    m_User.WaitsForVisible(ProjectsPage.ProjectName(projectName));
 
                     // If there is a Connect button, then the project is disconnected, otherwise open it so it can be deleted
                     bool connectable = m_User.AsksIsVisible(ProjectsPage.ConnectProjectButton);
                     if (connectable)
                     {
-                        SFTests.Log("Our project is not connected, so we don't need to delete it");
+                        SFTests.Log($"Project \"{projectName}\" is not connected, so we don't need to delete it");
                         return;
                     }
                     SFTests.Log("Open the project so we can delete it");
@@ -265,8 +283,7 @@ namespace SFTests
             }
             if (username == SFTests.Settings["AdminName"])
             {
-                string projectName = m_User.GetsTextOf(PageCommon.ProjectName);
-                SFTests.Log($"   b. \"{username}\" is deleting the project");
+                SFTests.Log($"   b. \"{username}\" is deleting project {projectName}");
                 m_User.ClicksOn(PageCommon.Settings);
                 SFTests.Log("   c. Click Delete Project button");
                 m_User.ClicksOn(SettingsPage.DeleteProjectButton);
