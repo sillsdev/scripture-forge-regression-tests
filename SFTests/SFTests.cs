@@ -230,6 +230,7 @@ namespace SFTests
             // Close the browser pages we've been using
             m_Page.CloseAsync().Wait();
             //m_Context.CloseAsync().Wait();
+            Log("Exiting OneTimeTearDown()");
         }
 
         [SetUp]
@@ -358,6 +359,7 @@ namespace SFTests
             CloseErrorDialog();
 
             // Save the trace for this test case
+            Log("Saving the trace");
             if (m_TracingActive)
             {
                 string testName = TestContext.CurrentContext.Test.Name + "_trace.zip";
@@ -371,6 +373,7 @@ namespace SFTests
             // Delete the current project if it isn't already deleted
             // Don't delete so project remains for others to look at it after test has completed.
             // TryToDeleteCurrentProject();
+            Log("Exiting TeardownAfterEachTest()");
         }
 
         private void TryToDeleteCurrentProject()
@@ -1511,12 +1514,11 @@ namespace SFTests
             Log("4.  Enter the project admin credentials. ");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
 
-            Log("X.  Open project");
-            m_User.ClicksOn(ProjectsPage.OpenProjectButton(1));
-            m_User.WaitsForVisible(PageCommon.ProjectName);
-
             Log("5.  Navigate to the project page.");
-            // We are already there
+            int projectNumber = ProjectsPage.GetConnectedProjectNumber(m_User, Settings["ProjectName"]);
+            Assert.That(projectNumber, Is.GreaterThan(0));
+            m_User.ClicksOn(ProjectsPage.OpenProjectButton(projectNumber));
+            m_User.WaitsForVisible(PageCommon.ProjectName);
 
             Log("6.  ");
             Log("7.  Navigate to the “Manage Questions” page under Community Checking.");

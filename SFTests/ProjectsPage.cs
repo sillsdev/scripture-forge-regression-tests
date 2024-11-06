@@ -17,5 +17,19 @@ namespace SFTests
 
         public static string ProjectName(string name) => $"//span[contains(text(), '{name}')]";
 
+        public static int GetConnectedProjectNumber(User user, string projectName)
+        {
+            // Get the number to use to open one of the already connected projects.
+            int count = user.GetsCountOf(ProjectsPage.ConnectedProjects);
+            for (int i = 1; i <= count; i++)
+            {
+                string theConnectedProjectName = user.GetsTextOf(ProjectsPage.OpenProjectName(i));
+                if (theConnectedProjectName.Contains(projectName))
+                {
+                    return i;
+                }
+            }
+            return 0;
+        }
     }
 }

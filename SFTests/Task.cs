@@ -217,28 +217,17 @@ namespace SFTests
                 }
                 else
                 {
-                    int count = m_User.GetsCountOf(ProjectsPage.ConnectedProjects);
-                    bool found = false;
-                    for (int i = 1; i <= count; i++)
-                    {
-                        string theConnectedProjectName = m_User.GetsTextOf(ProjectsPage.OpenProjectName(i));
-                        if (theConnectedProjectName.Contains(projectName))
-                        {
-                            SFTests.Log("Open the connected project so we can delete it");
-                            m_User.ClicksOn(ProjectsPage.OpenProjectButton(i));
-                            SFTests.Log("Wait for the project to show");
-                            m_User.WaitsForVisible(PageCommon.ProjectName);
-                            Thread.Sleep(TimeSpan.FromSeconds(1));
-                            found = true;
-                            break;
-                        }
-                    }
-
-                    if (false == found)
+                    int projectNumber = ProjectsPage.GetConnectedProjectNumber(m_User, projectName);
+                    if (projectNumber == 0)
                     {
                         SFTests.Log($"Project \"{projectName}\" is not connected, so we don't need to delete it");
                         return;
                     }
+                    SFTests.Log("Open the connected project so we can delete it");
+                    m_User.ClicksOn(ProjectsPage.OpenProjectButton(projectNumber));
+                    SFTests.Log("Wait for the project to show");
+                    m_User.WaitsForVisible(PageCommon.ProjectName);
+                    Thread.Sleep(TimeSpan.FromSeconds(1));
                 }
             }
             else
