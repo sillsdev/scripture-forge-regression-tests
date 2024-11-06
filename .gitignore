@@ -11,8 +11,9 @@ TestSetup.json
 CheckDates.json
 TestDates.csv
 *.html
-Results/*.*
+Results/
 Screenshots/
 *.png
 *.zip
 !*.bat
+Run Use Case One.bat
