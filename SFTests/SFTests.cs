@@ -17,7 +17,6 @@ namespace SFTests
         public static string UrlBase = "";
         public static string ProjectName = "";
         public static string ProjectGuid = "";
-        public static string DraftingProjectGuid = "";
         public static Dictionary<string, string> Settings = new();
 
         private IBrowserContext m_Context;
@@ -85,12 +84,6 @@ namespace SFTests
             if (ProjectGuid == null)
             {
                 throw new Exception($"Must specify a ProjectGuid in the settings file.");
-            }
-
-            DraftingProjectGuid = Settings["DraftingProjectGuid"];
-            if (DraftingProjectGuid == null)
-            {
-                throw new Exception($"Must specify a DraftingProjectGuid in the settings file.");
             }
 
             // Get the browser
@@ -2149,7 +2142,8 @@ namespace SFTests
             // TODO
 
             Log("30.Click the “Retrain” button.");
-            m_User.QuickClicks(TranslatePage.RetrainButton);
+            LocatorClickOptions options = new LocatorClickOptions { Timeout = 5 * 60 * 1000 };
+            m_User.QuickClicks(TranslatePage.RetrainButton, null, options);
 
             Log("31.Verify the “Progress” appeared in the “Suggestion Engine”.");
             m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.RetrainButton).Contains("Training..."));
@@ -3806,12 +3800,25 @@ namespace SFTests
         {
             Log("In DOK998_UseCase2...");
 
+            // To enable "mixed sources"...
+            //Nathaniel Paulus
+            //5 minutes ago
+            //It's not available for users yet, so it's hidden behind a feature flag.
+            //You can enable it programtically:
+            //Run localStorage.setItem('SF_FEATURE_FLAG_AllowAdditionalTrainingSource', true)
+            //Refresh the page
+            //Or via the UI:
+            //Click on the help menu(top right corner)
+            //Click the build version 7 times
+            //"Developer settings" appears in the menu. Click it
+            //A dialog opens.Check the checkbox "Allow mixing in an additional training source"
+
             Log("Setup Steps:");
             Log("We will use a pre-configured Paratext project that is already on the Paratext server:");
             Log("Delete our project so we start clean");
-            m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
-            m_Task.DeleteCurrentProject("Tagalog");
-            m_Task.DeleteCurrentProject("Use Case 2 B");
+            m_Task.DeleteCurrentProject(Settings["TargetCProjectName"]);
+            m_Task.DeleteCurrentProject(Settings["SourceAProjectName"]);
+            m_Task.DeleteCurrentProject(Settings["SourceBProjectName"]);
 
             Log("Action Steps:");
             Log("1.Launch the Chrome browser.");
@@ -3826,9 +3833,10 @@ namespace SFTests
 
             Log("7.Click on the connect button on the “Ayta Abellen” project");
             //Wait for "Connect" button to show
-            m_User.WaitsForVisible(ProjectsPage.ConnectDraftingProjectButton);
+            LocatorWaitForOptions waitOptions = new () { Timeout = 5 * 60 * 1000 };
+            m_User.WaitsForVisible(ProjectsPage.ConnectOtherProjectButton(Settings["TargetCProjectGuid"]), null, waitOptions);
             //Click the "Connect" button
-            m_User.ClicksOn(ProjectsPage.ConnectDraftingProjectButton);
+            m_User.ClicksOn(ProjectsPage.ConnectOtherProjectButton(Settings["TargetCProjectGuid"]));
 
             Log("8.Verify the navigation takes to the to the “Connect - Project” page");
             m_User.WaitsForUrl(ConnectProjectPage.UrlSuffix);
@@ -3840,7 +3848,7 @@ namespace SFTests
             m_User.WaitsForVisible(ConnectProjectPage.SourceTextInput);
 
             Log("11.Select the “Tagalog” DBL project in the dropdown list box");
-            m_User.SetsTextOfTo(ConnectProjectPage.SourceTextInput, "Tagalog");
+            m_User.SetsTextOfTo(ConnectProjectPage.SourceTextInput, Settings["SourceAProjectName"]);
             Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
             Thread.Sleep(TimeSpan.FromSeconds(1));
@@ -3864,7 +3872,7 @@ namespace SFTests
 
             Log("16.Verify that the page redirected to the “Ayta Abellen” project page");
             LocatorTextContentOptions textOptions = new() { Timeout = 10 * 60 * 1000 }; // 10 minutes in milliseconds
-            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["DraftingProjectName"]));
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["TargetCProjectName"]));
             Thread.Sleep(TimeSpan.FromSeconds(2));
 
             Log("17.Navigate to the settings page");
@@ -3873,19 +3881,20 @@ namespace SFTests
             Log("18.Scroll down and verify that “Translation draft generation” section appeared");
             m_User.WaitsForVisible(SettingsPage.DifferentSourceDraftingCheckbox);
 
-            Log("19.Enable the “Use a different source for drafting”");
-            m_User.ClicksOn(SettingsPage.DifferentSourceDraftingCheckbox);
+            Log("19.Enable the “Use a different source for training”");
+            m_User.ClicksOn(SettingsPage.DifferentSourceTrainingCheckbox);
+            m_User.WaitsForVisible(SettingsPage.AlternateTrainingSourceEnabledTick);
 
             Log("20.Verify that a dropdown box appeared with the list of projects");
-            m_User.WaitsForVisible(SettingsPage.AlternateDraftingSourceText);
+            m_User.WaitsForVisible(SettingsPage.AlternateTrainingSourceText);
 
             Log("21.Select the “AytaSourceTwo” project as a alternate drafting source text");
-            m_User.ClicksOn(SettingsPage.AlternateDraftingSourceText);
+            m_User.ClicksOn(SettingsPage.AlternateTrainingSourceText);
             Thread.Sleep(TimeSpan.FromSeconds(1));
-            m_User.ClicksOn(SettingsPage.SelectProject("UC2B"));
+            m_User.ClicksOn(SettingsPage.SelectProject("UC2SB"));
 
             Log("22.Verify a green tick appeared after selecting the project");
-            m_User.WaitsForVisible(SettingsPage.AlternateSourceTick);
+            m_User.WaitsForVisible(SettingsPage.AlternateTrainingSourceTick);
 
             Log("23.Navigate to the “Sync with Paratext” page");
             m_User.ClicksOn(PageCommon.Synchronize);
@@ -4021,8 +4030,8 @@ namespace SFTests
             Log("Setup Steps:");
             Log("We will use a pre-configured Paratext project that is already on the Paratext server:");
             Log("Delete our project so we start clean");
-            m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
-            m_Task.DeleteCurrentProject("Tagalog");
+            m_Task.DeleteCurrentProject(Settings["TargetCProjectName"]);
+            m_Task.DeleteCurrentProject("SourceAProjectName");
 
             Log("Action Steps:");
             Log("1.Launch the Chrome browser.");
@@ -4037,9 +4046,9 @@ namespace SFTests
 
             Log("7.Click on the connect button on the “Ayta Abellen” project");
             //Wait for "Connect" button to show
-            m_User.WaitsForVisible(ProjectsPage.ConnectDraftingProjectButton);
+            m_User.WaitsForVisible(ProjectsPage.ConnectOtherProjectButton(Settings["TargetCProjectGuid"]));
             //Click the "Connect" button
-            m_User.ClicksOn(ProjectsPage.ConnectDraftingProjectButton);
+            m_User.ClicksOn(ProjectsPage.ConnectOtherProjectButton(Settings["TargetCProjectGuid"]));
 
             Log("8.Verify the navigation takes to the to the “Connect - Project” page");
             m_User.WaitsForUrl(ConnectProjectPage.UrlSuffix);
@@ -4051,7 +4060,7 @@ namespace SFTests
             m_User.WaitsForVisible(ConnectProjectPage.SourceTextInput);
 
             Log("11.Select the “Tagalog” DBL project in the dropdown list box");
-            m_User.SetsTextOfTo(ConnectProjectPage.SourceTextInput, "Tagalog");
+            m_User.SetsTextOfTo(ConnectProjectPage.SourceTextInput, "SourceAProjectName");
             Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
             Thread.Sleep(TimeSpan.FromSeconds(1));
@@ -4075,7 +4084,7 @@ namespace SFTests
 
             Log("16.Verify that the page redirected to the “Ayta Abellen” project page");
             LocatorTextContentOptions textOptions = new() { Timeout = 10 * 60 * 1000 }; // 10 minutes in milliseconds
-            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["DraftingProjectName"]));
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["TargetCProjectName"]));
             Thread.Sleep(TimeSpan.FromSeconds(2));
 
             Log("17.Navigate to the Generate draft page");

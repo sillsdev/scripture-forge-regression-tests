@@ -8,7 +8,7 @@ namespace SFTests
         public const string UrlSuffix = "/projects";
         
         public static string ConnectProjectButton = $"//div[@data-pt-project-id='{SFTests.ProjectGuid}']//span[contains(text(),'Connect')]";
-        public static string ConnectDraftingProjectButton = $"//div[@data-pt-project-id='{SFTests.DraftingProjectGuid}']//span[contains(text(),'Connect')]";
+        public static string ConnectOtherProjectButton(string guid) => $"//div[@data-pt-project-id='{guid}']//span[contains(text(),'Connect')]";
         public static string OpenProjectButton(int n) => $"//mat-card[{n}]";
         public static string OpenProjectName(int n) => OpenProjectButton(n) + "//span[contains(@class,'project-name')]";
         public static string ActiveProjectButton = "//mat-card[contains(@class,'active-project')]";

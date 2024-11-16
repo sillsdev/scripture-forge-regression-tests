@@ -23,8 +23,11 @@ namespace SFTests
         public static string AdditionalTrainingCheckbox = "//input[@id='checkbox-pre-translation-additional-training-data-input']";
 
         public static string AlternateDraftingSourceText = "//input[contains(@placeholder, 'Alternate drafting source text')]";
+        public static string AlternateTrainingSourceText = "//input[contains(@placeholder, 'Alternate training source text')]";
+
         public static string SelectProject(string name)  => $"//mat-option/span[contains(text(),'{name}')]";
-        public static string AlternateSourceTick = "//mat-card-title[contains(text(), 'Translation draft generation')]//parent::mat-card-content/div/div[2]//mat-icon";
+        public static string AlternateTrainingSourceEnabledTick = "//*[@id=\"alternate-training-source-enabled-status\"]/mat-icon";
+        public static string AlternateTrainingSourceTick = "//*[@id=\"alternate-training-source-status\"]/mat-icon";
 
         // The items under "Community Checking"
         public static string CommunityCheckingCheckbox = "//input[@id='checkbox-community-checking-input']";

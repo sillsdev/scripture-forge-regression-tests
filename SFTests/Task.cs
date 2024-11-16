@@ -212,7 +212,8 @@ namespace SFTests
                     SFTests.Log("Open the active project so we can delete it");
                     m_User.ClicksOn(ProjectsPage.ActiveProjectButton);
                     SFTests.Log("Wait for the project to show");
-                    m_User.WaitsForVisible(PageCommon.ProjectName);
+                    LocatorWaitForOptions waitOptions = new() { Timeout = 10 * 60 * 1000 }; // 10 minutes in milliseconds
+                    m_User.WaitsForVisible(PageCommon.ProjectName, null, waitOptions);
                     Thread.Sleep(TimeSpan.FromSeconds(1));
                 }
                 else
@@ -226,7 +227,8 @@ namespace SFTests
                     SFTests.Log("Open the connected project so we can delete it");
                     m_User.ClicksOn(ProjectsPage.OpenProjectButton(projectNumber));
                     SFTests.Log("Wait for the project to show");
-                    m_User.WaitsForVisible(PageCommon.ProjectName);
+                    LocatorWaitForOptions waitOptions = new() { Timeout = 10 * 60 * 1000 }; // 10 minutes in milliseconds
+                    m_User.WaitsForVisible(PageCommon.ProjectName, null, waitOptions);
                     Thread.Sleep(TimeSpan.FromSeconds(1));
                 }
             }
@@ -252,7 +254,8 @@ namespace SFTests
                     SFTests.Log("Open the project so we can delete it");
                     m_User.ClicksOn(ProjectsPage.ConnectProjectButton);
                     SFTests.Log("Wait for the project to show");
-                    m_User.WaitsForVisible(PageCommon.ProjectName);
+                    LocatorWaitForOptions waitOptions = new() { Timeout = 10 * 60 * 1000 }; // 10 minutes in milliseconds
+                    m_User.WaitsForVisible(PageCommon.ProjectName, null, waitOptions);
                     Thread.Sleep(TimeSpan.FromSeconds(1));
                 }
             }

@@ -1,1 +1,1 @@
-CALL "Use Case One.bat" "C:\ServalImage\mount\builds\672a45043333d6335084fd0f" "C:\My Paratext 9 Projects\Tgg" "C:\My Paratext 9 Projects\UC2B" "C:\My Paratext 9 Projects\AAfST" "C:\VSProjects\TestAutomation" "C:\My Paratext 9 Projects\AAfSTJustGenesis" "C:\My Paratext 9 Projects\AAfSTGolden"
+CALL "Use Case Two.bat" "C:\ServalImage\67378ab1860ed69b415cfcd6" "C:\My Paratext 9 Projects\UC2SA" "C:\My Paratext 9 Projects\UC2SB" "C:\My Paratext 9 Projects\UC2TC" "C:\VSProjects\TestAutomation" "C:\My Paratext 9 Projects\Draft" "C:\My Paratext 9 Projects\Golden"
