@@ -183,7 +183,7 @@ namespace SFTests
 
         public void DeleteCurrentProject(string? projectName = null)
         {
-            // A project can be in one of three states:
+            // A project can be in one of states:
             // Disconnected
             // Connected
             // Open
@@ -196,6 +196,16 @@ namespace SFTests
             Thread.Sleep(TimeSpan.FromSeconds(2));  // Give app a chance to settle down before getting text.
 
             string currentUrl = m_User.CurrentUrl;
+            if (currentUrl.EndsWith(ConnectProjectPage.UrlSuffix))
+            {
+                // If we are on the "connect to a project" page, just go to the list of projects and continue.
+                SFTests.Log("We are on the \"connect to a project\" page.");
+
+                m_User.ClicksOn(PageCommon.SFLogo);
+                m_User.WaitsForUrl(ProjectsPage.UrlSuffix);
+                currentUrl = m_User.CurrentUrl;
+            }
+
             if (currentUrl.EndsWith(ProjectsPage.UrlSuffix))
             {
 
