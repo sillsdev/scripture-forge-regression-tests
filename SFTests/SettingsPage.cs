@@ -9,6 +9,7 @@ namespace SFTests
         // The items under "Translate"
         public static string SourceTextInput = "//input[@type='text']";
         public static string SourceTextTickMark = "//app-write-status[@id='based-on-status']/mat-icon[text()='done']";
+        public static string SourceTextSelector(int i) => $"//mat-optgroup[1]//mat-option[{i}]";
 
         public static string TranslationSuggestionsCheckbox = "//input[@id='checkbox-translation-suggestions-input']";
         public static string TranslateShareCheckbox = "//label[@for='checkbox-translate-share-input']";

@@ -288,7 +288,10 @@ namespace SFTests
                 SFTests.Log($"   b. \"{username}\" is deleting project {projectName}");
                 m_User.ClicksOn(PageCommon.Settings);
                 SFTests.Log("   c. Click Delete Project button");
-                m_User.ClicksOn(SettingsPage.DeleteProjectButton);
+                m_User.ScrollTo(SettingsPage.DeleteProjectButton);
+                LocatorClickOptions options = new LocatorClickOptions();
+                options.Timeout = 5 * 60 * 1000;        // 5 minutes to allow Paratext Sync to happen if needed, in milliseconds
+                m_User.ClicksOn(SettingsPage.DeleteProjectButton, clickOptions: options);
                 SFTests.Log("   d. Enter project name");
                 m_User.SetsTextOfTo(SettingsPage.DeleteProjectNameInput,projectName);
                 SFTests.Log("   e. Click Delete button");

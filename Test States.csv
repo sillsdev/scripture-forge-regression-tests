@@ -4,7 +4,7 @@ Dokimion,TestLodge,State,Comments
 ,TC03,Can’t do,The read/unread indicators are hidden in CSS so I can’t tell if they are correct.
 ,TC04,Can’t do,I can’t tell that part of a circle is colored correctly.
 ,TC05,Can’t do,I can’t tell that part of a circle is colored correctly.
-DOK151,TC06,Done,
+DOK151,TC06,Can’t do,Can’t automate recording my voice
 ,TC07,Can’t do,I can’t tell that part of a circle is colored correctly.
 ,TC08,Can’t do,Can’t automate recording my voice
 ,TC09,Can’t do,Can’t automate recording my voice
@@ -15,10 +15,10 @@ DOK156,TC11,Can’t do,Can’t automate recording my voice
 ,TC14,Can’t do,I can’t tell that part of a circle is colored correctly.
 ,TC15,Can’t do,I can’t tell that part of a circle is colored correctly.
 ,TC16,Won’t do,Subset of TC17
-DOK161,TC17,Done,
-DOK162,TC18,Done,
+DOK161,TC17,Needs to be updated!,
+DOK162,TC18,Needs to be updated!,
 ,TC19,Won't do,Subset of TC20
-DOK164,TC20,Done,
+DOK164,TC20,Needs to be updated!,
 ,TC21,Can’t do,There are no 'Additional Settings'
 ,TC22,Can’t do,Can’t automate recording my voice
 ,TC23,Can’t do,There are no 'Additional Settings'
@@ -26,38 +26,38 @@ DOK164,TC20,Done,
 ,TC25,Won't do,Subset of TC28.
 ,TC26,Can't do,Can’t automate recording my voice.
 ,TC27,Can't do,Can't tell if playback is correct.
-DOK172,TC28,Done,
+DOK172,TC28,Needs to be updated!,
 ,TC29,Can't do,Don't have Transcelerator.
-DOK174,TC30,Done,
+DOK174,TC30,Needs to be updated!,
 ,TC31,Won't do,Subset of TC34.
 ,TC32,Can't do,Can’t automate recording my voice.
 ,TC33,Can't do,Can't tell if playback is correct.
-DOK178,TC34,Done,
-DOK179,TC35,Done,
+DOK178,TC34,Needs to be updated!,
+DOK179,TC35,Needs to be updated!,
 ,TC36,Can’t do,"Needs to be able to log in two users, not just use link."
 ,TC37,Can’t do,"Needs to be able to log in two users, not just use link."
 ,TC38,Done,
 ,TC39,Done,
 ,TC40,Done,
-DOK185,TC41,Done,
+DOK185,TC41,Needs to be updated!,
 ,TC42,Can’t do,"Needs to be able to log in two users, not just use link."
 DOK187,TC43,Can’t do,"Needs to be able to log in two users, not just use link."
 ,TC44,Won't do,I don't want to synch with Paratext
 DOK189,TC45,Can’t do,"Needs to be able to log in two users, not just use link."
 ,TC46,Does not exist,
-DOK190,TC47,Done,
+DOK190,TC47,Needs to be updated!,
 DOK191,TC48,Can't do,Can't verify text sizes
-DOK192,TC49,Done,
-DOK193,TC50,Done,
-DOK194,TC51,Done,
-DOK195,TC52,Done,
-DOK196,TC53,Done,Can’t verify the “progress circles”.
+DOK192,TC49,Needs to be updated!,
+DOK193,TC50,Needs to be updated!,
+DOK194,TC51,Needs to be updated!,
+DOK195,TC52,Needs to be updated!,
+DOK196,TC53,Needs to be updated!,Can’t verify the “progress circles”.
 DOK197,TC54,Can't do,My project doesn’t have multiple chapters of data.
 DOK198,TC55,Can’t do,I can’t move the slide to change the %.
 DOK199,TC56,Can’t do,I can’t move the slide to change the %.
-DOK200,TC57,Done,
-DOK201,TC58,Done,
-DOK202,TC59,Done,
+DOK200,TC57,Needs to be updated!,
+DOK201,TC58,Needs to be updated!,
+DOK202,TC59,Needs to be updated!,
 ,TC60,Can’t do,Can’t verify that Paratext sees the changes
 ,TC61,On Kanban board,
 ,TC62,On Kanban board,
@@ -86,15 +86,15 @@ DOK202,TC59,Done,
 ,TC85,In “Do Not Execute” section of TestLodge,
 ,TC86,Can’t do,Can’t automate interacting with Paratext.
 ,TC87,On Kanban board,
-DOK213,TC88,Done,
-DOK214,TC89,Done,
-DOK215,TC90,Done,
+DOK213,TC88,Needs to be updated!,
+DOK214,TC89,Needs to be updated!,
+DOK215,TC90,Needs to be updated!,
 DOK319,TC91,Deprecated,
 DOK320,TC92,Deprecated,
-DOK216,TC93,Done,
+DOK216,TC93,Needs to be updated!,
 DOK217,TC94,Won't do,We delete projects every test case
 DOK218,TC95,Can't do,I can't turn off the internet
-DOK219,TC96,Done,
+DOK219,TC96,Needs to be updated!,
 DOK220,TC97,Can't do,I don't have Transcelerator
 DOK221,TC98,Can't do,I don't have Transcelerator
 DOK222,TC99,Can't do,I don't have Transcelerator
@@ -104,16 +104,16 @@ DOK010,TC102,Can't do,I don't have Transcelerator (See 'Full Regression')
 DOK011,TC103,Can't do,Need to do something special in Paratext (See 'Full Regression')
 DOK012,TC104,Can't do,I can't turn off the internet (See 'Full Regression')
 DOK225,TC105,Won't do,Pure subset of TC106
-DOK226,TC106,Done,
+DOK226,TC106,Needs to be updated!,
 DOK227,TC107,Can't do,Can't open an email app
 DOK228,TC108,Can’t do,Can't open an email app
 DOK321,TC109,Deprecated,
-DOK229,TC110,Done,
-DOK230,TC111,Done,
-DOK231,TC112,Broken,I sent questions to Santhosh on 10/18/24
+DOK229,TC110,Needs to be updated!,
+DOK230,TC111,Needs to be updated!,
+DOK231,TC112,Needs to be updated!,I sent questions to Santhosh on 10/18/24
 DOK325,TC113,Deprecated,
-DOK232,TC114,Broken,I sent questions to Santhosh on 10/18/24
-DOK233,TC115,New,
+DOK232,TC114,Needs to be updated!,I sent questions to Santhosh on 10/18/24
+DOK233,TC115,Needs to be updated!,
 DOK234,TC116,,
 DOK235,TC117,,
 DOK236,TC118,,
