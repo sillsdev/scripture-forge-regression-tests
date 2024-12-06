@@ -1,8 +1,8 @@
-*/bin
-*/obj
-*/.vs
-*/.vscode
-*/Results
+bin/
+obj/
+.vs/
+Results/
+Screenshots/
 testconfig.json
 LocalTestSetup.json
 QaTestSetup.json
@@ -12,9 +12,6 @@ CheckDates.json
 TestDates.csv
 *.xml
 *.html
-Results/
-Screenshots/
 *.png
 *.zip
-!*.bat
-Run Use Case One.bat
+*.txt

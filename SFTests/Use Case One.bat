@@ -5,7 +5,7 @@ REM The Serval build folder could be a live AWS S3 folder exposed by rclone.
 REM Parameter 1 is the path to the Serval build folder.
 REM Parameter 2 is the path to the Paratext project folder for the training source.
 REM Parameter 3 is the path to the Paratext project folder for the training target.
-REM Parameter 4 is the path to the TestAutomation folder.
+REM Parameter 4 is the path to the Repos folder.
 REM Parameter 5 is the path to the Paratext project folder with the translation target with just Genesis.
 REM The drafted target needs to be copied here before running this batch file.
 REM Parameter 6 is the path to the Paratext project folder with the "Gold Standard" translation target with just Genesis.
