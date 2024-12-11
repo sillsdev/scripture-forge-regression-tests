@@ -3,15 +3,10 @@ obj/
 .vs/
 Results/
 Screenshots/
-testconfig.json
-LocalTestSetup.json
-QaTestSetup.json
-actualconfig.json
-TestSetup.json
-CheckDates.json
-TestDates.csv
+*.json
 *.xml
 *.html
 *.png
 *.zip
 *.txt
+TestDates.csv

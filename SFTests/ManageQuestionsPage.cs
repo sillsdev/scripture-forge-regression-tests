@@ -15,7 +15,7 @@ namespace SFTests
         public static string AddQuestionButton = "button.add-question-button:visible";
 
         // Manage Questions area
-        private const string QuestionsArea = "//*[@id='text-with-questions-list']";
+        private static string QuestionsArea = "//*[@id='text-with-questions-list']";
 
         public static string BookQuestionsArea(string book) => QuestionsArea + $"//span[text()='{book}']//ancestor::mat-expansion-panel-header";
         public static string BookIcon(string book) => BookQuestionsArea(book) + "//*[contains(@class,'mat-expansion-indicator')]";
