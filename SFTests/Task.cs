@@ -311,18 +311,31 @@ namespace SFTests
 
         }
 
-        public void ConnectToProject(string projectName)
+        public void ConnectToProject(string projectName, string? sourceProject)
         {
             // Assumes we are on "My Projects" page
             SFTests.Log("   a. Wait for \"Connect\" button to show");
             m_User.WaitsForVisible(ProjectsPage.ConnectProjectButton);
+
             SFTests.Log("   b. Click the \"Connect\" button");
             m_User.ClicksOn(ProjectsPage.ConnectProjectButton);
+
             SFTests.Log("   c. Wait for Connect Paratext Project page to appear");
             m_User.WaitsForUrl(ConnectProjectPage.UrlSuffix);
-            SFTests.Log("   d. Click on the Connect button");
+
+            if (sourceProject != null)
+            {
+                SFTests.Log("   d. Enter Source Project name");
+                m_User.SetsTextOfTo(ConnectProjectPage.SourceTextInput, sourceProject);
+                Thread.Sleep(TimeSpan.FromSeconds(1));
+                m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
+                Thread.Sleep(TimeSpan.FromSeconds(1));
+            }
+
+            SFTests.Log("   e. Click on the Connect button");
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
-            SFTests.Log("   e. Wait for the project name to show up");
+
+            SFTests.Log("   f. Wait for the project name to show up");
             //m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
             Assert.That(ConnectProjectPage.VerifyProjectConnected(m_User, projectName), Is.True, "Should successfully connect");
         }
@@ -338,7 +351,7 @@ namespace SFTests
             }
         }
 
-        public void SetUpTestCase(bool doDelete)
+        public void SetUpTestCase(bool doDelete, string? sourceProject = null)
         {
             SFTests.Log("In SetupTestCase, where we expect it to be the project page, the URL is: " + m_User.CurrentUrl);
             // If we don't have a project open, we will be on the Projects Page.
@@ -354,7 +367,7 @@ namespace SFTests
 
             // Reconnect to our project
             SFTests.Log("Connect to project");
-            ConnectToProject(SFTests.ProjectName);
+            ConnectToProject(SFTests.ProjectName, sourceProject);
 
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
         }
