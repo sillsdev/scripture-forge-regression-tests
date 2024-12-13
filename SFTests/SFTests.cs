@@ -1016,11 +1016,9 @@ namespace SFTests
             Log("DOK172_AddAndEditQuestionOnOverviewPage has completed!");
         }
 
-        /// <dokimiondate>12/2/24</dokimiondate>
-        // BROKEN: We need to click "add question" before we can add a question.
-        // ALSO: the old test also un-archived the question.
+        /// <dokimiondate>12/13/24</dokimiondate>
         [Test]
-        [Category("Broken")]
+        [Category("Daily")]
         public void DOK174_ArchivedQuestionsOnOverviewPage()
         {
             // Was TestLodge TC30
@@ -1071,10 +1069,17 @@ namespace SFTests
             Log("12.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true);
 
-            Log("13.Select the Book, Chapter and verse from the drop-down");
+            Log("13.Click on the Manage Questions from the navigation drawer");
+            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+
+            Log("14.Add a question by clicking on the “Add Question” button");
+            Thread.Sleep(TimeSpan.FromMilliseconds(3000));
+            m_User.ClicksOn(ManageQuestionsPage.AddQuestionButton);
+
+            Log("   Select the Book, Chapter and verse from the drop-down");
             m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceInput, "MAT 1:1");
 
-            Log("14.Add a text question and Click Save button");
+            Log("   Add a text question and Click Save button");
             string desiredQuestionText = "This is my question.";
             m_User.ClicksOn(AddQuestionDialog.QuestionText);
             m_User.SetsTextOfTo(AddQuestionDialog.QuestionText, desiredQuestionText);
@@ -1082,26 +1087,23 @@ namespace SFTests
             m_User.ClicksOn(AddQuestionDialog.SaveButton);
             m_User.WaitsFor(() => m_User.AsksIsVisible(AddQuestionDialog.QuestionText) == false);
 
-            Log("15.Click on the Manage Questions from the navigation drawer");
-            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
-
-            Log("16.Verify that the question created is appeared");
+            Log("15.Verify that the question created is appeared in the manage questions page");
             m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionCount) == "1");
 
-            Log("17.Click on the book in which the question created");
+            Log("   Click on the book in which the question created");
             m_User.ClicksOn(ManageQuestionsPage.BookIcon("Matthew"));
             m_User.ClicksOn(ManageQuestionsPage.ChapterIcon("Matthew", 1));
 
-            Log("18.Click on the Archive button present on the question");
+            Log("16.    Click on the “Archive” button for the newly created question");
             m_User.ClicksOn(ManageQuestionsPage.ArchiveQuestionButton("Matthew", 1, 1));
 
-            Log("19.Verify that the Archive confirmation message appears");
+            Log("17.Verify that the Archive confirmation message appears");
+            ;       // I sent email to Santhosh saying there is no confirmation.
+
+            Log("18.Click on the Archive button");
             ;
 
-            Log("20.Click on the Archive button");
-            ;
-
-            Log("21.Verify that the Question has been moved to the Archived section at the bottom");
+            Log("19.Verify that the Question has been moved to the Archived section at the bottom");
             // We need to expand the twisties to see the question:
             m_Task.ExpandSelectionTwisty(ManageQuestionsPage.ArchivedBookIcon);
             m_Task.ExpandSelectionTwisty(ManageQuestionsPage.ArchivedChapterIcon(1));
