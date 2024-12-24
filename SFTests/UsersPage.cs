@@ -4,6 +4,7 @@ namespace SFTests
     static class UsersPage
     {
         public static string UrlSuffix = "/users";
+        public static string Header = "//app-users//h1";
 
         public static string AllTab = "//div[@role='tab']//span[contains(text(),'All')]";
         public static string MembersTab = "//div[@role='tab']//span[contains(text(),'Paratext Members')]";
@@ -24,10 +25,12 @@ namespace SFTests
         public static string InviteLanguage = "//mat-form-field[@id='invitation-language']";
         public static string ChooseEnglish = "//mat-option/span[contains(text(),'English (US)')]";
         public static string SendButton = "//*[@id='send-btn']";
+        public static string SendButtonLabel = SendButton + "//*[contains(@class,'mdc-button__label')]";
 
         public static string SnackBar = "//simple-snack-bar/div";
 
         public static string ShareLinkButton = "//app-share-button";
+        public static string ShareLinkButtonLabel = ShareLinkButton + "//*[contains(@class,'mdc-button__label')]";
         public static string RemoveUserButton(int row) => $"//tr[{row}]//button";
         public static string ConfirmRemoveUserButton = "//div[@id='cdk-overlay-0']//button[2]";
         

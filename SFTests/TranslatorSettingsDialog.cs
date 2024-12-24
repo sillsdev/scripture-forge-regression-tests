@@ -12,5 +12,6 @@ namespace SFTests
         public static string NumberSuggestionsSelect = "//mat-select[@id='num-suggestions-select']";
         public static string ShowBiblicalTermsSwitch = "//button[@id='biblical-terms-enabled-switch-button']";
         public static string TransliterateBiblicalTermsSwitch = "//button[@id='transliterate-biblical-terms-switch-button']";
+        public static string CloseButton = "//span[contains(text(),'Close')]";
     }
 }

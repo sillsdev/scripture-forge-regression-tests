@@ -52,6 +52,7 @@ namespace SFTests
 
         // The delete button
         public static string DeleteProjectButton = "//button[@id='delete-btn']";
+        public static string DeleteProjectButtonLabel = DeleteProjectButton + "//*[contains(@class,'mdc-button__label')]";
 
         // Delete confirmation dialog
         public static string DeleteProjectNameInput = "//mat-dialog-content//input";

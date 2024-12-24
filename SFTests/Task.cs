@@ -274,7 +274,7 @@ namespace SFTests
             // Only the Admin user can delete the project
             if (false == m_User.AsksIsVisible(PageCommon.LoggedInAs))
             {
-                SFTests.Log("   a. Click on user menu to see who is logged in");
+                SFTests.Log("   Click on user menu to see who is logged in");
                 m_User.ClicksOn(PageCommon.UserMenu);
                 Thread.Sleep(TimeSpan.FromMilliseconds(500));
             }
@@ -285,28 +285,33 @@ namespace SFTests
             }
             if (username == SFTests.Settings["AdminName"])
             {
-                SFTests.Log($"   b. \"{username}\" is deleting project {projectName}");
+                SFTests.Log($"   \"{username}\" is deleting project {projectName}");
+                if (m_User.AsksIsVisible(PageCommon.SyncIcon))
+                {
+                    int tries = 0;
+                    while (m_User.GetsAttributeOf(PageCommon.SyncIcon, "class").Contains("sync-in-progress"))
+                    {
+                        tries++;
+                        SFTests.Log($"   Waiting for sync to finish before deleting project, try {tries}");
+                        Thread.Sleep(TimeSpan.FromSeconds(10));
+                        if (tries > 60)     // 10 minutes at 10 seconds per try
+                            break;
+                    }
+                }
                 m_User.ClicksOn(PageCommon.Settings);
-                SFTests.Log("   c. Click Delete Project button");
+                SFTests.Log("   Click Delete Project button");
                 m_User.ScrollTo(SettingsPage.DeleteProjectButton);
                 LocatorClickOptions options = new LocatorClickOptions();
                 options.Timeout = 5 * 60 * 1000;        // 5 minutes to allow Paratext Sync to happen if needed, in milliseconds
                 m_User.ClicksOn(SettingsPage.DeleteProjectButton, clickOptions: options);
-                SFTests.Log("   d. Enter project name");
+                SFTests.Log("   Enter project name");
                 m_User.SetsTextOfTo(SettingsPage.DeleteProjectNameInput,projectName);
-                SFTests.Log("   e. Click Delete button");
+                SFTests.Log("   Click Delete button");
                 m_User.ClicksOn(SettingsPage.ReallyDeleteButton);
-
-                // Give time for the notice to show
-                // (As of 9/12/24 it doesn't show the notice.)
-                //SFTests.Log("   f. Wait for delete verification dialog");
-                //m_User.WaitsForVisible(SettingsPage.DeletedNotification);
-                //SFTests.Log("   g. Click Close");
-                //m_User.ClicksOn(SettingsPage.CloseNotificationButton);
             }
             else
             {
-                SFTests.Log($"   b. \"{username}\" is not allowed to delete the project");
+                SFTests.Log($"   \"{username}\" is not allowed to delete the project");
             }
 
         }

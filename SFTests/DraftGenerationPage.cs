@@ -3,6 +3,7 @@
     internal class DraftGenerationPage
     {
         // First page:
+        public static string Header = "//h1";
         public static string GenerateDraftButton = "//span[@class='mdc-button__label'][contains(text(), 'Generate draft')]";
         public static string SignUpForDraftingButton = "//span[@class='mdc-button__label'][contains(text(), 'Sign up for drafting')]";
         public static string DiagnosticInformationToggle = "//h3[contains(text(), 'Diagnostic Information')]";

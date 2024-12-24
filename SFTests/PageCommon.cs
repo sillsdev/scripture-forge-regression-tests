@@ -1,5 +1,6 @@
 using System.Threading;
 using System;
+using System.Diagnostics;
 
 namespace SFTests
 {
@@ -15,8 +16,6 @@ namespace SFTests
         // covers everything else so we can't click on anything else, including the
         // button that opened the menu.  If we click on the backdrop, the menu closes.
         static public string MenuBackdrop = "//div[contains(@class, 'cdk-overlay-backdrop')]";
-
-        static public string PageNotFound = "//h1[contains(text(),'Page not found')]";
 
         // Occasional extra bar at the top:
         static public string UpdateMessage = "//span[@class='refresh-message']";
@@ -45,18 +44,26 @@ namespace SFTests
         private const string NavigationItems = "//mat-nav-list[@id='tools-menu-list']";
         static public string TranslateSection = NavigationItems + "/mat-list-item[1]/span";
         static public string TranslateOverview = NavigationItems + "//span[contains(text(), 'Overview')]";
+        static public string TranslateOverviewSpanish = NavigationItems + "//span[contains(text(), 'Panorama general')]";
         static public string TranslateEditAndReview = NavigationItems + "//span[contains(text(), 'Edit & review')]";
+        static public string TranslateEditAndReviewSpanish = NavigationItems + "//span[contains(text(), 'Editar y revisar')]";
         static public string TranslateGenerateDraft = NavigationItems + "//span[contains(text(), 'Generate draft')]";
+        static public string TranslateGenerateDraftSpanish = NavigationItems + "//span[contains(text(), 'Generar borrador')]";
         static public string CommunityCheckingSection = NavigationItems + "/mat-list-item[2]/span";
         static public string CommunityCheckingManageQuestions = NavigationItems + "//span[contains(text(), 'Manage questions')]";
+        static public string CommunityCheckingManageQuestionsSpanish = NavigationItems + "//span[contains(text(), ' Administrar preguntas ')]";
         static public string CommunityQandA = NavigationItems + "//span[contains(text(), 'Questions & answers')]";
-        static public string CommunityMyProgress = NavigationItems + "//span[contains(text(), 'My progress')]";
+        static public string CommunityQandASpanish = NavigationItems + "//span[contains(text(), 'Preguntas y respuestas')]";
 
         // Items at bottom of left side:
         private const string AdminScope = "//mat-nav-list[@id='admin-pages-menu-list']";
-        static public string Synchronize = $"{AdminScope}/a[1]";
-        static public string Users = $"{AdminScope}/a[2]";
-        static public string Settings = $"{AdminScope}/a[3]";
+        static public string Synchronize = AdminScope + "//*[contains(text(),'Sync with Paratext')]";
+        static public string SynchronizeSpanish = AdminScope + "//*[contains(text(),'Sincronizar')]";
+        static public string SyncIcon = AdminScope + "//*[@id='sync-icon']";
+        static public string Users = AdminScope + "//*[contains(text(),'Users')]";
+        static public string UsersSpanish = AdminScope + "//*[contains(text(),'Usuarios')]";
+        static public string Settings = AdminScope + "//*[contains(text(),'Settings')]";
+        static public string SettingsSpanish = AdminScope + "//*[contains(text(),'Configuración')]";
 
         // These dialogs might show up:
         static public string ProjectDeletedDialogTitle = "//mat-dialog-title[contains(text(), 'project has been deleted')]";
@@ -70,5 +77,9 @@ namespace SFTests
         public static string ShowDetailsButton = "//a[text()='Show details']";
         public static string CloseErrorButton = "//ng-component//*[contains(text(), 'Close')]";
 
+        // "Page not found" items:
+        static public string PageNotFound = "//h1[contains(text(),'Page not found')]";
+        static public string RedirectingMessage = "//p[contains(text(), 'Redirecting')]";
+        static public string RedirectBar = "//div[@id='redirect-progress-bar']";
     }
 }
