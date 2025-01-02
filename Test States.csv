@@ -47,17 +47,17 @@ DOK189,TC45,Can’t do,"Needs to be able to log in two users, not just use link.
 ,TC46,Does not exist,
 DOK190,TC47,Needs to be updated!,
 DOK191,TC48,Can't do,Can't verify text sizes
-DOK192,TC49,Needs to be updated!,
-DOK193,TC50,Needs to be updated!,
-DOK194,TC51,Needs to be updated!,
-DOK195,TC52,Needs to be updated!,
-DOK196,TC53,Needs to be updated!,Can’t verify the “progress circles”.
+DOK192,TC49,To be deprecated,
+DOK193,TC50,To be deprecated,
+DOK194,TC51,Done,
+DOK195,TC52,Done,
+DOK196,TC53,Done,Can’t verify the “progress circles”.
 DOK197,TC54,Can't do,My project doesn’t have multiple chapters of data.
 DOK198,TC55,Can’t do,I can’t move the slide to change the %.
 DOK199,TC56,Can’t do,I can’t move the slide to change the %.
-DOK200,TC57,Needs to be updated!,
-DOK201,TC58,Needs to be updated!,
-DOK202,TC59,Needs to be updated!,
+DOK200,TC57,Done,
+DOK201,TC58,Done,
+DOK202,TC59,Done,
 ,TC60,Can’t do,Can’t verify that Paratext sees the changes
 ,TC61,On Kanban board,
 ,TC62,On Kanban board,
@@ -86,15 +86,15 @@ DOK202,TC59,Needs to be updated!,
 ,TC85,In “Do Not Execute” section of TestLodge,
 ,TC86,Can’t do,Can’t automate interacting with Paratext.
 ,TC87,On Kanban board,
-DOK213,TC88,Needs to be updated!,
-DOK214,TC89,Needs to be updated!,
-DOK215,TC90,Needs to be updated!,
+DOK213,TC88,Broken,Description not clear; email sent 1/2/25
+DOK214,TC89,Done,
+DOK215,TC90,Done,
 DOK319,TC91,Deprecated,
 DOK320,TC92,Deprecated,
-DOK216,TC93,Needs to be updated!,
+DOK216,TC93,Done,
 DOK217,TC94,Won't do,We delete projects every test case
 DOK218,TC95,Can't do,I can't turn off the internet
-DOK219,TC96,Needs to be updated!,
+DOK219,TC96,Done,
 DOK220,TC97,Can't do,I don't have Transcelerator
 DOK221,TC98,Can't do,I don't have Transcelerator
 DOK222,TC99,Can't do,I don't have Transcelerator
@@ -104,7 +104,7 @@ DOK010,TC102,Can't do,I don't have Transcelerator (See 'Full Regression')
 DOK011,TC103,Can't do,Need to do something special in Paratext (See 'Full Regression')
 DOK012,TC104,Can't do,I can't turn off the internet (See 'Full Regression')
 DOK225,TC105,Won't do,Pure subset of TC106
-DOK226,TC106,Needs to be updated!,
+DOK226,TC106,Done,
 DOK227,TC107,Can't do,Can't open an email app
 DOK228,TC108,Can’t do,Can't open an email app
 DOK321,TC109,Deprecated,

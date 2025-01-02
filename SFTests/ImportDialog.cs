@@ -15,5 +15,7 @@ namespace SFTests
         public static string TransceleratorLearnMore = "//button//*[contains(text(),'Transcelerator')]//ancestor::button//following-sibling::a";
         public static string SpreadsheetLearnMore = "//button//*[contains(text(),'spreadsheet')]//ancestor::button//following-sibling::a";
         public static string CloseButton = "//button[@mat-dialog-close]";
+        public static string Background = "//div[@class='cdk-overlay-container']";
+
     }
 }

@@ -51,6 +51,13 @@ namespace SFTests
             Thread.Sleep(TimeSpan.FromSeconds(0.5));
         }
 
+        public void ClicksAt(string selector, int xOffset, int yOffset)
+        {
+            var box = m_Page.Locator(selector).BoundingBoxAsync().Result;
+            m_Page.Mouse.ClickAsync(box.X + xOffset, box.Y + yOffset).Wait();
+            Thread.Sleep(TimeSpan.FromSeconds(0.5));
+        }
+
         public void QuickClicks(string selector, PageLocatorOptions? locateOptions=null, LocatorClickOptions? clickOptions=null, bool first=false)
         {
             if (first)
