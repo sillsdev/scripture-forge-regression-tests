@@ -2,6 +2,7 @@
 using System.Threading;
 using System;
 using NUnit.Framework;
+using System.Net.NetworkInformation;
 
 namespace SFTests
 {
@@ -38,7 +39,20 @@ namespace SFTests
         public static string TargetVerseNote(int chapter, int verse) => TargetVerseText(chapter, verse) + "//display-note";
         
         // This is in the popup when clicking on the VerseNote in the text:
-        public static string NoteText = "//div[@class='note-content']";
+        public static string NotesDialog = "//mat-dialog-content";
+        public static string NotesMenu = NotesDialog + "//*[@id='text-menu-button']";
+        public static string NotesShowChangesMenuItem = "//*[contains(text(), 'Show changes')]";
+        public static string NotesHideChangesMenuItem = "//*[contains(text(), 'Hide changes')]";
+        public static string NotesVerseParts = NotesDialog + "//*[@class='text']/div";
+        public static string NotesArea = NotesDialog + "//*[contains(@class,'notes')]";
+        public static string NoteArea = NotesArea + "/div[1]";
+        public static string CommentArea = NotesArea + "/div[2]";
+        public static string NoteTextText = NoteArea + "//*[@class='note-content']";
+        public static string NoteTextUserName = NoteArea + "//*[@class='user-name']";
+        public static string NoteTextDate = NoteArea + "//*[@class='date-created']";
+        public static string NoteCommentText = CommentArea + "//*[@class='note-content']";
+        public static string NoteCommentUserName = CommentArea + "//*[@class='user-name']";
+        public static string NoteCommentDate = CommentArea + "//*[@class='date-created']";
 
         public static string[] EnterVerseText(int chapter, User user, bool erase=false)
         {

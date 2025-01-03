@@ -115,6 +115,23 @@ DOK325,TC113,Deprecated,
 DOK232,TC114,Done,
 DOK233,TC115,Broken,Dokimion needs to be updated per changes to product.
 DOK234,TC116,Done,
-DOK235,TC117,,
-DOK236,TC118,,
-DOK237,TC119,,
+DOK235,TC117,Can’t do,Can’t tell difference between “read” and “unread” states of icon.
+DOK236,TC118,Done,Has some TODO’s.
+DOK237,TC119,Can’t do,Requires interaction with Paratext to edit a comment.
+DOK238,TC120,Can’t do,Requires interaction with Paratext to delete a comment.
+DOK239,TC121,Can’t do,Requires interaction with Paratext to assign a comment.
+DOK240,TC122,Can’t do,Requires interaction with Paratext to unassign a comment.
+DOK241,TC123,Can’t do,Requires interaction with Paratext to reattach a comment.
+DOK242,TC124,Can’t do,Requires interaction with Paratext to change a note’s icon
+DOK243,TC125,Can’t do,Requires interaction with Paratext to resolve a note
+DOK244,TC126,Can’t do,Requires interaction with Paratext to un-resolve a note
+DOK245,TC127,Can’t do,Requires interaction with Paratext to see a note conflict
+DOK246,TC128,Done,Has some TODO’s.
+DOK247,TC129,,
+DOK248,TC130,,
+DOK249,TC131,,
+DOK250,TC132,,
+DOK251,TC133,,
+DOK252,TC134,,
+DOK253,TC135,,
+DOK254,TC136,,

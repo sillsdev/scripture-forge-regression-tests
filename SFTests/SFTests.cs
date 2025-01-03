@@ -3698,11 +3698,6 @@ namespace SFTests
             Log("36.Verify the answer count displays more than 1 count.");
             Log("37.Verify the likes count displays more than 1 count.");
 
-
-
-
-
-
             Assert.Fail("This test is incomplete");
 
             Log("DOK233_CheckManageQuestionsCounts has completed!");
@@ -3711,7 +3706,7 @@ namespace SFTests
 
         /// <dokimiondate>12/2/24</dokimiondate>
         [Test]
-        [Category("New")]
+        [Category("Daily")]
         public void DOK234_VerifyNoteIcon()
         {
             // Was TestLodge TC116
@@ -3788,8 +3783,8 @@ namespace SFTests
             m_User.ClicksOn(TranslatePage.TargetVerseNote(1, 1));
 
             Log("18.    Verify that the text added in the PT appeared");
-            m_User.WaitsForVisible(TranslatePage.NoteText);
-            string noteText = m_User.GetsTextOf(TranslatePage.NoteText);
+            m_User.WaitsForVisible(TranslatePage.NoteTextText);
+            string noteText = m_User.GetsTextOf(TranslatePage.NoteTextText);
             Assert.That(noteText, Contains.Substring("This is a note on Mark 1:1."), "Note should have correct contents.");
 
             Log("    Close the note");
@@ -3800,6 +3795,238 @@ namespace SFTests
             TryToDeleteCurrentProject();
 
             Log("DOK234_VerifyNoteIcon has completed!");
+        }
+
+
+        /// <dokimiondate>12/2/24</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK236_VerifyNoteComment()
+        {
+            // Was TestLodge TC118
+            Log("In DOK236_VerifyNoteComment...");
+
+            Log("Setup steps:");
+            Log("1.Open the Paratext application.");
+            Log("2.Click on the hamburger(menu) icon.");
+            Log("3.Click on the “Switch to full menu” arrow.");
+            Log("4.Click on ‘New Project.’");
+            Log("5.Verify that the project properties dialog box appeared.");
+            Log("6.Click on the “Edit” button in the Short Name.");
+            Log("7.Verify that the “Edit full name” dialog box appeared.");
+            Log("8.Enter the Project name as ‘Project SIL’ in the full name field.");
+            Log("9.Click on the Ok button.");
+            Log("10.Verify that the “Edit full name” dialog box disappeared.");
+            Log("11.Select “French” as a project language in the Language dropdown.");
+            Log("12.Select the project type as ‘Standard Translation’ in the Type of the project.");
+            Log("13.Click the Register online button.");
+            Log("14.Verify that the user is redirected to the registry page.");
+            Log("15.Enter the details of the project and click ‘Register’.");
+            Log("16.Verify that the project is registered successfully.");
+            Log("17.Click on the project hamburger icon in the Paratext application.");
+            Log("18.Click on the “Switch to full menu” arrow.");
+            Log("19.Click on ‘Manage Books’ -> ‘Create Books’.");
+            Log("20.Select the books(Genesis, Mathew, Ruth, etc.) to be created in the project and click ‘OK’.");
+            Log("21.Verify that all the selected books have been created in the project.");
+            Log("22.    Open the book “Ruth”");
+            Log("23.    Right click on any of the verse");
+            Log("24.    Click on the Insert note");
+            Log("25.    Verify that the note dialog appeared");
+            Log("26.    Enter the text note in note dialog and click ok");
+            Log("27.    Verify that the note icon appears on the verse");
+            Log("28.Click on the hamburger icon in the Paratext application.");
+            Log("29.Click on ‘Send / Receive Projects’.");
+            Log("30.Verify that the dialog box has the message “Paratext sent the entire project”.");
+            Log("31.Close the dialog box by clicking the “Close” button.");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action steps");
+            Log("1. Open the URL https://qa.scriptureforge.org/ in any browser.");
+            Log("2. Click the Login button on the “landing” page.");
+            Log("3. Click the “Log In With Paratext” button.");
+            Log("4. Enter the project admin credentials.");
+            Log("5. Verify that the user is logged in successfully.");
+            Log("6. Verify that the user lands on the \"My Projects\" page upon successful login.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("   Navigate to the “Connect-Project” page");
+            ConnectProjectPage.NavigateToConnectToProject(m_User);
+
+            Log("7. Click \"Connect\" on the \"Sample French\" project.");
+            Log("8. Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("9. Select \"DBL resources\" or any project from the \"Source Text (optional)\" dropdown list.");
+            Log("10. Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("11. Click the \"Connect\" button.");
+            Log("12. Wait a few minutes");
+            Log("13. Verify that the project is connected successfully");
+            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+
+            Log("14.    Click on “Edit and Review” in the navigation bar");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+
+            Log("15.    Select the book and chapter from the dropdown in the header that has a note icon");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Mark"));
+
+            Log("16.    Verify the note icon appeared on the word");
+            m_User.WaitsForVisible(TranslatePage.TargetVerseNote(1, 1));
+
+            Log("17.    Verify the note icon type that is selected in the PT");
+            ;       // TODO
+
+            Log("18.    Verify the note icon appeared in an unread state");
+            ;       // TODO
+
+            Log("19.    Click on the note icon");
+            m_User.ClicksOn(TranslatePage.TargetVerseNote(1, 1));
+
+            Log("20.    Verify the note dialog appeared");
+            m_User.WaitsForVisible(TranslatePage.NotesDialog);
+
+            Log("21.    Verify the comment appeared along with the username and timestamp");
+            m_User.WaitsForVisible(TranslatePage.NoteCommentText);
+            string text = m_User.GetsTextOf(TranslatePage.NoteCommentText);
+            Assert.That(text, Contains.Substring("A comment on the note."), "Note should have correct comment.");
+            text = m_User.GetsTextOf(TranslatePage.NoteCommentUserName);
+            Assert.That(text, Contains.Substring("Me"), "Note should have correct username.");
+            text = m_User.GetsTextOf(TranslatePage.NoteCommentDate);
+            Assert.That(text, Contains.Substring("Jan 3, 2025"), "Note should have correct date.");
+
+            Log("22.    Close the note dialog by clicking the \"Close\" button");
+            m_User.ClicksOn(PageCommon.CloseButton);
+
+            Log("23.    Verify the note icon appeared in a read state");
+
+            Log("24.    Logout from the Project Administrator");
+            Log("We don't log out so the Admin can delete the project.");
+
+            Log("Cleanup Steps:");
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK236_VerifyNoteComment has completed!");
+        }
+
+
+        /// <dokimiondate>12/2/24</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK246_VerifyShowNoteChanges()
+        {
+            // Was TestLodge TC128
+            Log("In DOK246_VerifyShowNoteChanges...");
+
+            Log("Setup steps:");
+            Log("1.Open the Paratext application.");
+            Log("2.Click on the hamburger(menu) icon.");
+            Log("3.Click on the “Switch to full menu” arrow.");
+            Log("4.Click on ‘New Project.’");
+            Log("5.Verify that the project properties dialog box appeared.");
+            Log("6.Click on the “Edit” button in the Short Name.");
+            Log("7.Verify that the “Edit full name” dialog box appeared.");
+            Log("8.Enter the Project name as ‘Project SIL’ in the full name field.");
+            Log("9.Click on the Ok button.");
+            Log("10.Verify that the “Edit full name” dialog box disappeared.");
+            Log("11.Select “French” as a project language in the Language dropdown.");
+            Log("12.Select the project type as ‘Standard Translation’ in the Type of the project.");
+            Log("13.Click the Register online button.");
+            Log("14.Verify that the user is redirected to the registry page.");
+            Log("15.Enter the details of the project and click ‘Register’.");
+            Log("16.Verify that the project is registered successfully.");
+            Log("17.Click on the project hamburger icon in the Paratext application.");
+            Log("18.Click on the “Switch to full menu” arrow.");
+            Log("19.Click on ‘Manage Books’ -> ‘Create Books’.");
+            Log("20.Select the books(Genesis, Mathew, Ruth, etc.) to be created in the project and click ‘OK’.");
+            Log("21.Verify that all the selected books have been created in the project.");
+            Log("22.    Open the book “Ruth”");
+            Log("23.    Right click on any of the verse");
+            Log("24.    Click on the Insert note");
+            Log("25.    Verify that the note dialog appeared");
+            Log("26.    Enter the text note in note dialog and click ok");
+            Log("27.    Verify that the note icon appears on the verse");
+            Log("28.Click on the hamburger icon in the Paratext application.");
+            Log("29.Click on ‘Send / Receive Projects’.");
+            Log("30.Verify that the dialog box has the message “Paratext sent the entire project”.");
+            Log("31.Close the dialog box by clicking the “Close” button.");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action steps");
+            Log("1. Open the URL https://qa.scriptureforge.org/ in any browser.");
+            Log("2. Click the Login button on the “landing” page.");
+            Log("3. Click the “Log In With Paratext” button.");
+            Log("4. Enter the project admin credentials.");
+            Log("5. Verify that the user is logged in successfully.");
+            Log("6. Verify that the user lands on the \"My Projects\" page upon successful login.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("   Navigate to the “Connect-Project” page");
+            ConnectProjectPage.NavigateToConnectToProject(m_User);
+
+            Log("7. Click \"Connect\" on the \"Sample French\" project.");
+            Log("8. Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("9. Select \"DBL resources\" or any project from the \"Source Text (optional)\" dropdown list.");
+            Log("10. Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("11. Click the \"Connect\" button.");
+            Log("12. Verify that the project is connected successfully");
+            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+
+            Log("13.    Click on “Edit and Review” in the navigation bar");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+
+            Log("14.    Select the book from the dropdown that has a created PT note icon");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Mark"));
+
+            Log("       Verify that the note created in the Paratext appears");
+            m_User.WaitsForVisible(TranslatePage.TargetVerseNote(1, 1));
+
+            Log("15.    Verify that the PT note icon appears in the unread state");
+            Log("16.    Verify the note icon type that is selected in the PT");
+            ;       // TODO
+
+            Log("17.    Click on the note icon");
+            m_User.ClicksOn(TranslatePage.TargetVerseNote(1, 1));
+
+            Log("18.    Verify the note dialog appeared.");
+            m_User.WaitsForVisible(TranslatePage.NotesDialog);
+
+            Log("19.    Click on the three-dot button below \"Unassigned\"(top of right corner)");
+            m_User.ClicksOn(TranslatePage.NotesMenu);
+
+            Log("20.    Verify the \"Show changes\" appeared.");
+            m_User.WaitsForVisible(TranslatePage.NotesShowChangesMenuItem);
+
+            Log("21.    Click the \"Show changes\".");
+            m_User.ClicksOn(TranslatePage.NotesShowChangesMenuItem);
+
+            Log("22.    Verify the original sentence that appeared below to underline.");
+            int parts = m_User.GetsCountOf(TranslatePage.NotesVerseParts);
+            Assert.That(parts, Is.EqualTo(2), "There should be two parts, current and original.");
+
+            Log("23.    Click on the three-dot button below \"Unassigned\"(top of right corner)");
+            m_User.ClicksOn(TranslatePage.NotesMenu);
+
+            Log("24.    Verify the \"Hide changes\" appeared.");
+            m_User.WaitsForVisible(TranslatePage.NotesHideChangesMenuItem);
+
+            Log("25.    Click the \"Hide changes\".");
+            m_User.ClicksOn(TranslatePage.NotesHideChangesMenuItem);
+
+            Log("26.    Verify the original sentence disappeared below to underline.");
+            parts = m_User.GetsCountOf(TranslatePage.NotesVerseParts);
+            Assert.That(parts, Is.EqualTo(1), "There should be one part, current.");
+
+            Log("27.    Close the note dialog by clicking the \"Close\" button.");
+            m_User.ClicksOn(PageCommon.CloseButton);
+
+            Log("28.    Verify the note icon appeared in a read state.");
+            ;       // TODO
+
+            Log("Cleanup Steps:");
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK246_VerifyShowNoteChanges has completed!");
         }
 
 
