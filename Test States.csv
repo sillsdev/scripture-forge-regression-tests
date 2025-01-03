@@ -86,7 +86,7 @@ DOK202,TC59,Done,
 ,TC85,In “Do Not Execute” section of TestLodge,
 ,TC86,Can’t do,Can’t automate interacting with Paratext.
 ,TC87,On Kanban board,
-DOK213,TC88,Broken,Description not clear; email sent 1/2/25
+DOK213,TC88,Broken,Dokimion needs to be updated per changes to product.
 DOK214,TC89,Done,
 DOK215,TC90,Done,
 DOK319,TC91,Deprecated,
@@ -108,17 +108,13 @@ DOK226,TC106,Done,
 DOK227,TC107,Can't do,Can't open an email app
 DOK228,TC108,Can’t do,Can't open an email app
 DOK321,TC109,Deprecated,
-DOK229,TC110,Needs to be updated!,
-DOK230,TC111,Needs to be updated!,
-DOK231,TC112,Needs to be updated!,I sent questions to Santhosh on 10/18/24
+DOK229,TC110,Done,
+DOK230,TC111,Broken,Dokimion needs to be updated per changes to product.
+DOK231,TC112,Broken,Dokimion needs to be updated per changes to product.
 DOK325,TC113,Deprecated,
-DOK232,TC114,Needs to be updated!,I sent questions to Santhosh on 10/18/24
-DOK233,TC115,Needs to be updated!,
-DOK234,TC116,,
+DOK232,TC114,Done,
+DOK233,TC115,Broken,Dokimion needs to be updated per changes to product.
+DOK234,TC116,Done,
 DOK235,TC117,,
 DOK236,TC118,,
 DOK237,TC119,,
-,,,
-,,,
-,,,
-DOK237,TC199,Can’t do,Can’t automate interacting with Paratext.

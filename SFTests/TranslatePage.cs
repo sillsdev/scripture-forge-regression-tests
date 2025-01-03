@@ -34,6 +34,11 @@ namespace SFTests
 
         public static string SourceVerseText(int chapter, int verse) => SourcePane + $"//usx-segment[@data-segment='verse_{chapter}_{verse}']";
         public static string TargetVerseText(int chapter, int verse) => TargetPane + $"//usx-segment[@data-segment='verse_{chapter}_{verse}']";
+        public static string SourceVerseNote(int chapter, int verse) => SourceVerseText(chapter, verse) + "//display-note";
+        public static string TargetVerseNote(int chapter, int verse) => TargetVerseText(chapter, verse) + "//display-note";
+        
+        // This is in the popup when clicking on the VerseNote in the text:
+        public static string NoteText = "//div[@class='note-content']";
 
         public static string[] EnterVerseText(int chapter, User user, bool erase=false)
         {
