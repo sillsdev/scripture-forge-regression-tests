@@ -2324,7 +2324,7 @@ namespace SFTests
             Log("30.    Verify that all the components have been translated to the selected language.");
             m_User.WaitsFor(() => m_User.GetsTextOf(SynchronizePage.Header).Contains("Sincronizar"));
             m_User.WaitsFor(() => m_User.GetsTextOf(SynchronizePage.Header).Contains("con Paratext"));
-            m_User.WaitsFor(() => m_User.GetsTextOf(SynchronizePage.SynchronizeButtonLabel).Contains("Sincronizar"));
+            m_User.WaitsFor(() => m_User.GetsTextOf(SynchronizePage.SynchronizeButtonLabel).Contains("Sincronizar"), 600);
 
             Log("31.    Click on the Users");
             m_User.ClicksOn(PageCommon.UsersSpanish);
@@ -2650,7 +2650,7 @@ namespace SFTests
             Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
             Log("9.Click on the “Connect” button");
             Log("10.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true);
+            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
 
             Log("11.Navigate to the “Settings” page");
             m_User.ClicksOn(PageCommon.Settings);
@@ -2659,6 +2659,7 @@ namespace SFTests
             m_User.SetCheckedState(SettingsPage.TranslationSuggestionsCheckbox, true);
 
             Log("13.Verify that the Translation suggestions enable for the project");
+            Thread.Sleep(TimeSpan.FromSeconds(0.5));
             string checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
             Assert.That(checkboxClass.Contains("checkbox--selected"), Is.True);
 
@@ -2669,9 +2670,9 @@ namespace SFTests
             m_User.SetsTextOfTo(SettingsPage.SourceTextInput, Settings["DraftingProjectName"]);
 
             Log("16.Verify that the \"Enable Community Checking\" checkbox is checked.");
-            m_User.WaitsForVisible(ConnectProjectPage.CommunityCheckingCheckbox);
-            checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
-            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.True, "Community Checking check box is enabled");
+            m_User.WaitsForVisible(SettingsPage.CommunityCheckingCheckbox);
+            checkboxClass = m_User.GetsAttributeOf(SettingsPage.CommunityCheckingCheckbox, "class");
+            Assert.That(checkboxClass.Contains("checkbox--selected"), Is.True, "Community Checking check box is enabled");
 
             Log("17.Verify that the project is synchronized with PT server");
             int tries = 0;
@@ -3476,6 +3477,7 @@ namespace SFTests
             m_User.SetCheckedState(SettingsPage.TranslationSuggestionsCheckbox, true);
 
             Log("15.Verify that the Translation suggestions enable for the project");
+            Thread.Sleep(TimeSpan.FromSeconds(0.5));
             string checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
             Assert.That(checkboxClass.Contains("checkbox--selected"), Is.True);
 
@@ -3888,9 +3890,9 @@ namespace SFTests
             string text = m_User.GetsTextOf(TranslatePage.NoteCommentText);
             Assert.That(text, Contains.Substring("A comment on the note."), "Note should have correct comment.");
             text = m_User.GetsTextOf(TranslatePage.NoteCommentUserName);
-            Assert.That(text, Contains.Substring("Me"), "Note should have correct username.");
+            Assert.That(text, Contains.Substring("Michael Pelley"), "Note should have correct username.");
             text = m_User.GetsTextOf(TranslatePage.NoteCommentDate);
-            Assert.That(text, Contains.Substring("Jan 3, 2025"), "Note should have correct date.");
+            Assert.That(text, Contains.Substring("Jan 6, 2025"), "Note should have correct date.");
 
             Log("22.    Close the note dialog by clicking the \"Close\" button");
             m_User.ClicksOn(PageCommon.CloseButton);

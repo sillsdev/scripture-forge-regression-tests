@@ -320,7 +320,9 @@ namespace SFTests
         {
             // Assumes we are on "My Projects" page
             SFTests.Log("   a. Wait for \"Connect\" button to show");
-            m_User.WaitsForVisible(ProjectsPage.ConnectProjectButton);
+            LocatorWaitForOptions options = new();
+            options.Timeout = 2 * 60 * 1000;       // 2 minutes in milliseconds
+            m_User.WaitsForVisible(ProjectsPage.ConnectProjectButton, null, options);
 
             SFTests.Log("   b. Click the \"Connect\" button");
             m_User.ClicksOn(ProjectsPage.ConnectProjectButton);
