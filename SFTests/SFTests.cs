@@ -3877,7 +3877,11 @@ namespace SFTests
             ;       // TODO
 
             Log("18.    Verify the note icon appeared in an unread state");
-            ;       // TODO
+            m_User.WaitsFor(() =>
+            {
+                string noteClass = m_User.GetsAttributeOf(TranslatePage.TargetVerseNote(1, 1), "class");
+                return noteClass.Contains("note-thread-highlight");
+            });
 
             Log("19.    Click on the note icon");
             m_User.ClicksOn(TranslatePage.TargetVerseNote(1, 1));
@@ -3898,6 +3902,11 @@ namespace SFTests
             m_User.ClicksOn(PageCommon.CloseButton);
 
             Log("23.    Verify the note icon appeared in a read state");
+            m_User.WaitsFor(() =>
+            {
+                string noteClass = m_User.GetsAttributeOf(TranslatePage.TargetVerseNote(1, 1), "class");
+                return false == noteClass.Contains("note-thread-highlight");
+            });
 
             Log("24.    Logout from the Project Administrator");
             Log("We don't log out so the Admin can delete the project.");
@@ -3983,6 +3992,12 @@ namespace SFTests
             m_User.WaitsForVisible(TranslatePage.TargetVerseNote(1, 1));
 
             Log("15.    Verify that the PT note icon appears in the unread state");
+            m_User.WaitsFor(() =>
+            {
+                string noteClass = m_User.GetsAttributeOf(TranslatePage.TargetVerseNote(1, 1), "class");
+                return noteClass.Contains("note-thread-highlight");
+            });
+
             Log("16.    Verify the note icon type that is selected in the PT");
             ;       // TODO
 
@@ -4022,7 +4037,11 @@ namespace SFTests
             m_User.ClicksOn(PageCommon.CloseButton);
 
             Log("28.    Verify the note icon appeared in a read state.");
-            ;       // TODO
+            m_User.WaitsFor(() =>
+            {
+                string noteClass = m_User.GetsAttributeOf(TranslatePage.TargetVerseNote(1, 1), "class");
+                return false == noteClass.Contains("note-thread-highlight");
+            });
 
             Log("Cleanup Steps:");
             Log("     Delete the project.");
