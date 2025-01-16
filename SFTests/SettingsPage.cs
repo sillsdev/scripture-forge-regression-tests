@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 namespace SFTests
 {
     // This class holds the xpaths for the Settings page.
@@ -21,14 +23,19 @@ namespace SFTests
         // The items under "Translation draft generation"
         public static string DifferentSourceDraftingCheckbox = "//input[@id='checkbox-alternate-source-enabled-input']";
         public static string DifferentSourceTrainingCheckbox = "//input[@id='checkbox-alternate-training-source-enabled-input']";
-        public static string AdditionalTrainingCheckbox = "//input[@id='checkbox-pre-translation-additional-training-data-input']";
+        public static string AdditionalSourceTrainingCheckbox = "//input[@id='checkbox-additional-training-source-enabled-input']";
 
         public static string AlternateDraftingSourceText = "//input[contains(@placeholder, 'Alternate drafting source text')]";
         public static string AlternateTrainingSourceText = "//input[contains(@placeholder, 'Alternate training source text')]";
+        public static string AdditionalTrainingSourceText = "//input[contains(@placeholder, 'Additional training source text')]";
 
+        // This works for all the project selection dropdowns in the "Translation draft generation" area
         public static string SelectProject(string name)  => $"//mat-option/span[contains(text(),'{name}')]";
-        public static string AlternateTrainingSourceEnabledTick = "//*[@id=\"alternate-training-source-enabled-status\"]/mat-icon";
-        public static string AlternateTrainingSourceTick = "//*[@id=\"alternate-training-source-status\"]/mat-icon";
+        
+        public static string AlternateTrainingSourceEnabledTick = "//*[@id='alternate-training-source-enabled-status']/mat-icon";
+        public static string AlternateTrainingSourceTick = "//*[@id='alternate-training-source-status']/mat-icon";
+        public static string AdditionalTrainingSourceEnabledTick = "//*[@id='additional-training-source-enabled-status']/mat-icon";
+        public static string AdditionalTrainingSourceTick = "//*[@id='additional-training-source-status']/mat-icon";
 
         // The items under "Community Checking"
         public static string CommunityCheckingCheckbox = "//input[@id='checkbox-community-checking-input']";

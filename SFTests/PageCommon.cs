@@ -34,7 +34,9 @@ namespace SFTests
         static public string LogoutButton = "//button[@id='log-out-link']";
 
         // The items along the left edge
-        static public string ProjectName = "//span[@class='project-name']";
+        // 
+        static public string ProjectName = "//span[contains(@class,'project-name-wrapper')]";
+        static public string ProjectShortName = "//span[contains(@class,'project-short-name')]";
 
         // On the project dropdown:
         static public string ProjectSelect(string projectName) => $"//div[@role='listbox']/mat-option/span[contains(text(), '{projectName}')]";
