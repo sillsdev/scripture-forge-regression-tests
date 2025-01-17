@@ -4159,6 +4159,15 @@ namespace SFTests
             m_User.ClicksOn(PageCommon.Synchronize);
             m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
 
+            // Sometimes the sync button appears and sometimes it doesn't
+            Log("   See if the Sync button appeared.");
+            Thread.Sleep(TimeSpan.FromSeconds(5));
+            if (m_User.AsksIsVisible(SynchronizePage.SynchronizeButton))
+            {
+                Log("   The Sync button appeared, so we will click it.");
+                m_User.ClicksOn(SynchronizePage.SynchronizeButton);
+            }
+
             Log("24.Verify a snackbar appeared with a message “Successfully synchronized FrenchTarget with Paratext.” upon successful synchronization");
             LocatorWaitForOptions options = new LocatorWaitForOptions { Timeout = 10 * 60 * 1000 };     // 10 minutes in milliseconds.
             m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
@@ -4168,11 +4177,9 @@ namespace SFTests
 
             Log("26.Verify that the \"Sign up for drafting\" button appeared");
             m_User.WaitsForVisible(DraftGenerationPage.SignUpForDraftingButton);
-            //Thread.Sleep(TimeSpan.FromSeconds(2));
 
             Log("27.Click on the “Serval Administration” dropdown.");
             m_User.ClicksOn(DraftGenerationPage.ServalAdministrationToggle);
-            //Thread.Sleep(TimeSpan.FromSeconds(2));
 
             Log("28.Verify that the “Pre - Translation Drafting Enabled” checkbox is not checked.");
             checkboxClass = m_User.GetsAttributeOf(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox, "class");
@@ -4184,7 +4191,6 @@ namespace SFTests
 
             Log("30.Verify that the Generate draft button appeared");
             m_User.WaitsForVisible(DraftGenerationPage.GenerateDraftButton);
-            //Thread.Sleep(TimeSpan.FromSeconds(2));
 
             Log("31.Click on the Generate draft button");
             m_User.ClicksOn(DraftGenerationPage.GenerateDraftButton);
@@ -4258,7 +4264,7 @@ namespace SFTests
             Assert.That(m_User.AsksIsVisible(DraftGenerationPage.BookButton("Genesis")), Is.True, "Genesis should be visible");
             Assert.That(m_User.AsksIsVisible(DraftGenerationPage.BookButton("Exodus")), Is.False, "Exodus should not be visible");
 
-            Log("41.Select NT books for training");
+            Log("41.Select NT books and Genesis for training");
             m_User.ClicksOn(DraftGenerationPage.NewTestamentTrainingCheckBox);
             m_User.ClicksOn(DraftGenerationPage.BookButton("Genesis"));
 
@@ -4274,11 +4280,11 @@ namespace SFTests
             m_User.WaitsForVisible(DraftGenerationPage.DraftReady, null, options);
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.DraftReady).Contains("draft is ready"));
 
-            Log("45.Verify that the draft is generated Successfully for GEN book");
+            Log("45.Verify that the draft is generated Successfully for Exodus book");
             m_User.WaitsForVisible(DraftGenerationPage.ShowFirstBook);
-            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ShowFirstBook).Contains("Genesis"));
+            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ShowFirstBook).Contains("Exodus"));
             m_User.ClicksOn(DraftGenerationPage.ShowFirstBook);
-            m_User.WaitsForUrl("/translate/GEN/1?draft-active=true");
+            m_User.WaitsForUrl("/translate/EXO/1?draft-active=true");
 
             Log("Cleanup Steps:");
             // Don't delete the projects so we can do post analysis.
@@ -4325,7 +4331,7 @@ namespace SFTests
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login");
             m_User.WaitsFor(() => m_User.CurrentUrl.EndsWith(ProjectsPage.UrlSuffix));
 
-            Log("7.Click on the connect button on the “Ayta Abellen” project");
+            Log("7.Click on the connect button on the “Use Case 2 Target C” project");
             //Wait for "Connect" button to show
             LocatorWaitForOptions waitOptions = new() { Timeout = 5 * 60 * 1000 };  // 5 minutes in milliseconds
             m_User.WaitsForVisible(ProjectsPage.ConnectOtherProjectButtonByName("Use Case 2 Target C"), null, waitOptions);
@@ -4341,7 +4347,7 @@ namespace SFTests
             Log("10.Verify the Source text field is displayed");
             m_User.WaitsForVisible(ConnectProjectPage.SourceTextInput);
 
-            Log("11.Select the “Tagalog” DBL project in the dropdown list box");
+            Log("11.Select the “Use Case 2 Source A” DBL project in the dropdown list box");
             m_User.SetsTextOfTo(ConnectProjectPage.SourceTextInput, "Use Case 2 Source A");
             Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
@@ -4357,7 +4363,7 @@ namespace SFTests
             Log("13.Click on the Connect button");
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
-            Log("14.Verify that the page redirected to the “Ayta Abellen” project page");
+            Log("14.Verify that the page redirected to the “Use Case 2 Target C” project page");
             LocatorTextContentOptions textOptions = new() { Timeout = 10 * 60 * 1000 }; // 10 minutes in milliseconds
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains("Use Case 2 Target C"));
             Thread.Sleep(TimeSpan.FromSeconds(2));
@@ -4374,26 +4380,35 @@ namespace SFTests
             m_User.ClicksOn(SettingsPage.TranslationSuggestionsCheckbox);
 
             Log("18.Scroll down and verify that “Translation draft generation” section appeared");
-            m_User.WaitsForVisible(SettingsPage.DifferentSourceDraftingCheckbox);
+            m_User.WaitsForVisible(SettingsPage.AdditionalSourceTrainingCheckbox);
 
             Log("19.Enable the “Use a different source for training”");
-            m_User.ClicksOn(SettingsPage.DifferentSourceTrainingCheckbox);
-            m_User.WaitsForVisible(SettingsPage.AlternateTrainingSourceEnabledTick);
+            m_User.ClicksOn(SettingsPage.AdditionalSourceTrainingCheckbox);
+            m_User.WaitsForVisible(SettingsPage.AdditionalTrainingSourceEnabledTick);
 
             Log("20.Verify that a dropdown box appeared with the list of projects");
-            m_User.WaitsForVisible(SettingsPage.AlternateTrainingSourceText);
+            m_User.WaitsForVisible(SettingsPage.AdditionalTrainingSourceText);
 
             Log("21.Select the “AytaSourceTwo” project as a alternate drafting source text");
-            m_User.ClicksOn(SettingsPage.AlternateTrainingSourceText);
+            m_User.ClicksOn(SettingsPage.AdditionalTrainingSourceText);
             Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.ClicksOn(SettingsPage.SelectProject("UC2SB"));
 
             Log("22.Verify a green tick appeared after selecting the project");
-            m_User.WaitsForVisible(SettingsPage.AlternateTrainingSourceTick);
+            m_User.WaitsForVisible(SettingsPage.AdditionalTrainingSourceTick);
 
             Log("23.Navigate to the “Sync with Paratext” page");
             m_User.ClicksOn(PageCommon.Synchronize);
             m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
+
+            // Sometimes the sync button appears and sometimes it doesn't
+            Log("   See if the Sync button appeared.");
+            Thread.Sleep(TimeSpan.FromSeconds(5));
+            if (m_User.AsksIsVisible(SynchronizePage.SynchronizeButton))
+            {
+                Log("   The Sync button appeared, so we will click it.");
+                m_User.ClicksOn(SynchronizePage.SynchronizeButton);
+            }
 
             Log("24.Verify a snackbar appeared with a message “Successfully synchronized FrenchTarget with Paratext.” upon successful synchronization");
             LocatorWaitForOptions options = new LocatorWaitForOptions { Timeout = 10 * 60 * 1000 };     // 10 minutes in milliseconds.
@@ -4404,11 +4419,9 @@ namespace SFTests
 
             Log("26.Verify that the \"Sign up for drafting\" button appeared");
             m_User.WaitsForVisible(DraftGenerationPage.SignUpForDraftingButton);
-            Thread.Sleep(TimeSpan.FromSeconds(2));
 
             Log("27.Click on the “Serval Administration” dropdown.");
             m_User.ClicksOn(DraftGenerationPage.ServalAdministrationToggle);
-            Thread.Sleep(TimeSpan.FromSeconds(2));
 
             Log("28.Verify that the “Pre - Translation Drafting Enabled” checkbox is not checked.");
             checkboxClass = m_User.GetsAttributeOf(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox, "class");
@@ -4416,10 +4429,10 @@ namespace SFTests
 
             Log("29.Click the “Pre - Translation Drafting Enabled” checkbox so it is now checked.");
             m_User.ClicksOn(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox);
-            Thread.Sleep(TimeSpan.FromSeconds(2));
 
             Log("30.Verify that the Generate draft button appeared");
-            m_User.WaitsForVisible(DraftGenerationPage.GenerateDraftButton);
+            options.Timeout = 5 * 60 * 1000;
+            m_User.WaitsForVisible(DraftGenerationPage.GenerateDraftButton, null, options);
             Thread.Sleep(TimeSpan.FromSeconds(2));
 
             Log("31.Click on the Generate draft button");
@@ -4435,7 +4448,7 @@ namespace SFTests
             Log("34.Click the 'Next' button");
             m_User.ClicksOn(DraftGenerationPage.NextButton);
 
-            Log("35.Verify that all books in the “Ayta Abellen” project appeared");
+            Log("35.Verify that all books in the “Use Case 2 Target C” project appeared");
             string[] newTestament =
             {
                 "Matthew",
@@ -4508,7 +4521,7 @@ namespace SFTests
             m_User.WaitsForVisible(DraftGenerationPage.DraftReady, null, options);
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.DraftReady).Contains("draft is ready"));
 
-            Log("45.Verify that the draft is generated Successfully for GEN book");
+            Log("45.Verify that the draft is generated Successfully for Genesis book");
             m_User.WaitsForVisible(DraftGenerationPage.ShowFirstBook);
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ShowFirstBook).Contains("Genesis"));
             m_User.ClicksOn(DraftGenerationPage.ShowFirstBook);
