@@ -1025,7 +1025,7 @@ namespace SFTests
             Log("DOK172_AddAndEditQuestionOnOverviewPage has completed!");
         }
 
-        /// <dokimiondate>12/13/24</dokimiondate>
+        /// <dokimiondate>1/9/25</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK174_ArchivedQuestionsOnOverviewPage()
@@ -1041,7 +1041,7 @@ namespace SFTests
             Log("5.Verify that the project properties dialog box appeared.");
             Log("6.Click on the “Edit” button in the Short Name.");
             Log("7.Verify that the “Edit full name” dialog box appeared.");
-            Log("8.Enter the Project name as ‘Project SIL’ in the full name field.");
+            Log("8.Enter the Project name as ‘Project Alpha’ in the full name field.");
             Log("9.Click on the Ok button.");
             Log("10.Verify that the “Edit full name” dialog box disappeared.");
             Log("11.Select “French” as a project language in the Language dropdown.");
@@ -1070,7 +1070,7 @@ namespace SFTests
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            Log("7.Click \"Connect\" on the project \"Project SIL\".");
+            Log("7.Click \"Connect\" on the project \"Project Alpha\".");
             Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
             Log("9.Select the DBL resources or any project as the Source project.");
             Log("10.Verify that the \"Community Checking\" checkbox is checked.");
@@ -1078,45 +1078,55 @@ namespace SFTests
             Log("12.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
 
-            Log("13.Click on the Manage Questions from the navigation drawer");
+            Log("13.Navigate to the Manage Questions from the navigation drawer");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
 
-            Log("14.Add a question by clicking on the “Add Question” button");
+            Log("14.Click on the “Add Question” button");
             Thread.Sleep(TimeSpan.FromMilliseconds(3000));
             m_User.ClicksOn(ManageQuestionsPage.AddQuestionButton);
 
-            Log("   Select the Book, Chapter and verse from the drop-down");
+            Log("Verify that the “New Question” dialog appeared");
+            m_User.WaitsForVisible(AddQuestionDialog.QuestionText);
+
+            Log("16.Select the Book, Chapter and verse from the drop-down");
             m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceInput, "MAT 1:1");
 
-            Log("   Add a text question and Click Save button");
+            Log("17.Enter the question in the “Question” text box");
             string desiredQuestionText = "This is my question.";
             m_User.ClicksOn(AddQuestionDialog.QuestionText);
             m_User.SetsTextOfTo(AddQuestionDialog.QuestionText, desiredQuestionText);
 
+            Log("18.Click on the “Save” button");
             m_User.ClicksOn(AddQuestionDialog.SaveButton);
             m_User.WaitsFor(() => m_User.AsksIsVisible(AddQuestionDialog.QuestionText) == false);
 
-            Log("15.Verify that the question created is appeared in the manage questions page");
+            Log("19.Verify that the question created is appeared in the manage questions page");
             m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionCount) == "1");
 
-            Log("   Click on the book in which the question created");
+            Log("20.Click on the “Archive” button on the book row");
+            m_User.ClicksOn(ManageQuestionsPage.ArchiveBookButton("Matthew"));
+
+            Log("21.Verify that confirmation dialog box appeared with “Archive” and “Cancel” buttons");
+            m_User.WaitsForVisible(ManageQuestionsPage.ConfirmArchiveButton);
+
+            Log("22.Click on the Cancel button");
+            m_User.ClicksOn(ManageQuestionsPage.CancelButton);
+
+            Log("23.Click on the expansion button in the book and chapter row");
             m_User.ClicksOn(ManageQuestionsPage.BookIcon("Matthew"));
             m_User.ClicksOn(ManageQuestionsPage.ChapterIcon("Matthew", 1));
 
-            Log("16.    Click on the “Archive” button for the newly created question");
+            Log("24.Verify that the question appeaerd after clicking on the chapter row expansion button");
+            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 1, 1)).Contains(desiredQuestionText));
+
+            Log("25.Click on the “Archive” button on the question row");
             m_User.ClicksOn(ManageQuestionsPage.ArchiveQuestionButton("Matthew", 1, 1));
 
-            Log("17.Verify that the Archive confirmation message appears");
-            ;       // I sent email to Santhosh saying there is no confirmation.
-
-            Log("18.Click on the Archive button");
-            ;
-
-            Log("19.Verify that the Question has been moved to the Archived section at the bottom");
+            Log("26.Verify that the Question has been moved to the Archived section at the bottom");
             // We need to expand the twisties to see the question:
             m_Task.ExpandSelectionTwisty(ManageQuestionsPage.ArchivedBookIcon);
             m_Task.ExpandSelectionTwisty(ManageQuestionsPage.ArchivedChapterIcon(1));
-            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.ArchivedQuestionText(1, 1)) == desiredQuestionText);
+            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.ArchivedQuestionText(1, 1)).Contains(desiredQuestionText));
 
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
@@ -4073,7 +4083,7 @@ namespace SFTests
 
             Log("Setup Steps:");
             Log("We will use a pre-configured Paratext project that is already on the Paratext server:");
-            Log("Delete our project so we start clean");
+            Log("Delete our projects so we start clean");
             m_Task.DeleteCurrentProject("Use Case 3 Target C");
             m_Task.DeleteCurrentProject("Use Case 3 Source A");
             m_Task.DeleteCurrentProject("Use Case 3 Source B");
@@ -4268,19 +4278,25 @@ namespace SFTests
             m_User.ClicksOn(DraftGenerationPage.NewTestamentTrainingCheckBox);
             m_User.ClicksOn(DraftGenerationPage.BookButton("Genesis"));
 
-            Log("42.Click on the “Generate draft” button");
+            Log("42.Click on the “Next” button");
+            m_User.ClicksOn(DraftGenerationPage.NextButton);
+
+            Log("43.Verify that the page redirected to the summary page");
+            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.PageTitle).Contains("Summary"));
+
+            Log("44.Click on the “Generate draft” button");
             m_User.ClicksOn(DraftGenerationPage.GenerateDraftButton);
 
-            Log("43.Verify that the spin wheel loading with a Cancel button");
+            Log("45.Verify that the spin wheel loading with a Cancel button");
             m_User.WaitsForVisible(DraftGenerationPage.SpinningWheels);
             m_User.WaitsForVisible(DraftGenerationPage.CancelButton);
 
-            Log("44.Wait until the draft completed");
+            Log("46.Wait until the draft completed");
             options.Timeout = 24 * 60 * 60 * 1000; // 24 hours in milliseconds
             m_User.WaitsForVisible(DraftGenerationPage.DraftReady, null, options);
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.DraftReady).Contains("draft is ready"));
 
-            Log("45.Verify that the draft is generated Successfully for Exodus book");
+            Log("47.Verify that the draft is generated Successfully for Exodus book");
             m_User.WaitsForVisible(DraftGenerationPage.ShowFirstBook);
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ShowFirstBook).Contains("Exodus"));
             m_User.ClicksOn(DraftGenerationPage.ShowFirstBook);
@@ -4315,7 +4331,7 @@ namespace SFTests
 
             Log("Setup Steps:");
             Log("We will use a pre-configured Paratext project that is already on the Paratext server:");
-            Log("Delete our project so we start clean");
+            Log("Delete our projects so we start clean");
             m_Task.DeleteCurrentProject("Use Case 2 Target C");
             m_Task.DeleteCurrentProject("Use Case 2 Source A");
             m_Task.DeleteCurrentProject("Use Case 2 Source B");
@@ -4389,7 +4405,7 @@ namespace SFTests
             Log("20.Verify that a dropdown box appeared with the list of projects");
             m_User.WaitsForVisible(SettingsPage.AdditionalTrainingSourceText);
 
-            Log("21.Select the “AytaSourceTwo” project as a alternate drafting source text");
+            Log("21.Select the “Use Case 2 Source B” project as a alternate drafting source text");
             m_User.ClicksOn(SettingsPage.AdditionalTrainingSourceText);
             Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.ClicksOn(SettingsPage.SelectProject("UC2SB"));
@@ -4410,7 +4426,7 @@ namespace SFTests
                 m_User.ClicksOn(SynchronizePage.SynchronizeButton);
             }
 
-            Log("24.Verify a snackbar appeared with a message “Successfully synchronized FrenchTarget with Paratext.” upon successful synchronization");
+            Log("24.Verify a snackbar appeared with a message “Successfully synchronized Use Case 2 Target C with Paratext.” upon successful synchronization");
             LocatorWaitForOptions options = new LocatorWaitForOptions { Timeout = 10 * 60 * 1000 };     // 10 minutes in milliseconds.
             m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
 
@@ -4509,19 +4525,25 @@ namespace SFTests
             Log("41.Select NT books for training");
             m_User.ClicksOn(DraftGenerationPage.NewTestamentTrainingCheckBox);
 
-            Log("42.Click on the “Generate draft” button");
+            Log("42.Click on the “Next” button");
+            m_User.ClicksOn(DraftGenerationPage.NextButton);
+
+            Log("43.Verify that the page redirected to the summary page");
+            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.PageTitle).Contains("Summary"));
+
+            Log("44.Click on the “Generate draft” button");
             m_User.ClicksOn(DraftGenerationPage.GenerateDraftButton);
 
-            Log("43.Verify that the spin wheel loading with a Cancel button");
+            Log("45.Verify that the spin wheel loading with a Cancel button");
             m_User.WaitsForVisible(DraftGenerationPage.SpinningWheels);
             m_User.WaitsForVisible(DraftGenerationPage.CancelButton);
 
-            Log("44.Wait until the draft completed");
+            Log("46.Wait until the draft completed");
             options.Timeout = 24 * 60 * 60 * 1000; // 24 hours in milliseconds
             m_User.WaitsForVisible(DraftGenerationPage.DraftReady, null, options);
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.DraftReady).Contains("draft is ready"));
 
-            Log("45.Verify that the draft is generated Successfully for Genesis book");
+            Log("47.Verify that the draft is generated Successfully for Genesis book");
             m_User.WaitsForVisible(DraftGenerationPage.ShowFirstBook);
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ShowFirstBook).Contains("Genesis"));
             m_User.ClicksOn(DraftGenerationPage.ShowFirstBook);
