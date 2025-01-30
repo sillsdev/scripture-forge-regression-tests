@@ -28,12 +28,12 @@ DOK164,TC20,Needs to be updated!,
 ,TC27,Can't do,Can't tell if playback is correct.
 DOK172,TC28,Needs to be updated!,
 ,TC29,Can't do,Don't have Transcelerator.
-DOK174,TC30,Needs to be updated!,
+DOK174,TC30,Done,
 ,TC31,Won't do,Subset of TC34.
 ,TC32,Can't do,Can’t automate recording my voice.
 ,TC33,Can't do,Can't tell if playback is correct.
 DOK178,TC34,Needs to be updated!,
-DOK179,TC35,Needs to be updated!,
+DOK179,TC35,Done,
 ,TC36,Can’t do,"Needs to be able to log in two users, not just use link."
 ,TC37,Can’t do,"Needs to be able to log in two users, not just use link."
 ,TC38,Done,
@@ -86,7 +86,7 @@ DOK202,TC59,Done,
 ,TC85,In “Do Not Execute” section of TestLodge,
 ,TC86,Can’t do,Can’t automate interacting with Paratext.
 ,TC87,On Kanban board,
-DOK213,TC88,Broken,Dokimion needs to be updated per changes to product.
+DOK213,TC88,Done,
 DOK214,TC89,Done,
 DOK215,TC90,Done,
 DOK319,TC91,Deprecated,

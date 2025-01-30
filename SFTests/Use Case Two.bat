@@ -40,7 +40,7 @@ REM Compare the training files
 pause
 
 REM Verify the PreTranslation source has the right content
-%5\ServalApi\ComparePretranslationSource\bin\Debug\net8.0\ComparePretranslationSource.exe %2\Genesis.txt %1\pretranslate.src.json
+%5\ServalApi\ComparePretranslationSource\bin\Debug\net8.0\ComparePretranslationSource.exe %2\Genesis.txt %1\pretranslate.src.json GEN
 
 pause
 

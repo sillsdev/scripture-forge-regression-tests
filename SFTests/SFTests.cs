@@ -2409,10 +2409,9 @@ namespace SFTests
         }
 
 
-        // BROKEN: Dokimion needs to be updated per changes to product.
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>1/9/25</dokimiondate>
         [Test]
-        [Category("Broken")]
+        [Category("Daily")]
         public void DOK213_CheckSettingsAfterNavigation()
         {
             // Was TestLodge TC88
@@ -2426,7 +2425,7 @@ namespace SFTests
             Log("5.Verify that the project properties dialog box appeared.");
             Log("6.Click on the “Edit” button in the Short Name.");
             Log("7.Verify that the “Edit full name” dialog box appeared.");
-            Log("8.Enter the Project name as ‘Project SIL’ in the full name field.");
+            Log("8.Enter the Project name as ‘French Target’ in the full name field.");
             Log("9.Click on the Ok button.");
             Log("10.Verify that the “Edit full name” dialog box disappeared.");
             Log("11.Select “French” as a project language in the Language dropdown.");
@@ -2455,7 +2454,7 @@ namespace SFTests
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            Log("7.Click \"Connect\" on the project \"Project SIL\".");
+            Log("7.Click \"Connect\" on the project \"French Target\".");
             Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
             Log("9.Select the DBL resources or any project as the Source project.");
             Log("10.Verify that the \"Community Checking\" checkbox is checked.");
@@ -2470,29 +2469,42 @@ namespace SFTests
             Log("14.    Verify the \"Source text\" textbox appeared with the project selected on step 9 ");
             m_User.WaitsForVisible(SettingsPage.SourceTextInput);
 
-            Log("15.Verify the “Enable Translation suggestions” check box appeared if the \"Source text(optional)\" list has a project");
+            Log("15.Verify the “Enable Translation suggestions” check box appeared");
             m_User.WaitsForVisible(SettingsPage.TranslationSuggestionsCheckbox);
 
-            Log("16.Verify the “Enable Biblical Terms” check box appeared if the \"Source text(optional)\" list has a project");
+            Log("16.Verify the “Enable Biblical Terms” check box appeared");
             m_User.WaitsForVisible(SettingsPage.EnableBiblicalTermsCheckbox);
 
-            Log("17.Verify the “Community Checking” appeared as an enabled state by default");
+            Log("17.Verify the “Community Checking” is checked by default");
             m_User.WaitsFor(() => m_User.AsksIsChecked(SettingsPage.CommunityCheckingCheckbox));
 
-            Log("18.Verify the “Allow checkers to see each other's answers and comments” appeared as an enabled state by default under the “Community Checking” task.");
+            Log("18.Verify the “Allow checkers to see each other's answers and comments” is checked by default under the “Community Checking” task.");
             m_User.WaitsFor(() => m_User.AsksIsChecked(SettingsPage.CommunitySeeOthersCheckbox));
 
-            Log("19.Verify that the “Hide Scripture text” section is disabled state by default");
+            Log("19.Verify that the “Hide Scripture text” section is unchecked by default");
             m_User.WaitsFor(() => false == m_User.AsksIsChecked(SettingsPage.CommunityHideScriptureCheckbox));
 
             Log("20. Verify the \"Set which answers will be exported as comments when syncing with Paratext.\" pane appeared.");
-            Log("21.Verify the \"Answers flagged for review\" radio appeared enabled by default.");
+            Log("21.Verify the \"Answers flagged for review\" radio button selected by default");
             m_User.WaitsFor(() => m_User.AsksIsChecked(SettingsPage.FlaggedForReviewRadioButton));
 
-            Log("22.    Verify the “Allow users of Translate to invite others” and “Allow users of Community Checking to invite others” appear as a disabled state by default under the “User Invites” task");
-            Assert.Fail("Need clarification of what items are meant.");
+            Log("22.Scroll down to Sharing Setting section");
+            Log("23.Verify that the “Allow translators to invite any guest role” check box appeared ");
+            m_User.WaitsForVisible(SettingsPage.AllowTranslatorsToInviteAnyGuestRole);
 
-            Log("23.Verify the “Danger Zone” pane appeared with the “Delete this project” button.");
+            Log("24.Verify that the Checkbox appeared for the Scripture Forge guests user");
+            // What is this?
+
+            Log("25.Verify that the “Allow community checkers to invite community checkers” check box appeared ");
+            m_User.WaitsForVisible(SettingsPage.AllowCheckersToInviteCheckers);
+
+            Log("26.Verify that the “Allow commenters to invite commenters” checkbox appeared");
+            m_User.WaitsForVisible(SettingsPage.AllowCommentersToInviteCommenters);
+
+            Log("27.Verify that the “Allow viewers to invite viewers” checkbox appeared");
+            m_User.WaitsForVisible(SettingsPage.AllowViewersToInviteViewers);
+
+            Log("23.Verify the “Danger Zone” section appears with the “Delete this project” button.");
             m_User.WaitsForVisible(SettingsPage.DeleteProjectButton);
 
             Log("Cleanup Steps:");
