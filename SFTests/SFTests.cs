@@ -4076,6 +4076,104 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>12/2/24</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK253_RoleDescription()
+        {
+            // Was TestLodge TC182
+            Log("In DOK253_RoleDescription...");
+
+            Log("Setup steps:");
+            Log("1.Open the Paratext application.");
+            Log("2.Click on the hamburger(menu) icon.");
+            Log("3.Click on the “Switch to full menu” arrow.");
+            Log("4.Click on ‘New Project.’");
+            Log("5.Verify that the project properties dialog box appeared.");
+            Log("6.Click on the “Edit” button in the Short Name.");
+            Log("7.Verify that the “Edit full name” dialog box appeared.");
+            Log("8.Enter the Project name as ‘Project SIL’ in the full name field.");
+            Log("9.Click on the Ok button.");
+            Log("10.Verify that the “Edit full name” dialog box disappeared.");
+            Log("11.Select “French” as a project language in the Language dropdown.");
+            Log("12.Select the project type as ‘Standard Translation’ in the Type of the project.");
+            Log("13.Click the Register online button.");
+            Log("14.Verify that the user is redirected to the registry page.");
+            Log("15.Enter the details of the project and click ‘Register’.");
+            Log("16.Verify that the project is registered successfully.");
+            Log("17.Click on the project hamburger icon in the Paratext application.");
+            Log("18.Click on the “Switch to full menu” arrow.");
+            Log("19.Click on ‘Manage Books’ -> ‘Create Books’.");
+            Log("20.Select the books(Genesis, Mathew, Ruth, etc.) to be created in the project and click ‘OK’.");
+            Log("21.Verify that all the selected books have been created in the project.");
+            Log("22.    Open the book “Ruth”");
+            Log("23.    Right click on any of the verse");
+            Log("24.    Click on the Insert note");
+            Log("25.    Verify that the note dialog appeared");
+            Log("26.    Enter the text note in note dialog and click ok");
+            Log("27.    Verify that the note icon appears on the verse");
+            Log("28.Click on the hamburger icon in the Paratext application.");
+            Log("29.Click on ‘Send / Receive Projects’.");
+            Log("30.Verify that the dialog box has the message “Paratext sent the entire project”.");
+            Log("31.Close the dialog box by clicking the “Close” button.");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action steps");
+            Log("1. Open the URL https://qa.scriptureforge.org/ in any browser.");
+            Log("2. Click the Login button on the “landing” page.");
+            Log("3. Click the “Log In With Paratext” button.");
+            Log("4. Enter the project admin credentials.");
+            Log("5. Verify that the user is logged in successfully.");
+            Log("6. Verify that the user lands on the \"My Projects\" page upon successful login.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("   Navigate to the “Connect-Project” page");
+            ConnectProjectPage.NavigateToConnectToProject(m_User);
+
+            Log("7. Click \"Connect\" on the \"Sample French\" project.");
+            Log("8. Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("9. Select \"DBL resources\" or any project from the \"Source Text (optional)\" dropdown list.");
+            Log("10. Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("11. Click the \"Connect\" button.");
+            Log("12. Verify that the project is connected successfully");
+            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+
+            Log("13.    Navigate to the \"Users\" page.");
+            m_User.ClicksOn(PageCommon.Users);
+
+            Log("14.    Verify the \"Invite People\" pane appeared");
+            m_User.WaitsForVisible(UsersPage.RoleSelector);
+
+            Log("15. Move to the \"Send a link\" pane.");
+            Log("16. Click the \"Role\" list box.");
+            m_User.ClicksOn(UsersPage.RoleSelector);
+
+            Log("17. Verify the role list box appeared with different SF user roles");
+            m_User.WaitsForVisible(UsersPage.RoleOptionName(1));
+
+            Log("18. Verify the Community checker has the description \"Answer questions - comment on answers\"");
+            m_User.WaitsFor(() => m_User.GetsTextOf(UsersPage.RoleOptionName(2)).Contains("Community Checker"));
+            m_User.WaitsFor(() => m_User.GetsTextOf(UsersPage.RoleOptionDescription(2)).Contains("Answer questions • comment on answers"));
+
+            Log("19. Verify the Viewer has the description as \"View translation - view notes\"");
+            m_User.WaitsFor(() => m_User.GetsTextOf(UsersPage.RoleOptionName(3)).Contains("Viewer"));
+            m_User.WaitsFor(() => m_User.GetsTextOf(UsersPage.RoleOptionDescription(3)).Contains("View translation • view notes"));
+
+            Log("20. Verify the Commenter has the description as \"View translation - add notes\"");
+            m_User.WaitsFor(() => m_User.GetsTextOf(UsersPage.RoleOptionName(1)).Contains("Commenter"));
+            m_User.WaitsFor(() => m_User.GetsTextOf(UsersPage.RoleOptionDescription(1)).Contains("View translation • add notes"));
+
+            Log("    Click an option to close the list.");
+            m_User.ClicksOn(UsersPage.RoleOptionName(1));
+
+            Log("Cleanup Steps:");
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK253_RoleDescription has completed!");
+        }
+
+
         /// <dokimiondate>1/1/01</dokimiondate>
         [Test]
         [Category("Drafting")]

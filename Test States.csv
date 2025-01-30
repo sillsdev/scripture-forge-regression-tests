@@ -127,11 +127,16 @@ DOK243,TC125,Can’t do,Requires interaction with Paratext to resolve a note
 DOK244,TC126,Can’t do,Requires interaction with Paratext to un-resolve a note
 DOK245,TC127,Can’t do,Requires interaction with Paratext to see a note conflict
 DOK246,TC128,Done,Has some TODO’s.
-DOK247,TC129,,
-DOK248,TC130,,
-DOK249,TC131,,
-DOK250,TC132,,
-DOK251,TC133,,
-DOK252,TC134,,
-DOK253,TC135,,
-DOK254,TC136,,
+DOK247,TC129,Can’t do,Requires interaction with Paratext to delete a note
+DOK248,TC131,Can’t do,Requires interaction with Paratext to create a note
+DOK249,TC132,Can’t do,Requires interaction with Paratext to create a note
+DOK250,TC133,Can’t do,Requires interaction with Paratext to delete text for a note
+DOK251,TC173,Can’t do,Requires interaction with Paratext to resolve a note
+DOK252,TC175,Can’t do,Requires interaction with Paratext to change note icon type
+DOK253,TC182,Done,
+DOK254,TC183,Can’t do,File system interaction
+DOK255,,,
+DOK256,,,
+DOK257,,,
+DOK258,,,
+DOK259,,,
