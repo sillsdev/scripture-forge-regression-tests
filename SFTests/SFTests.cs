@@ -3435,7 +3435,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>1/9/25</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK232_SortQuestions()
@@ -3483,9 +3483,9 @@ namespace SFTests
             Log("   Navigate to the “Connect-Project” page");
             ConnectProjectPage.NavigateToConnectToProject(m_User);
 
-            Log("7. Click \"Connect\" on the \"Sample French\" project.");
+            Log("7. Click \"Connect\" on the \"Project SIL\" project.");
             Log("8. Verify that the page is redirected to the \"Connect Paratext Project\" page.");
-            Log("9. Select \"DBL resources\" or any project from the \"Source Text (optional)\" dropdown list.");
+            Log("9. Select the DBL resource (“EASY - Easy English Bible 2018”) as the Source project.");
             Log("10. Verify that the \"Enable Community Checking\" checkbox is checked.");
             Log("11. Click the \"Connect\" button.");
             Log("12. Verify that the project is connected successfully");
@@ -3506,43 +3506,47 @@ namespace SFTests
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
 
             Log("17.    Click on “Add Questions” button");
-            Log("18.    Select the book “Ruth”, chapter, and 4th verse from the drop-down");
-            Log("19.    Add a text question");
+            Log("18.    Select the book “Ruth”, chapter 1, and 4th verse from the drop-down");
+            // I will use Matthew instead of Ruth
+            Log("19.    Add a text question (“Question 1”)");
             Log("20.    Click on the Save button");
             string questionOneText = "The first question?";
-            m_Task.AddQuestion("MAT 2:10", "MAT 2:10", questionOneText);
+            m_Task.AddQuestion("MAT 1:4", "MAT 1:4", questionOneText);
 
             Log("21.    Add 2 more questions on the same book, same chapter and same verse");
             string questionTwoText = "The second question?";
             string questionThreeText = "The third question?";
-            m_Task.AddQuestion("MAT 2:10", "MAT 2:10", questionTwoText);
-            m_Task.AddQuestion("MAT 2:10", "MAT 2:10", questionThreeText);
+            m_Task.AddQuestion("MAT 1:4", "MAT 1:4", questionTwoText);
+            m_Task.AddQuestion("MAT 1:4", "MAT 1:4", questionThreeText);
 
             Log("22.Verify that the 3 sets of questions are sorted in canonical order");
             m_User.ClicksOn(ManageQuestionsPage.BookIcon("Matthew"));
-            m_User.ClicksOn(ManageQuestionsPage.ChapterIcon("Matthew", 2));
-            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 2, 1)).Contains(questionOneText));
-            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 2, 2)).Contains(questionTwoText));
-            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 2, 3)).Contains(questionThreeText));
+            m_User.ClicksOn(ManageQuestionsPage.ChapterIcon("Matthew", 1));
+            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 1, 1)).Contains(questionOneText));
+            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 1, 2)).Contains(questionTwoText));
+            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 1, 3)).Contains(questionThreeText));
 
 
             Log("23.Click on the Add Question icon");
             Log("24.Verify the question dialog is displayed");
-            Log("25.Add a text question in the same verse as the previous 3 questions");
+            Log("25.Add a question (“Question 4”) on the 5th verse of the book “Ruth” (i.e. RUT 1:5)");
             string questionFourText = "The fourth question?";
-            m_Task.AddQuestion("MAT 2:10", "MAT 2:10", questionFourText);
+            m_Task.AddQuestion("MAT 1:5", "MAT 1:5", questionFourText);
 
-            Log("26.Verify that the 4th question is grouped before the previously created questions");
-            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 2, 4)).Contains(questionFourText));
+            Log("26.Verify that the added question appears below the previous questions in the canonical order (i.e. at the bottom of list)");
+            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 1, 4)).Contains(questionFourText));
 
             Log("27.Click on the Add Question icon");
-            Log("28.Verify that the question dialog box appears");
-            Log("29.Add a question on the 5th verse of the book “Ruth”");
+            Log("28.Add a text question (“Question 5”) on the 4th verse (i.e. RUT 1:4)");
             string questionFiveText = "The fifth question?";
-            m_Task.AddQuestion("MAT 2:11", "MAT 2:11", questionFiveText);
+            m_Task.AddQuestion("MAT 1:4", "MAT 1:4", questionFiveText);
 
-            Log("30.Verify that the added question appears below the previous questions in the canonical order");
-            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 2, 5)).Contains(questionFiveText));
+            Log("29.Verify that the newly created question is added before the previously created question (i.e. last but one) and appeared below the three questions on the same verse");
+            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 1, 1)).Contains(questionOneText));
+            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 1, 2)).Contains(questionTwoText));
+            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 1, 3)).Contains(questionThreeText));
+            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 1, 4)).Contains(questionFiveText));
+            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 1, 5)).Contains(questionFourText));
 
             Log("Cleanup Steps:");
             Log("     Delete the project.");
