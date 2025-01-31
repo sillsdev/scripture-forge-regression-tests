@@ -28,19 +28,19 @@ CALL ..\whole.bat
 POPD
 
 REM Generate the "stripped" files
-%5\ServalApiTest\ExtractTextFromParatext\bin\Debug\net8.0\ExtractTextFromParatext.exe false %2\whole.sfm %2\stripped.txt
-%5\ServalApiTest\ExtractTextFromParatext\bin\Debug\net8.0\ExtractTextFromParatext.exe true %2\01GENUC2SA.sfm %2\Genesis.txt
-%5\ServalApiTest\ExtractTextFromParatext\bin\Debug\net8.0\ExtractTextFromParatext.exe false %3\whole.sfm %3\stripped.txt
-%5\ServalApiTest\ExtractTextFromParatext\bin\Debug\net8.0\ExtractTextFromParatext.exe false %4\whole.sfm %4\stripped.txt
+%5\ServalApi\ExtractTextFromParatext\bin\Debug\net8.0\ExtractTextFromParatext.exe false %2\whole.sfm %2\stripped.txt
+%5\ServalApi\ExtractTextFromParatext\bin\Debug\net8.0\ExtractTextFromParatext.exe true %2\01GENUC2SA.sfm %2\Genesis.txt
+%5\ServalApi\ExtractTextFromParatext\bin\Debug\net8.0\ExtractTextFromParatext.exe false %3\whole.sfm %3\stripped.txt
+%5\ServalApi\ExtractTextFromParatext\bin\Debug\net8.0\ExtractTextFromParatext.exe false %4\whole.sfm %4\stripped.txt
 
 REM Compare the training files
-%5\ServalApiTest\CompareSources\bin\Debug\net8.0\CompareSources.exe %1\train.src.txt %2\stripped.txt %3\stripped.txt
-%5\ServalApiTest\CompareSources\bin\Debug\net8.0\CompareSources.exe %1\train.trg.txt %4\stripped.txt
+%5\ServalApi\CompareSources\bin\Debug\net8.0\CompareSources.exe %1\train.src.txt %2\stripped.txt %3\stripped.txt
+%5\ServalApi\CompareSources\bin\Debug\net8.0\CompareSources.exe %1\train.trg.txt %4\stripped.txt
 
 pause
 
 REM Verify the PreTranslation source has the right content
-%5\ServalApiTest\ComparePretranslationSource\bin\Debug\net8.0\ComparePretranslationSource.exe %2\Genesis.txt %1\pretranslate.src.json
+%5\ServalApi\ComparePretranslationSource\bin\Debug\net8.0\ComparePretranslationSource.exe %2\Genesis.txt %1\pretranslate.src.json GEN
 
 pause
 

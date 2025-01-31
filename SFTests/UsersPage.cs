@@ -22,6 +22,11 @@ namespace SFTests
         public static string RoleSelector = "//mat-form-field[@id='invitation-role']";
         public static string ChooseCommChecker = "//mat-option//div[contains(text(),'Community Checker')]";
 
+        // Role selector options:
+        public static string RoleOptionName(int row) => $"//mat-option[{row}]//div[contains(@class,'role-name')]";
+        public static string RoleOptionDescription(int row) => $"//mat-option[{row}]//div[contains(@class,'role-description')]";
+
+
         public static string InviteLanguage = "//mat-form-field[@id='invitation-language']";
         public static string ChooseEnglish = "//mat-option/span[contains(text(),'English (US)')]";
         public static string SendButton = "//*[@id='send-btn']";

@@ -10,6 +10,9 @@ using Newtonsoft.Json;
 using NUnit.Framework;
 using NUnit.Framework.Internal;
 
+using TextCopy;     // For ClipboardService
+
+
 namespace SFTests
 {
     public class SFTests
@@ -1045,7 +1048,7 @@ namespace SFTests
             Log("DOK172_AddAndEditQuestionOnOverviewPage has completed!");
         }
 
-        /// <dokimiondate>12/13/24</dokimiondate>
+        /// <dokimiondate>1/9/25</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK174_ArchivedQuestionsOnOverviewPage()
@@ -1061,7 +1064,7 @@ namespace SFTests
             Log("5.Verify that the project properties dialog box appeared.");
             Log("6.Click on the “Edit” button in the Short Name.");
             Log("7.Verify that the “Edit full name” dialog box appeared.");
-            Log("8.Enter the Project name as ‘Project SIL’ in the full name field.");
+            Log("8.Enter the Project name as ‘Project Alpha’ in the full name field.");
             Log("9.Click on the Ok button.");
             Log("10.Verify that the “Edit full name” dialog box disappeared.");
             Log("11.Select “French” as a project language in the Language dropdown.");
@@ -1090,7 +1093,7 @@ namespace SFTests
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            Log("7.Click \"Connect\" on the project \"Project SIL\".");
+            Log("7.Click \"Connect\" on the project \"Project Alpha\".");
             Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
             Log("9.Select the DBL resources or any project as the Source project.");
             Log("10.Verify that the \"Community Checking\" checkbox is checked.");
@@ -1098,45 +1101,55 @@ namespace SFTests
             Log("12.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
 
-            Log("13.Click on the Manage Questions from the navigation drawer");
+            Log("13.Navigate to the Manage Questions from the navigation drawer");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
 
-            Log("14.Add a question by clicking on the “Add Question” button");
+            Log("14.Click on the “Add Question” button");
             Thread.Sleep(TimeSpan.FromMilliseconds(3000));
             m_User.ClicksOn(ManageQuestionsPage.AddQuestionButton);
 
-            Log("   Select the Book, Chapter and verse from the drop-down");
+            Log("Verify that the “New Question” dialog appeared");
+            m_User.WaitsForVisible(AddQuestionDialog.QuestionText);
+
+            Log("16.Select the Book, Chapter and verse from the drop-down");
             m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceInput, "MAT 1:1");
 
-            Log("   Add a text question and Click Save button");
+            Log("17.Enter the question in the “Question” text box");
             string desiredQuestionText = "This is my question.";
             m_User.ClicksOn(AddQuestionDialog.QuestionText);
             m_User.SetsTextOfTo(AddQuestionDialog.QuestionText, desiredQuestionText);
 
+            Log("18.Click on the “Save” button");
             m_User.ClicksOn(AddQuestionDialog.SaveButton);
             m_User.WaitsFor(() => m_User.AsksIsVisible(AddQuestionDialog.QuestionText) == false);
 
-            Log("15.Verify that the question created is appeared in the manage questions page");
+            Log("19.Verify that the question created is appeared in the manage questions page");
             m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionCount) == "1");
 
-            Log("   Click on the book in which the question created");
+            Log("20.Click on the “Archive” button on the book row");
+            m_User.ClicksOn(ManageQuestionsPage.ArchiveBookButton("Matthew"));
+
+            Log("21.Verify that confirmation dialog box appeared with “Archive” and “Cancel” buttons");
+            m_User.WaitsForVisible(ManageQuestionsPage.ConfirmArchiveButton);
+
+            Log("22.Click on the Cancel button");
+            m_User.ClicksOn(ManageQuestionsPage.CancelButton);
+
+            Log("23.Click on the expansion button in the book and chapter row");
             m_User.ClicksOn(ManageQuestionsPage.BookIcon("Matthew"));
             m_User.ClicksOn(ManageQuestionsPage.ChapterIcon("Matthew", 1));
 
-            Log("16.    Click on the “Archive” button for the newly created question");
+            Log("24.Verify that the question appeaerd after clicking on the chapter row expansion button");
+            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 1, 1)).Contains(desiredQuestionText));
+
+            Log("25.Click on the “Archive” button on the question row");
             m_User.ClicksOn(ManageQuestionsPage.ArchiveQuestionButton("Matthew", 1, 1));
 
-            Log("17.Verify that the Archive confirmation message appears");
-            ;       // I sent email to Santhosh saying there is no confirmation.
-
-            Log("18.Click on the Archive button");
-            ;
-
-            Log("19.Verify that the Question has been moved to the Archived section at the bottom");
+            Log("26.Verify that the Question has been moved to the Archived section at the bottom");
             // We need to expand the twisties to see the question:
             m_Task.ExpandSelectionTwisty(ManageQuestionsPage.ArchivedBookIcon);
             m_Task.ExpandSelectionTwisty(ManageQuestionsPage.ArchivedChapterIcon(1));
-            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.ArchivedQuestionText(1, 1)) == desiredQuestionText);
+            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.ArchivedQuestionText(1, 1)).Contains(desiredQuestionText));
 
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
@@ -1307,7 +1320,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>1/9/25</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK179_ArchivedQuestionsOnBookPage()
@@ -1323,7 +1336,7 @@ namespace SFTests
             Log("5.Verify that the project properties dialog box appeared.");
             Log("6.Click on the “Edit” button in the Short Name.");
             Log("7.Verify that the “Edit full name” dialog box appeared.");
-            Log("8.Enter the Project name as ‘Project SIL’ in the full name field.");
+            Log("8.Enter the Project name as ‘Sample French’ in the full name field.");
             Log("9.Click on the Ok button.");
             Log("10.Verify that the “Edit full name” dialog box disappeared.");
             Log("11.Select “French” as a project language in the Language dropdown.");
@@ -1359,94 +1372,93 @@ namespace SFTests
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            Log("7.Click \"Connect\" on the project \"Project SIL\".");
+            Log("7.Click \"Connect\" on the project \"Sample French\".");
             Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
             Log("9.Select the DBL resources or any project as the Source project.");
             Log("10.Verify that the \"Community Checking\" checkbox is checked.");
             Log("11.Click on the “Connect” button");
             Log("12.Wait for a few minutes ");
             Log("13.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
-
-            Log("14. Select the project which already has a community checker task and transcelelator import dialog.");
             m_Task.SetUpTestCase(true);
 
             Log("Action Steps:");
-            Log("15. Navigate to the “Manage Questions” page under Community Checking.");
+            Log("14. Navigate to the “Manage Questions” page under Community Checking.");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
 
-            Log("16. Click on the Add Question Button");
+            Log("15. Click on the Add Question Button");
             // We need to wait some time or else the dialog doesn't know what books are in the project.
             Thread.Sleep(TimeSpan.FromMilliseconds(3000));
             m_User.ClicksOn(ManageQuestionsPage.AddQuestionButton);
 
-            Log("17. Verify the New Question dialog box appeared");
+            Log("16. Verify the New Question dialog box appeared");
             m_User.WaitsForVisible(AddQuestionDialog.StartReferenceInput);
 
-            Log("18. Select the Scripture Reference and Choose the Book");
+            Log("17. Select the Scripture Reference and Choose the Book");
             m_User.ClicksOn(AddQuestionDialog.StartReferenceControl);
 
-            Log("19. Choose any Chapter and Verse");
+            Log("18. Choose the Chapter and Verse");
             m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceInput, "MAT 1:1");
 
-            Log("20. Choose “End Verse”");
+            Log("    Choose “End Verse”");
             m_User.ClicksOn(AddQuestionDialog.EndReferenceControl);
             m_User.SetsTextOfTo(AddQuestionDialog.EndReferenceInput, "MAT 1:2");
 
-            Log("21. Enter the Question Text in Question field");
+            Log("19. Enter the Question Text in Question field");
             string desiredQuestionText = "This is my question.";
             m_User.ClicksOn(AddQuestionDialog.QuestionText);
             m_User.SetsTextOfTo(AddQuestionDialog.QuestionText, desiredQuestionText);
 
-            Log("22. Click on the Save button");
+            Log("20. Click on the Save button");
             m_User.ClicksOn(AddQuestionDialog.SaveButton);
 
-            Log("23. Verify the Question is added with text in the overview page without any issues");
+            Log("21. Verify the Question is added with text in the overview page without any issues");
             m_Task.ExpandSelectionTwisty(ManageQuestionsPage.BookIcon("Matthew"));
             m_Task.ExpandSelectionTwisty(ManageQuestionsPage.ChapterIcon("Matthew", 1));
 
             string questionFromSf = m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 1, 1));
             Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
 
-            Log("24. Click the “Questions & Answers” in the navigation drawer.");
+            Log("22. Click the “Questions & Answers” in the navigation drawer.");
             m_User.ClicksOn(PageCommon.CommunityQandA);
 
-            Log("25.Verify some questions appear in the questions pane.");
+            Log("23.Verify some questions appear in the questions pane.");
             questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(1));
             Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
 
-            Log("26. Click on the Add Question Button");
+            Log("24. Click on the Add Question Button");
             // Sometimes the Add Question dialog didn't know we had a book.
             Thread.Sleep(TimeSpan.FromMilliseconds(3000));
             m_User.ClicksOn(CheckingBookPage.AddQuestionButton);
 
-            Log("27. Select the Scripture reference dropdown listbox");
+            Log("25. Select the Scripture reference dropdown listbox");
             m_User.ClicksOn(AddQuestionDialog.StartReferenceControl);
 
-            Log("28. Choose Book, Chapter and Verse");
+            Log("26. Choose Book, Chapter and Verse");
             m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceInput, "MAT 1:1");
 
-            Log("29. Choose “End Verse”");
+            Log("27. Choose “End Verse”");
             m_User.ClicksOn(AddQuestionDialog.EndReferenceControl);
             m_User.SetsTextOfTo(AddQuestionDialog.EndReferenceInput, "MAT 1:2");
 
-            Log("30. Enter the Question Text in Question field");
+            Log("28. Enter the Question Text in Question field");
             desiredQuestionText = "This is my second question.";
             m_User.ClicksOn(AddQuestionDialog.QuestionText);
             m_User.SetsTextOfTo(AddQuestionDialog.QuestionText, desiredQuestionText);
 
-            Log("31. Click on the Save button");
+            Log("29. Click on the Save button");
             m_User.ClicksOn(AddQuestionDialog.SaveButton);
 
-            Log("32. Verify the Question is added with text in the book page without any issues");
+            Log("30. Verify the Question is added with text in the book page without any issues");
             questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(2));
             Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
 
-            Log("33. Click on the Archive button under the question. (that is created recently on the book page)");
+            Log("31. Click on the Archive button under the question. (that is created recently on the book page)");
             m_User.ClicksOn(CheckingBookPage.ArchiveQuestionButton);
 
-            Log("34. Verify that the question is archived and moved to the \"Archived Questions\" on the Overview page.");
+            Log("Navigate to the “Manage Questions” page under Community Checking.");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+
+            Log("Verify that the question is archived and moved to the \"Archived Questions\" section");
             // We need to expand the twisties to see the question:
             m_Task.ExpandSelectionTwisty(ManageQuestionsPage.ArchivedBookIcon);
             m_Task.ExpandSelectionTwisty(ManageQuestionsPage.ArchivedChapterIcon(1));
@@ -2083,7 +2095,7 @@ namespace SFTests
             // TODO
 
             Log("25.Click the “Retrain” button.");
-            LocatorClickOptions options = new LocatorClickOptions { Timeout = 5 * 60 * 1000 };
+            LocatorClickOptions options = new LocatorClickOptions { Timeout = 5 * 60 * 1000 };  // 5 minutes in milliseconds
             m_User.QuickClicks(TranslatePage.RetrainButton, null, options);
 
             Log("26.Verify the “Progress” appeared in the “Suggestion Engine”.");
@@ -2420,10 +2432,9 @@ namespace SFTests
         }
 
 
-        // BROKEN: Dokimion needs to be updated per changes to product.
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>1/9/25</dokimiondate>
         [Test]
-        [Category("Broken")]
+        [Category("Daily")]
         public void DOK213_CheckSettingsAfterNavigation()
         {
             // Was TestLodge TC88
@@ -2437,7 +2448,7 @@ namespace SFTests
             Log("5.Verify that the project properties dialog box appeared.");
             Log("6.Click on the “Edit” button in the Short Name.");
             Log("7.Verify that the “Edit full name” dialog box appeared.");
-            Log("8.Enter the Project name as ‘Project SIL’ in the full name field.");
+            Log("8.Enter the Project name as ‘French Target’ in the full name field.");
             Log("9.Click on the Ok button.");
             Log("10.Verify that the “Edit full name” dialog box disappeared.");
             Log("11.Select “French” as a project language in the Language dropdown.");
@@ -2466,7 +2477,7 @@ namespace SFTests
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            Log("7.Click \"Connect\" on the project \"Project SIL\".");
+            Log("7.Click \"Connect\" on the project \"French Target\".");
             Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
             Log("9.Select the DBL resources or any project as the Source project.");
             Log("10.Verify that the \"Community Checking\" checkbox is checked.");
@@ -2481,29 +2492,42 @@ namespace SFTests
             Log("14.    Verify the \"Source text\" textbox appeared with the project selected on step 9 ");
             m_User.WaitsForVisible(SettingsPage.SourceTextInput);
 
-            Log("15.Verify the “Enable Translation suggestions” check box appeared if the \"Source text(optional)\" list has a project");
+            Log("15.Verify the “Enable Translation suggestions” check box appeared");
             m_User.WaitsForVisible(SettingsPage.TranslationSuggestionsCheckbox);
 
-            Log("16.Verify the “Enable Biblical Terms” check box appeared if the \"Source text(optional)\" list has a project");
+            Log("16.Verify the “Enable Biblical Terms” check box appeared");
             m_User.WaitsForVisible(SettingsPage.EnableBiblicalTermsCheckbox);
 
-            Log("17.Verify the “Community Checking” appeared as an enabled state by default");
+            Log("17.Verify the “Community Checking” is checked by default");
             m_User.WaitsFor(() => m_User.AsksIsChecked(SettingsPage.CommunityCheckingCheckbox));
 
-            Log("18.Verify the “Allow checkers to see each other's answers and comments” appeared as an enabled state by default under the “Community Checking” task.");
+            Log("18.Verify the “Allow checkers to see each other's answers and comments” is checked by default under the “Community Checking” task.");
             m_User.WaitsFor(() => m_User.AsksIsChecked(SettingsPage.CommunitySeeOthersCheckbox));
 
-            Log("19.Verify that the “Hide Scripture text” section is disabled state by default");
+            Log("19.Verify that the “Hide Scripture text” section is unchecked by default");
             m_User.WaitsFor(() => false == m_User.AsksIsChecked(SettingsPage.CommunityHideScriptureCheckbox));
 
             Log("20. Verify the \"Set which answers will be exported as comments when syncing with Paratext.\" pane appeared.");
-            Log("21.Verify the \"Answers flagged for review\" radio appeared enabled by default.");
+            Log("21.Verify the \"Answers flagged for review\" radio button selected by default");
             m_User.WaitsFor(() => m_User.AsksIsChecked(SettingsPage.FlaggedForReviewRadioButton));
 
-            Log("22.    Verify the “Allow users of Translate to invite others” and “Allow users of Community Checking to invite others” appear as a disabled state by default under the “User Invites” task");
-            Assert.Fail("Need clarification of what items are meant.");
+            Log("22.Scroll down to Sharing Setting section");
+            Log("23.Verify that the “Allow translators to invite any guest role” check box appeared ");
+            m_User.WaitsForVisible(SettingsPage.AllowTranslatorsToInviteAnyGuestRole);
 
-            Log("23.Verify the “Danger Zone” pane appeared with the “Delete this project” button.");
+            Log("24.Verify that the Checkbox appeared for the Scripture Forge guests user");
+            // What is this?
+
+            Log("25.Verify that the “Allow community checkers to invite community checkers” check box appeared ");
+            m_User.WaitsForVisible(SettingsPage.AllowCheckersToInviteCheckers);
+
+            Log("26.Verify that the “Allow commenters to invite commenters” checkbox appeared");
+            m_User.WaitsForVisible(SettingsPage.AllowCommentersToInviteCommenters);
+
+            Log("27.Verify that the “Allow viewers to invite viewers” checkbox appeared");
+            m_User.WaitsForVisible(SettingsPage.AllowViewersToInviteViewers);
+
+            Log("23.Verify the “Danger Zone” section appears with the “Delete this project” button.");
             m_User.WaitsForVisible(SettingsPage.DeleteProjectButton);
 
             Log("Cleanup Steps:");
@@ -3434,7 +3458,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>1/9/25</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK232_SortQuestions()
@@ -3482,9 +3506,9 @@ namespace SFTests
             Log("   Navigate to the “Connect-Project” page");
             ConnectProjectPage.NavigateToConnectToProject(m_User);
 
-            Log("7. Click \"Connect\" on the \"Sample French\" project.");
+            Log("7. Click \"Connect\" on the \"Project SIL\" project.");
             Log("8. Verify that the page is redirected to the \"Connect Paratext Project\" page.");
-            Log("9. Select \"DBL resources\" or any project from the \"Source Text (optional)\" dropdown list.");
+            Log("9. Select the DBL resource (“EASY - Easy English Bible 2018”) as the Source project.");
             Log("10. Verify that the \"Enable Community Checking\" checkbox is checked.");
             Log("11. Click the \"Connect\" button.");
             Log("12. Verify that the project is connected successfully");
@@ -3505,43 +3529,47 @@ namespace SFTests
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
 
             Log("17.    Click on “Add Questions” button");
-            Log("18.    Select the book “Ruth”, chapter, and 4th verse from the drop-down");
-            Log("19.    Add a text question");
+            Log("18.    Select the book “Ruth”, chapter 1, and 4th verse from the drop-down");
+            // I will use Matthew instead of Ruth
+            Log("19.    Add a text question (“Question 1”)");
             Log("20.    Click on the Save button");
             string questionOneText = "The first question?";
-            m_Task.AddQuestion("MAT 2:10", "MAT 2:10", questionOneText);
+            m_Task.AddQuestion("MAT 1:4", "MAT 1:4", questionOneText);
 
             Log("21.    Add 2 more questions on the same book, same chapter and same verse");
             string questionTwoText = "The second question?";
             string questionThreeText = "The third question?";
-            m_Task.AddQuestion("MAT 2:10", "MAT 2:10", questionTwoText);
-            m_Task.AddQuestion("MAT 2:10", "MAT 2:10", questionThreeText);
+            m_Task.AddQuestion("MAT 1:4", "MAT 1:4", questionTwoText);
+            m_Task.AddQuestion("MAT 1:4", "MAT 1:4", questionThreeText);
 
             Log("22.Verify that the 3 sets of questions are sorted in canonical order");
             m_User.ClicksOn(ManageQuestionsPage.BookIcon("Matthew"));
-            m_User.ClicksOn(ManageQuestionsPage.ChapterIcon("Matthew", 2));
-            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 2, 1)).Contains(questionOneText));
-            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 2, 2)).Contains(questionTwoText));
-            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 2, 3)).Contains(questionThreeText));
+            m_User.ClicksOn(ManageQuestionsPage.ChapterIcon("Matthew", 1));
+            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 1, 1)).Contains(questionOneText));
+            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 1, 2)).Contains(questionTwoText));
+            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 1, 3)).Contains(questionThreeText));
 
 
             Log("23.Click on the Add Question icon");
             Log("24.Verify the question dialog is displayed");
-            Log("25.Add a text question in the same verse as the previous 3 questions");
+            Log("25.Add a question (“Question 4”) on the 5th verse of the book “Ruth” (i.e. RUT 1:5)");
             string questionFourText = "The fourth question?";
-            m_Task.AddQuestion("MAT 2:10", "MAT 2:10", questionFourText);
+            m_Task.AddQuestion("MAT 1:5", "MAT 1:5", questionFourText);
 
-            Log("26.Verify that the 4th question is grouped before the previously created questions");
-            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 2, 4)).Contains(questionFourText));
+            Log("26.Verify that the added question appears below the previous questions in the canonical order (i.e. at the bottom of list)");
+            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 1, 4)).Contains(questionFourText));
 
             Log("27.Click on the Add Question icon");
-            Log("28.Verify that the question dialog box appears");
-            Log("29.Add a question on the 5th verse of the book “Ruth”");
+            Log("28.Add a text question (“Question 5”) on the 4th verse (i.e. RUT 1:4)");
             string questionFiveText = "The fifth question?";
-            m_Task.AddQuestion("MAT 2:11", "MAT 2:11", questionFiveText);
+            m_Task.AddQuestion("MAT 1:4", "MAT 1:4", questionFiveText);
 
-            Log("30.Verify that the added question appears below the previous questions in the canonical order");
-            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 2, 5)).Contains(questionFiveText));
+            Log("29.Verify that the newly created question is added before the previously created question (i.e. last but one) and appeared below the three questions on the same verse");
+            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 1, 1)).Contains(questionOneText));
+            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 1, 2)).Contains(questionTwoText));
+            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 1, 3)).Contains(questionThreeText));
+            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 1, 4)).Contains(questionFiveText));
+            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 1, 5)).Contains(questionFourText));
 
             Log("Cleanup Steps:");
             Log("     Delete the project.");
@@ -4071,12 +4099,449 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>12/2/24</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK253_RoleDescription()
+        {
+            // Was TestLodge TC182
+            Log("In DOK253_RoleDescription...");
+
+            Log("Setup steps:");
+            Log("1.Open the Paratext application.");
+            Log("2.Click on the hamburger(menu) icon.");
+            Log("3.Click on the “Switch to full menu” arrow.");
+            Log("4.Click on ‘New Project.’");
+            Log("5.Verify that the project properties dialog box appeared.");
+            Log("6.Click on the “Edit” button in the Short Name.");
+            Log("7.Verify that the “Edit full name” dialog box appeared.");
+            Log("8.Enter the Project name as ‘Project SIL’ in the full name field.");
+            Log("9.Click on the Ok button.");
+            Log("10.Verify that the “Edit full name” dialog box disappeared.");
+            Log("11.Select “French” as a project language in the Language dropdown.");
+            Log("12.Select the project type as ‘Standard Translation’ in the Type of the project.");
+            Log("13.Click the Register online button.");
+            Log("14.Verify that the user is redirected to the registry page.");
+            Log("15.Enter the details of the project and click ‘Register’.");
+            Log("16.Verify that the project is registered successfully.");
+            Log("17.Click on the project hamburger icon in the Paratext application.");
+            Log("18.Click on the “Switch to full menu” arrow.");
+            Log("19.Click on ‘Manage Books’ -> ‘Create Books’.");
+            Log("20.Select the books(Genesis, Mathew, Ruth, etc.) to be created in the project and click ‘OK’.");
+            Log("21.Verify that all the selected books have been created in the project.");
+            Log("22.    Open the book “Ruth”");
+            Log("23.    Right click on any of the verse");
+            Log("24.    Click on the Insert note");
+            Log("25.    Verify that the note dialog appeared");
+            Log("26.    Enter the text note in note dialog and click ok");
+            Log("27.    Verify that the note icon appears on the verse");
+            Log("28.Click on the hamburger icon in the Paratext application.");
+            Log("29.Click on ‘Send / Receive Projects’.");
+            Log("30.Verify that the dialog box has the message “Paratext sent the entire project”.");
+            Log("31.Close the dialog box by clicking the “Close” button.");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action steps");
+            Log("1. Open the URL https://qa.scriptureforge.org/ in any browser.");
+            Log("2. Click the Login button on the “landing” page.");
+            Log("3. Click the “Log In With Paratext” button.");
+            Log("4. Enter the project admin credentials.");
+            Log("5. Verify that the user is logged in successfully.");
+            Log("6. Verify that the user lands on the \"My Projects\" page upon successful login.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("   Navigate to the “Connect-Project” page");
+            ConnectProjectPage.NavigateToConnectToProject(m_User);
+
+            Log("7. Click \"Connect\" on the \"Sample French\" project.");
+            Log("8. Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("9. Select \"DBL resources\" or any project from the \"Source Text (optional)\" dropdown list.");
+            Log("10. Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("11. Click the \"Connect\" button.");
+            Log("12. Verify that the project is connected successfully");
+            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+
+            Log("13.    Navigate to the \"Users\" page.");
+            m_User.ClicksOn(PageCommon.Users);
+
+            Log("14.    Verify the \"Invite People\" pane appeared");
+            m_User.WaitsForVisible(UsersPage.RoleSelector);
+
+            Log("15. Move to the \"Send a link\" pane.");
+            Log("16. Click the \"Role\" list box.");
+            m_User.ClicksOn(UsersPage.RoleSelector);
+
+            Log("17. Verify the role list box appeared with different SF user roles");
+            m_User.WaitsForVisible(UsersPage.RoleOptionName(1));
+
+            Log("18. Verify the Community checker has the description \"Answer questions - comment on answers\"");
+            m_User.WaitsFor(() => m_User.GetsTextOf(UsersPage.RoleOptionName(2)).Contains("Community Checker"));
+            m_User.WaitsFor(() => m_User.GetsTextOf(UsersPage.RoleOptionDescription(2)).Contains("Answer questions • comment on answers"));
+
+            Log("19. Verify the Viewer has the description as \"View translation - view notes\"");
+            m_User.WaitsFor(() => m_User.GetsTextOf(UsersPage.RoleOptionName(3)).Contains("Viewer"));
+            m_User.WaitsFor(() => m_User.GetsTextOf(UsersPage.RoleOptionDescription(3)).Contains("View translation • view notes"));
+
+            Log("20. Verify the Commenter has the description as \"View translation - add notes\"");
+            m_User.WaitsFor(() => m_User.GetsTextOf(UsersPage.RoleOptionName(1)).Contains("Commenter"));
+            m_User.WaitsFor(() => m_User.GetsTextOf(UsersPage.RoleOptionDescription(1)).Contains("View translation • add notes"));
+
+            Log("    Click an option to close the list.");
+            m_User.ClicksOn(UsersPage.RoleOptionName(1));
+
+            Log("Cleanup Steps:");
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK253_RoleDescription has completed!");
+        }
+
+        // BROKEN: Step 16 - There is no such button and no such section.
+        /// <dokimiondate>12/2/24</dokimiondate>
+        [Test]
+        [Category("Broken")]
+        public void DOK257_ConfirmBeforeDeleteAnswer()
+        {
+            // Was TestLodge TCxxx
+            Log("In DOK257_ConfirmBeforeDeleteAnswer...");
+
+            Log("Setup steps:");
+            Log("1.Open the Paratext application.");
+            Log("2.Click on the hamburger(menu) icon.");
+            Log("3.Click on the “Switch to full menu” arrow.");
+            Log("4.Click on ‘New Project.’");
+            Log("5.Verify that the project properties dialog box appeared.");
+            Log("6.Click on the “Edit” button in the Short Name.");
+            Log("7.Verify that the “Edit full name” dialog box appeared.");
+            Log("8.Enter the Project name as ‘Project SIL’ in the full name field.");
+            Log("9.Click on the Ok button.");
+            Log("10.Verify that the “Edit full name” dialog box disappeared.");
+            Log("11.Select “French” as a project language in the Language dropdown.");
+            Log("12.Select the project type as ‘Standard Translation’ in the Type of the project.");
+            Log("13.Click the Register online button.");
+            Log("14.Verify that the user is redirected to the registry page.");
+            Log("15.Enter the details of the project and click ‘Register’.");
+            Log("16.Verify that the project is registered successfully.");
+            Log("17.Click on the project hamburger icon in the Paratext application.");
+            Log("18.Click on the “Switch to full menu” arrow.");
+            Log("19.Click on ‘Manage Books’ -> ‘Create Books’.");
+            Log("20.Select the books(Genesis, Mathew, Ruth, etc.) to be created in the project and click ‘OK’.");
+            Log("21.Verify that all the selected books have been created in the project.");
+            Log("22.Click on the hamburger icon in the Paratext application.");
+            Log("23.Click on ‘Send / Receive Projects’.");
+            Log("24.Verify that the dialog box has the message “Paratext sent the entire project”.");
+            Log("25.Close the dialog box by clicking the “Close” button.");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action steps");
+            Log("1. Open the URL https://qa.scriptureforge.org/ in any browser.");
+            Log("2. Click the Login button on the “landing” page.");
+            Log("3. Click the “Log In With Paratext” button.");
+            Log("4. Enter the project admin credentials.");
+            Log("5. Verify that the user is logged in successfully.");
+            Log("6. Verify that the user lands on the \"My Projects\" page upon successful login.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("   Navigate to the “Connect-Project” page");
+            ConnectProjectPage.NavigateToConnectToProject(m_User);
+
+            Log("7. Click \"Connect\" on the \"Project SIL\" project.");
+            Log("8. Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("9. Select the DBL resource (“EASY - Easy English Bible 2018”) as the Source project.");
+            Log("10. Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("11. Click the \"Connect\" button.");
+            Log("12. Verify that the project is connected successfully");
+            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+
+            Log("13.Click on the “Manage questions” section under the community checking task");
+            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+
+            Log("14.Add two questions by clicking on the “Add Question” button.");
+            string questionOneText = "The first question?";
+            string questionTwoText = "The second question?";
+            m_Task.AddQuestion("MAT 2:10", "MAT 2:10", questionOneText);
+            m_Task.AddQuestion("MAT 2:12", "MAT 2:13", questionTwoText);
+
+            Log("15.Navigate to the Settings page");
+            m_User.ClicksOn(PageCommon.Settings);
+
+            Log("16.Check the “ Allow users of Community Checking to invite others” box under the User Invites section");
+            // There is no such button and no such section.
+
+            Log("DOK257_ConfirmBeforeDeleteAnswer has completed!");
+        }
+
+        // BROKEN: There is no need to log in as "checker".  And I can't log in as a different user with automation
+        /// <dokimiondate>12/2/24</dokimiondate>
+        [Test]
+        [Category("Broken")]
+        public void DOK264_VerifyAnswerFilters()
+        {
+            // Was TestLodge TC198
+            Log("In DOK264_VerifyAnswerFilters...");
+
+            Log("Setup steps:");
+            Log("1.Open the Paratext application.");
+            Log("2.Click on the hamburger(menu) icon.");
+            Log("3.Click on the “Switch to full menu” arrow.");
+            Log("4.Click on ‘New Project.’");
+            Log("5.Verify that the project properties dialog box appeared.");
+            Log("6.Click on the “Edit” button in the Short Name.");
+            Log("7.Verify that the “Edit full name” dialog box appeared.");
+            Log("8.Enter the Project name as ‘Project SIL’ in the full name field.");
+            Log("9.Click on the Ok button.");
+            Log("10.Verify that the “Edit full name” dialog box disappeared.");
+            Log("11.Select “French” as a project language in the Language dropdown.");
+            Log("12.Select the project type as ‘Standard Translation’ in the Type of the project.");
+            Log("13.Click the Register online button.");
+            Log("14.Verify that the user is redirected to the registry page.");
+            Log("15.Enter the details of the project and click ‘Register’.");
+            Log("16.Verify that the project is registered successfully.");
+            Log("17.Click on the project hamburger icon in the Paratext application.");
+            Log("18.Click on the “Switch to full menu” arrow.");
+            Log("19.Click on ‘Manage Books’ -> ‘Create Books’.");
+            Log("20.Select the books(Genesis, Mathew, Ruth, etc.) to be created in the project and click ‘OK’.");
+            Log("21.Verify that all the selected books have been created in the project.");
+            Log("22.Click on the hamburger icon in the Paratext application.");
+            Log("23.Click on ‘Send / Receive Projects’.");
+            Log("24.Verify that the dialog box has the message “Paratext sent the entire project”.");
+            Log("25.Close the dialog box by clicking the “Close” button.");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action steps");
+            Log("1. Open the URL https://qa.scriptureforge.org/ in any browser.");
+            Log("2. Click the Login button on the “landing” page.");
+            Log("3. Click the “Log In With Paratext” button.");
+            Log("4. Enter the project admin credentials.");
+            Log("5. Verify that the user is logged in successfully.");
+            Log("6. Verify that the user lands on the \"My Projects\" page upon successful login.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("   Navigate to the “Connect-Project” page");
+            ConnectProjectPage.NavigateToConnectToProject(m_User);
+
+            Log("7. Click \"Connect\" on the \"Project SIL\" project.");
+            Log("8. Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("9. Select the DBL resource (“EASY - Easy English Bible 2018”) as the Source project.");
+            Log("10. Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("11. Click the \"Connect\" button.");
+            Log("12. Verify that the project is connected successfully");
+            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+
+            Log("13.Click on the “Manage questions” section under the community checking task");
+            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+
+            Log("14.Create the first question(e.g. What did John say he still wanted to tell them?) by clicking the \"Add Question\" button");
+            string questionText1 = "What did John say he still wanted to tell them?";
+            m_Task.AddQuestion("MAT 2:10", "MAT 2:10", questionText1);
+
+            Log("15.    Create a second question(e.g. How do we show love to others?) by clicking the \"Add Question\" button.");
+            string questionText2 = "How do we show love to others?";
+            m_Task.AddQuestion("MAT 2:11", "MAT 2:11", questionText2);
+
+            Log("16.    Create a third question(e.g. What did John write the lady about?) by clicking the \"Add Question\" button.");
+            string questionText3 = "What did John write the lady about?";
+            m_Task.AddQuestion("MAT 2:12", "MAT 2:12", questionText3);
+
+            Log("17.    Create a fourth question(e.g. What do you think \"God the Father\" means?) by clicking the \"Add Question\" button.");
+            string questionText4 = "What do you think \"God the Father\" means??";
+            m_Task.AddQuestion("MAT 2:13", "MAT 2:13", questionText4);
+
+            Log("18.    Create a fifth question(e.g. How long did they have this command?) by clicking the \"Add Question\" button.");
+            string questionText5 = "How long did they have this command??";
+            m_Task.AddQuestion("MAT 2:14", "MAT 2:14", questionText5);
+
+            Log("19.    Navigate to the “Questions & answers” page");
+            m_User.ClicksOn(PageCommon.CommunityQandA);
+
+            Log("20.    Verify the questions appeared under the \"Questions\" pane.");
+            Thread.Sleep(TimeSpan.FromMilliseconds(1000));
+
+            string questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(1));
+            Assert.That(questionFromSf, Is.EqualTo(questionText1), "Question matches what was set.");
+            questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(2));
+            Assert.That(questionFromSf, Is.EqualTo(questionText2), "Question matches what was set.");
+            questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(3));
+            Assert.That(questionFromSf, Is.EqualTo(questionText3), "Question matches what was set.");
+            questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(4));
+            Assert.That(questionFromSf, Is.EqualTo(questionText4), "Question matches what was set.");
+            questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(5));
+            Assert.That(questionFromSf, Is.EqualTo(questionText5), "Question matches what was set.");
+
+            Log("21.    Verify the filter icon appeared beside the \"Questions\" word.");
+            m_User.WaitsForVisible(CheckingBookPage.FilterButton);
+
+            Log("22.    Navigate to the Users page by clicking on the Users menu");
+            m_User.ClicksOn(PageCommon.Users);
+
+            Log("23.    Open the Share dialog by clicking the \"Share\" button.");
+            m_User.ClicksOn(UsersPage.ShareLinkButton);
+
+            Log("24.    Click the \"Change\" button and then select \"Community Checker\" in the Public.");
+            m_User.ClicksOn(ShareDialog.ChangeRoleButton);
+            m_User.ClicksOn(ShareDialog.CheckerChoice);
+
+            Log("25.    Click the \"Change\" button and then select \"Anyone with the link\" in the Group");
+            m_User.ClicksOn(ShareDialog.ChangeNumLinkUsersButton);
+            m_User.ClicksOn(ShareDialog.AnyoneChoice);
+
+            Log("26.    Click the \"Change\" button and then select \"English\" in the Invitation");
+            m_User.ClicksOn(ShareDialog.ChangeLanguageButton);
+            m_User.ClicksOn(ShareDialog.EnglishUSChoice);
+
+            Log("28.    Click on the “Copy Link” button");
+            m_User.ClicksOn(ShareDialog.CopyLinkButton);
+
+            Log("29.    Share the Copy Link to the checker user");
+            string? link = ClipboardService.GetText();
+            if (link == null || link == "")
+            {
+                Assert.Fail("We should be able to get a link");
+                return;     // This return is so the compiler knows link is not null later
+            }
+
+            Log("27.    Close the share dialog by clicking the \"X\" button.");
+            m_User.ClicksOn(ShareDialog.CloseButton);
+
+            Log("    Since we share one browser instance, logout from Project administrator");
+            m_Task.LogsOut();
+            Thread.Sleep(TimeSpan.FromSeconds(10));
+
+            Log("As checker user:");
+            Log("1.    Launch the Firefox browser.");
+            Log("2.    Paste the project invitation URL that is shared by the SF admin");
+            m_User.GoesToUrl(link);
+
+            Log("3.    Verify the page directed to the \"You've been invited to join\"  page.");
+            m_User.WaitsFor(() => (m_User.CurrentUrl.Contains(JoinProjectPage.UrlSuffix)));
+
+            Log("4.    Click on the login button on the Join a Project page");
+            // I don't need to do this since the "checker" link will let me add answers.
+
+            Log("5.    Verify that the page is redirected to the login page");
+            Log("6.    Enter the checker user credentials");
+            // There is no place to enter credentials.
+
+            Log("7.    Click the login button.");
+            Log("8.    Verify that the user logged in successfully");
+            Log("9.    Verify the URL changes to the project URL");
+            Log("10.    Verify the project added to the checker user");
+            Log("11.    Navigate to the “ Questions & answers ” page under the community checking task");
+            Log("12.    Verify the question appeared in the \"Questions\" pane.");
+            Log("13.    Give text answers by clicking the \"Add Answer\" button for 4 questions");
+
+            Log("SF Project admin: ");
+            Log("");
+            Log("");
+            Log("");
+            Log("");
+            Log("");
+            Log("");
+            Log("");
+
+            Log("DOK264_VerifyAnswerFilters has completed!");
+        }
+
+
+        /// <dokimiondate>12/2/24</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK296_VerifyHideScripture()
+        {
+            // Was TestLodge TC248
+            Log("In DOK296_VerifyHideScripture...");
+
+            Log("Setup steps:");
+            Log("1.Open the Paratext application.");
+            Log("2.Click on the hamburger(menu) icon.");
+            Log("3.Click on the “Switch to full menu” arrow.");
+            Log("4.Click on ‘New Project.’");
+            Log("5.Verify that the project properties dialog box appeared.");
+            Log("6.Click on the “Edit” button in the Short Name.");
+            Log("7.Verify that the “Edit full name” dialog box appeared.");
+            Log("8.Enter the Project name as ‘Project SIL’ in the full name field.");
+            Log("9.Click on the Ok button.");
+            Log("10.Verify that the “Edit full name” dialog box disappeared.");
+            Log("11.Select “French” as a project language in the Language dropdown.");
+            Log("12.Select the project type as ‘Standard Translation’ in the Type of the project.");
+            Log("13.Click the Register online button.");
+            Log("14.Verify that the user is redirected to the registry page.");
+            Log("15.Enter the details of the project and click ‘Register’.");
+            Log("16.Verify that the project is registered successfully.");
+            Log("17.Click on the project hamburger icon in the Paratext application.");
+            Log("18.Click on the “Switch to full menu” arrow.");
+            Log("19.Click on ‘Manage Books’ -> ‘Create Books’.");
+            Log("20.Select the books(Genesis, Mathew, Ruth, etc.) to be created in the project and click ‘OK’.");
+            Log("21.Verify that all the selected books have been created in the project.");
+            Log("22.Click on the hamburger icon in the Paratext application.");
+            Log("23.Click on ‘Send / Receive Projects’.");
+            Log("24.Verify that the dialog box has the message “Paratext sent the entire project”.");
+            Log("25.Close the dialog box by clicking the “Close” button.");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action steps");
+            Log("1. Open the URL https://qa.scriptureforge.org/ in any browser.");
+            Log("2. Click the Login button on the “landing” page.");
+            Log("3. Click the “Log In With Paratext” button.");
+            Log("4. Enter the project admin credentials.");
+            Log("5. Verify that the user is logged in successfully.");
+            Log("6. Verify that the user lands on the \"My Projects\" page upon successful login.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("   Navigate to the “Connect-Project” page");
+            ConnectProjectPage.NavigateToConnectToProject(m_User);
+
+            Log("7. Click \"Connect\" on the \"Project SIL\" project.");
+            Log("8. Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("9. Select the DBL resource (“EASY - Easy English Bible 2018”) as the Source project.");
+            Log("10. Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("11. Click the \"Connect\" button.");
+            Log("12. Verify that the project is connected successfully");
+            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+
+            Log("13.    Navigate to “Question & Answers” task under the community checking section");
+            m_User.ClicksOn(PageCommon.CommunityQandA);
+
+            Log("14.    Verify that the quill box appeared with the verse contents");
+            m_User.WaitsForVisible(CheckingBookPage.ScriptureArea);
+            string hidden = m_User.GetsAttributeOf(CheckingBookPage.ScriptureArea, "class");
+            Assert.That(hidden.Contains("hidden"), Is.False, "Scripture text is not hidden");
+
+            Log("15.    Navigate to the settings page");
+            m_User.ClicksOn(PageCommon.Settings);
+
+            Log("16.    Verify that the “Hide Scripture text” checkbox is displayed under the Community Checking section");
+            m_User.WaitsForVisible(SettingsPage.CommunityHideScriptureCheckbox);
+            bool checkboxState = m_User.AsksIsChecked(SettingsPage.CommunityHideScriptureCheckbox);
+            Assert.That(checkboxState, Is.False, "Scripture should not be hidden");
+
+            Log("17.    Check the “Hide Scripture text” checkbox");
+            m_User.ClicksOn(SettingsPage.CommunityHideScriptureCheckbox);
+
+            Log("18.    Verify that the green tick appeared");
+            m_User.WaitsForVisible(SettingsPage.CommunityHideScriptureTickMark);
+
+            Log("19.    Navigate to “Question & Answers” task under the community checking section");
+            m_User.ClicksOn(PageCommon.CommunityQandA);
+
+            Log("20.    Verify that the quill box has disappeared");
+            hidden = m_User.GetsAttributeOf(CheckingBookPage.ScriptureArea, "class");
+            Assert.That(hidden.Contains("hidden"), Is.True, "Scripture text is hidden");
+
+            Log("Cleanup Steps:");
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK296_VerifyHideScripture has completed!");
+        }
+
+
         /// <dokimiondate>1/1/01</dokimiondate>
         [Test]
         [Category("Drafting")]
-        public void DOK998_UseCase2()
+        public void DOK997_UseCase3()
         {
-            Log("In DOK998_UseCase2...");
+            Log("In DOK997_UseCase3...");
 
             // To enable "mixed sources"...
             //Nathaniel Paulus
@@ -4093,10 +4558,10 @@ namespace SFTests
 
             Log("Setup Steps:");
             Log("We will use a pre-configured Paratext project that is already on the Paratext server:");
-            Log("Delete our project so we start clean");
-            m_Task.DeleteCurrentProject(Settings["TargetCProjectName"]);
-            m_Task.DeleteCurrentProject(Settings["SourceAProjectName"]);
-            m_Task.DeleteCurrentProject(Settings["SourceBProjectName"]);
+            Log("Delete our projects so we start clean");
+            m_Task.DeleteCurrentProject("Use Case 3 Target C");
+            m_Task.DeleteCurrentProject("Use Case 3 Source A");
+            m_Task.DeleteCurrentProject("Use Case 3 Source B");
 
             Log("Action Steps:");
             Log("1.Launch the Chrome browser.");
@@ -4109,12 +4574,12 @@ namespace SFTests
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login");
             m_User.WaitsFor(() => m_User.CurrentUrl.EndsWith(ProjectsPage.UrlSuffix));
 
-            Log("7.Click on the connect button on the “Ayta Abellen” project");
+            Log("7.Click on the connect button on the “Use Case 3 Target C” project");
             //Wait for "Connect" button to show
-            LocatorWaitForOptions waitOptions = new () { Timeout = 5 * 60 * 1000 };
-            m_User.WaitsForVisible(ProjectsPage.ConnectOtherProjectButton(Settings["TargetCProjectGuid"]), null, waitOptions);
+            LocatorWaitForOptions waitOptions = new() { Timeout = 5 * 60 * 1000 };  // 5 minutes in milliseconds
+            m_User.WaitsForVisible(ProjectsPage.ConnectOtherProjectButtonByName("Use Case 3 Target C"), null, waitOptions);
             //Click the "Connect" button
-            m_User.ClicksOn(ProjectsPage.ConnectOtherProjectButton(Settings["TargetCProjectGuid"]));
+            m_User.ClicksOn(ProjectsPage.ConnectOtherProjectButtonByName("Use Case 3 Target C"));
 
             Log("8.Verify the navigation takes to the to the “Connect - Project” page");
             m_User.WaitsForUrl(ConnectProjectPage.UrlSuffix);
@@ -4125,61 +4590,68 @@ namespace SFTests
             Log("10.Verify the Source text field is displayed");
             m_User.WaitsForVisible(ConnectProjectPage.SourceTextInput);
 
-            Log("11.Select the “Tagalog” DBL project in the dropdown list box");
-            m_User.SetsTextOfTo(ConnectProjectPage.SourceTextInput, Settings["SourceAProjectName"]);
+            Log("11.Select the “Use Case 3 Source A” DBL project in the dropdown list box");
+            m_User.SetsTextOfTo(ConnectProjectPage.SourceTextInput, "Use Case 3 Source A");
             Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
             Thread.Sleep(TimeSpan.FromSeconds(1));
 
-            Log("12.Verify the translation suggestions checkbox is displayed as unchecked");
-            string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.TranslationSuggestionsCheckState, "class");
-            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
-
-            Log("13.Check the Translate Suggestion field checkbox");
-            m_User.ClicksOn(ConnectProjectPage.TranslationSuggestionsClickTarget);
-
-            Log("14.Check the Community Checking check box");
-            checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
+            Log("12.Check the Community Checking check box");
+            string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
             if (false == checkboxClass.Contains("checkbox-checked"))
             {
                 m_User.ClicksOn(ConnectProjectPage.CommunityCheckingCheckbox);
             }
 
-            Log("15.Click on the Connect button");
+            Log("13.Click on the Connect button");
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
-            Log("16.Verify that the page redirected to the “Ayta Abellen” project page");
+            Log("14.Verify that the page redirected to the “Use Case 3 Target C” project page");
             LocatorTextContentOptions textOptions = new() { Timeout = 10 * 60 * 1000 }; // 10 minutes in milliseconds
-            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["TargetCProjectName"]));
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains("Use Case 3 Target C"));
             Thread.Sleep(TimeSpan.FromSeconds(2));
 
-            Log("17.Navigate to the settings page");
+            Log("15.Navigate to the settings page");
             m_User.ClicksOn(PageCommon.Settings);
 
-            Log("18.Scroll down and verify that “Translation draft generation” section appeared");
-            m_User.WaitsForVisible(SettingsPage.DifferentSourceDraftingCheckbox);
+            Log("16.Verify the translation suggestions checkbox is displayed as unchecked");
+            m_User.WaitsForVisible(SettingsPage.TranslationSuggestionsCheckbox);
+            checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
+            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
 
-            Log("19.Enable the “Use a different source for training”");
-            m_User.ClicksOn(SettingsPage.DifferentSourceTrainingCheckbox);
-            m_User.WaitsForVisible(SettingsPage.AlternateTrainingSourceEnabledTick);
+            Log("17.Check the Translate Suggestion field checkbox");
+            m_User.ClicksOn(SettingsPage.TranslationSuggestionsCheckbox);
+
+            Log("18.Scroll down and verify that “Translation draft generation” section appeared");
+            m_User.WaitsForVisible(SettingsPage.AdditionalSourceTrainingCheckbox);
+
+            Log("19.Enable the “Use an additional source for training”");
+            m_User.ClicksOn(SettingsPage.AdditionalSourceTrainingCheckbox); ;
+            m_User.WaitsForVisible(SettingsPage.AdditionalTrainingSourceEnabledTick);
 
             Log("20.Verify that a dropdown box appeared with the list of projects");
-            m_User.WaitsForVisible(SettingsPage.AlternateTrainingSourceText);
+            m_User.WaitsForVisible(SettingsPage.AdditionalTrainingSourceText);
 
-            Log("21.Select the “AytaSourceTwo” project as a alternate drafting source text");
-            m_User.ClicksOn(SettingsPage.AlternateTrainingSourceText);
+            Log("21.Select the “Use Case 3 Source B” project as an additional training source text");
+            m_User.ClicksOn(SettingsPage.AdditionalTrainingSourceText);
             Thread.Sleep(TimeSpan.FromSeconds(1));
-            m_User.ClicksOn(SettingsPage.SelectProject("UC2SB"));
+            m_User.ClicksOn(SettingsPage.SelectProject("Use Case 3 Source B"));
 
             Log("22.Verify a green tick appeared after selecting the project");
-            m_User.WaitsForVisible(SettingsPage.AlternateTrainingSourceTick);
+            m_User.WaitsForVisible(SettingsPage.AdditionalTrainingSourceTick);
 
             Log("23.Navigate to the “Sync with Paratext” page");
             m_User.ClicksOn(PageCommon.Synchronize);
             m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
 
-            // It seems that an automatic sync isn't happening, so let's click on the button
-            m_User.ClicksOn(SynchronizePage.SynchronizeButton);
+            // Sometimes the sync button appears and sometimes it doesn't
+            Log("   See if the Sync button appeared.");
+            Thread.Sleep(TimeSpan.FromSeconds(5));
+            if (m_User.AsksIsVisible(SynchronizePage.SynchronizeButton))
+            {
+                Log("   The Sync button appeared, so we will click it.");
+                m_User.ClicksOn(SynchronizePage.SynchronizeButton);
+            }
 
             Log("24.Verify a snackbar appeared with a message “Successfully synchronized FrenchTarget with Paratext.” upon successful synchronization");
             LocatorWaitForOptions options = new LocatorWaitForOptions { Timeout = 10 * 60 * 1000 };     // 10 minutes in milliseconds.
@@ -4190,29 +4662,35 @@ namespace SFTests
 
             Log("26.Verify that the \"Sign up for drafting\" button appeared");
             m_User.WaitsForVisible(DraftGenerationPage.SignUpForDraftingButton);
-            Thread.Sleep(TimeSpan.FromSeconds(2));
 
-            Log("   Click on the “Serval Administration” dropdown.");
+            Log("27.Click on the “Serval Administration” dropdown.");
             m_User.ClicksOn(DraftGenerationPage.ServalAdministrationToggle);
-            Thread.Sleep(TimeSpan.FromSeconds(2));
 
-            Log("   Verify that the “Pre - Translation Drafting Enabled” checkbox is not checked.");
+            Log("28.Verify that the “Pre - Translation Drafting Enabled” checkbox is not checked.");
             checkboxClass = m_User.GetsAttributeOf(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox, "class");
             Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
 
-            Log("   Click the “Pre - Translation Drafting Enabled” checkbox so it is now checked.");
+            Log("29.Click the “Pre - Translation Drafting Enabled” checkbox so it is now checked.");
             m_User.ClicksOn(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox);
-            Thread.Sleep(TimeSpan.FromSeconds(2));
+            //Thread.Sleep(TimeSpan.FromSeconds(2));
 
-            Log("30.Verify that the Generate draft button appeared after the approval");
+            Log("30.Verify that the Generate draft button appeared");
             m_User.WaitsForVisible(DraftGenerationPage.GenerateDraftButton);
-            Thread.Sleep(TimeSpan.FromSeconds(2));
 
             Log("31.Click on the Generate draft button");
             m_User.ClicksOn(DraftGenerationPage.GenerateDraftButton);
-            Thread.Sleep(TimeSpan.FromSeconds(2));
 
-            Log("32.Verify that all books in the “Ayta Abellen” project appeared");
+            Log("32.Verify the 'Language codes are correct' checkbox appeared");
+            m_User.WaitsForVisible(DraftGenerationPage.LanguageCodesAreCorrectCheckbox);
+
+            Log("33.Click the 'Language codes are correct' checkbox so it is checked.");
+            m_User.ClicksOn(DraftGenerationPage.LanguageCodesAreCorrectCheckbox);
+            //Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            Log("34.Click the 'Next' button");
+            m_User.ClicksOn(DraftGenerationPage.NextButton);
+
+            Log("35.Verify that all books in the “Use Case 3 Target C” project appeared");
             string[] newTestament =
             {
                 "Matthew",
@@ -4250,49 +4728,304 @@ namespace SFTests
                 m_User.WaitsForVisible(DraftGenerationPage.BookButton(book));
             }
 
-            Log("33.Verify that “Back” and “Next” buttons are appeared");
+            Log("36.Verify that “Back” and “Next” buttons are appeared");
             m_User.WaitsForVisible(DraftGenerationPage.BackButton);
             m_User.WaitsForVisible(DraftGenerationPage.NextButton);
 
-            Log("34.Select the GEN book from drafting section to translate");
-            m_User.ClicksOn(DraftGenerationPage.BookButton("Genesis"));
+            Log("37.Select the EXO book from drafting section to translate");
+            m_User.ClicksOn(DraftGenerationPage.BookButton("Exodus"));
 
-            Log("35.Click on the “Next” button");
+            Log("38.Click on the “Next” button");
             m_User.ClicksOn(DraftGenerationPage.NextButton);
 
-            Log("36.Verify that the page redirected to the training page");
+            Log("39.Verify that the page redirected to the training page");
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.PageTitle).Contains("Select books to train on"));
 
-            Log("37.Verify that only NT books appeared not GEN book");
+            Log("40.Verify that NT books and GEN appeared, but not EXO");
+            foreach (string book in newTestament)
+            {
+                m_User.WaitsForVisible(DraftGenerationPage.BookButton(book));
+            }
+            Assert.That(m_User.AsksIsVisible(DraftGenerationPage.BookButton("Genesis")), Is.True, "Genesis should be visible");
+            Assert.That(m_User.AsksIsVisible(DraftGenerationPage.BookButton("Exodus")), Is.False, "Exodus should not be visible");
+
+            Log("41.Select NT books and Genesis for training");
+            m_User.ClicksOn(DraftGenerationPage.NewTestamentTrainingCheckBox);
+            m_User.ClicksOn(DraftGenerationPage.BookButton("Genesis"));
+
+            Log("42.Click on the “Next” button");
+            m_User.ClicksOn(DraftGenerationPage.NextButton);
+
+            Log("43.Verify that the page redirected to the summary page");
+            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.PageTitle).Contains("Summary"));
+
+            Log("44.Click on the “Generate draft” button");
+            m_User.ClicksOn(DraftGenerationPage.GenerateDraftButton);
+
+            Log("45.Verify that the spin wheel loading with a Cancel button");
+            m_User.WaitsForVisible(DraftGenerationPage.SpinningWheels);
+            m_User.WaitsForVisible(DraftGenerationPage.CancelButton);
+
+            Log("46.Wait until the draft completed");
+            options.Timeout = 24 * 60 * 60 * 1000; // 24 hours in milliseconds
+            m_User.WaitsForVisible(DraftGenerationPage.DraftReady, null, options);
+            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.DraftReady).Contains("draft is ready"));
+
+            Log("47.Verify that the draft is generated Successfully for Exodus book");
+            m_User.WaitsForVisible(DraftGenerationPage.ShowFirstBook);
+            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ShowFirstBook).Contains("Exodus"));
+            m_User.ClicksOn(DraftGenerationPage.ShowFirstBook);
+            m_User.WaitsForUrl("/translate/EXO/1?draft-active=true");
+
+            Log("Cleanup Steps:");
+            // Don't delete the projects so we can do post analysis.
+
+            Log("DOK997_UseCase3 has completed!");
+        }
+
+
+        /// <dokimiondate>1/1/01</dokimiondate>
+        [Test]
+        [Category("Drafting")]
+        public void DOK998_UseCase2()
+        {
+            Log("In DOK998_UseCase2...");
+
+            // To enable "mixed sources"...
+            //Nathaniel Paulus
+            //5 minutes ago
+            //It's not available for users yet, so it's hidden behind a feature flag.
+            //You can enable it programtically:
+            //Run localStorage.setItem('SF_FEATURE_FLAG_AllowAdditionalTrainingSource', true)
+            //Refresh the page
+            //Or via the UI:
+            //Click on the help menu(top right corner)
+            //Click the build version 7 times
+            //"Developer settings" appears in the menu. Click it
+            //A dialog opens.Check the checkbox "Allow mixing in an additional training source"
+
+            Log("Setup Steps:");
+            Log("We will use a pre-configured Paratext project that is already on the Paratext server:");
+            Log("Delete our projects so we start clean");
+            m_Task.DeleteCurrentProject("Use Case 2 Target C");
+            m_Task.DeleteCurrentProject("Use Case 2 Source A");
+            m_Task.DeleteCurrentProject("Use Case 2 Source B");
+
+            Log("Action Steps:");
+            Log("1.Launch the Chrome browser.");
+            Log("2.Navigate to the https://qa.scriptureforge.org/");
+            Log("3.Click the Login button on the “landing” page.");
+            Log("4.Click the “Log In With Paratext” button.");
+            Log("5.Enter the project admin credentials.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login");
+            m_User.WaitsFor(() => m_User.CurrentUrl.EndsWith(ProjectsPage.UrlSuffix));
+
+            Log("7.Click on the connect button on the “Use Case 2 Target C” project");
+            //Wait for "Connect" button to show
+            LocatorWaitForOptions waitOptions = new() { Timeout = 5 * 60 * 1000 };  // 5 minutes in milliseconds
+            m_User.WaitsForVisible(ProjectsPage.ConnectOtherProjectButtonByName("Use Case 2 Target C"), null, waitOptions);
+            //Click the "Connect" button
+            m_User.ClicksOn(ProjectsPage.ConnectOtherProjectButtonByName("Use Case 2 Target C"));
+
+            Log("8.Verify the navigation takes to the to the “Connect - Project” page");
+            m_User.WaitsForUrl(ConnectProjectPage.UrlSuffix);
+
+            Log("9.Verify the Project Settings section is displayed");
+            m_User.WaitsFor(() => m_User.GetsTextOf(ConnectProjectPage.ProjectSettingsHeader) == "Project Settings");
+
+            Log("10.Verify the Source text field is displayed");
+            m_User.WaitsForVisible(ConnectProjectPage.SourceTextInput);
+
+            Log("11.Select the “Use Case 2 Source A” DBL project in the dropdown list box");
+            m_User.SetsTextOfTo(ConnectProjectPage.SourceTextInput, "Use Case 2 Source A");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+            m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+
+            Log("12.Check the Community Checking check box");
+            string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
+            if (false == checkboxClass.Contains("checkbox-checked"))
+            {
+                m_User.ClicksOn(ConnectProjectPage.CommunityCheckingCheckbox);
+            }
+
+            Log("13.Click on the Connect button");
+            m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
+
+            Log("14.Verify that the page redirected to the “Use Case 2 Target C” project page");
+            LocatorTextContentOptions textOptions = new() { Timeout = 10 * 60 * 1000 }; // 10 minutes in milliseconds
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains("Use Case 2 Target C"));
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            Log("15.Navigate to the settings page");
+            m_User.ClicksOn(PageCommon.Settings);
+
+            Log("16.Verify the translation suggestions checkbox is displayed as unchecked");
+            m_User.WaitsForVisible(SettingsPage.TranslationSuggestionsCheckbox);
+            checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
+            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
+
+            Log("17.Check the Translate Suggestion field checkbox");
+            m_User.ClicksOn(SettingsPage.TranslationSuggestionsCheckbox);
+
+            Log("18.Scroll down and verify that “Translation draft generation” section appeared");
+            m_User.WaitsForVisible(SettingsPage.AdditionalSourceTrainingCheckbox);
+
+            Log("19.Enable the “Use a different source for training”");
+            m_User.ClicksOn(SettingsPage.AdditionalSourceTrainingCheckbox);
+            m_User.WaitsForVisible(SettingsPage.AdditionalTrainingSourceEnabledTick);
+
+            Log("20.Verify that a dropdown box appeared with the list of projects");
+            m_User.WaitsForVisible(SettingsPage.AdditionalTrainingSourceText);
+
+            Log("21.Select the “Use Case 2 Source B” project as a alternate drafting source text");
+            m_User.ClicksOn(SettingsPage.AdditionalTrainingSourceText);
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+            m_User.ClicksOn(SettingsPage.SelectProject("UC2SB"));
+
+            Log("22.Verify a green tick appeared after selecting the project");
+            m_User.WaitsForVisible(SettingsPage.AdditionalTrainingSourceTick);
+
+            Log("23.Navigate to the “Sync with Paratext” page");
+            m_User.ClicksOn(PageCommon.Synchronize);
+            m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
+
+            // Sometimes the sync button appears and sometimes it doesn't
+            Log("   See if the Sync button appeared.");
+            Thread.Sleep(TimeSpan.FromSeconds(5));
+            if (m_User.AsksIsVisible(SynchronizePage.SynchronizeButton))
+            {
+                Log("   The Sync button appeared, so we will click it.");
+                m_User.ClicksOn(SynchronizePage.SynchronizeButton);
+            }
+
+            Log("24.Verify a snackbar appeared with a message “Successfully synchronized Use Case 2 Target C with Paratext.” upon successful synchronization");
+            LocatorWaitForOptions options = new LocatorWaitForOptions { Timeout = 10 * 60 * 1000 };     // 10 minutes in milliseconds.
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
+
+            Log("25.Navigate to the Generate draft page");
+            m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
+
+            Log("26.Verify that the \"Sign up for drafting\" button appeared");
+            m_User.WaitsForVisible(DraftGenerationPage.SignUpForDraftingButton);
+
+            Log("27.Click on the “Serval Administration” dropdown.");
+            m_User.ClicksOn(DraftGenerationPage.ServalAdministrationToggle);
+
+            Log("28.Verify that the “Pre - Translation Drafting Enabled” checkbox is not checked.");
+            checkboxClass = m_User.GetsAttributeOf(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox, "class");
+            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
+
+            Log("29.Click the “Pre - Translation Drafting Enabled” checkbox so it is now checked.");
+            m_User.ClicksOn(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox);
+
+            Log("30.Verify that the Generate draft button appeared");
+            options.Timeout = 5 * 60 * 1000;
+            m_User.WaitsForVisible(DraftGenerationPage.GenerateDraftButton, null, options);
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            Log("31.Click on the Generate draft button");
+            m_User.ClicksOn(DraftGenerationPage.GenerateDraftButton);
+
+            Log("32.Verify the 'Language codes are correct' checkbox appeared");
+            m_User.WaitsForVisible(DraftGenerationPage.LanguageCodesAreCorrectCheckbox);
+
+            Log("33.Click the 'Language codes are correct' checkbox so it is checked.");
+            m_User.ClicksOn(DraftGenerationPage.LanguageCodesAreCorrectCheckbox);
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            Log("34.Click the 'Next' button");
+            m_User.ClicksOn(DraftGenerationPage.NextButton);
+
+            Log("35.Verify that all books in the “Use Case 2 Target C” project appeared");
+            string[] newTestament =
+            {
+                "Matthew",
+                "Mark",
+                "Luke",
+                "John",
+                "Acts",
+                "Romans",
+                "1 Corinthians",
+                "2 Corinthians",
+                "Galatians",
+                "Ephesians",
+                "Philippians",
+                "Colossians",
+                "1 Thessalonians",
+                "2 Thessalonians",
+                "1 Timothy",
+                "2 Timothy",
+                "Titus",
+                "Philemon",
+                "Hebrews",
+                "James",
+                "1 Peter",
+                "2 Peter",
+                "1 John",
+                "2 John",
+                "3 John",
+                "Jude",
+                "Revelation"
+            };
+
+            m_User.WaitsForVisible(DraftGenerationPage.BookButton("Genesis"));
+            foreach (string book in newTestament)
+            {
+                m_User.WaitsForVisible(DraftGenerationPage.BookButton(book));
+            }
+
+            Log("36.Verify that “Back” and “Next” buttons are appeared");
+            m_User.WaitsForVisible(DraftGenerationPage.BackButton);
+            m_User.WaitsForVisible(DraftGenerationPage.NextButton);
+
+            Log("37.Select the GEN book from drafting section to translate");
+            m_User.ClicksOn(DraftGenerationPage.BookButton("Genesis"));
+
+            Log("38.Click on the “Next” button");
+            m_User.ClicksOn(DraftGenerationPage.NextButton);
+
+            Log("39.Verify that the page redirected to the training page");
+            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.PageTitle).Contains("Select books to train on"));
+
+            Log("40.Verify that only NT books appeared not GEN book");
             foreach (string book in newTestament)
             {
                 m_User.WaitsForVisible(DraftGenerationPage.BookButton(book));
             }
             Assert.That(m_User.AsksIsVisible(DraftGenerationPage.BookButton("Genesis")), Is.False, "Genesis should not be visible");
 
-            Log("38.Select NT books for training");
+            Log("41.Select NT books for training");
             m_User.ClicksOn(DraftGenerationPage.NewTestamentTrainingCheckBox);
 
-            Log("39.Click on the “Generate draft” button");
+            Log("42.Click on the “Next” button");
+            m_User.ClicksOn(DraftGenerationPage.NextButton);
+
+            Log("43.Verify that the page redirected to the summary page");
+            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.PageTitle).Contains("Summary"));
+
+            Log("44.Click on the “Generate draft” button");
             m_User.ClicksOn(DraftGenerationPage.GenerateDraftButton);
 
-            Log("40.Verify that the spin wheel loading with a Cancel button");
+            Log("45.Verify that the spin wheel loading with a Cancel button");
             m_User.WaitsForVisible(DraftGenerationPage.SpinningWheels);
             m_User.WaitsForVisible(DraftGenerationPage.CancelButton);
 
-            Log("41.Wait until the draft completed");
-            options.Timeout = 24 * 60 * 60 * 1000; // 24 hours
+            Log("46.Wait until the draft completed");
+            options.Timeout = 24 * 60 * 60 * 1000; // 24 hours in milliseconds
             m_User.WaitsForVisible(DraftGenerationPage.DraftReady, null, options);
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.DraftReady).Contains("draft is ready"));
 
-            Log("42.Verify that the draft is generated Successfully for GEN book");
+            Log("47.Verify that the draft is generated Successfully for Genesis book");
             m_User.WaitsForVisible(DraftGenerationPage.ShowFirstBook);
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ShowFirstBook).Contains("Genesis"));
             m_User.ClicksOn(DraftGenerationPage.ShowFirstBook);
             m_User.WaitsForUrl("/translate/GEN/1?draft-active=true");
 
             Log("Cleanup Steps:");
-            // Done in Teardown
+            // Don't delete the projects so we can do post analysis.
 
             Log("DOK998_UseCase2 has completed!");
         }
@@ -4324,9 +5057,9 @@ namespace SFTests
 
             Log("7.Click on the connect button on the “Ayta Abellen” project");
             //Wait for "Connect" button to show
-            m_User.WaitsForVisible(ProjectsPage.ConnectOtherProjectButton(Settings["TargetCProjectGuid"]));
+            m_User.WaitsForVisible(ProjectsPage.ConnectOtherProjectButtonByGuid(Settings["TargetCProjectGuid"]));
             //Click the "Connect" button
-            m_User.ClicksOn(ProjectsPage.ConnectOtherProjectButton(Settings["TargetCProjectGuid"]));
+            m_User.ClicksOn(ProjectsPage.ConnectOtherProjectButtonByGuid(Settings["TargetCProjectGuid"]));
 
             Log("8.Verify the navigation takes to the to the “Connect - Project” page");
             m_User.WaitsForUrl(ConnectProjectPage.UrlSuffix);
@@ -4461,7 +5194,7 @@ namespace SFTests
             m_User.WaitsForVisible(DraftGenerationPage.CancelButton);
 
             Log("33.Wait until the draft completed");
-            LocatorWaitForOptions options = new() { Timeout = 24 * 60 * 60 * 1000 }; // 24 hours
+            LocatorWaitForOptions options = new() { Timeout = 24 * 60 * 60 * 1000 }; // 24 hours in milliseconds
             m_User.WaitsForVisible(DraftGenerationPage.DraftReady, null, options);
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.DraftReady).Contains("draft is ready"));
 

@@ -12,19 +12,22 @@
         public static string CancelButton = "//span[contains(text(), 'Cancel')]";
 
         // Second page:
-        public static string OldTestamentTranslateCheckBox = "//app-book-multi-select[contains(@data-test-id,'draft-stepper-translate-books')]//input[contains(@value,'OT')]";
-        public static string NewTestamentTranslateCheckBox = "//app-book-multi-select[contains(@data-test-id,'draft-stepper-translate-books')]//input[contains(@value,'NT')]";
+        public static string LanguageCodesAreCorrectCheckbox = "//label[contains(text(),'language codes are correct')]";
 
         // Third page:
+        public static string OldTestamentTranslateCheckBox = "//app-book-multi-select[contains(@data-test-id,'draft-stepper-translate-books')]//input[contains(@value,'OT')]";
+        public static string NewTestamentTranslateCheckBox = "//app-book-multi-select[contains(@data-test-id,'draft-stepper-translate-books')]//input[contains(@value,'NT')]";
+        public static string BookButton(string bookName) => $"//div[@role='tabpanel'][contains(@style,'visibility: inherit')]//span[text()=' {bookName} ']";
+
+        // Fourth page:
         public static string PageTitle = "//div[@role='tabpanel'][contains(@style,'visibility: inherit')]//h1";
         public static string OldTestamentTrainingCheckBox = "//app-book-multi-select[contains(@data-test-id,'draft-stepper-training-books')]//input[contains(@value,'OT')]";
         public static string NewTestamentTrainingCheckBox = "//app-book-multi-select[contains(@data-test-id,'draft-stepper-training-books')]//input[contains(@value,'NT')]";
-        // The GenerateDraftButton from the first page also works on the third page.
+        // The GenerateDraftButton from the first page also works on the fourth page.
 
-        // Second and Third pages:
-        public static string BookButton(string bookName) => $"//div[@role='tabpanel'][contains(@style,'visibility: inherit')]//span[text()=' {bookName} ']";
-        public static string BackButton = "//button[contains(@class,'backout-button')]";
-        public static string NextButton = "//button//span[contains(text(),'Next')]";
+        // Second, Third, Fourth pages:
+        public static string BackButton = "//div[contains(@style,'visibility: inherit')]//button//span[contains(text(),'Back')]";
+        public static string NextButton = "//div[contains(@style,'visibility: inherit')]//button//span[contains(text(),'Next')]";
 
         // Completed page:
         public static string SpinningWheels = "//app-working-animated-indicator";

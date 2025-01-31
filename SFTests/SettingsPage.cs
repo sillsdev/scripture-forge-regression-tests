@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 namespace SFTests
 {
     // This class holds the xpaths for the Settings page.
@@ -21,14 +23,19 @@ namespace SFTests
         // The items under "Translation draft generation"
         public static string DifferentSourceDraftingCheckbox = "//input[@id='checkbox-alternate-source-enabled-input']";
         public static string DifferentSourceTrainingCheckbox = "//input[@id='checkbox-alternate-training-source-enabled-input']";
-        public static string AdditionalTrainingCheckbox = "//input[@id='checkbox-pre-translation-additional-training-data-input']";
+        public static string AdditionalSourceTrainingCheckbox = "//input[@id='checkbox-additional-training-source-enabled-input']";
 
         public static string AlternateDraftingSourceText = "//input[contains(@placeholder, 'Alternate drafting source text')]";
         public static string AlternateTrainingSourceText = "//input[contains(@placeholder, 'Alternate training source text')]";
+        public static string AdditionalTrainingSourceText = "//input[contains(@placeholder, 'Additional training source text')]";
 
+        // This works for all the project selection dropdowns in the "Translation draft generation" area
         public static string SelectProject(string name)  => $"//mat-option/span[contains(text(),'{name}')]";
-        public static string AlternateTrainingSourceEnabledTick = "//*[@id=\"alternate-training-source-enabled-status\"]/mat-icon";
-        public static string AlternateTrainingSourceTick = "//*[@id=\"alternate-training-source-status\"]/mat-icon";
+        
+        public static string AlternateTrainingSourceEnabledTick = "//*[@id='alternate-training-source-enabled-status']/mat-icon";
+        public static string AlternateTrainingSourceTick = "//*[@id='alternate-training-source-status']/mat-icon";
+        public static string AdditionalTrainingSourceEnabledTick = "//*[@id='additional-training-source-enabled-status']/mat-icon";
+        public static string AdditionalTrainingSourceTick = "//*[@id='additional-training-source-status']/mat-icon";
 
         // The items under "Community Checking"
         public static string CommunityCheckingCheckbox = "//input[@id='checkbox-community-checking-input']";
@@ -36,20 +43,19 @@ namespace SFTests
 
         public static string CommunitySeeOthersCheckbox = "//input[@id='checkbox-see-others-responses-input']";
         public static string CommunityHideScriptureCheckbox = "//input[@id='checkbox-hide-community-checking-text-input']";
+        public static string CommunityHideScriptureTickMark = "//app-write-status[@id='hide-community-checking-text-status']";
 
-        // 26.Verify the “Danger Zone” pane appeared with the “Delete this project” button choices:
+        // Options for setting "which answers will be exported..."
         public static string FlaggedForReviewRadioButton = "//input[@id='radio-checkingExport-exportable-input']";
         public static string AllAnswersRadioButton = "//input[@id='radio-checkingExport-exportable-input']";
         public static string NoAnswersRadioButton = "//input[@id='radio-checkingExport-exportable-input']";
 
-
-        // The items under "User Invites"
-        // BROKEN: This section has been changed in product
-        //public static string UserTranslateInviteCheckbox = "//input[@id='checkbox-translate-share-input']";
-        //public static string UserTranslateInviteCheckboxTickMark = "//*[@id='translate-share-status']/mat-icon";
-        //public static string CommunityShareCheckbox = "//input[@id='checkbox-checking-share-input']";
-        //public static string CommunityShareCheckboxTickMark = "//*[@id='checking-share-status']/mat-icon";
-
+        // The items under "Sharing Settings"
+        public static string AllowAdminsToInviteAnyGuestRole = "//input[@id='mat-mdc-checkbox-4-input']";
+        public static string AllowTranslatorsToInviteAnyGuestRole = "//input[@id='checkbox-translators-share-input']";
+        public static string AllowCheckersToInviteCheckers = "//input[@id='checkbox-community-checkers-share-input']";
+        public static string AllowCommentersToInviteCommenters = "//input[@id='checkbox-commenters-share-input']";
+        public static string AllowViewersToInviteViewers = "//input[@id='checkbox-viewers-share-input']";
 
         // The delete button
         public static string DeleteProjectButton = "//button[@id='delete-btn']";
