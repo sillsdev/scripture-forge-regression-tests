@@ -13,7 +13,7 @@ namespace SFTests
         public static string QuestionFilterDropdown = "//button[contains(@class,'active-question-scope-button')]";
         public static string SelectAllBooks = "//button/span[contains(text(), 'All books')]";
 
-        // Questions at top of page
+        // Questions at top left of page
         public static string QuestionListItems = $"//app-checking-questions//mat-list-item";
         public static string SelectQuestion(int q) => $"//app-checking-questions/mat-list/mat-list-item[{q}]";
         public static string QuestionText(int q) => SelectQuestion(q) + "//div[@class='question-text']";
@@ -23,6 +23,11 @@ namespace SFTests
         public static string NumberUnreadItems(int q) => SelectQuestion(q) + "//a//span";
         public static string NumberQuestions = "//h2/span";
         public static string BookName = "//*[@id='book-select']//span[contains(@class,'mat-mdc-select-min-line')]";
+        public static string FilterButton = "//div[@id='questions-panel']//header/button";
+
+        // Scripture text at top right of page
+        public static string ScriptureArea = "//app-checking-text";
+
 
         // Items on the bottom of the page
         public static string EditQuestionButton = "//button[contains(@class,'edit-question-button')]";

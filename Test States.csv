@@ -1,6 +1,6 @@
 Dokimion,TestLodge,State,Comments
 ,TC01,Won’t do,Subset of TC06
-,TC02,Won’t do,Can't retrieve email invite.
+,TC02,Can’t do,Can't retrieve email invite.
 ,TC03,Can’t do,The read/unread indicators are hidden in CSS so I can’t tell if they are correct.
 ,TC04,Can’t do,I can’t tell that part of a circle is colored correctly.
 ,TC05,Can’t do,I can’t tell that part of a circle is colored correctly.
@@ -135,8 +135,48 @@ DOK251,TC173,Can’t do,Requires interaction with Paratext to resolve a note
 DOK252,TC175,Can’t do,Requires interaction with Paratext to change note icon type
 DOK253,TC182,Done,
 DOK254,TC183,Can’t do,File system interaction
-DOK255,,,
-DOK256,,,
-DOK257,,,
-DOK258,,,
-DOK259,,,
+DOK255,TC187,Can’t do,Mobile only
+DOK256,TC190,Can’t do,Requires interaction with Paratext to verify names show up from SF
+DOK257,TC192,Broken,Dokimion needs to be updated per changes to product.
+DOK258,TC195,Can’t do,Can’t access email to extract URL of SF.
+DOK259,TC197,Can’t do,Requires interaction with Paratext to see new note.
+DOK260,TC198,Can’t do,Can’t record audio
+DOK261,TC199,Can’t do,Requires interaction with Paratext to verify note is resolved.
+DOK262,TC200,Can’t do,Requires interaction with Paratext to verify notes were exported
+DOK263,TC201,Can’t do,Requires interaction with Paratext to verify notes were not exported
+DOK264,TC202,Broken,It isn’t necessary to log in as checker; I have a checker link.
+DOK265,TC203,Broken,It isn’t necessary to log in as checker; I have a checker link.
+DOK266,TC217,Broken,It isn’t necessary to log in as checker; I have a checker link.
+DOK267,TC218,Broken,It isn’t necessary to log in as checker; I have a checker link.
+DOK268,TC219,Broken,It isn’t necessary to log in as checker; I have a checker link.
+DOK269,TC220,Broken,It isn’t necessary to log in as checker; I have a checker link.
+DOK270,TC221,Broken,It isn’t necessary to log in as checker; I have a checker link.
+DOK271,TC222,Can’t do,Requires interaction with Paratext to create a new book
+DOK272,TC223,Can’t do,Requires interaction with Paratext to edit text
+DOK273,TC224,Can’t do,Requires interaction with Paratext to edit text
+DOK274,TC225,Can’t do,Requires interaction with Paratext to delete a book
+DOK275,TC226,Can’t do,Requires interaction with Paratext to resolve a note
+DOK276,TC227,Can’t do,Requires interaction with Paratext to edit a note
+DOK277,TC228,Can’t do,Requires interaction with Paratext to delete a note
+DOK278,TC229,Can’t do,Requires interaction with Paratext to create a note
+DOK279,TC230,Can’t do,Requires interaction with Paratext to edit a note
+DOK280,TC231,Can’t do,Requires interaction with Paratext to delete a note
+DOK281,TC232,Can’t do,Requires interaction with Paratext to change a user role
+DOK282,TC233,Can’t do,Requires interaction with Paratext to change a user role
+DOK283,TC234,Can’t do,Requires interaction with Paratext to verify a new question doesn’t show
+DOK284,TC235,Can’t do,Requires interaction with Paratext to verify a new question doesn’t show
+DOK285,TC236,Can’t do,Requires interaction with Paratext to verify a new answer shows
+DOK286,TC237,Can’t do,Requires interaction with Paratext to verify an edit shows
+DOK287,TC238,Can’t do,Requires interaction with Paratext to verify a deleted answer doesn’t show
+DOK288,TC239,Can’t do,Requires interaction with Paratext to verify user permissions
+DOK289,TC240,Can’t do,Requires interaction with Paratext to verify user permissions
+DOK290,TC241,Can’t do,Requires interaction with Paratext to verify user permissions
+DOK291,TC242,Can’t do,Requires interaction with Paratext to verify user permissions
+DOK292,TC243,Can’t do,Requires interaction with Paratext to create a note
+DOK293,TC244,Can’t do,Requires interaction with Paratext to create a note
+DOK294,TC245,Can’t do,Requires interaction with Paratext to create a new project
+DOK295,TC247,Can’t do,Requires different users
+DOK296,TC248,Done,
+DOK297,TC249,,
+DOK298,TC250,,
+DOK299,TC251,,

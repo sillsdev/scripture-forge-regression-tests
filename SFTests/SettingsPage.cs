@@ -43,6 +43,7 @@ namespace SFTests
 
         public static string CommunitySeeOthersCheckbox = "//input[@id='checkbox-see-others-responses-input']";
         public static string CommunityHideScriptureCheckbox = "//input[@id='checkbox-hide-community-checking-text-input']";
+        public static string CommunityHideScriptureTickMark = "//app-write-status[@id='hide-community-checking-text-status']";
 
         // Options for setting "which answers will be exported..."
         public static string FlaggedForReviewRadioButton = "//input[@id='radio-checkingExport-exportable-input']";
