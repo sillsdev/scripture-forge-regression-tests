@@ -54,7 +54,10 @@ namespace SFTests
         public void ClicksAt(string selector, int xOffset, int yOffset)
         {
             var box = m_Page.Locator(selector).BoundingBoxAsync().Result;
-            m_Page.Mouse.ClickAsync(box.X + xOffset, box.Y + yOffset).Wait();
+            if (box != null)
+            {
+                m_Page.Mouse.ClickAsync(box.X + xOffset, box.Y + yOffset).Wait();
+            }
             Thread.Sleep(TimeSpan.FromSeconds(0.5));
         }
 
