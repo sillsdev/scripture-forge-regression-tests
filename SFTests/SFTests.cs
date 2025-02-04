@@ -4536,12 +4536,16 @@ namespace SFTests
             //"Developer settings" appears in the menu. Click it
             //A dialog opens.Check the checkbox "Allow mixing in an additional training source"
 
+            const string targetName = "Use Case 3 Target C";
+            const string sourceAName = "Use Case 3 Source A";
+            const string sourceBName = "Use Case 3 Source B";
+
             Log("Setup Steps:");
             Log("We will use a pre-configured Paratext project that is already on the Paratext server:");
             Log("Delete our projects so we start clean");
-            m_Task.DeleteCurrentProject("Use Case 3 Target C");
-            m_Task.DeleteCurrentProject("Use Case 3 Source A");
-            m_Task.DeleteCurrentProject("Use Case 3 Source B");
+            m_Task.DeleteCurrentProject(targetName);
+            m_Task.DeleteCurrentProject(sourceAName);
+            m_Task.DeleteCurrentProject(sourceBName);
 
             Log("Action Steps:");
             Log("1.Launch the Chrome browser.");
@@ -4557,9 +4561,9 @@ namespace SFTests
             Log("7.Click on the connect button on the “Use Case 3 Target C” project");
             //Wait for "Connect" button to show
             LocatorWaitForOptions waitOptions = new() { Timeout = 5 * 60 * 1000 };  // 5 minutes in milliseconds
-            m_User.WaitsForVisible(ProjectsPage.ConnectOtherProjectButtonByName("Use Case 3 Target C"), null, waitOptions);
+            m_User.WaitsForVisible(ProjectsPage.ConnectOtherProjectButtonByName(targetName), null, waitOptions);
             //Click the "Connect" button
-            m_User.ClicksOn(ProjectsPage.ConnectOtherProjectButtonByName("Use Case 3 Target C"));
+            m_User.ClicksOn(ProjectsPage.ConnectOtherProjectButtonByName(targetName));
 
             Log("8.Verify the navigation takes to the to the “Connect - Project” page");
             m_User.WaitsForUrl(ConnectProjectPage.UrlSuffix);
@@ -4571,7 +4575,7 @@ namespace SFTests
             m_User.WaitsForVisible(ConnectProjectPage.SourceTextInput);
 
             Log("11.Select the “Use Case 3 Source A” DBL project in the dropdown list box");
-            m_User.SetsTextOfTo(ConnectProjectPage.SourceTextInput, "Use Case 3 Source A");
+            m_User.SetsTextOfTo(ConnectProjectPage.SourceTextInput, sourceAName);
             Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
             Thread.Sleep(TimeSpan.FromSeconds(1));
@@ -4588,7 +4592,7 @@ namespace SFTests
 
             Log("14.Verify that the page redirected to the “Use Case 3 Target C” project page");
             LocatorTextContentOptions textOptions = new() { Timeout = 10 * 60 * 1000 }; // 10 minutes in milliseconds
-            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains("Use Case 3 Target C"));
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(targetName));
             Thread.Sleep(TimeSpan.FromSeconds(2));
 
             Log("15.Navigate to the settings page");
@@ -4615,7 +4619,7 @@ namespace SFTests
             Log("21.Select the “Use Case 3 Source B” project as an additional training source text");
             m_User.ClicksOn(SettingsPage.AdditionalTrainingSourceText);
             Thread.Sleep(TimeSpan.FromSeconds(1));
-            m_User.ClicksOn(SettingsPage.SelectProject("Use Case 3 Source B"));
+            m_User.ClicksOn(SettingsPage.SelectProject(sourceBName));
 
             Log("22.Verify a green tick appeared after selecting the project");
             m_User.WaitsForVisible(SettingsPage.AdditionalTrainingSourceTick);
@@ -4784,12 +4788,16 @@ namespace SFTests
             //"Developer settings" appears in the menu. Click it
             //A dialog opens.Check the checkbox "Allow mixing in an additional training source"
 
+            const string targetName = "Use Case 2 Target C";
+            const string sourceAName = "Use Case 2 Source A";
+            const string sourceBName = "Use Case 2 Source B";
+
             Log("Setup Steps:");
             Log("We will use a pre-configured Paratext project that is already on the Paratext server:");
             Log("Delete our projects so we start clean");
-            m_Task.DeleteCurrentProject("Use Case 2 Target C");
-            m_Task.DeleteCurrentProject("Use Case 2 Source A");
-            m_Task.DeleteCurrentProject("Use Case 2 Source B");
+            m_Task.DeleteCurrentProject(targetName);
+            m_Task.DeleteCurrentProject(sourceAName);
+            m_Task.DeleteCurrentProject(sourceBName);
 
             Log("Action Steps:");
             Log("1.Launch the Chrome browser.");
@@ -4805,9 +4813,9 @@ namespace SFTests
             Log("7.Click on the connect button on the “Use Case 2 Target C” project");
             //Wait for "Connect" button to show
             LocatorWaitForOptions waitOptions = new() { Timeout = 5 * 60 * 1000 };  // 5 minutes in milliseconds
-            m_User.WaitsForVisible(ProjectsPage.ConnectOtherProjectButtonByName("Use Case 2 Target C"), null, waitOptions);
+            m_User.WaitsForVisible(ProjectsPage.ConnectOtherProjectButtonByName(targetName), null, waitOptions);
             //Click the "Connect" button
-            m_User.ClicksOn(ProjectsPage.ConnectOtherProjectButtonByName("Use Case 2 Target C"));
+            m_User.ClicksOn(ProjectsPage.ConnectOtherProjectButtonByName(targetName));
 
             Log("8.Verify the navigation takes to the to the “Connect - Project” page");
             m_User.WaitsForUrl(ConnectProjectPage.UrlSuffix);
@@ -4819,7 +4827,7 @@ namespace SFTests
             m_User.WaitsForVisible(ConnectProjectPage.SourceTextInput);
 
             Log("11.Select the “Use Case 2 Source A” DBL project in the dropdown list box");
-            m_User.SetsTextOfTo(ConnectProjectPage.SourceTextInput, "Use Case 2 Source A");
+            m_User.SetsTextOfTo(ConnectProjectPage.SourceTextInput, sourceAName);
             Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
             Thread.Sleep(TimeSpan.FromSeconds(1));
@@ -4836,7 +4844,7 @@ namespace SFTests
 
             Log("14.Verify that the page redirected to the “Use Case 2 Target C” project page");
             LocatorTextContentOptions textOptions = new() { Timeout = 10 * 60 * 1000 }; // 10 minutes in milliseconds
-            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains("Use Case 2 Target C"));
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(targetName));
             Thread.Sleep(TimeSpan.FromSeconds(2));
 
             Log("15.Navigate to the settings page");
@@ -4863,7 +4871,7 @@ namespace SFTests
             Log("21.Select the “Use Case 2 Source B” project as a alternate drafting source text");
             m_User.ClicksOn(SettingsPage.AdditionalTrainingSourceText);
             Thread.Sleep(TimeSpan.FromSeconds(1));
-            m_User.ClicksOn(SettingsPage.SelectProject("UC2SB"));
+            m_User.ClicksOn(SettingsPage.SelectProject(sourceBName));
 
             Log("22.Verify a green tick appeared after selecting the project");
             m_User.WaitsForVisible(SettingsPage.AdditionalTrainingSourceTick);
@@ -5018,11 +5026,14 @@ namespace SFTests
         {
             Log("In DOK999_UseCase1...");
 
+            const string targetName = "Ayta Abellen for SF Testing";
+            const string sourceAName = "Tagalog";
+
             Log("Setup Steps:");
             Log("We will use a pre-configured Paratext project that is already on the Paratext server:");
             Log("Delete our project so we start clean");
-            m_Task.DeleteCurrentProject(Settings["TargetCProjectName"]);
-            m_Task.DeleteCurrentProject("SourceAProjectName");
+            m_Task.DeleteCurrentProject(targetName);
+            m_Task.DeleteCurrentProject(sourceAName);
 
             Log("Action Steps:");
             Log("1.Launch the Chrome browser.");
@@ -5037,9 +5048,9 @@ namespace SFTests
 
             Log("7.Click on the connect button on the “Ayta Abellen” project");
             //Wait for "Connect" button to show
-            m_User.WaitsForVisible(ProjectsPage.ConnectOtherProjectButtonByGuid(Settings["TargetCProjectGuid"]));
+            m_User.WaitsForVisible(ProjectsPage.ConnectOtherProjectButtonByName(targetName));
             //Click the "Connect" button
-            m_User.ClicksOn(ProjectsPage.ConnectOtherProjectButtonByGuid(Settings["TargetCProjectGuid"]));
+            m_User.ClicksOn(ProjectsPage.ConnectOtherProjectButtonByName(targetName));
 
             Log("8.Verify the navigation takes to the to the “Connect - Project” page");
             m_User.WaitsForUrl(ConnectProjectPage.UrlSuffix);
@@ -5051,61 +5062,76 @@ namespace SFTests
             m_User.WaitsForVisible(ConnectProjectPage.SourceTextInput);
 
             Log("11.Select the “Tagalog” DBL project in the dropdown list box");
-            m_User.SetsTextOfTo(ConnectProjectPage.SourceTextInput, "SourceAProjectName");
+            m_User.SetsTextOfTo(ConnectProjectPage.SourceTextInput, sourceAName);
             Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
             Thread.Sleep(TimeSpan.FromSeconds(1));
 
-            Log("12.Verify the translation suggestions checkbox is displayed as unchecked");
-            string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.TranslationSuggestionsCheckState, "class");
-            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
-
-            Log("13.Check the Translate Suggestion field checkbox");
-            m_User.ClicksOn(ConnectProjectPage.TranslationSuggestionsClickTarget);
-
-            Log("14.Check the Community Checking check box");
-            checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
+            Log("12.Check the Community Checking check box");
+            string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
             if (false == checkboxClass.Contains("checkbox-checked"))
             {
                 m_User.ClicksOn(ConnectProjectPage.CommunityCheckingCheckbox);
             }
 
-            Log("15.Click on the Connect button");
+            Log("13.Click on the Connect button");
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
 
-            Log("16.Verify that the page redirected to the “Ayta Abellen” project page");
+            Log("14.Verify that the page redirected to the “Ayta Abellen” project page");
             LocatorTextContentOptions textOptions = new() { Timeout = 10 * 60 * 1000 }; // 10 minutes in milliseconds
-            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(Settings["TargetCProjectName"]));
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(targetName));
             Thread.Sleep(TimeSpan.FromSeconds(2));
 
-            Log("17.Navigate to the Generate draft page");
+            Log("15.Navigate to the settings page");
+            m_User.ClicksOn(PageCommon.Settings);
+
+            Log("16.Verify the translation suggestions checkbox is displayed as unchecked");
+            m_User.WaitsForVisible(SettingsPage.TranslationSuggestionsCheckbox);
+            checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
+            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
+
+            Log("17.Check the Translate Suggestion field checkbox");
+            m_User.ClicksOn(SettingsPage.TranslationSuggestionsCheckbox);
+
+            Log("18.Navigate to the Generate draft page");
             m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
 
-            Log("18.Verify that the \"Sign up for drafting\" button appeared");
+            Log("19.Verify that the \"Sign up for drafting\" button appeared");
             m_User.WaitsForVisible(DraftGenerationPage.SignUpForDraftingButton);
             Thread.Sleep(TimeSpan.FromSeconds(2));
 
-            Log("19.Click on the “Serval Administration” dropdown.");
+            Log("20.Click on the “Serval Administration” dropdown.");
             m_User.ClicksOn(DraftGenerationPage.ServalAdministrationToggle);
             Thread.Sleep(TimeSpan.FromSeconds(2));
 
-            Log("20.Verify that the “Pre - Translation Drafting Enabled” checkbox is not checked.");
+            Log("21.Verify that the “Pre - Translation Drafting Enabled” checkbox is not checked.");
             checkboxClass = m_User.GetsAttributeOf(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox, "class");
             Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
 
-            Log("21.Click the “Pre - Translation Drafting Enabled” checkbox so it is now checked.");
+            Log("22.Click the “Pre - Translation Drafting Enabled” checkbox so it is now checked.");
             m_User.ClicksOn(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox);
             Thread.Sleep(TimeSpan.FromSeconds(2));
 
-            Log("22.Verify that the Generate draft button appeared after the approval");
-            m_User.WaitsForVisible(DraftGenerationPage.GenerateDraftButton);
+            Log("23.Verify that the Generate draft button appeared after the approval");
+            LocatorWaitForOptions options = new LocatorWaitForOptions { Timeout = 10 * 60 * 1000 };     // 10 minutes in milliseconds.
+            m_User.WaitsForVisible(DraftGenerationPage.GenerateDraftButton, null, options);
             Thread.Sleep(TimeSpan.FromSeconds(2));
 
-            Log("23.Click on the Generate draft button");
+            Log("24.Click on the Generate draft button");
             m_User.ClicksOn(DraftGenerationPage.GenerateDraftButton);
             Thread.Sleep(TimeSpan.FromSeconds(2));
 
-            Log("24.Verify that all books in the “Ayta Abellen” project appeared");
+            Log("25.Verify the 'Language codes are correct' checkbox appeared");
+            m_User.WaitsForVisible(DraftGenerationPage.LanguageCodesAreCorrectCheckbox);
+
+            Log("26.Click the 'Language codes are correct' checkbox so it is checked.");
+            m_User.ClicksOn(DraftGenerationPage.LanguageCodesAreCorrectCheckbox);
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            Log("27.Click the 'Next' button");
+            m_User.ClicksOn(DraftGenerationPage.NextButton);
+
+            Log("28.Verify that all books in the “Ayta Abellen” project appeared");
             string[] newTestament =
             {
                 "Matthew",
@@ -5143,42 +5169,48 @@ namespace SFTests
                 m_User.WaitsForVisible(DraftGenerationPage.BookButton(book));
             }
 
-            Log("25.Verify that “Back” and “Next” buttons are appeared");
+            Log("29.Verify that “Back” and “Next” buttons are appeared");
             m_User.WaitsForVisible(DraftGenerationPage.BackButton);
             m_User.WaitsForVisible(DraftGenerationPage.NextButton);
 
-            Log("26.Select the GEN book from drafting section to translate");
+            Log("30.Select the GEN book from drafting section to translate");
             m_User.ClicksOn(DraftGenerationPage.BookButton("Genesis"));
 
-            Log("27.Click on the “Next” button");
+            Log("31.Click on the “Next” button");
             m_User.ClicksOn(DraftGenerationPage.NextButton);
 
-            Log("28.Verify that the page redirected to the training page");
+            Log("32.Verify that the page redirected to the training page");
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.PageTitle).Contains("Select books to train on"));
 
-            Log("29.Verify that only NT books appeared not GEN book");
+            Log("33.Verify that only NT books appeared not GEN book");
             foreach (string book in newTestament)
             {
                 m_User.WaitsForVisible(DraftGenerationPage.BookButton(book));
             }
             Assert.That(m_User.AsksIsVisible(DraftGenerationPage.BookButton("Genesis")), Is.False, "Genesis should not be visible");
 
-            Log("30.Select NT books for training");
+            Log("34.Select NT books for training");
             m_User.ClicksOn(DraftGenerationPage.NewTestamentTrainingCheckBox);
 
-            Log("31.Click on the “Generate draft” button");
+            Log("35.Click on the “Next” button");
+            m_User.ClicksOn(DraftGenerationPage.NextButton);
+
+            Log("36.Verify that the page redirected to the summary page");
+            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.PageTitle).Contains("Summary"));
+
+            Log("37.Click on the “Generate draft” button");
             m_User.ClicksOn(DraftGenerationPage.GenerateDraftButton);
 
-            Log("32.Verify that the spin wheel loading with a Cancel button");
+            Log("38.Verify that the spin wheel loading with a Cancel button");
             m_User.WaitsForVisible(DraftGenerationPage.SpinningWheels);
             m_User.WaitsForVisible(DraftGenerationPage.CancelButton);
 
-            Log("33.Wait until the draft completed");
-            LocatorWaitForOptions options = new() { Timeout = 24 * 60 * 60 * 1000 }; // 24 hours in milliseconds
+            Log("39.Wait until the draft completed");
+            options.Timeout = 24 * 60 * 60 * 1000; // 24 hours in milliseconds
             m_User.WaitsForVisible(DraftGenerationPage.DraftReady, null, options);
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.DraftReady).Contains("draft is ready"));
 
-            Log("34.Verify that the draft is generated Successfully for GEN book");
+            Log("40.Verify that the draft is generated Successfully for GEN book");
             m_User.WaitsForVisible(DraftGenerationPage.ShowFirstBook);
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ShowFirstBook).Contains("Genesis"));
             m_User.ClicksOn(DraftGenerationPage.ShowFirstBook);

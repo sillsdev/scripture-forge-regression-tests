@@ -18,8 +18,6 @@ namespace SFTests
         public static string ProjectSettingsHeader = "//mat-card-title";
         public static string SourceTextInput = "//input[@type='text']";
         public static string SourceTextSelector(int i) => $"//mat-optgroup[1]//mat-option[{i}]";
-        public static string TranslationSuggestionsCheckState = "//mat-checkbox[@id='translation-suggestions-checkbox']";
-        public static string TranslationSuggestionsClickTarget = "//mat-checkbox[@id='translation-suggestions-checkbox']//label";
         public static string CommunityCheckingCheckbox = "//mat-checkbox[@id='checking-checkbox']";
 
 
