@@ -167,16 +167,6 @@ namespace SFTests
             m_Context.Tracing.StartChunkAsync().Wait();
             m_TracingActive = true;
 
-            // Save the setup trace
-            if (m_TracingActive)
-            {
-                m_Context.Tracing.StopChunkAsync(new()
-                    {
-                        Path = "Setup.zip"
-                    }).Wait();
-                m_TracingActive = false;
-            }
-
             // log in so we can do some initial cleanup
             try
             {
@@ -187,11 +177,31 @@ namespace SFTests
                 Assert.Fail("Unable to log into Scripture Forge");
             }
 
+            // Check if Scripture Forge wants us to update ourselves:
+            if (m_User.AsksIsVisible(PageCommon.UpdateMessage))
+            {
+                Log("There is an update message; we will try to do the update.");
+                m_User.ClicksOn(PageCommon.UpdateButton);
+                m_User.WaitsFor(() => false == (m_User.AsksIsVisible(PageCommon.UpdateMessage)));
+                Thread.Sleep(TimeSpan.FromSeconds(5));
+            }
+
             // Set UI language to English, if it isn't already
             SetUiLanguageToEnglish();
 
             // If we have a project already open (due to failing to delete it last run), delete it
             TryToDeleteCurrentProject();
+
+            // Save the setup trace
+            if (m_TracingActive)
+            {
+                m_Context.Tracing.StopChunkAsync(new()
+                {
+                    Path = "Setup.zip"
+                }).Wait();
+                m_TracingActive = false;
+            }
+
         }
 
         [OneTimeTearDown]
@@ -295,6 +305,16 @@ namespace SFTests
                     // Give dialog time to close before we continue
                     Thread.Sleep(TimeSpan.FromSeconds(2));
                 }
+            }
+
+            Log("Looking for a notice of failure with a Try Again button...");
+            // If there is some dialog up with a close button on it, close it.
+            if (m_User.AsksIsVisible(PageCommon.TryAgainButton))
+            {
+                    Log("There is something with a 'Try Again' button showing; we will try to close it...");
+                    m_User.ClicksOn(PageCommon.TryAgainButton);
+                    // Give dialog time to close before we continue
+                    Thread.Sleep(TimeSpan.FromSeconds(2));
             }
         }
 

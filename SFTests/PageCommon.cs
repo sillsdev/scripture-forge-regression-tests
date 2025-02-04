@@ -9,9 +9,9 @@ namespace SFTests
     {
         // The buttons on the top bar:
         static public string SFLogo = "//*[@id='sf-logo-button']";
-        static public string LanguageMenu = "//mat-toolbar-row/button[1]";
-        static public string HelpMenu = "//mat-toolbar-row/button[2]";
-        static public string UserMenu = "//mat-toolbar-row/button[3]";
+        static public string LanguageMenu = "//header/mat-toolbar[1]/mat-toolbar-row[1]/button[1]";
+        static public string HelpMenu = "//header/mat-toolbar[1]/mat-toolbar-row[1]/button[2]";
+        static public string UserMenu = "//header/mat-toolbar[1]/mat-toolbar-row[1]/button[3]";
         // When one of the above menus is opened there is a transparent backdrop that
         // covers everything else so we can't click on anything else, including the
         // button that opened the menu.  If we click on the backdrop, the menu closes.
@@ -34,8 +34,7 @@ namespace SFTests
         static public string LogoutButton = "//button[@id='log-out-link']";
 
         // The items along the left edge
-        // 
-        static public string ProjectName = "//span[contains(@class,'project-name-wrapper')]";
+        static public string ProjectName = "//span[contains(@class,'project-name-wrapper')]//span[1]";
         static public string ProjectShortName = "//span[contains(@class,'project-short-name')]";
 
         // On the project dropdown:
@@ -76,6 +75,7 @@ namespace SFTests
         // These appear in various places:
         public static string OkButton = "id=ok-button";
         public static string CloseButton = "//*[contains(text(),'Close')]";
+        public static string TryAgainButton = "//*[contains(text(),'Try Again')]";
         public static string ShowDetailsButton = "//a[text()='Show details']";
         public static string CloseErrorButton = "//ng-component//*[contains(text(), 'Close')]";
 
