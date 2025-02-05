@@ -34,8 +34,8 @@ REM Generate the "stripped" files
 %5\ServalApi\ExtractTextFromParatext\bin\Debug\net8.0\ExtractTextFromParatext.exe false %4\whole.sfm %4\stripped.txt
 
 REM Compare the training files
-%5\ServalApi\CompareSources\bin\Debug\net8.0\CompareSources.exe %1\train.src.txt %2\stripped.txt %3\stripped.txt
-%5\ServalApi\CompareSources\bin\Debug\net8.0\CompareSources.exe %1\train.trg.txt %4\stripped.txt
+%5\ServalApi\CompareSources\bin\Debug\net8.0\CompareSources.exe %1\train.src.txt %2\stripped.txt %3\stripped.txt >> UC3TrainingSources.txt
+%5\ServalApi\CompareSources\bin\Debug\net8.0\CompareSources.exe %1\train.trg.txt %4\stripped.txt >> UC3TrainingTargets.txt
 
 pause
 
@@ -45,4 +45,4 @@ REM Verify the PreTranslation source has the right content
 pause
 
 REM Evaluate the generated draft
-compare_translations.py  --projects %6 %7 --output-file compareTranslation.txt
+compare_translations.py  --projects %6 %7 --output-file compareTranslationUC3.txt
