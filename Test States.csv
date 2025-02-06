@@ -1,182 +1,192 @@
-Dokimion,TestLodge,State,Comments
-,TC01,Won’t do,Subset of TC06
-,TC02,Can’t do,Can't retrieve email invite.
-,TC03,Can’t do,The read/unread indicators are hidden in CSS so I can’t tell if they are correct.
-,TC04,Can’t do,I can’t tell that part of a circle is colored correctly.
-,TC05,Can’t do,I can’t tell that part of a circle is colored correctly.
-DOK151,TC06,Can’t do,Can’t automate recording my voice
-,TC07,Can’t do,I can’t tell that part of a circle is colored correctly.
-,TC08,Can’t do,Can’t automate recording my voice
-,TC09,Can’t do,Can’t automate recording my voice
-,TC10,Can’t do,I can’t tell that part of a circle is colored correctly.
-DOK156,TC11,Can’t do,Can’t automate recording my voice
-,TC12,Can’t do,I can’t tell that part of a circle is colored correctly.
-,TC13,Can’t do,I can’t tell that part of a circle is colored correctly.
-,TC14,Can’t do,I can’t tell that part of a circle is colored correctly.
-,TC15,Can’t do,I can’t tell that part of a circle is colored correctly.
-,TC16,Won’t do,Subset of TC17
-DOK161,TC17,Needs to be updated!,
-DOK162,TC18,Needs to be updated!,
-,TC19,Won't do,Subset of TC20
-DOK164,TC20,Needs to be updated!,
-,TC21,Can’t do,There are no 'Additional Settings'
-,TC22,Can’t do,Can’t automate recording my voice
-,TC23,Can’t do,There are no 'Additional Settings'
-,TC24,Won’t do,The indicators are hidden in CSS so I can't tell if they are correct.
-,TC25,Won't do,Subset of TC28.
-,TC26,Can't do,Can’t automate recording my voice.
-,TC27,Can't do,Can't tell if playback is correct.
-DOK172,TC28,Needs to be updated!,
-,TC29,Can't do,Don't have Transcelerator.
-DOK174,TC30,Done,
-,TC31,Won't do,Subset of TC34.
-,TC32,Can't do,Can’t automate recording my voice.
-,TC33,Can't do,Can't tell if playback is correct.
-DOK178,TC34,Needs to be updated!,
-DOK179,TC35,Done,
-,TC36,Can’t do,"Needs to be able to log in two users, not just use link."
-,TC37,Can’t do,"Needs to be able to log in two users, not just use link."
-,TC38,Done,
-,TC39,Done,
-,TC40,Done,
-DOK185,TC41,Needs to be updated!,
-,TC42,Can’t do,"Needs to be able to log in two users, not just use link."
-DOK187,TC43,Can’t do,"Needs to be able to log in two users, not just use link."
-,TC44,Won't do,I don't want to synch with Paratext
-DOK189,TC45,Can’t do,"Needs to be able to log in two users, not just use link."
-,TC46,Does not exist,
-DOK190,TC47,Needs to be updated!,
-DOK191,TC48,Can't do,Can't verify text sizes
-DOK192,TC49,To be deprecated,
-DOK193,TC50,To be deprecated,
-DOK194,TC51,Done,
-DOK195,TC52,Done,
-DOK196,TC53,Done,Can’t verify the “progress circles”.
-DOK197,TC54,Can't do,My project doesn’t have multiple chapters of data.
-DOK198,TC55,Can’t do,I can’t move the slide to change the %.
-DOK199,TC56,Can’t do,I can’t move the slide to change the %.
-DOK200,TC57,Done,
-DOK201,TC58,Done,
-DOK202,TC59,Done,
-,TC60,Can’t do,Can’t verify that Paratext sees the changes
-,TC61,On Kanban board,
-,TC62,On Kanban board,
-,TC63,On Kanban board,
-,TC64,Can’t do,Can’t automate actions in Paratext with Playwright
-,TC65,On Kanban board,
-,TC66,Can’t do,Can’t automate actions in Paratext with Playwright
-,TC67,On Kanban board,
-,TC68,Can’t do,Can’t automate actions in Paratext with Playwright and can’t have two different users in browser
-,TC69,On Kanban board,
-,TC70,In “Open Issues” section of TestLodge,
-,TC71,Can’t do,Can’t automate interacting with Paratext.
-,TC72,On Kanban board,
-,TC73,Can’t do,Can’t automate interacting with Paratext.
-,TC74,Can’t do,Can’t automate interacting with Paratext.
-,TC75,Can’t do,Can’t automate interacting with Paratext.
-,TC76,Can’t do,Can’t automate interacting with Paratext.
-,TC77,In “Open Issues” section of TestLodge,
-,TC78,On Kanban board,
-,TC79,In “Do Not Execute” section of TestLodge,
-,TC80,In “Do Not Execute” section of TestLodge,
-,TC81,In “Do Not Execute” section of TestLodge,
-,TC82,In “Do Not Execute” section of TestLodge,
-,TC83,In “Do Not Execute” section of TestLodge,
-,TC84,In “Do Not Execute” section of TestLodge,
-,TC85,In “Do Not Execute” section of TestLodge,
-,TC86,Can’t do,Can’t automate interacting with Paratext.
-,TC87,On Kanban board,
-DOK213,TC88,Done,
-DOK214,TC89,Done,
-DOK215,TC90,Done,
-DOK319,TC91,Deprecated,
-DOK320,TC92,Deprecated,
-DOK216,TC93,Done,
-DOK217,TC94,Won't do,We delete projects every test case
-DOK218,TC95,Can't do,I can't turn off the internet
-DOK219,TC96,Done,
-DOK220,TC97,Can't do,I don't have Transcelerator
-DOK221,TC98,Can't do,I don't have Transcelerator
-DOK222,TC99,Can't do,I don't have Transcelerator
-DOK223,TC100,Can't do,Can't select file in file system
-DOK224,TC101,Can't do,Can't select OS file
-DOK010,TC102,Can't do,I don't have Transcelerator (See 'Full Regression')
-DOK011,TC103,Can't do,Need to do something special in Paratext (See 'Full Regression')
-DOK012,TC104,Can't do,I can't turn off the internet (See 'Full Regression')
-DOK225,TC105,Won't do,Pure subset of TC106
-DOK226,TC106,Done,
-DOK227,TC107,Can't do,Can't open an email app
-DOK228,TC108,Can’t do,Can't open an email app
-DOK321,TC109,Deprecated,
-DOK229,TC110,Done,
-DOK230,TC111,Broken,Dokimion needs to be updated per changes to product.
-DOK231,TC112,Broken,Dokimion needs to be updated per changes to product.
-DOK325,TC113,Deprecated,
-DOK232,TC114,Done,
-DOK233,TC115,Broken,Dokimion needs to be updated per changes to product.
-DOK234,TC116,Done,
-DOK235,TC117,Can’t do,Can’t tell difference between “read” and “unread” states of icon.
-DOK236,TC118,Done,Has some TODO’s.
-DOK237,TC119,Can’t do,Requires interaction with Paratext to edit a comment.
-DOK238,TC120,Can’t do,Requires interaction with Paratext to delete a comment.
-DOK239,TC121,Can’t do,Requires interaction with Paratext to assign a comment.
-DOK240,TC122,Can’t do,Requires interaction with Paratext to unassign a comment.
-DOK241,TC123,Can’t do,Requires interaction with Paratext to reattach a comment.
-DOK242,TC124,Can’t do,Requires interaction with Paratext to change a note’s icon
-DOK243,TC125,Can’t do,Requires interaction with Paratext to resolve a note
-DOK244,TC126,Can’t do,Requires interaction with Paratext to un-resolve a note
-DOK245,TC127,Can’t do,Requires interaction with Paratext to see a note conflict
-DOK246,TC128,Done,Has some TODO’s.
-DOK247,TC129,Can’t do,Requires interaction with Paratext to delete a note
-DOK248,TC131,Can’t do,Requires interaction with Paratext to create a note
-DOK249,TC132,Can’t do,Requires interaction with Paratext to create a note
-DOK250,TC133,Can’t do,Requires interaction with Paratext to delete text for a note
-DOK251,TC173,Can’t do,Requires interaction with Paratext to resolve a note
-DOK252,TC175,Can’t do,Requires interaction with Paratext to change note icon type
-DOK253,TC182,Done,
-DOK254,TC183,Can’t do,File system interaction
-DOK255,TC187,Can’t do,Mobile only
-DOK256,TC190,Can’t do,Requires interaction with Paratext to verify names show up from SF
-DOK257,TC192,Broken,Dokimion needs to be updated per changes to product.
-DOK258,TC195,Can’t do,Can’t access email to extract URL of SF.
-DOK259,TC197,Can’t do,Requires interaction with Paratext to see new note.
-DOK260,TC198,Can’t do,Can’t record audio
-DOK261,TC199,Can’t do,Requires interaction with Paratext to verify note is resolved.
-DOK262,TC200,Can’t do,Requires interaction with Paratext to verify notes were exported
-DOK263,TC201,Can’t do,Requires interaction with Paratext to verify notes were not exported
-DOK264,TC202,Broken,It isn’t necessary to log in as checker; I have a checker link.
-DOK265,TC203,Broken,It isn’t necessary to log in as checker; I have a checker link.
-DOK266,TC217,Broken,It isn’t necessary to log in as checker; I have a checker link.
-DOK267,TC218,Broken,It isn’t necessary to log in as checker; I have a checker link.
-DOK268,TC219,Broken,It isn’t necessary to log in as checker; I have a checker link.
-DOK269,TC220,Broken,It isn’t necessary to log in as checker; I have a checker link.
-DOK270,TC221,Broken,It isn’t necessary to log in as checker; I have a checker link.
-DOK271,TC222,Can’t do,Requires interaction with Paratext to create a new book
-DOK272,TC223,Can’t do,Requires interaction with Paratext to edit text
-DOK273,TC224,Can’t do,Requires interaction with Paratext to edit text
-DOK274,TC225,Can’t do,Requires interaction with Paratext to delete a book
-DOK275,TC226,Can’t do,Requires interaction with Paratext to resolve a note
-DOK276,TC227,Can’t do,Requires interaction with Paratext to edit a note
-DOK277,TC228,Can’t do,Requires interaction with Paratext to delete a note
-DOK278,TC229,Can’t do,Requires interaction with Paratext to create a note
-DOK279,TC230,Can’t do,Requires interaction with Paratext to edit a note
-DOK280,TC231,Can’t do,Requires interaction with Paratext to delete a note
-DOK281,TC232,Can’t do,Requires interaction with Paratext to change a user role
-DOK282,TC233,Can’t do,Requires interaction with Paratext to change a user role
-DOK283,TC234,Can’t do,Requires interaction with Paratext to verify a new question doesn’t show
-DOK284,TC235,Can’t do,Requires interaction with Paratext to verify a new question doesn’t show
-DOK285,TC236,Can’t do,Requires interaction with Paratext to verify a new answer shows
-DOK286,TC237,Can’t do,Requires interaction with Paratext to verify an edit shows
-DOK287,TC238,Can’t do,Requires interaction with Paratext to verify a deleted answer doesn’t show
-DOK288,TC239,Can’t do,Requires interaction with Paratext to verify user permissions
-DOK289,TC240,Can’t do,Requires interaction with Paratext to verify user permissions
-DOK290,TC241,Can’t do,Requires interaction with Paratext to verify user permissions
-DOK291,TC242,Can’t do,Requires interaction with Paratext to verify user permissions
-DOK292,TC243,Can’t do,Requires interaction with Paratext to create a note
-DOK293,TC244,Can’t do,Requires interaction with Paratext to create a note
-DOK294,TC245,Can’t do,Requires interaction with Paratext to create a new project
-DOK295,TC247,Can’t do,Requires different users
-DOK296,TC248,Done,
-DOK297,TC249,,
-DOK298,TC250,,
-DOK299,TC251,,
+Dokimion,TestLodge,State,Comments,
+,TC01,Won’t do,Subset of TC06,
+,TC02,Can’t do,Can't retrieve email invite.,
+,TC03,Can’t do,The read/unread indicators are hidden in CSS so I can’t tell if they are correct.,
+,TC04,Can’t do,I can’t tell that part of a circle is colored correctly.,
+,TC05,Can’t do,I can’t tell that part of a circle is colored correctly.,
+DOK151,TC06,Can’t do,Can’t automate recording my voice,
+,TC07,Can’t do,I can’t tell that part of a circle is colored correctly.,
+,TC08,Can’t do,Can’t automate recording my voice,
+,TC09,Can’t do,Can’t automate recording my voice,
+,TC10,Can’t do,I can’t tell that part of a circle is colored correctly.,
+DOK156,TC11,Can’t do,Can’t automate recording my voice,
+,TC12,Can’t do,I can’t tell that part of a circle is colored correctly.,
+,TC13,Can’t do,I can’t tell that part of a circle is colored correctly.,
+,TC14,Can’t do,I can’t tell that part of a circle is colored correctly.,
+,TC15,Can’t do,I can’t tell that part of a circle is colored correctly.,
+,TC16,Won’t do,Subset of TC17,
+DOK161,TC17,Needs to be updated!,,
+DOK162,TC18,Needs to be updated!,,
+,TC19,Won't do,Subset of TC20,
+DOK164,TC20,Needs to be updated!,,
+,TC21,Can’t do,There are no 'Additional Settings',
+,TC22,Can’t do,Can’t automate recording my voice,
+,TC23,Can’t do,There are no 'Additional Settings',
+,TC24,Won’t do,The indicators are hidden in CSS so I can't tell if they are correct.,
+,TC25,Won't do,Subset of TC28.,
+,TC26,Can't do,Can’t automate recording my voice.,
+,TC27,Can't do,Can't tell if playback is correct.,
+DOK172,TC28,Needs to be updated!,,
+,TC29,Can't do,Don't have Transcelerator.,
+DOK174,TC30,Done,,
+,TC31,Won't do,Subset of TC34.,
+,TC32,Can't do,Can’t automate recording my voice.,
+,TC33,Can't do,Can't tell if playback is correct.,
+DOK178,TC34,Needs to be updated!,,
+DOK179,TC35,Done,,
+,TC36,Can’t do,"Needs to be able to log in two users, not just use link.",
+,TC37,Can’t do,"Needs to be able to log in two users, not just use link.",
+,TC38,Done,,
+,TC39,Done,,
+,TC40,Done,,
+DOK185,TC41,Needs to be updated!,,
+,TC42,Can’t do,"Needs to be able to log in two users, not just use link.",
+DOK187,TC43,Can’t do,"Needs to be able to log in two users, not just use link.",
+,TC44,Won't do,I don't want to synch with Paratext,
+DOK189,TC45,Can’t do,"Needs to be able to log in two users, not just use link.",
+,TC46,Does not exist,,
+DOK190,TC47,Needs to be updated!,,
+DOK191,TC48,Can't do,Can't verify text sizes,
+DOK192,TC49,To be deprecated,,
+DOK193,TC50,To be deprecated,,
+DOK194,TC51,Done,,
+DOK195,TC52,Done,,
+DOK196,TC53,Done,Can’t verify the “progress circles”.,
+DOK197,TC54,Can't do,My project doesn’t have multiple chapters of data.,
+DOK198,TC55,Can’t do,I can’t move the slide to change the %.,
+DOK199,TC56,Can’t do,I can’t move the slide to change the %.,
+DOK200,TC57,Done,,
+DOK201,TC58,Done,,
+DOK202,TC59,Done,,
+,TC60,Can’t do,Can’t verify that Paratext sees the changes,
+,TC61,On Kanban board,,
+,TC62,On Kanban board,,
+,TC63,On Kanban board,,
+,TC64,Can’t do,Can’t automate actions in Paratext with Playwright,
+,TC65,On Kanban board,,
+,TC66,Can’t do,Can’t automate actions in Paratext with Playwright,
+,TC67,On Kanban board,,
+,TC68,Can’t do,Can’t automate actions in Paratext with Playwright and can’t have two different users in browser,
+,TC69,On Kanban board,,
+,TC70,In “Open Issues” section of TestLodge,,
+,TC71,Can’t do,Can’t automate interacting with Paratext.,
+,TC72,On Kanban board,,
+,TC73,Can’t do,Can’t automate interacting with Paratext.,
+,TC74,Can’t do,Can’t automate interacting with Paratext.,
+,TC75,Can’t do,Can’t automate interacting with Paratext.,
+,TC76,Can’t do,Can’t automate interacting with Paratext.,
+,TC77,In “Open Issues” section of TestLodge,,
+,TC78,On Kanban board,,
+,TC79,In “Do Not Execute” section of TestLodge,,
+,TC80,In “Do Not Execute” section of TestLodge,,
+,TC81,In “Do Not Execute” section of TestLodge,,
+,TC82,In “Do Not Execute” section of TestLodge,,
+,TC83,In “Do Not Execute” section of TestLodge,,
+,TC84,In “Do Not Execute” section of TestLodge,,
+,TC85,In “Do Not Execute” section of TestLodge,,
+,TC86,Can’t do,Can’t automate interacting with Paratext.,
+,TC87,On Kanban board,,
+DOK213,TC88,Done,,
+DOK214,TC89,Done,,
+DOK215,TC90,Done,,
+DOK319,TC91,Deprecated,,
+DOK320,TC92,Deprecated,,
+DOK216,TC93,Done,,
+DOK217,TC94,Won't do,We delete projects every test case,
+DOK218,TC95,Can't do,I can't turn off the internet,
+DOK219,TC96,Done,,
+DOK220,TC97,Can't do,I don't have Transcelerator,
+DOK221,TC98,Can't do,I don't have Transcelerator,
+DOK222,TC99,Can't do,I don't have Transcelerator,
+DOK223,TC100,Can't do,Can't select file in file system,
+DOK224,TC101,Can't do,Can't select OS file,
+DOK010,TC102,Can't do,I don't have Transcelerator (See 'Full Regression'),
+DOK011,TC103,Can't do,Need to do something special in Paratext (See 'Full Regression'),
+DOK012,TC104,Can't do,I can't turn off the internet (See 'Full Regression'),
+DOK225,TC105,Won't do,Pure subset of TC106,
+DOK226,TC106,Done,,
+DOK227,TC107,Can't do,Can't open an email app,
+DOK228,TC108,Can’t do,Can't open an email app,
+DOK321,TC109,Deprecated,,
+DOK229,TC110,Done,,
+DOK230,TC111,Broken,Dokimion needs to be updated per changes to product.,
+DOK231,TC112,Broken,Dokimion needs to be updated per changes to product.,
+DOK325,TC113,Deprecated,,
+DOK232,TC114,Done,,
+DOK233,TC115,Broken,Dokimion needs to be updated per changes to product.,
+DOK234,TC116,Done,,
+DOK235,TC117,Can’t do,Can’t tell difference between “read” and “unread” states of icon.,
+DOK236,TC118,Done,Has some TODO’s.,
+DOK237,TC119,Can’t do,Requires interaction with Paratext to edit a comment.,
+DOK238,TC120,Can’t do,Requires interaction with Paratext to delete a comment.,
+DOK239,TC121,Can’t do,Requires interaction with Paratext to assign a comment.,
+DOK240,TC122,Can’t do,Requires interaction with Paratext to unassign a comment.,
+DOK241,TC123,Can’t do,Requires interaction with Paratext to reattach a comment.,
+DOK242,TC124,Can’t do,Requires interaction with Paratext to change a note’s icon,
+DOK243,TC125,Can’t do,Requires interaction with Paratext to resolve a note,
+DOK244,TC126,Can’t do,Requires interaction with Paratext to un-resolve a note,
+DOK245,TC127,Can’t do,Requires interaction with Paratext to see a note conflict,
+DOK246,TC128,Done,Has some TODO’s.,
+DOK247,TC129,Can’t do,Requires interaction with Paratext to delete a note,
+DOK248,TC131,Can’t do,Requires interaction with Paratext to create a note,
+DOK249,TC132,Can’t do,Requires interaction with Paratext to create a note,
+DOK250,TC133,Can’t do,Requires interaction with Paratext to delete text for a note,
+DOK251,TC173,Can’t do,Requires interaction with Paratext to resolve a note,
+DOK252,TC175,Can’t do,Requires interaction with Paratext to change note icon type,
+DOK253,TC182,Done,,
+DOK254,TC183,Can’t do,File system interaction,
+DOK255,TC187,Can’t do,Mobile only,
+DOK256,TC190,Can’t do,Requires interaction with Paratext to verify names show up from SF,
+DOK257,TC192,Broken,Dokimion needs to be updated per changes to product.,
+DOK258,TC195,Can’t do,Can’t access email to extract URL of SF.,
+DOK259,TC197,Can’t do,Requires interaction with Paratext to see new note.,
+DOK260,TC198,Can’t do,Can’t record audio,
+DOK261,TC199,Can’t do,Requires interaction with Paratext to verify note is resolved.,
+DOK262,TC200,Can’t do,Requires interaction with Paratext to verify notes were exported,
+DOK263,TC201,Can’t do,Requires interaction with Paratext to verify notes were not exported,
+DOK264,TC202,Broken,It isn’t necessary to log in as checker, I have a checker link.
+DOK265,TC203,Broken,It isn’t necessary to log in as checker, I have a checker link.
+DOK266,TC217,Broken,It isn’t necessary to log in as checker, I have a checker link.
+DOK267,TC218,Broken,It isn’t necessary to log in as checker, I have a checker link.
+DOK268,TC219,Broken,It isn’t necessary to log in as checker, I have a checker link.
+DOK269,TC220,Broken,It isn’t necessary to log in as checker, I have a checker link.
+DOK270,TC221,Broken,It isn’t necessary to log in as checker, I have a checker link.
+DOK271,TC222,Can’t do,Requires interaction with Paratext to create a new book,
+DOK272,TC223,Can’t do,Requires interaction with Paratext to edit text,
+DOK273,TC224,Can’t do,Requires interaction with Paratext to edit text,
+DOK274,TC225,Can’t do,Requires interaction with Paratext to delete a book,
+DOK275,TC226,Can’t do,Requires interaction with Paratext to resolve a note,
+DOK276,TC227,Can’t do,Requires interaction with Paratext to edit a note,
+DOK277,TC228,Can’t do,Requires interaction with Paratext to delete a note,
+DOK278,TC229,Can’t do,Requires interaction with Paratext to create a note,
+DOK279,TC230,Can’t do,Requires interaction with Paratext to edit a note,
+DOK280,TC231,Can’t do,Requires interaction with Paratext to delete a note,
+DOK281,TC232,Can’t do,Requires interaction with Paratext to change a user role,
+DOK282,TC233,Can’t do,Requires interaction with Paratext to change a user role,
+DOK283,TC234,Can’t do,Requires interaction with Paratext to verify a new question doesn’t show,
+DOK284,TC235,Can’t do,Requires interaction with Paratext to verify a new question doesn’t show,
+DOK285,TC236,Can’t do,Requires interaction with Paratext to verify a new answer shows,
+DOK286,TC237,Can’t do,Requires interaction with Paratext to verify an edit shows,
+DOK287,TC238,Can’t do,Requires interaction with Paratext to verify a deleted answer doesn’t show,
+DOK288,TC239,Can’t do,Requires interaction with Paratext to verify user permissions,
+DOK289,TC240,Can’t do,Requires interaction with Paratext to verify user permissions,
+DOK290,TC241,Can’t do,Requires interaction with Paratext to verify user permissions,
+DOK291,TC242,Can’t do,Requires interaction with Paratext to verify user permissions,
+DOK292,TC243,Can’t do,Requires interaction with Paratext to create a note,
+DOK293,TC244,Can’t do,Requires interaction with Paratext to create a note,
+DOK294,TC245,Can’t do,Requires interaction with Paratext to create a new project,
+DOK295,TC247,Can’t do,Requires different users,
+DOK296,TC248,Done,,
+DOK297,TC249,Can’t do,Need to access local file system.,
+DOK298,TC250,Can’t do,Need to access local file system.,
+DOK299,TC251,Can’t do,Need to access local file system.,
+DOK300,TC252,Can’t do,Need to access local file system.,
+DOK301,TC253,Can’t do,Need to access local file system.,
+DOK302,TC254,Can’t do,Need to access local file system.,
+DOK303,TC255,Can’t do,Need to access local file system.,
+DOK304,TC256,Can’t do,Automation can’t disconnect internet,
+DOK305,TC257,,,
+DOK306,TC258,,,
+DOK307,TC259,,,
+DOK308,TC260,,,
+DOK309,TC261,,,

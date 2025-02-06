@@ -37,12 +37,8 @@ REM Compare the training files
 %5\ServalApi\CompareSources\bin\Debug\net8.0\CompareSources.exe %1\train.src.txt %2\stripped.txt %3\stripped.txt >> UC3TrainingSources.txt
 %5\ServalApi\CompareSources\bin\Debug\net8.0\CompareSources.exe %1\train.trg.txt %4\stripped.txt >> UC3TrainingTargets.txt
 
-pause
-
 REM Verify the PreTranslation source has the right content
 %5\ServalApi\ComparePretranslationSource\bin\Debug\net8.0\ComparePretranslationSource.exe %2\Exodus.txt %1\pretranslate.src.json EXO
-
-pause
 
 REM Evaluate the generated draft
 compare_translations.py  --projects %6 %7 --output-file compareTranslationUC3.txt
