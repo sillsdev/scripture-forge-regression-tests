@@ -33,6 +33,12 @@ namespace SFTests
         public static string SourcePane = "//*[@id='source-text-area']";
         public static string TargetPane = "//*[@id='target-text-area']";
 
+        public static string TargetAddTab = TargetPane + "//app-tab-header[2]";
+        public static string BiblicalTermsChoice = "//*[text() = 'Biblical Terms']//ancestor::button";
+        public static string HistoryChoice = "//*[text() = 'History']//ancestor::button";
+        public static string ResourceChoice = "//*[text() = 'Resource...']//ancestor::button";
+        public static string BiblicalTermsTab = "//*[@data-mat-icon-name='biblical_terms']//ancestor::app-tab-header";
+
         public static string SourceVerseText(int chapter, int verse) => SourcePane + $"//usx-segment[@data-segment='verse_{chapter}_{verse}']";
         public static string TargetVerseText(int chapter, int verse) => TargetPane + $"//usx-segment[@data-segment='verse_{chapter}_{verse}']";
         public static string SourceVerseNote(int chapter, int verse) => SourceVerseText(chapter, verse) + "//display-note";

@@ -465,6 +465,142 @@ namespace SFTests
             Log("DOK000_Quick has completed!");
         }
 
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK003_CancelSync()
+        {
+            // Was TestLodge TC63
+            Log("In DOK003_CancelSync...");
+
+            Log("Setup steps");
+            Log("1.Open the Paratext application.");
+            Log("2.Click on the hamburger(menu) icon.");
+            Log("3.Click on the “Switch to full menu” arrow.");
+            Log("4.Click on ‘New Project’.");
+            Log("5.Verify that the Project Properties dialog box appears.");
+            Log("6.Click the “Edit” button next to the Short Name.");
+            Log("7.Verify that the “Edit Full Name” dialog box appears.");
+            Log("8.Enter ‘Sample French’ as the project name in the Full Name field.");
+            Log("9.Click the OK button.");
+            Log("10.Verify that the “Edit Full Name” dialog box disappears.");
+            Log("11.In the Language dropdown, select “French” as the project language.");
+            Log("12.In the Type of Project dropdown, select ‘Back Translation’ as the project type.");
+            Log("13.Select any available project from the Based On dropdown.");
+            Log("14.Verify that the red alert disappears once the base project is selected.");
+            Log("15.Verify that the registration message states: “This type of project inherits the registration of its base project.”");
+            Log("16.Click the OK button.");
+            Log("17.Verify that a Paratext dialog opens with the Create USFM 3 / Create USFM 2 button options.");
+            Log("18.Click the Create USFM 3 button.");
+            Log("19.Verify that the project is successfully created and a new window opens.");
+            Log("20.Click on the project hamburger icon in the Paratext application.");
+            Log("21.Click on the “Switch to full menu” arrow.");
+            Log("22.Click on the project hamburger icon again in the Paratext application.");
+            Log("23.Click on ‘Manage Books’ → ‘Create Books’.");
+            Log("24.Verify that the Create Book(s) dialog box opens.");
+            Log("25.Click the Choose button.");
+            Log("26.Verify that the Book to Create dialog box opens.");
+            Log("27.Select the books(e.g., Genesis, Matthew, Ruth, etc.) to be created in the project.");
+            Log("28.Click the OK button.");
+            Log("29.Verify that all selected books are created in the project.");
+            Log("30.Click on the project hamburger icon in the Paratext application.");
+            Log("31.Click on the “Switch to full menu” arrow.");
+            Log("32.Click Project Settings > User Permissions.");
+            Log("33.Verify that the User Setup dialog box opens.");
+            Log("34.Select the Select All checkbox, then click the OK button.");
+            Log("35.Click the OK button in the User Permissions dialog box.");
+            Log("36.Click on the hamburger icon in the Paratext application.");
+            Log("37.Click on ‘Send / Receive Projects’.");
+            Log("38.Verify that the dialog box displays the message: “Paratext sent the entire project.”");
+            Log("39.Close the dialog box by clicking the Close button.");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action Steps:");
+            Log("1.Open the URL https://qa.scriptureforge.org/  in any browser");
+            Log("2.Click the 'Login' button.");
+            Log("3.Click on the 'Login with Paratext' on the login page.");
+            Log("4.Enter the Paratext credentials and click 'Login'.");
+            Log("5.Verify that the user is logged in successfully.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("6.Verify that the user lands on the 'My projects' page upon successful login.");
+            Log("7.Click 'Connect' on the project 'Sample French'.");
+            Log("8.Verify that the page is redirected to the 'Connect Paratext Project' page.");
+            Log("9.Select the DBL resources or any project from the Source text(optional) dropdown list.");
+            Log("10.Verify that the 'Enable Community Checking' checkbox is checked.");
+            Log("11.Click the “Connect” button.");
+            Log("12.Wait for a few minutes for the progress to complete.");
+            Log("13.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+
+            Log("14.Click on the “Edit & review” section from the navigation menu");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl("/translate/");
+
+            Log("15.Select the book and chapter from the dropdown in the header");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
+
+            m_User.ClicksOn(TranslatePage.ChapterSelector);
+            m_User.ClicksOn(TranslatePage.SelectChapter(1));
+
+            Log("16.Click on the empty verse");
+            Log("17.Enter some text in the empty verse boxes from(v5 to v15)");
+            m_User.ClicksOn(TranslatePage.TargetVerseText(1, 1));
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+
+            // There might be existing text left over from a previous test, so clear it:
+            m_User.ClearTextOf(TranslatePage.TargetVerseText(1, 1));
+
+            m_User.PressKeysOn(TranslatePage.TargetVerseText(1, 1), "This is my text.");
+
+            Log("18.Verify the text saved in the verse boxes when moving the mouse cursor in empty verse boxes");
+            m_User.ClicksOn(TranslatePage.TargetVerseText(1, 2));
+
+            Log("19.Navigate to the Sync with Paratext page");
+            m_User.ClicksOn(PageCommon.Synchronize);
+            m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
+
+            Log("20.Click on the Sync with Paratext button");
+            m_User.ClicksOn(SynchronizePage.SynchronizeButton);
+
+            Log("21.Verify the progress bar is running");
+            m_User.WaitsForVisible(SynchronizePage.SyncProgressBar);
+
+            Log("22.Click the cancel button.");
+            m_User.ClicksOn(SynchronizePage.CancelButton);
+
+            Log("23.Verify that the Sync is cancelled and displayed with this message, “Something went wrong the last time Scripture Forge attempted to synchronize the project with Paratext.If it still doesn't work after you try again, please report the problem by writing to help@scriptureforge.org.”");
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeFailureMessage);
+
+            Log("24.Click on the Sync with Paratext button");
+            m_User.ClicksOn(SynchronizePage.SynchronizeButton);
+
+            Log("25.Verify the message appeared as “Successfully synchronized Sample French with Paratext.” after synchronization.");
+            LocatorWaitForOptions options = new();
+            options.Timeout = 10 * 60 * 1000;        // 10 minutes in milliseconds
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
+
+            Log("Clean - up Steps:");
+            Log("Delete our text and re-sync");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl("/translate/");
+            m_User.ClicksOn(TranslatePage.TargetVerseText(1, 1));
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+            m_User.ClearTextOf(TranslatePage.TargetVerseText(1, 1));
+            m_User.ClicksOn(PageCommon.Synchronize);
+            m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
+            m_User.ClicksOn(SynchronizePage.SynchronizeButton);
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK003_CancelSync has completed!");
+        }
+
+
         /// <dokimiondate>12/2/24</dokimiondate>
         [Test]
         [Category("Daily")]
@@ -4536,12 +4672,110 @@ namespace SFTests
         }
 
 
+        // BROKEN: We set text in "discussion"" and verify it in "Rendering"; it isn't there
+        /// <dokimiondate>12/2/24</dokimiondate>
+        [Test]
+        [Category("Broken")]
+        public void DOK309_BiblicalTerms()
+        {
+            // Was TestLodge TCxxx
+            Log("In DOK309_BiblicalTerms...");
+
+            Log("Setup steps:");
+
+            Log("1.Open the Paratext application.");
+            Log("2.Click on the hamburger(menu) icon.");
+            Log("3.Click on the “Switch to full menu” arrow.");
+            Log("4.Click on ‘New Project.’");
+            Log("5.Verify that the project properties dialog box appeared.");
+            Log("6.Click on the “Edit” button in the Short Name.");
+            Log("7.Verify that the “Edit full name” dialog box appeared.");
+            Log("8.Enter the Project name as ‘French Target’ in the full name field.");
+            Log("9.Click on the Ok button.");
+            Log("10.Verify that the “Edit full name” dialog box disappeared.");
+            Log("11.Select “French” as a project language in the Language dropdown.");
+            Log("12.Select the project type as ‘Standard Translation’ in the Type of the project.");
+            Log("13.Click the Register online button.");
+            Log("14.Verify that the user is redirected to the registry page.");
+            Log("15.Enter the details of the project and click ‘Register’.");
+            Log("16.Verify that the project is registered successfully.");
+            Log("17.Click on the project hamburger icon in the Paratext application.");
+            Log("18.Click on the “Switch to full menu” arrow.");
+            Log("19.Click on ‘Manage Books’ -> ‘Create Books’.");
+            Log("20.Select the books(Genesis, Mathew, Ruth, etc.) to be created in the project and click ‘OK’.");
+            Log("21.Verify that all the selected books have been created in the project.");
+            Log("22.Open the \"Biblical Terms Renderings\" window by clicking the Tools menu.");
+            Log("23.Click on Verse number 5.");
+            Log("24.A word list appeared in the \"Biblical Terms Renderings\" window.");
+            Log("25.In Biblical terms, insert a note by double-clicking the \"Discussion rendering\" icon.");
+            Log("26.Add more than one comment to the same note thread.");
+            Log("27.Click on the hamburger icon in the Paratext application.");
+            Log("28.Click on ‘Send / Receive Projects’.");
+            Log("29.Verify that the dialog box has the message “Paratext sent the entire project”.");
+            Log("30.Close the dialog box by clicking the “Close” button.");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action Steps:");
+            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/. ");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click on the \"Login with Paratext\" on the login page.");
+            Log("4.Enter the Paratext admin credentials and click \"Login\".");
+            Log("5.Verify that the admin user is logged in successfully.");
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("7.Click \"Connect\" on the project \"French target\".");
+            ConnectProjectPage.NavigateToConnectToProject(m_User);
+
+            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Select the DBL resources or any project as the Source project.");
+            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("11.Click on the “Connect” button");
+            Log("12.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+
+            Log("13.Navigate to the settings page");
+            m_User.ClicksOn(PageCommon.Settings);
+
+            Log("14.Check the “Enable Biblical Terms” option");
+            m_User.ClicksOn(SettingsPage.EnableBiblicalTermsCheckbox);
+
+            Log("15.Verify that the green tick appeared");
+            m_User.WaitsForVisible(SettingsPage.BiblicalTermsTickMark);
+
+            Log("16.Click on Edit and Review");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+
+            Log("17.Click on Add tab icon “+” and open Biblical terms tab");
+            m_User.ClicksOn(TranslatePage.TargetAddTab);
+            m_User.ClicksOn(TranslatePage.BiblicalTermsChoice);
+
+            Log("18.Verify that the Biblical terms tab is opened");
+            m_User.WaitsForVisible(TranslatePage.BiblicalTermsTab);
+
+            Log("19.Click in the verse box that has \"biblical terms\" and notes. (e.g.verse number 5).");
+            // TODO
+
+            Log("20.Verify the text appeared under the \"Rendering\" column");
+            // It doesn't because set set text in "discussion", not "Rendering".
+
+            Log("21.Verify the word appeared under the \"Rendering\" column, which was added to the PT application.");
+
+            Log("Clean - up Steps:");
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK309_BiblicalTerms has completed!");
+        }
+
+
+
         /// <dokimiondate>1/1/01</dokimiondate>
         [Test]
         [Category("Drafting")]
-        public void DOK1001_UseCase1()
+        public void UseCase_001()
         {
-            Log("In DOK1001_UseCase1...");
+            Log("In UseCase_001...");
 
             const string targetName = "Ayta Abellen for SF Testing";
             const string sourceAName = "Tagalog";
@@ -4736,16 +4970,16 @@ namespace SFTests
             Log("Cleanup Steps:");
             // Done in Teardown
 
-            Log("DOK1001_UseCase1 has completed!");
+            Log("UseCase_001 has completed!");
         }
 
 
         /// <dokimiondate>1/1/01</dokimiondate>
         [Test]
         [Category("Drafting")]
-        public void DOK1002_UseCase2()
+        public void UseCase_002()
         {
-            Log("In DOK1002_UseCase2...");
+            Log("In UseCase_002...");
 
             // To enable "mixed sources"...
             //Nathaniel Paulus
@@ -4987,16 +5221,16 @@ namespace SFTests
             Log("Cleanup Steps:");
             // Don't delete the projects so we can do post analysis.
 
-            Log("DOK1002_UseCase2 has completed!");
+            Log("UseCase_002 has completed!");
         }
 
 
         /// <dokimiondate>1/1/01</dokimiondate>
         [Test]
         [Category("Drafting")]
-        public void DOK1003_UseCase3()
+        public void UseCase_003()
         {
-            Log("In DOK1003_UseCase3...");
+            Log("In UseCase_003...");
 
             // To enable "mixed sources"...
             //Nathaniel Paulus
@@ -5239,7 +5473,7 @@ namespace SFTests
             Log("Cleanup Steps:");
             // Don't delete the projects so we can do post analysis.
 
-            Log("DOK1003_UseCase3 has completed!");
+            Log("UseCase_003 has completed!");
         }
 
 
