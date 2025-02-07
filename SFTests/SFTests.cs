@@ -5092,7 +5092,7 @@ namespace SFTests
             Log("21.Select the “Use Case 2 Source B” project as a alternate drafting source text");
             m_User.ClicksOn(SettingsPage.AdditionalTrainingSourceText);
             Thread.Sleep(TimeSpan.FromSeconds(1));
-            m_User.ClicksOn(SettingsPage.SelectProject(sourceBName));
+            m_User.ClicksOn(SettingsPage.SelectProject("UC2SB"));
 
             Log("22.Verify a green tick appeared after selecting the project");
             m_User.WaitsForVisible(SettingsPage.AdditionalTrainingSourceTick);
