@@ -29,6 +29,8 @@ namespace SFTests
         public static string AlternateTrainingSourceText = "//input[contains(@placeholder, 'Alternate training source text')]";
         public static string AdditionalTrainingSourceText = "//input[contains(@placeholder, 'Additional training source text')]";
 
+        public static string ServalConfiguration = "//textarea[@id='serval-config']";
+
         // This works for all the project selection dropdowns in the "Translation draft generation" area
         public static string SelectProject(string name)  => $"//mat-option/span[contains(text(),'{name}')]";
         

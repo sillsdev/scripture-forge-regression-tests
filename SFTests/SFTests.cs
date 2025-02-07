@@ -4844,6 +4844,21 @@ namespace SFTests
             Log("17.Check the Translate Suggestion field checkbox");
             m_User.ClicksOn(SettingsPage.TranslationSuggestionsCheckbox);
 
+            string? servalConfig = "";
+            try
+            {
+                servalConfig = Settings["ServalOptions"];
+            }
+            catch
+            {
+                // Ignore error if options aren't specified
+            }
+            
+            if (false == string.IsNullOrEmpty(servalConfig))
+            {
+                m_User.SetsTextOfTo(SettingsPage.ServalConfiguration, servalConfig);
+            }
+
             Log("18.Navigate to the Generate draft page");
             m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
 
@@ -5081,6 +5096,21 @@ namespace SFTests
 
             Log("22.Verify a green tick appeared after selecting the project");
             m_User.WaitsForVisible(SettingsPage.AdditionalTrainingSourceTick);
+
+            string? servalConfig = "";
+            try
+            {
+                servalConfig = Settings["ServalOptions"];
+            }
+            catch
+            {
+                // Ignore error if options aren't specified
+            }
+
+            if (false == string.IsNullOrEmpty(servalConfig))
+            {
+                m_User.SetsTextOfTo(SettingsPage.ServalConfiguration, servalConfig);
+            }
 
             Log("23.Navigate to the “Sync with Paratext” page");
             m_User.ClicksOn(PageCommon.Synchronize);
@@ -5332,6 +5362,21 @@ namespace SFTests
 
             Log("22.Verify a green tick appeared after selecting the project");
             m_User.WaitsForVisible(SettingsPage.AdditionalTrainingSourceTick);
+
+            string? servalConfig = "";
+            try
+            {
+                servalConfig = Settings["ServalOptions"];
+            }
+            catch
+            {
+                // Ignore error if options aren't specified
+            }
+
+            if (false == string.IsNullOrEmpty(servalConfig))
+            {
+                m_User.SetsTextOfTo(SettingsPage.ServalConfiguration, servalConfig);
+            }
 
             Log("23.Navigate to the “Sync with Paratext” page");
             m_User.ClicksOn(PageCommon.Synchronize);
