@@ -17,10 +17,10 @@ REM 2. The generated draft of Genesis was downloaded, unzipped, and copied into 
 
 REM Generate the "whole.sfm" files
 PUSHD %2
-CALL ..\whole.bat
+CALL ..\wholeNT.bat
 POPD
 PUSHD %3
-CALL ..\whole.bat
+CALL ..\wholeNT.bat
 POPD
 
 REM Generate the "stripped" files
@@ -29,8 +29,8 @@ REM Generate the "stripped" files
 %4\ServalApi\ExtractTextFromParatext\bin\Debug\net8.0\ExtractTextFromParatext.exe false %3\whole.sfm %3\stripped.txt
 
 REM Compare the training files
-%4\ServalApi\CompareSources\bin\Debug\net8.0\CompareSources.exe %1\train.src.txt %2\stripped.txt >> UC1TrainingSources.txt
-%4\ServalApi\CompareSources\bin\Debug\net8.0\CompareSources.exe %1\train.trg.txt %3\stripped.txt >> UC1TrainingTargets.txt
+%4\ServalApi\CompareSources\bin\Debug\net8.0\CompareSources.exe %1\train.src.txt %2\stripped.txt > UC1TrainingSources.txt
+%4\ServalApi\CompareSources\bin\Debug\net8.0\CompareSources.exe %1\train.trg.txt %3\stripped.txt > UC1TrainingTargets.txt
 
 REM Verify the PreTranslation source has the right content
 %4\ServalApi\ComparePretranslationSource\bin\Debug\net8.0\ComparePretranslationSource.exe %2\Genesis.txt %1\pretranslate.src.json
