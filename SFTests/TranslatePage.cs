@@ -39,6 +39,9 @@ namespace SFTests
         public static string ResourceChoice = "//*[text() = 'Resource...']//ancestor::button";
         public static string BiblicalTermsTab = "//*[@data-mat-icon-name='biblical_terms']//ancestor::app-tab-header";
 
+        // This may show up for different reasons:
+        public static string AppNotice = "//app-notice";
+
         public static string SourceVerseText(int chapter, int verse) => SourcePane + $"//usx-segment[@data-segment='verse_{chapter}_{verse}']";
         public static string TargetVerseText(int chapter, int verse) => TargetPane + $"//usx-segment[@data-segment='verse_{chapter}_{verse}']";
         public static string SourceVerseNote(int chapter, int verse) => SourceVerseText(chapter, verse) + "//display-note";

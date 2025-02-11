@@ -4769,6 +4769,90 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>12/2/24</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK335_UnsupportedUSFM()
+        {
+            // Was not in TestLodge
+            Log("In DOK335_UnsupportedUSFM...");
+
+            Log("//Setup Steps:");
+            Log("1.Open the Paratext application.");
+            Log("2.Click on the hamburger(menu) icon.");
+            Log("3.Click on the “Switch to full menu” arrow.");
+            Log("4.Click on ‘New Project.’");
+            Log("5.Verify that the project properties dialog box appeared.");
+            Log("6.Click on the “Edit” button in the Short Name.");
+            Log("7.Verify that the “Edit full name” dialog box appeared.");
+            Log("8.Enter the Project name as ‘Project Alpha’ in the full name field.");
+            Log("9.Click on the Ok button.");
+            Log("10.Verify that the “Edit full name” dialog box disappeared.");
+            Log("11.Select “French” as a project language in the Language dropdown.");
+            Log("12.Select the project type as ‘Standard Translation’ in the Type of the project.");
+            Log("13.Click the Register online button.");
+            Log("14.Verify that the user is redirected to the registry page.");
+            Log("15.Enter the details of the project and click ‘Register’.");
+            Log("16.Verify that the project is registered successfully.");
+            Log("17.Click on the project hamburger icon in the Paratext application.");
+            Log("18.Click on the “Switch to full menu” arrow.");
+            Log("19.Click on ‘Manage Books’ -> ‘Create Books’.");
+            Log("20.Select the books(Genesis, Mathew, Ruth, etc.) to be created in the project and click ‘OK’.");
+            Log("21.Verify that all the selected books have been created in the project.");
+            Log("22.Open the book “Genesis”");
+            Log("23.Enter some text in the first verse.");
+            Log("24.Right - click on the end of the first verse.");
+            Log("25.Click insert footnote");
+            Log("26.Verify that the footnote dialog box opens");
+            Log("27.Add the text “\\wr text tag \\wr *” in between the “\ft  \f *”");
+            Log("28.Click on the hamburger icon in the Paratext application.");
+            Log("29.Click on ‘Send / Receive Projects’.");
+            Log("30.Verify that the dialog box has the message “Paratext sent the entire project”.");
+            Log("31.Close the dialog box by clicking the “Close” button.");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action Steps:");
+            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/. ");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click on the \"Login with Paratext\" on the login page.");
+            Log("4.Enter the Paratext admin credentials and click \"Login\".");
+            Log("5.Verify that the admin user is logged in successfully.");
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("7.Click \"Connect\" on the project “Project Alpha”.");
+            ConnectProjectPage.NavigateToConnectToProject(m_User);
+
+            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Select the DBL resources or any project as the Source project.");
+            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("11.Click on the “Connect” button.");
+            Log("12.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+
+            Log("13.Click on the “Edit and Review” from the navigation drawer.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+
+            Log("14.Select the book “Genesis” from the project drop - down list");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Mark"));
+
+            m_User.ClicksOn(TranslatePage.ChapterSelector);
+            m_User.ClicksOn(TranslatePage.SelectChapter(2));
+
+            Log("15.Verify that the warning message indicates that “This chapter cannot be edited because the formatting is invalid.Please fix the formatting in Paratext. “");
+            m_User.WaitsForVisible(TranslatePage.AppNotice);
+            string appNotice = m_User.GetsTextOf(TranslatePage.AppNotice);
+            Assert.That(appNotice.Contains("This chapter cannot be edited"), "Notice should contain proper text");
+
+            Log("Clean - up Steps:");
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK335_UnsupportedUSFM has completed!");
+        }
+
+
 
         /// <dokimiondate>1/1/01</dokimiondate>
         [Test]
@@ -5529,6 +5613,7 @@ namespace SFTests
         public void DOKxxx_FailingTest()
         {
             // Was TestLodge TCxxx
+            // Was not in TestLodge
             Log("In TCxxx_FailingTest...");
 
             Assert.Fail("This test is designed to fail to make sure failures are properly reported");
