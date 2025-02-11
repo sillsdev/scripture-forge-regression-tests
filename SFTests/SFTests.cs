@@ -4782,9 +4782,6 @@ namespace SFTests
 
             Log("Setup Steps:");
             Log("We will use a pre-configured Paratext project that is already on the Paratext server:");
-            Log("Delete our project so we start clean");
-            m_Task.DeleteCurrentProject(targetName);
-            m_Task.DeleteCurrentProject(sourceAName);
 
             Log("Action Steps:");
             Log("1.Launch the Chrome browser.");
@@ -4793,6 +4790,10 @@ namespace SFTests
             Log("4.Click the “Log In With Paratext” button.");
             Log("5.Enter the project admin credentials.");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("Delete our projects so we start clean");
+            m_Task.DeleteCurrentProject(targetName);
+            m_Task.DeleteCurrentProject(sourceAName);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login");
             m_User.WaitsFor(() => m_User.CurrentUrl.EndsWith(ProjectsPage.UrlSuffix));
