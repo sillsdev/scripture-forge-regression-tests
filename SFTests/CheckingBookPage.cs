@@ -22,7 +22,9 @@ namespace SFTests
         public static string QuestionHasAnswers(int q) => SelectQuestion(q) + "[contains(@class,'question-has-answers')]";
         public static string NumberUnreadItems(int q) => SelectQuestion(q) + "//a//span";
         public static string NumberQuestions = "//h2/span";
+        public static string BookDropdown = "//*[@id='book-select']";
         public static string BookName = "//*[@id='book-select']//span[contains(@class,'mat-mdc-select-min-line')]";
+        public static string BookInDropDown(int n) => $"//mat-option[{n}]//span[@class='mdc-list-item__primary-text']";
         public static string FilterButton = "//div[@id='questions-panel']//header/button";
 
         // Scripture text at top right of page

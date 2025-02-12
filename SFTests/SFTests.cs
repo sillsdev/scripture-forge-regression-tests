@@ -601,6 +601,125 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>12/1/24</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK029_BookOrder()
+        {
+            // Was TestLodge TC151
+            Log("In DOK029_BookOrder...");
+
+            Log("Setup steps:");
+            Log("1.Open the Paratext application.");
+            Log("2.Click on the hamburger(menu) icon.");
+            Log("3.Click on the “Switch to full menu” arrow.");
+            Log("4.Click on ‘New Project.’");
+            Log("5.Verify that the project properties dialog box appeared.");
+            Log("6.Click on the “Edit” button in the Short Name.");
+            Log("7.Verify that the “Edit full name” dialog box appeared.");
+            Log("8.Enter the Project name as ‘Hindi Project’ in the full name field.");
+            Log("9.Click on the Ok button.");
+            Log("10.Verify that the “Edit full name” dialog box disappeared.");
+            Log("11.Select “Hindi” as a project language in the Language dropdown.");
+            Log("12.Select the project type as ‘Standard Translation’ in the Type of the project.");
+            Log("13.Click the Register online button.");
+            Log("14.Verify that the user is redirected to the registry page.");
+            Log("15.Enter the details of the project and click ‘Register’.");
+            Log("16.Verify that the project is registered successfully.");
+            Log("17.Click on the project hamburger icon in the Paratext application.");
+            Log("18.Click on the “Switch to full menu” arrow.");
+            Log("19.Click on ‘Manage Books’ -> ‘Create Books’.");
+            Log("20.Select the books(Genesis, Mathew, Ruth, etc.) to be created in the project and click ‘OK’.");
+            Log("21.Verify that all the selected books have been created in the project.");
+            Log("22.Click on the hamburger icon in the Paratext application.");
+            Log("23.Click on ‘Send / Receive Projects’.");
+            Log("24.Verify that the dialog box has the message “Paratext sent the entire project”.");
+            Log("25.Close the dialog box by clicking the “Close” button.");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/. ");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click on the \"Login with Paratext\" on the login page.");
+            Log("4.Enter the Paratext admin credentials and click \"Login\".");
+            Log("5.Verify that the admin user is logged in successfully.");
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("7.Click \"Connect\" on the project ‘Hindi Project’ ");
+            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Select the DBL resources or any project as the Source project.");
+            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("11.Click on the “Connect” button");
+            Log("12.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+
+            Log("13.Click on the “Edit & review” section from the navigation menu");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl("/translate/");
+
+            Log("14.Verify the drop-down menu in the header should have the added books");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            string bookName = m_User.GetsTextOf(TranslatePage.BookInDropDown(1));
+            Assert.That(bookName, Is.EqualTo("Matthew"), "First book should be Matthew");
+            bookName = m_User.GetsTextOf(TranslatePage.BookInDropDown(2));
+            Assert.That(bookName, Is.EqualTo("Mark"), "Second book should be Mark");
+            // Close the dropdown:
+            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
+
+            Log("15.Navigate to the “Manage Questions” page under the “Community Checking” task");
+            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+            m_User.WaitsForUrl("/checking");
+
+            Log("16.Click on the Add Question Button and add a question for two books");
+            Thread.Sleep(TimeSpan.FromMilliseconds(3000));
+
+            m_User.ClicksOn(ManageQuestionsPage.AddQuestionButton);
+            m_User.WaitsForVisible(AddQuestionDialog.StartReferenceInput);
+            m_User.ClicksOn(AddQuestionDialog.StartReferenceControl);
+            m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceInput, "MRK 1:1");
+            m_User.ClicksOn(AddQuestionDialog.EndReferenceControl);
+            m_User.SetsTextOfTo(AddQuestionDialog.EndReferenceInput, "MRK 1:2");
+            string desiredQuestionText1 = "This is my question on Mark.";
+            m_User.ClicksOn(AddQuestionDialog.QuestionText);
+            m_User.SetsTextOfTo(AddQuestionDialog.QuestionText, desiredQuestionText1);
+            m_User.ClicksOn(AddQuestionDialog.SaveButton);
+
+            m_User.ClicksOn(ManageQuestionsPage.AddQuestionButton);
+            m_User.WaitsForVisible(AddQuestionDialog.StartReferenceInput);
+            m_User.ClicksOn(AddQuestionDialog.StartReferenceControl);
+            m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceInput, "MAT 1:1");
+            m_User.ClicksOn(AddQuestionDialog.EndReferenceControl);
+            m_User.SetsTextOfTo(AddQuestionDialog.EndReferenceInput, "MAT 1:2");
+            string desiredQuestionText2 = "This is my question on Matthew.";
+            m_User.ClicksOn(AddQuestionDialog.QuestionText);
+            m_User.SetsTextOfTo(AddQuestionDialog.QuestionText, desiredQuestionText2);
+            m_User.ClicksOn(AddQuestionDialog.SaveButton);
+
+            Log("17.Navigate to the “Questions & answers” page");
+            m_User.ClicksOn(PageCommon.CommunityQandA);
+
+            Log("18.Click on the dropdown above the quill box");
+            m_User.ClicksOn(CheckingBookPage.BookDropdown);
+
+            Log("19.Observe the book order in the dropdown list");
+            Log("20.Verify the dropdown list book order should match the book order in the “ Edit & review” section");
+            bookName = m_User.GetsTextOf(CheckingBookPage.BookInDropDown(1));
+            Assert.That(bookName, Is.EqualTo("Matthew"), "First book should be Matthew");
+            bookName = m_User.GetsTextOf(CheckingBookPage.BookInDropDown(2));
+            Assert.That(bookName, Is.EqualTo("Mark"), "Second book should be Mark");
+            // Close the dropdown:
+            m_User.ClicksOn(CheckingBookPage.BookInDropDown(1));
+
+            Log("Clean - up Steps:");
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK029_BookOrder has completed!");
+        }
+
+
         /// <dokimiondate>12/2/24</dokimiondate>
         [Test]
         [Category("Daily")]
