@@ -5553,7 +5553,7 @@ namespace SFTests
             m_User.WaitsForVisible(SettingsPage.AdditionalSourceTrainingCheckbox);
 
             Log("19.Enable the “Use an additional source for training”");
-            m_User.ClicksOn(SettingsPage.AdditionalSourceTrainingCheckbox); ;
+            m_User.ClicksOn(SettingsPage.AdditionalSourceTrainingCheckbox);
             m_User.WaitsForVisible(SettingsPage.AdditionalTrainingSourceEnabledTick);
 
             Log("20.Verify that a dropdown box appeared with the list of projects");
@@ -5664,7 +5664,7 @@ namespace SFTests
                 "Revelation"
             };
 
-            m_User.WaitsForVisible(DraftGenerationPage.BookButton("Genesis"));
+            m_User.WaitsForVisible(DraftGenerationPage.BookButton("Psalms"));
             foreach (string book in newTestament)
             {
                 m_User.WaitsForVisible(DraftGenerationPage.BookButton(book));
@@ -5674,8 +5674,8 @@ namespace SFTests
             m_User.WaitsForVisible(DraftGenerationPage.BackButton);
             m_User.WaitsForVisible(DraftGenerationPage.NextButton);
 
-            Log("37.Select the EXO book from drafting section to translate");
-            m_User.ClicksOn(DraftGenerationPage.BookButton("Exodus"));
+            Log("37.Select the PSA book from drafting section to translate");
+            m_User.ClicksOn(DraftGenerationPage.BookButton("Psalms"));
 
             Log("38.Click on the “Next” button");
             m_User.ClicksOn(DraftGenerationPage.NextButton);
@@ -5683,13 +5683,13 @@ namespace SFTests
             Log("39.Verify that the page redirected to the training page");
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.PageTitle).Contains("Select books to train on"));
 
-            Log("40.Verify that NT books and GEN appeared, but not EXO");
+            Log("40.Verify that NT books and GEN appeared, but not PSA");
             foreach (string book in newTestament)
             {
                 m_User.WaitsForVisible(DraftGenerationPage.BookButton(book));
             }
             Assert.That(m_User.AsksIsVisible(DraftGenerationPage.BookButton("Genesis")), Is.True, "Genesis should be visible");
-            Assert.That(m_User.AsksIsVisible(DraftGenerationPage.BookButton("Exodus")), Is.False, "Exodus should not be visible");
+            Assert.That(m_User.AsksIsVisible(DraftGenerationPage.BookButton("Psalms")), Is.False, "Psalms should not be visible");
 
             Log("41.Select NT books and Genesis for training");
             m_User.ClicksOn(DraftGenerationPage.NewTestamentTrainingCheckBox);
@@ -5713,11 +5713,11 @@ namespace SFTests
             m_User.WaitsForVisible(DraftGenerationPage.DraftReady, null, options);
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.DraftReady).Contains("draft is ready"));
 
-            Log("47.Verify that the draft is generated Successfully for Exodus book");
+            Log("47.Verify that the draft is generated Successfully for PSA book");
             m_User.WaitsForVisible(DraftGenerationPage.ShowFirstBook);
-            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ShowFirstBook).Contains("Exodus"));
+            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ShowFirstBook).Contains("Psalms"));
             m_User.ClicksOn(DraftGenerationPage.ShowFirstBook);
-            m_User.WaitsForUrl("/translate/EXO/1?draft-active=true");
+            m_User.WaitsForUrl("/translate/PSA/1?draft-active=true");
 
             Log("Cleanup Steps:");
             // Don't delete the projects so we can do post analysis.
