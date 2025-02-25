@@ -4526,177 +4526,6 @@ namespace SFTests
             Log("DOK257_ConfirmBeforeDeleteAnswer has completed!");
         }
 
-        // BROKEN: There is no need to log in as "checker".  And I can't log in as a different user with automation
-        /// <dokimiondate>12/2/24</dokimiondate>
-        [Test]
-        [Category("Broken")]
-        public void DOK264_VerifyAnswerFilters()
-        {
-            // Was TestLodge TC198
-            Log("In DOK264_VerifyAnswerFilters...");
-
-            Log("Setup steps:");
-            Log("1.Open the Paratext application.");
-            Log("2.Click on the hamburger(menu) icon.");
-            Log("3.Click on the “Switch to full menu” arrow.");
-            Log("4.Click on ‘New Project.’");
-            Log("5.Verify that the project properties dialog box appeared.");
-            Log("6.Click on the “Edit” button in the Short Name.");
-            Log("7.Verify that the “Edit full name” dialog box appeared.");
-            Log("8.Enter the Project name as ‘Project SIL’ in the full name field.");
-            Log("9.Click on the Ok button.");
-            Log("10.Verify that the “Edit full name” dialog box disappeared.");
-            Log("11.Select “French” as a project language in the Language dropdown.");
-            Log("12.Select the project type as ‘Standard Translation’ in the Type of the project.");
-            Log("13.Click the Register online button.");
-            Log("14.Verify that the user is redirected to the registry page.");
-            Log("15.Enter the details of the project and click ‘Register’.");
-            Log("16.Verify that the project is registered successfully.");
-            Log("17.Click on the project hamburger icon in the Paratext application.");
-            Log("18.Click on the “Switch to full menu” arrow.");
-            Log("19.Click on ‘Manage Books’ -> ‘Create Books’.");
-            Log("20.Select the books(Genesis, Mathew, Ruth, etc.) to be created in the project and click ‘OK’.");
-            Log("21.Verify that all the selected books have been created in the project.");
-            Log("22.Click on the hamburger icon in the Paratext application.");
-            Log("23.Click on ‘Send / Receive Projects’.");
-            Log("24.Verify that the dialog box has the message “Paratext sent the entire project”.");
-            Log("25.Close the dialog box by clicking the “Close” button.");
-            Log("   Automation does none of the above; it uses an existing Paratext project.");
-
-            Log("Action steps");
-            Log("1. Open the URL https://qa.scriptureforge.org/ in any browser.");
-            Log("2. Click the Login button on the “landing” page.");
-            Log("3. Click the “Log In With Paratext” button.");
-            Log("4. Enter the project admin credentials.");
-            Log("5. Verify that the user is logged in successfully.");
-            Log("6. Verify that the user lands on the \"My Projects\" page upon successful login.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
-
-            Log("   Navigate to the “Connect-Project” page");
-            ConnectProjectPage.NavigateToConnectToProject(m_User);
-
-            Log("7. Click \"Connect\" on the \"Project SIL\" project.");
-            Log("8. Verify that the page is redirected to the \"Connect Paratext Project\" page.");
-            Log("9. Select the DBL resource (“EASY - Easy English Bible 2018”) as the Source project.");
-            Log("10. Verify that the \"Enable Community Checking\" checkbox is checked.");
-            Log("11. Click the \"Connect\" button.");
-            Log("12. Verify that the project is connected successfully");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
-
-            Log("13.Click on the “Manage questions” section under the community checking task");
-            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
-
-            Log("14.Create the first question(e.g. What did John say he still wanted to tell them?) by clicking the \"Add Question\" button");
-            string questionText1 = "What did John say he still wanted to tell them?";
-            m_Task.AddQuestion("MAT 2:10", "MAT 2:10", questionText1);
-
-            Log("15.    Create a second question(e.g. How do we show love to others?) by clicking the \"Add Question\" button.");
-            string questionText2 = "How do we show love to others?";
-            m_Task.AddQuestion("MAT 2:11", "MAT 2:11", questionText2);
-
-            Log("16.    Create a third question(e.g. What did John write the lady about?) by clicking the \"Add Question\" button.");
-            string questionText3 = "What did John write the lady about?";
-            m_Task.AddQuestion("MAT 2:12", "MAT 2:12", questionText3);
-
-            Log("17.    Create a fourth question(e.g. What do you think \"God the Father\" means?) by clicking the \"Add Question\" button.");
-            string questionText4 = "What do you think \"God the Father\" means??";
-            m_Task.AddQuestion("MAT 2:13", "MAT 2:13", questionText4);
-
-            Log("18.    Create a fifth question(e.g. How long did they have this command?) by clicking the \"Add Question\" button.");
-            string questionText5 = "How long did they have this command??";
-            m_Task.AddQuestion("MAT 2:14", "MAT 2:14", questionText5);
-
-            Log("19.    Navigate to the “Questions & answers” page");
-            m_User.ClicksOn(PageCommon.CommunityQandA);
-
-            Log("20.    Verify the questions appeared under the \"Questions\" pane.");
-            Thread.Sleep(TimeSpan.FromMilliseconds(1000));
-
-            string questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(1));
-            Assert.That(questionFromSf, Is.EqualTo(questionText1), "Question matches what was set.");
-            questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(2));
-            Assert.That(questionFromSf, Is.EqualTo(questionText2), "Question matches what was set.");
-            questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(3));
-            Assert.That(questionFromSf, Is.EqualTo(questionText3), "Question matches what was set.");
-            questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(4));
-            Assert.That(questionFromSf, Is.EqualTo(questionText4), "Question matches what was set.");
-            questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(5));
-            Assert.That(questionFromSf, Is.EqualTo(questionText5), "Question matches what was set.");
-
-            Log("21.    Verify the filter icon appeared beside the \"Questions\" word.");
-            m_User.WaitsForVisible(CheckingBookPage.FilterButton);
-
-            Log("22.    Navigate to the Users page by clicking on the Users menu");
-            m_User.ClicksOn(PageCommon.Users);
-
-            Log("23.    Open the Share dialog by clicking the \"Share\" button.");
-            m_User.ClicksOn(UsersPage.ShareLinkButton);
-
-            Log("24.    Click the \"Change\" button and then select \"Community Checker\" in the Public.");
-            m_User.ClicksOn(ShareDialog.ChangeRoleButton);
-            m_User.ClicksOn(ShareDialog.CheckerChoice);
-
-            Log("25.    Click the \"Change\" button and then select \"Anyone with the link\" in the Group");
-            m_User.ClicksOn(ShareDialog.ChangeNumLinkUsersButton);
-            m_User.ClicksOn(ShareDialog.AnyoneChoice);
-
-            Log("26.    Click the \"Change\" button and then select \"English\" in the Invitation");
-            m_User.ClicksOn(ShareDialog.ChangeLanguageButton);
-            m_User.ClicksOn(ShareDialog.EnglishUSChoice);
-
-            Log("28.    Click on the “Copy Link” button");
-            m_User.ClicksOn(ShareDialog.CopyLinkButton);
-
-            Log("29.    Share the Copy Link to the checker user");
-            string? link = ClipboardService.GetText();
-            if (link == null || link == "")
-            {
-                Assert.Fail("We should be able to get a link");
-                return;     // This return is so the compiler knows link is not null later
-            }
-
-            Log("27.    Close the share dialog by clicking the \"X\" button.");
-            m_User.ClicksOn(ShareDialog.CloseButton);
-
-            Log("    Since we share one browser instance, logout from Project administrator");
-            m_Task.LogsOut();
-            Thread.Sleep(TimeSpan.FromSeconds(10));
-
-            Log("As checker user:");
-            Log("1.    Launch the Firefox browser.");
-            Log("2.    Paste the project invitation URL that is shared by the SF admin");
-            m_User.GoesToUrl(link);
-
-            Log("3.    Verify the page directed to the \"You've been invited to join\"  page.");
-            m_User.WaitsFor(() => (m_User.CurrentUrl.Contains(JoinProjectPage.UrlSuffix)));
-
-            Log("4.    Click on the login button on the Join a Project page");
-            // I don't need to do this since the "checker" link will let me add answers.
-
-            Log("5.    Verify that the page is redirected to the login page");
-            Log("6.    Enter the checker user credentials");
-            // There is no place to enter credentials.
-
-            Log("7.    Click the login button.");
-            Log("8.    Verify that the user logged in successfully");
-            Log("9.    Verify the URL changes to the project URL");
-            Log("10.    Verify the project added to the checker user");
-            Log("11.    Navigate to the “ Questions & answers ” page under the community checking task");
-            Log("12.    Verify the question appeared in the \"Questions\" pane.");
-            Log("13.    Give text answers by clicking the \"Add Answer\" button for 4 questions");
-
-            Log("SF Project admin: ");
-            Log("");
-            Log("");
-            Log("");
-            Log("");
-            Log("");
-            Log("");
-            Log("");
-
-            Log("DOK264_VerifyAnswerFilters has completed!");
-        }
-
 
         /// <dokimiondate>12/2/24</dokimiondate>
         [Test]
@@ -4792,9 +4621,9 @@ namespace SFTests
 
 
         // BROKEN: We set text in "discussion"" and verify it in "Rendering"; it isn't there
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>2/7/25</dokimiondate>
         [Test]
-        [Category("Broken")]
+        [Category("Daily")]
         public void DOK309_BiblicalTerms()
         {
             // Was TestLodge TCxxx
@@ -4824,14 +4653,21 @@ namespace SFTests
             Log("20.Select the books(Genesis, Mathew, Ruth, etc.) to be created in the project and click ‘OK’.");
             Log("21.Verify that all the selected books have been created in the project.");
             Log("22.Open the \"Biblical Terms Renderings\" window by clicking the Tools menu.");
-            Log("23.Click on Verse number 5.");
+            Log("23. Click on any verse (Eg: Verse 5 ).");
             Log("24.A word list appeared in the \"Biblical Terms Renderings\" window.");
             Log("25.In Biblical terms, insert a note by double-clicking the \"Discussion rendering\" icon.");
-            Log("26.Add more than one comment to the same note thread.");
-            Log("27.Click on the hamburger icon in the Paratext application.");
-            Log("28.Click on ‘Send / Receive Projects’.");
-            Log("29.Verify that the dialog box has the message “Paratext sent the entire project”.");
-            Log("30.Close the dialog box by clicking the “Close” button.");
+            Log("26. Verify that the Biblical note dialog appeared");
+            Log("27. Add a comment in the text field");
+            Log("28. Click on the Ok button");
+            Log("29. Insert a rendering word by double click on any row in the rendering column");
+            Log("30. Verify that the “Edit Renderings” dialog appeared");
+            Log("31. Add a text in the Renderings text box ");
+            Log("32. Click on the Ok button");
+            Log("33. Verify that the added text appeared in the rendering column");
+            Log("34.Click on the hamburger icon in the Paratext application.");
+            Log("35.Click on ‘Send / Receive Projects’.");
+            Log("36.Verify that the dialog box has the message “Paratext sent the entire project”.");
+            Log("37.Close the dialog box by clicking the “Close” button.");
             Log("   Automation does none of the above; it uses an existing Paratext project.");
 
             Log("Action Steps:");
@@ -4865,6 +4701,9 @@ namespace SFTests
             Log("16.Click on Edit and Review");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
 
+            Log("19.Click in the verse box that has \"biblical terms\" and notes. (e.g.verse number 5).");
+            m_User.ClicksOn(TranslatePage.TargetVerseText(1, 23));
+
             Log("17.Click on Add tab icon “+” and open Biblical terms tab");
             m_User.ClicksOn(TranslatePage.TargetAddTab);
             m_User.ClicksOn(TranslatePage.BiblicalTermsChoice);
@@ -4872,13 +4711,45 @@ namespace SFTests
             Log("18.Verify that the Biblical terms tab is opened");
             m_User.WaitsForVisible(TranslatePage.BiblicalTermsTab);
 
-            Log("19.Click in the verse box that has \"biblical terms\" and notes. (e.g.verse number 5).");
-            // TODO
-
             Log("20.Verify the text appeared under the \"Rendering\" column");
-            // It doesn't because set set text in "discussion", not "Rendering".
-
             Log("21.Verify the word appeared under the \"Rendering\" column, which was added to the PT application.");
+            // The rows don't show up right away.  We know there are at least 4 rows.
+            m_User.WaitsForVisible(TranslatePage.Renderings(4));
+
+            // Determine which row has our notes.
+            int rows = m_User.GetsCountOf(TranslatePage.Rows);
+            bool found = false;
+            int row;
+            for (row = 1; row <= rows; row++)
+            {
+                string gloss = m_User.GetsTextOf(TranslatePage.Gloss(row));
+                if (gloss.Contains("God"))
+                {
+                    found = true;
+                    break;
+                }
+            }
+            Assert.That(found, Is.True, "We can find the Gloss for our term.");
+            string rendering = m_User.GetsTextOf(TranslatePage.Renderings(row));
+            Assert.That(rendering.Contains("Lord God, Father"), "Our rendering is included");
+
+            Log("    Verify there is a note");
+            string buttonType = m_User.GetsTextOf(TranslatePage.NotesButtonText(row));
+            Assert.That(buttonType.Contains("chat"), "Notes Button shows there is a discusson");
+
+            Log("22. Click on the Biblical Notes icon");
+            m_User.ClicksOn(TranslatePage.NotesButton(row));
+
+            Log("23. Verify that the “Biblical Term” note dialog appeared");
+            m_User.WaitsForVisible(TranslatePage.DialogTitle);
+
+            Log("23. Verify that the comment added in the PT appeared in the note dialog ");
+            m_User.WaitsForVisible(TranslatePage.NoteText);
+            string note = m_User.GetsTextOf(TranslatePage.NoteText);
+            Assert.That(note.Contains("This is a comment on the word \"God\""));
+
+            Log("   Close the dialog");
+            m_User.ClicksOn(TranslatePage.CloseButton);
 
             Log("Clean - up Steps:");
             Log("     Delete the project.");

@@ -64,6 +64,28 @@ namespace SFTests
         public static string NoteCommentUserName = CommentArea + "//*[@class='user-name']";
         public static string NoteCommentDate = CommentArea + "//*[@class='date-created']";
 
+        // Biblical Terms tab items:
+        public static string BiblicalTermsTable = "//tbody";
+        public const int TermColumn = 1;
+        public const int CategoryColumn = 2;
+        public const int GlossColumn = 3;
+        public const int RenderingsColumn = 4;
+        public const int ActionColumn = 5;
+        public static string Rows = BiblicalTermsTable + "/tr";
+        public static string Term(int row) => BiblicalTermsTable + $"/tr[{row}]/td[{TermColumn}]";
+        public static string Category(int row) => BiblicalTermsTable + $"/tr[{row}]/td[{CategoryColumn}]";
+        public static string Gloss(int row) => BiblicalTermsTable + $"/tr[{row}]/td[{GlossColumn}]";
+        public static string Renderings(int row) => BiblicalTermsTable + $"/tr[{row}]/td[{RenderingsColumn}]";
+        public static string NotesButton(int row) => BiblicalTermsTable + $"/tr[{row}]/td[{ActionColumn}]/button[1]";
+        public static string EditButton(int row) => BiblicalTermsTable + $"/tr[{row}]/td[{ActionColumn}]/button[2]";
+        public static string NotesButtonText(int row) => BiblicalTermsTable + $"/tr[{row}]/td[{ActionColumn}]/button[1]/mat-icon";
+        public static string EditButtonText(int row) => BiblicalTermsTable + $"/tr[{row}]/td[{ActionColumn}]/button[2]/mat-icon";
+
+        // Biblical Terms Notes Dialog:
+        public static string DialogTitle = "//h1";
+        public static string NoteText = "//div[contains(@class,'note-content-and-actions')]/div";
+        public static string CloseButton = "//mat-dialog-actions//button[contains(@class,'close-button')]";
+
         public static string[] EnterVerseText(int chapter, User user, bool erase=false)
         {
             string[] verses = {
