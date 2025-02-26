@@ -566,7 +566,15 @@ namespace SFTests
             m_User.ClicksOn(SynchronizePage.SynchronizeButton);
 
             Log("21.Verify the progress bar is running");
-            m_User.WaitsForVisible(SynchronizePage.SyncProgressBar);
+            // It seems that the browser on the VM consumes too much CPU, so if we
+            // wait for the progress bar and then try to click the cancel button,
+            // the Sync has completed and the cancel button isn't there.  So, we just
+            // "ask" if the progress bar is there and immediately click the cancel
+            // button.  This seems to work.
+
+            //m_User.WaitsForVisible(SynchronizePage.SyncProgressBar);
+            bool progressBar = m_User.AsksIsVisible(SynchronizePage.SyncProgressBar);
+            Assert.That(progressBar, Is.True, "Progress bar should appear.");
 
             Log("22.Click the cancel button.");
             m_User.ClicksOn(SynchronizePage.CancelButton);
