@@ -308,6 +308,23 @@ namespace SFTests
                 m_User.SetsTextOfTo(SettingsPage.DeleteProjectNameInput,projectName);
                 SFTests.Log("   Click Delete button");
                 m_User.ClicksOn(SettingsPage.ReallyDeleteButton);
+                m_User.WaitsForUrl(ProjectsPage.UrlSuffix);
+
+                // Sometimes we get an error dialog, so see if we did and close it
+                Thread.Sleep(TimeSpan.FromSeconds(5));
+                bool seeError = m_User.AsksIsVisible(PageCommon.ProjectErrorDialogTitle);
+                if (seeError)
+                {
+                    SFTests.Log("An error dialog appeared; try to close it");
+                    try
+                    {
+                        m_User.ClicksOn(PageCommon.CloseErrorButton);
+                    }
+                    catch
+                    {
+                        ;   // Ignore failure if we don't click the right close button.
+                    }
+                }
             }
             else
             {

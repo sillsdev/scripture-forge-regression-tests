@@ -728,6 +728,100 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>1/1/01</dokimiondate>
+        [Test]
+        [Category("New")]
+        public void DOK030_DetectDuplicateNotes()
+        {
+            // Was TestLodge TC152
+            Log("In DOK030_DetectDuplicateNotes...");
+
+            //Setup steps:");
+            Log("1.Open the Paratext application.");
+            Log("2.Click on the hamburger(menu) icon.");
+            Log("3.Click on the “Switch to full menu” arrow.");
+            Log("4.Click on ‘New Project.’");
+            Log("5.Verify that the project properties dialog box appeared.");
+            Log("6.Click on the “Edit” button in the Short Name.");
+            Log("7.Verify that the “Edit full name” dialog box appeared.");
+            Log("8.Enter the Project name as ‘TestProject’ in the full name field.");
+            Log("9.Click on the Ok button.");
+            Log("10.Verify that the “Edit full name” dialog box disappeared.");
+            Log("11.Select “French” as a project language in the Language dropdown.");
+            Log("12.Select the project type as ‘Standard Translation’ in the Type of the project.");
+            Log("13.Click the Register online button.");
+            Log("14.Verify that the user is redirected to the registry page.");
+            Log("15.Enter the details of the project and click ‘Register’.");
+            Log("16.Verify that the project is registered successfully.");
+            Log("17.Click on the project hamburger icon in the Paratext application.");
+            Log("18.Click on the “Switch to full menu” arrow.");
+            Log("19.Click on ‘Manage Books’ -> ‘Create Books’.");
+            Log("20.Select the books(Genesis, Mathew, Ruth, etc.) to be created in the project and click ‘OK’.");
+            Log("21.Verify that all the selected books have been created in the project.");
+            Log("22.Select the book(Eg: Genesis )");
+            Log("23.Select a verse and add some text(Eg: Verse 2 )");
+            Log("24.Insert a SF note(star) icon in a particular word in the verse by clicking the Insert menu / Project note");
+            Log("25.Insert a to-do note(flag) icon on another word by clicking the Insert menu/ Project note");
+            Log("26.Click on the hamburger icon in the Paratext application.");
+            Log("27.Click on ‘Send / Receive Projects’.");
+            Log("28.Verify that the dialog box has the message “Paratext sent the entire project”.");
+            Log("29.Close the dialog box by clicking the “Close” button");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action Steps:");
+            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/. ");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click on the \"Login with Paratext\" on the login page.");
+            Log("4.Enter the Paratext admin credentials and click \"Login\".");
+            Log("5.Verify that the admin user is logged in successfully.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("7.Click \"Connect\" on the project “TestProject”");
+            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Select the DBL resources or any project as the Source project.");
+            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("11.Click on the “Connect” button");
+            Log("12.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+
+            Log("13.Navigate to the “Edit & Review” page under the translation task");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl("/translate/");
+
+            Log("14.Select a book by clicking the book's list box that has a note icon.");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
+
+            m_User.ClicksOn(TranslatePage.ChapterSelector);
+            m_User.ClicksOn(TranslatePage.SelectChapter(1));
+
+            Log("15.Verify the note icon appeared on the word");
+
+            Log("16.Verify the note icon type which is selected in the PT");
+
+            Log("17.Verify the note icon appeared in an unread state.");
+
+            Log("18.Select the note icon along with its content");
+
+            Log("19.Press the delete key on the keyboard Or Press the backspace key on the keyboard");
+
+            Log("20.Verify the word disappeared that includes the note icon");
+
+            Log("21.Undo the changes by pressing CTRL + Z");
+
+            Log("22.Verify the deleted word should have stayed beside the note icon");
+
+            Log("23.Verify the note icon appeared in the same position before deleting its content");
+
+            Log("Clean - up Steps:");
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK030_DetectDuplicateNotes has completed!");
+        }
+
+
         /// <dokimiondate>12/2/24</dokimiondate>
         [Test]
         [Category("Daily")]
@@ -5612,12 +5706,12 @@ namespace SFTests
         {
             // Was TestLodge TCxxx
             // Was not in TestLodge
-            Log("In TCxxx_FailingTest...");
+            Log("In DOKxxx_FailingTest...");
 
             Assert.Fail("This test is designed to fail to make sure failures are properly reported");
             Assert.Fail("This test is incomplete");
 
-            Log("TCxxx_FailingTest has completed!");
+            Log("DOKxxx_FailingTest has completed!");
         }
 
 
