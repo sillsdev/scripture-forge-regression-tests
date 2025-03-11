@@ -1,3 +1,5 @@
+using System.Threading;
+
 namespace SFTests
 {
     // This class holds the xpaths for the Checking Overview page.
@@ -58,6 +60,34 @@ namespace SFTests
         public static string ArchivedQuestionText(int c, int q) => $"{ArchivedQuestionSelector(c, q)}//*[@class='overflow-ellipsis']";
         public static string RepublishButton(int row) => $"{ArchivedArea}//mat-list-item[{row}]//button";
         public static string ConfirmRepublishButton = "//span[contains(text(),'Republish')]";
+
+        public static void AddQuestion(User user, string book, int chapter, int verse, string question)
+        {
+            SFTests.Log("    Click on the Add Question Button");
+            // We need to wait some time or else the dialog doesn't know what books are in the project.
+            Thread.Sleep(System.TimeSpan.FromMilliseconds(3000));
+            user.ClicksOn(ManageQuestionsPage.AddQuestionButton);
+
+            SFTests.Log("    Verify the New Question dialog box appeared");
+            user.WaitsForVisible(AddQuestionDialog.StartReferenceInput);
+
+            SFTests.Log("    Select the Scripture Reference and Choose the Book");
+            user.ClicksOn(AddQuestionDialog.StartReferenceControl);
+
+            SFTests.Log("    Choose the Chapter and Verse");
+            user.SetsTextOfTo(AddQuestionDialog.StartReferenceInput, $"{book} {chapter}:{verse}");
+
+            SFTests.Log("    Choose “End Verse”");
+            user.ClicksOn(AddQuestionDialog.EndReferenceControl);
+            user.SetsTextOfTo(AddQuestionDialog.EndReferenceInput, $"{book} {chapter}:{verse}");
+
+            SFTests.Log("    Enter the Question Text in Question field");
+            user.ClicksOn(AddQuestionDialog.QuestionText);
+            user.SetsTextOfTo(AddQuestionDialog.QuestionText, question);
+
+            SFTests.Log("    Click on the Save button");
+            user.ClicksOn(AddQuestionDialog.SaveButton);
+        }
     }
 
 }
