@@ -532,7 +532,7 @@ namespace SFTests
             Log("11.Click the “Connect” button.");
             Log("12.Wait for a few minutes for the progress to complete.");
             Log("13.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("14.Click on the “Edit & review” section from the navigation menu");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
@@ -563,7 +563,7 @@ namespace SFTests
             m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
 
             Log("20.Click on the Sync with Paratext button");
-            m_User.ClicksOn(SynchronizePage.SynchronizeButton);
+            m_User.QuickClicks(SynchronizePage.SynchronizeButton);
 
             Log("21.Verify the progress bar is running");
             // It seems that the browser on the VM consumes too much CPU, so if we
@@ -589,6 +589,7 @@ namespace SFTests
             LocatorWaitForOptions options = new();
             options.Timeout = 10 * 60 * 1000;        // 10 minutes in milliseconds
             m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
+            m_User.WaitsFor(() => m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage) == false);
 
             Log("Clean - up Steps:");
             Log("Delete our text and re-sync");
@@ -661,7 +662,7 @@ namespace SFTests
             Log("10.Verify that the \"Community Checking\" checkbox is checked.");
             Log("11.Click on the “Connect” button");
             Log("12.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("13.Click on the “Edit & review” section from the navigation menu");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
@@ -784,7 +785,7 @@ namespace SFTests
             Log("10.Verify that the \"Community Checking\" checkbox is checked.");
             Log("11.Click on the “Connect” button");
             Log("12.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("13.Navigate to the “Edit & Review” page under the translation task");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
@@ -875,7 +876,7 @@ namespace SFTests
             Log("10.Verify that the \"Community Checking\" checkbox is checked.");
             Log("11.Click on the “Connect” button");
             Log("12.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("13.Navigate to the “Manage Questions” page under Community Checking.");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
@@ -979,7 +980,7 @@ namespace SFTests
             Log("10.Verify that the \"Community Checking\" checkbox is checked.");
             Log("11.Click on the “Connect” button");
             Log("12.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("13.Click on Settings page");
             m_User.ClicksOn(PageCommon.Settings);
@@ -1124,7 +1125,7 @@ namespace SFTests
             Log("10.Verify that the \"Community Checking\" checkbox is checked.");
             Log("11.Click on the “Connect” button");
             Log("12.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("13.Click on Settings page");
             m_User.ClicksOn(PageCommon.Settings);
@@ -1265,7 +1266,7 @@ namespace SFTests
             Log("10.Verify that the \"Community Checking\" checkbox is checked.");
             Log("11.Click on the “Connect” button");
             Log("12.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("13.Click on Settings page");
             m_User.ClicksOn(PageCommon.Settings);
@@ -1442,7 +1443,7 @@ namespace SFTests
             Log("10.Verify that the \"Community Checking\" checkbox is checked.");
             Log("11.Click on the “Connect” button");
             Log("12.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("13.Click on Settings page");
             m_User.ClicksOn(PageCommon.Settings);
@@ -1561,7 +1562,7 @@ namespace SFTests
             Log("10.Verify that the \"Community Checking\" checkbox is checked.");
             Log("11.Click on the “Connect” button");
             Log("12.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("13.Navigate to the Manage Questions from the navigation drawer");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
@@ -1679,7 +1680,7 @@ namespace SFTests
             Log("11.Click on the “Connect” button");
             Log("12.Wait for a few minutes ");
             Log("13.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("14. Navigate to the “Manage Questions” page under Community Checking.");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
@@ -1985,7 +1986,7 @@ namespace SFTests
             Log("10.Verify that the \"Community Checking\" checkbox is checked.");
             Log("11.Click on the “Connect” button");
             Log("12.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("13.Navigate to the “Manage Questions” page under Community Checking.");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
@@ -2102,7 +2103,7 @@ namespace SFTests
             Log("10.Verify that the \"Community Checking\" checkbox is checked.");
             Log("11.Click on the “Connect” button");
             Log("12.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("13.  Navigate to the “Manage Questions” page under Community Checking.");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
@@ -2222,7 +2223,7 @@ namespace SFTests
             Log("10.Verify that the \"Community Checking\" checkbox is checked.");
             Log("11.Click on the “Connect” button");
             Log("12.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("13.Navigate to the “Edit & Review” page");
             Thread.Sleep(TimeSpan.FromSeconds(1));
@@ -2351,7 +2352,7 @@ namespace SFTests
             Log("10.Verify that the \"Community Checking\" checkbox is checked.");
             Log("11.Click on the “Connect” button");
             Log("12.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("13.Navigate to the Settings page");
             m_User.ClicksOn(PageCommon.Settings);
@@ -2494,7 +2495,7 @@ namespace SFTests
             Log("10.Verify that the \"Community Checking\" checkbox is checked.");
             Log("11.Click on the “Connect” button");
             Log("12.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("13.Navigate to the Settings page");
             m_User.ClicksOn(PageCommon.Settings);
@@ -2647,7 +2648,7 @@ namespace SFTests
             Log("10.Verify that the \"Community Checking\" checkbox is checked.");
             Log("11.Click on the “Connect” button");
             Log("12.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("13.Navigate to the Settings page");
             m_User.ClicksOn(PageCommon.Settings);
@@ -2752,7 +2753,7 @@ namespace SFTests
             Log("10.Verify that the \"Community Checking\" checkbox is checked.");
             Log("11.Click on the “Connect” button");
             Log("12.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("13.Navigate to the Settings page");
             m_User.ClicksOn(PageCommon.Settings);
@@ -2945,7 +2946,7 @@ namespace SFTests
             Log("10.Verify that the \"Community Checking\" checkbox is checked.");
             Log("11.Click on the “Connect” button");
             Log("12.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("13.Navigate to the “Settings” page");
             Thread.Sleep(TimeSpan.FromSeconds(2));
@@ -3050,7 +3051,7 @@ namespace SFTests
             Log("10.Verify that the \"Community Checking\" checkbox is checked.");
             Log("11.Click on the “Connect” button");
             Log("12.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("13.Click on Settings page");
             m_User.ClicksOn(PageCommon.Settings);
@@ -3156,7 +3157,7 @@ namespace SFTests
             Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
             Log("9.Click on the “Connect” button");
             Log("10.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("11.Navigate to the “Settings” page");
             m_User.ClicksOn(PageCommon.Settings);
@@ -3173,7 +3174,7 @@ namespace SFTests
             m_User.ClicksOn(SettingsPage.SourceTextInput);
 
             Log("15.Select the DBL resource (“EASY - Easy English Bible 2018”) as the Source project.");
-            m_User.SetsTextOfTo(SettingsPage.SourceTextInput, Settings["DraftingProjectName"]);
+            m_User.SetsTextOfTo(SettingsPage.SourceTextInput, Settings["SourceProjectName"]);
 
             Log("16.Verify that the \"Enable Community Checking\" checkbox is checked.");
             m_User.WaitsForVisible(SettingsPage.CommunityCheckingCheckbox);
@@ -3259,7 +3260,7 @@ namespace SFTests
             Log("10.Verify that the \"Community Checking\" checkbox is checked.");
             Log("11.Click on the “Connect” button");
             Log("12.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("13.Click on “Questions & Answers” from Navigation drawer");
             m_User.ClicksOn(PageCommon.CommunityQandA);
@@ -3974,7 +3975,7 @@ namespace SFTests
             Log("10. Verify that the \"Enable Community Checking\" checkbox is checked.");
             Log("11. Click the \"Connect\" button.");
             Log("12. Verify that the project is connected successfully");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("13.Navigate to the Setting page.");
             m_User.ClicksOn(PageCommon.Settings);
@@ -4276,7 +4277,7 @@ namespace SFTests
             Log("10. Verify that the \"Enable Community Checking\" checkbox is checked.");
             Log("11. Click the \"Connect\" button.");
             Log("12. Verify that the project is connected successfully");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("13.    Click on “Edit and Review” in the navigation bar");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
@@ -4371,7 +4372,7 @@ namespace SFTests
             Log("11. Click the \"Connect\" button.");
             Log("12. Wait a few minutes");
             Log("13. Verify that the project is connected successfully");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("14.    Click on “Edit and Review” in the navigation bar");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
@@ -4489,7 +4490,7 @@ namespace SFTests
             Log("10. Verify that the \"Enable Community Checking\" checkbox is checked.");
             Log("11. Click the \"Connect\" button.");
             Log("12. Verify that the project is connected successfully");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("13.    Click on “Edit and Review” in the navigation bar");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
@@ -4621,7 +4622,7 @@ namespace SFTests
             Log("10. Verify that the \"Enable Community Checking\" checkbox is checked.");
             Log("11. Click the \"Connect\" button.");
             Log("12. Verify that the project is connected successfully");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("13.    Navigate to the \"Users\" page.");
             m_User.ClicksOn(PageCommon.Users);
@@ -4713,7 +4714,7 @@ namespace SFTests
             Log("10. Verify that the \"Enable Community Checking\" checkbox is checked.");
             Log("11. Click the \"Connect\" button.");
             Log("12. Verify that the project is connected successfully");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("13.Click on the “Manage questions” section under the community checking task");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
@@ -4788,7 +4789,7 @@ namespace SFTests
             Log("10. Verify that the \"Enable Community Checking\" checkbox is checked.");
             Log("11. Click the \"Connect\" button.");
             Log("12. Verify that the project is connected successfully");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("13.    Navigate to “Question & Answers” task under the community checking section");
             m_User.ClicksOn(PageCommon.CommunityQandA);
@@ -4894,7 +4895,7 @@ namespace SFTests
             Log("10.Verify that the \"Community Checking\" checkbox is checked.");
             Log("11.Click on the “Connect” button");
             Log("12.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("13.Navigate to the settings page");
             m_User.ClicksOn(PageCommon.Settings);
@@ -5025,7 +5026,7 @@ namespace SFTests
             Log("10.Verify that the \"Community Checking\" checkbox is checked.");
             Log("11.Click on the “Connect” button.");
             Log("12.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["DraftingProjectName"]);
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("13.Click on the “Edit and Review” from the navigation drawer.");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);

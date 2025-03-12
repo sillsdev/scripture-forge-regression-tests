@@ -144,6 +144,12 @@ namespace SFTests
             m_Page.Keyboard.UpAsync("Tab").Wait();
         }
 
+        public void PressKey(char c)
+        {
+                m_Page.Keyboard.DownAsync(c.ToString()).Wait();
+                m_Page.Keyboard.UpAsync(c.ToString()).Wait();
+        }
+
 
         public void AddsTextTo(string selector, string text, PageLocatorOptions? locateOptions=null)
         {

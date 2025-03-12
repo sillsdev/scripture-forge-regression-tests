@@ -350,8 +350,14 @@ namespace SFTests
             if (sourceProject != null)
             {
                 SFTests.Log("   d. Enter Source Project name");
-                m_User.SetsTextOfTo(ConnectProjectPage.SourceTextInput, sourceProject);
-                Thread.Sleep(TimeSpan.FromSeconds(1));
+                m_User.ClicksOn(ConnectProjectPage.SourceTextInput);
+                Thread.Sleep(TimeSpan.FromMilliseconds(2000));
+                foreach (char c in sourceProject)
+                {
+                    m_User.PressKey(c);
+                    Thread.Sleep(TimeSpan.FromMilliseconds(2000));
+                }
+                Thread.Sleep(TimeSpan.FromSeconds(3));
                 m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
                 Thread.Sleep(TimeSpan.FromSeconds(1));
             }
