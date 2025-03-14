@@ -3107,10 +3107,11 @@ namespace SFTests
             Log("DOK214_TaskStateWhenSettingsChange has completed!");
         }
 
-
+        // Broken: The "Translation suggestions enable" is not visible at 
+        // step 12 because we don't pick a source project until step 15.
         /// <dokimiondate>12/2/24</dokimiondate>
         [Test]
-        [Category("Daily")]
+        [Category("Broken")]
         public void DOK215_SelectSourceProject()
         {
             // Was TestLodge TC90
@@ -3175,6 +3176,7 @@ namespace SFTests
 
             Log("15.Select the DBL resource (“EASY - Easy English Bible 2018”) as the Source project.");
             m_User.SetsTextOfTo(SettingsPage.SourceTextInput, Settings["SourceProjectName"]);
+            m_User.PressKey((char)ConsoleKey.Enter);
 
             Log("16.Verify that the \"Enable Community Checking\" checkbox is checked.");
             m_User.WaitsForVisible(SettingsPage.CommunityCheckingCheckbox);
