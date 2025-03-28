@@ -42,6 +42,7 @@ namespace SFTests
             // If there is a progress bar, wait for it to go away
             if (m_User.AsksIsVisible(PageCommon.ProgressBar))
             {
+                SFTests.Log("There is a progress bar; wait for it to go away");
                 bool closed = false;
                 for (double timeToGoAway=0.0; timeToGoAway < 3000; timeToGoAway++)   // Give progress bar 5 minutes (5*60*10 0.1 seconds) to go away
                 {

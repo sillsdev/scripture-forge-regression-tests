@@ -27,6 +27,7 @@ namespace SFTests
 
         public void GoesToUrl(string url, bool shouldSucceed = true)
         {
+            SFTests.Log("Going to URL: " + url);
             PageGotoOptions? options = new PageGotoOptions() { WaitUntil = WaitUntilState.DOMContentLoaded };
             IResponse? response= m_Page.GotoAsync(url, options).Result;
             Thread.Sleep(TimeSpan.FromSeconds(0.5));
@@ -35,6 +36,7 @@ namespace SFTests
                 Assert.That(response, Is.Not.Null, "Response should not be null when going to a web page.");
 #pragma warning disable CS8602 // Dereference of a possibly null reference.
                 // We verify that "response" is not null in the line above, so we can ignore this warning.
+                SFTests.Log("Response to GoTo URL: " + response.StatusText);
                 Assert.That(response.Ok, Is.True, $"Successfully went to desired URL: {url}");
 #pragma warning restore CS8602 // Dereference of a possibly null reference.
             }
