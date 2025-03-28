@@ -5172,13 +5172,6 @@ namespace SFTests
             m_User.ClicksOn(DraftGenerationPage.GenerateDraftButton);
             Thread.Sleep(TimeSpan.FromSeconds(2));
 
-            Log("25.Verify the 'Language codes are correct' checkbox appeared");
-            m_User.WaitsForVisible(DraftGenerationPage.LanguageCodesAreCorrectCheckbox);
-
-            Log("26.Click the 'Language codes are correct' checkbox so it is checked.");
-            m_User.ClicksOn(DraftGenerationPage.LanguageCodesAreCorrectCheckbox);
-            Thread.Sleep(TimeSpan.FromSeconds(2));
-
             Log("27.Click the 'Next' button");
             m_User.ClicksOn(DraftGenerationPage.NextButton);
 
@@ -5438,13 +5431,6 @@ namespace SFTests
             Log("31.Click on the Generate draft button");
             m_User.ClicksOn(DraftGenerationPage.GenerateDraftButton);
 
-            Log("32.Verify the 'Language codes are correct' checkbox appeared");
-            m_User.WaitsForVisible(DraftGenerationPage.LanguageCodesAreCorrectCheckbox);
-
-            Log("33.Click the 'Language codes are correct' checkbox so it is checked.");
-            m_User.ClicksOn(DraftGenerationPage.LanguageCodesAreCorrectCheckbox);
-            Thread.Sleep(TimeSpan.FromSeconds(2));
-
             Log("34.Click the 'Next' button");
             m_User.ClicksOn(DraftGenerationPage.NextButton);
 
@@ -5622,31 +5608,31 @@ namespace SFTests
             Log("15.Navigate to the settings page");
             m_User.ClicksOn(PageCommon.Settings);
 
-            Log("16.Verify the translation suggestions checkbox is displayed as unchecked");
-            m_User.WaitsForVisible(SettingsPage.TranslationSuggestionsCheckbox);
-            checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
-            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
+            //Log("16.Verify the translation suggestions checkbox is displayed as unchecked");
+            //m_User.WaitsForVisible(SettingsPage.TranslationSuggestionsCheckbox);
+            //checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
+            //Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
 
-            Log("17.Check the Translate Suggestion field checkbox");
-            m_User.ClicksOn(SettingsPage.TranslationSuggestionsCheckbox);
+            //Log("17.Check the Translate Suggestion field checkbox");
+            //m_User.ClicksOn(SettingsPage.TranslationSuggestionsCheckbox);
 
-            Log("18.Scroll down and verify that “Translation draft generation” section appeared");
-            m_User.WaitsForVisible(SettingsPage.AdditionalSourceTrainingCheckbox);
+            //Log("18.Scroll down and verify that “Translation draft generation” section appeared");
+            //m_User.WaitsForVisible(SettingsPage.AdditionalSourceTrainingCheckbox);
 
-            Log("19.Enable the “Use an additional source for training”");
-            m_User.ClicksOn(SettingsPage.AdditionalSourceTrainingCheckbox);
-            m_User.WaitsForVisible(SettingsPage.AdditionalTrainingSourceEnabledTick);
+            //Log("19.Enable the “Use an additional source for training”");
+            //m_User.ClicksOn(SettingsPage.AdditionalSourceTrainingCheckbox);
+            //m_User.WaitsForVisible(SettingsPage.AdditionalTrainingSourceEnabledTick);
 
-            Log("20.Verify that a dropdown box appeared with the list of projects");
-            m_User.WaitsForVisible(SettingsPage.AdditionalTrainingSourceText);
+            //Log("20.Verify that a dropdown box appeared with the list of projects");
+            //m_User.WaitsForVisible(SettingsPage.AdditionalTrainingSourceText);
 
-            Log("21.Select the “Use Case 3 Source B” project as an additional training source text");
-            m_User.ClicksOn(SettingsPage.AdditionalTrainingSourceText);
-            Thread.Sleep(TimeSpan.FromSeconds(1));
-            m_User.ClicksOn(SettingsPage.SelectProject(sourceBName));
+            //Log("21.Select the “Use Case 3 Source B” project as an additional training source text");
+            //m_User.ClicksOn(SettingsPage.AdditionalTrainingSourceText);
+            //Thread.Sleep(TimeSpan.FromSeconds(1));
+            //m_User.ClicksOn(SettingsPage.SelectProject(sourceBName));
 
-            Log("22.Verify a green tick appeared after selecting the project");
-            m_User.WaitsForVisible(SettingsPage.AdditionalTrainingSourceTick);
+            //Log("22.Verify a green tick appeared after selecting the project");
+            //m_User.WaitsForVisible(SettingsPage.AdditionalTrainingSourceTick);
 
             string? servalConfig = "";
             try
@@ -5700,15 +5686,51 @@ namespace SFTests
             Log("30.Verify that the Generate draft button appeared");
             m_User.WaitsForVisible(DraftGenerationPage.GenerateDraftButton);
 
-            Log("31.Click on the Generate draft button");
+            Log("30.Verify that the Configure Sources button appeared");
+            m_User.WaitsForVisible(DraftGenerationPage.ConfigureSourcesButton);
+
+            Log("31.Click on the Configure Sources button");
+            m_User.ClicksOn(DraftGenerationPage.ConfigureSourcesButton);
+
+            Log("30.Verify that the Ref Projects dropdown appeared");
+            m_User.WaitsForVisible(DraftGenerationPage.RefProjectsDropdown);
+
+            Log("31.Click on the Ref Projects dropdown button");
+            m_User.ClicksOn(DraftGenerationPage.RefProjectsDropdown);
+
+            Log("30.Verify that the Add Ref Projects button appeared");
+            m_User.WaitsForVisible(DraftGenerationPage.AddRefButton);
+
+            Log("31.Click on the Add Ref Projects button");
+            m_User.ClicksOn(DraftGenerationPage.AddRefButton);
+
+            Log("31.Click on the Add Ref Projects input");
+            m_User.ClicksOn(DraftGenerationPage.AddRefInput);
+
+            Log("21.Select the “Use Case 3 Source B” project as an additional training source text");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+            m_User.ClicksOn(DraftGenerationPage.SelectProject(sourceBName));
+
+            Log("31.Click on the 'Language codes are correct' checkbox");
+            m_User.ClicksOn(DraftGenerationPage.LanguageCodesAreCorrectCheckbox);
+
+            Log("31.Click on the 'Save & sync' button");
+            m_User.ClicksOn(DraftGenerationPage.SaveAndSyncButton);
+
+            Log("30.Wait for the 'Close' button to appear");
+            m_User.WaitsForVisible(DraftGenerationPage.CloseButton, null, options);
+
+            Log("31.Click on the 'Close' button");
+            m_User.ClicksOn(DraftGenerationPage.CloseButton);
+
+            Log("30.Wait for the 'Generate Draft' button to reappear");
+            m_User.WaitsForVisible(DraftGenerationPage.GenerateDraftButton);
+
+            Log("34.Click the 'Generate Draft' button");
             m_User.ClicksOn(DraftGenerationPage.GenerateDraftButton);
 
-            Log("32.Verify the 'Language codes are correct' checkbox appeared");
-            m_User.WaitsForVisible(DraftGenerationPage.LanguageCodesAreCorrectCheckbox);
-
-            Log("33.Click the 'Language codes are correct' checkbox so it is checked.");
-            m_User.ClicksOn(DraftGenerationPage.LanguageCodesAreCorrectCheckbox);
-            //Thread.Sleep(TimeSpan.FromSeconds(2));
+            Log("39.Verify that the page redirected to the Review Draft page");
+            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.PageTitle).Contains("Review draft setup"));
 
             Log("34.Click the 'Next' button");
             m_User.ClicksOn(DraftGenerationPage.NextButton);
