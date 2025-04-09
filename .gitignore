@@ -10,3 +10,6 @@ Screenshots/
 *.zip
 *.txt
 TestDates.csv
+SFTests/Run Use Case One.bat
+SFTests/Run Use Case Two.bat
+SFTests/Run Use Case Three.bat
