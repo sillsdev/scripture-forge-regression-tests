@@ -9,7 +9,7 @@ namespace SFTests
     internal class SynchronizePage
     {
         public static string UrlSuffix = "/sync";
-        public static string Header = "//app-sync//h2";
+        public static string Header = "//app-sync//h1";
         public static string SynchronizeButton = "//button[@id='btn-sync']";
         public static string SynchronizeButtonLabel = SynchronizeButton + "//*[contains(@class,'mdc-button__label')]";
         public static string CancelButton = "//button[@id='btn-cancel-sync']";

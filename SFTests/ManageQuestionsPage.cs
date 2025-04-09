@@ -18,7 +18,7 @@ namespace SFTests
 
         // Manage Questions area
         private static string QuestionsArea = "//*[@id='text-with-questions-list']";
-        public static string ManageQuestionsAreaHeader = "//div[contains(@class,'header')][1]/h2";
+        public static string ManageQuestionsAreaHeader = "//div[contains(@class,'header')][1]/h1";
 
         public static string BookQuestionsArea(string book) => QuestionsArea + $"//span[text()='{book}']//ancestor::mat-expansion-panel-header";
         public static string BookIcon(string book) => BookQuestionsArea(book) + "//*[contains(@class,'mat-expansion-indicator')]";
@@ -42,14 +42,14 @@ namespace SFTests
         public static string CancelButton = "//button/span[contains(text(),'Cancel')]";
 
         // Project Stats area:
-        public static string ProjectStatsAreaHeader = "//div[contains(@class,'header')][2]/h2";
+        public static string ProjectStatsAreaHeader = "//div[contains(@class,'header')]/parent::app-checking-overview/h2[1]";
         public static string QuestionCount = "//mat-card[1]//div[1]";
         public static string AnswerCount = "//mat-card[2]//div[1]";
         public static string CommentCount = "//mat-card[3]//div[1]";
         public static string LikeCount = "//mat-card[4]//div[1]";
 
         // Archived Questions area
-        public static string ArchiveQuestionsAreaHeader = "//div[contains(@class,'header')][3]/h2";
+        public static string ArchiveQuestionsAreaHeader = "//div[contains(@class,'header')]/parent::app-checking-overview/h2[2]";
         private const string ArchivedArea = "//*[@id='text-with-archived-questions']";
         public static string ArchivedAreaQuestions = $"{ArchivedArea}//mat-list-item";
         public const string ArchivedBookArea = $"{ArchivedArea}/mat-expansion-panel/mat-expansion-panel-header";

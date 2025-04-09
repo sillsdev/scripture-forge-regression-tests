@@ -892,6 +892,12 @@ namespace SFTests
             Log("15.Click the “Questions & Answers” in the navigation drawer under the Community Checking task");
             m_User.ClicksOn(PageCommon.CommunityQandA);
 
+            Log("   Make sure all questions show up");
+            m_User.ClicksOn(CheckingBookPage.FilterButton);
+            m_User.ClicksOn(CheckingBookPage.CurrentBookButton);
+            m_User.ClicksOn(CheckingBookPage.FilterButton);
+            m_User.ClicksOn(CheckingBookPage.ShowAllButton);
+
             Log("16.Select a book by clicking the book list box that has questions");
             m_User.ClicksOn(CheckingBookPage.BookDropdown);
             m_User.ClicksOn(CheckingBookPage.BookInDropDown(1));
@@ -1999,6 +2005,12 @@ namespace SFTests
 
             Log("15.  Click the “Questions & Answers” in the navigation drawer.");
             m_User.ClicksOn(PageCommon.CommunityQandA);
+
+            Log("   Make sure all questions show up");
+            m_User.ClicksOn(CheckingBookPage.FilterButton);
+            m_User.ClicksOn(CheckingBookPage.CurrentBookButton);
+            m_User.ClicksOn(CheckingBookPage.FilterButton);
+            m_User.ClicksOn(CheckingBookPage.ShowAllButton);
 
             Log("16.Verify that the questions created in the “Manage Questions” page appeared");
             m_User.WaitsForVisible(CheckingBookPage.SelectQuestion(1));

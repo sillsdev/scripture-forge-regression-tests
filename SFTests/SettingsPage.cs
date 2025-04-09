@@ -6,7 +6,7 @@ namespace SFTests
     static class SettingsPage
     {
         public static string UrlSuffix = "/settings";
-        public static string Title = "//div[@class='mat-headline-4']";
+        public static string Title = "//h1";
 
         // The items under "Translate"
         public static string SourceTextInput = "//input[@type='text']";

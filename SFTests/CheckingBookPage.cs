@@ -14,6 +14,17 @@ namespace SFTests
         public static string SelectAllBooks = "//button/span[contains(text(), 'All books')]";
 
         // Questions at top left of page
+        public static string FilterButton = "//div[@id='questions-panel']//header/button";
+        public static string AllBooksButton = "//span[@class='mat-mdc-menu-item-text'][contains(text(),'All books')]";
+        public static string CurrentBookButton = "//span[@class='mat-mdc-menu-item-text'][contains(text(),'Current book')]";
+        public static string CurrentChapterButton = "//span[@class='mat-mdc-menu-item-text'][contains(text(),'Current chapter')]";
+        public static string ShowAllButton = "//span[@class='mat-mdc-menu-item-text'][contains(text(),'Show all')]";
+        public static string HasAnswersButton = "//span[@class='mat-mdc-menu-item-text'][contains(text(),'Has answers')]";
+        public static string NoAnswersButton = "//span[@class='mat-mdc-menu-item-text'][contains(text(),'No answers')]";
+        public static string UnreviewedButton = "//span[@class='mat-mdc-menu-item-text'][contains(text(),'Unreviewed answers')]";
+        public static string NeedReviewButton = "//span[@class='mat-mdc-menu-item-text'][contains(text(),'Answers flagged for review')]";
+        public static string ResolvedButton = "//span[@class='mat-mdc-menu-item-text'][contains(text(),'Answers marked resolved')]";
+
         public static string QuestionListItems = $"//app-checking-questions//mat-list-item";
         public static string SelectQuestion(int q) => $"//app-checking-questions/mat-list/mat-list-item[{q}]";
         public static string QuestionText(int q) => SelectQuestion(q) + "//div[@class='question-text']";
@@ -25,7 +36,6 @@ namespace SFTests
         public static string BookDropdown = "//*[@id='book-select']";
         public static string BookName = "//*[@id='book-select']//span[contains(@class,'mat-mdc-select-min-line')]";
         public static string BookInDropDown(int n) => $"//mat-option[{n}]//span[@class='mdc-list-item__primary-text']";
-        public static string FilterButton = "//div[@id='questions-panel']//header/button";
 
         // Scripture text at top right of page
         public static string ScriptureArea = "//app-checking-text";
