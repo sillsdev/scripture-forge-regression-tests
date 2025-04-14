@@ -39,6 +39,7 @@ namespace SFTests
 
         // Scripture text at top right of page
         public static string ScriptureArea = "//app-checking-text";
+        public static string QuestionIcon = "//usx-segment[contains(@class,'question-segment')]";
 
 
         // Items on the bottom of the page

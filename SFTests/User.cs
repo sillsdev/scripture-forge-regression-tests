@@ -153,6 +153,21 @@ namespace SFTests
         }
 
 
+        public void PressKey(string s, string? shift=null)
+        {
+            if (shift != null)
+            {
+                m_Page.Keyboard.DownAsync(shift).Wait();
+            }
+            m_Page.Keyboard.DownAsync(s).Wait();
+            m_Page.Keyboard.UpAsync(s).Wait();
+            if (shift != null)
+            {
+                m_Page.Keyboard.UpAsync(shift).Wait();
+            }
+        }
+
+
         public void AddsTextTo(string selector, string text, PageLocatorOptions? locateOptions=null)
         {
             var locator = m_Page.Locator(selector, locateOptions);

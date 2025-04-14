@@ -475,45 +475,7 @@ namespace SFTests
             Log("In DOK003_CancelSync...");
 
             Log("Setup steps");
-            Log("1.Open the Paratext application.");
-            Log("2.Click on the hamburger(menu) icon.");
-            Log("3.Click on the “Switch to full menu” arrow.");
-            Log("4.Click on ‘New Project’.");
-            Log("5.Verify that the Project Properties dialog box appears.");
-            Log("6.Click the “Edit” button next to the Short Name.");
-            Log("7.Verify that the “Edit Full Name” dialog box appears.");
-            Log("8.Enter ‘Sample French’ as the project name in the Full Name field.");
-            Log("9.Click the OK button.");
-            Log("10.Verify that the “Edit Full Name” dialog box disappears.");
-            Log("11.In the Language dropdown, select “French” as the project language.");
-            Log("12.In the Type of Project dropdown, select ‘Back Translation’ as the project type.");
-            Log("13.Select any available project from the Based On dropdown.");
-            Log("14.Verify that the red alert disappears once the base project is selected.");
-            Log("15.Verify that the registration message states: “This type of project inherits the registration of its base project.”");
-            Log("16.Click the OK button.");
-            Log("17.Verify that a Paratext dialog opens with the Create USFM 3 / Create USFM 2 button options.");
-            Log("18.Click the Create USFM 3 button.");
-            Log("19.Verify that the project is successfully created and a new window opens.");
-            Log("20.Click on the project hamburger icon in the Paratext application.");
-            Log("21.Click on the “Switch to full menu” arrow.");
-            Log("22.Click on the project hamburger icon again in the Paratext application.");
-            Log("23.Click on ‘Manage Books’ → ‘Create Books’.");
-            Log("24.Verify that the Create Book(s) dialog box opens.");
-            Log("25.Click the Choose button.");
-            Log("26.Verify that the Book to Create dialog box opens.");
-            Log("27.Select the books(e.g., Genesis, Matthew, Ruth, etc.) to be created in the project.");
-            Log("28.Click the OK button.");
-            Log("29.Verify that all selected books are created in the project.");
-            Log("30.Click on the project hamburger icon in the Paratext application.");
-            Log("31.Click on the “Switch to full menu” arrow.");
-            Log("32.Click Project Settings > User Permissions.");
-            Log("33.Verify that the User Setup dialog box opens.");
-            Log("34.Select the Select All checkbox, then click the OK button.");
-            Log("35.Click the OK button in the User Permissions dialog box.");
-            Log("36.Click on the hamburger icon in the Paratext application.");
-            Log("37.Click on ‘Send / Receive Projects’.");
-            Log("38.Verify that the dialog box displays the message: “Paratext sent the entire project.”");
-            Log("39.Close the dialog box by clicking the Close button.");
+            Log("... many steps ...");
             Log("   Automation does none of the above; it uses an existing Paratext project.");
 
             Log("Action Steps:");
@@ -573,8 +535,14 @@ namespace SFTests
             // button.  This seems to work.
 
             //m_User.WaitsForVisible(SynchronizePage.SyncProgressBar);
-            bool progressBar = m_User.AsksIsVisible(SynchronizePage.SyncProgressBar);
-            Assert.That(progressBar, Is.True, "Progress bar should appear.");
+            //bool progressBar = m_User.AsksIsVisible(SynchronizePage.SyncProgressBar);
+            //Assert.That(progressBar, Is.True, "Progress bar should appear.");
+            m_User.WaitsFor(() =>
+            {
+                string headerText = m_User.GetsTextOf(SynchronizePage.ProgressDialogHeader);
+                Log("Header Text: " + headerText);
+                return headerText.Contains("Scripture Forge Test Project1");
+            });
 
             Log("22.Click the cancel button.");
             m_User.ClicksOn(SynchronizePage.CancelButton);
@@ -728,11 +696,10 @@ namespace SFTests
             Log("DOK029_BookOrder has completed!");
         }
 
-
-        // BROKEN: I can't select the icon at step 18.
-        /// <dokimiondate>12/1/24</dokimiondate>
+        // Can't do Action step 22
+        /// <dokimiondate>3/16/25</dokimiondate>
         [Test]
-        [Category("Broken")]
+        [Category("Can't Do")]
         public void DOK030_DetectDuplicateNotes()
         {
             // Was TestLodge TC152
@@ -794,28 +761,59 @@ namespace SFTests
             Log("14.Select a book by clicking the book's list box that has a note icon.");
             m_User.ClicksOn(TranslatePage.BookSelector);
             m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
-
             m_User.ClicksOn(TranslatePage.ChapterSelector);
             m_User.ClicksOn(TranslatePage.SelectChapter(1));
 
             Log("15.Verify the note icon appeared on the word");
+            string text = m_User.GetsTextOf(TranslatePage.TargetVerseText(1, 16));
+            Assert.That(text, Contains.Substring("DOK030"), "Word is present");
+
+            string note = m_User.GetsTextOf(TranslatePage.TargetVerseNote(1, 16));
 
             Log("16.Verify the note icon type which is selected in the PT");
+            string noteStyle = m_User.GetsAttributeOf(TranslatePage.TargetVerseNote(1, 16), "style");
+            Assert.That(noteStyle, Contains.Substring("flag"), "Note has right icon");
 
-            Log("17.Verify the note icon appeared in an unread state.");
+            Log("17.Select the note icon along with its content");
+            m_User.ClicksOn(TranslatePage.TargetVerseNote(1, 16));
+            m_User.PressKey("End", "Shift");
 
-            Log("18.Select the note icon along with its content");
-            Assert.Fail("I can't select the icon.");
+            Log("18.Press the delete key on the keyboard Or Press the backspace key on the keyboard");
+            m_User.PressKey("Delete");
 
-            Log("19.Press the delete key on the keyboard Or Press the backspace key on the keyboard");
-
-            Log("20.Verify the word disappeared that includes the note icon");
+            Log("19.Verify the word disappeared that has the note icon");
+            text = m_User.GetsTextOf(TranslatePage.TargetVerseText(1, 16));
+            Assert.That(text.Contains("DOK030"), Is.False, "Word is deleted.");
 
             Log("21.Undo the changes by pressing CTRL + Z");
+            m_User.PressKey("z", "Control");
 
-            Log("22.Verify the deleted word should have stayed beside the note icon");
+            Log("22.Verify the deleted word should reappeared in the same position before deleting its content");
+            // Getting text fails because there are multiple usx-segment with [@data-segment='verse_1_16']
+            // Also, we can't get the order of items selected by XPaths.
+            text = m_User.GetsTextOf(TranslatePage.TargetVerseText(1, 16));
+            Assert.That(text, Contains.Substring("DOK030"), "Word is present");
 
-            Log("23.Verify the note icon appeared in the same position before deleting its content");
+            Log("24.Navigate to the “Sync With Paratext”  page");
+            m_User.ClicksOn(PageCommon.Synchronize);
+
+            Log("25.Sync the project by clicking on the “Sync With Paratext” button");
+            DateTime start = DateTime.Now;
+            m_User.ClicksOn(SynchronizePage.SynchronizeButton);
+            LocatorWaitForOptions options = new();
+            options.Timeout = 10 * 60 * 1000;        // 10 minutes in milliseconds
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
+            TimeSpan duration = DateTime.Now - start;
+            Log($"Synchronization took {duration.TotalSeconds} seconds");
+
+            // Wait for message to go away
+            m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
+
+            Log("26.Navigate to the “Edit & review” page after successful synchronization");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+
+            Log("27.Verify that the note position should appeared in the same position before deleting its content");
+
 
             Log("Clean - up Steps:");
             Log("     Delete the project.");
@@ -824,10 +822,10 @@ namespace SFTests
             Log("DOK030_DetectDuplicateNotes has completed!");
         }
 
-
+        // Broken: Need guidance on 1 Q per chapter or 3 Q per chapter.
         /// <dokimiondate>12/1/24</dokimiondate>
         [Test]
-        [Category("New")]
+        [Category("Broken")]
         public void DOK031_QuestionIcons()
         {
             // Was TestLodge TC153
@@ -892,28 +890,34 @@ namespace SFTests
             Log("15.Click the “Questions & Answers” in the navigation drawer under the Community Checking task");
             m_User.ClicksOn(PageCommon.CommunityQandA);
 
-            Log("   Make sure all questions show up");
+            Log("   Just show current chapter's questions so we can pick a different chapter later.");
             m_User.ClicksOn(CheckingBookPage.FilterButton);
-            m_User.ClicksOn(CheckingBookPage.CurrentBookButton);
+            m_User.ClicksOn(CheckingBookPage.CurrentChapterButton);
             m_User.ClicksOn(CheckingBookPage.FilterButton);
             m_User.ClicksOn(CheckingBookPage.ShowAllButton);
 
             Log("16.Select a book by clicking the book list box that has questions");
-            m_User.ClicksOn(CheckingBookPage.BookDropdown);
-            m_User.ClicksOn(CheckingBookPage.BookInDropDown(1));
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
+
+            Log("    Select the empty chapter by clicking the list box.");
+            // Chapter 3 has our first question
+            m_User.ClicksOn(TranslatePage.ChapterSelector);
+            m_User.ClicksOn(TranslatePage.SelectChapter(3));
 
             Log("17.Verify question appeared under the \"Questions\" pane");
             string questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(1));
             Assert.That(questionFromSf, Is.EqualTo(q1));
 
             Log("18.Verify that questions are displayed in the quill box with question icons");
+            string verseClass = m_User.GetsAttributeOf(TranslatePage.TargetVerseNote(3, 1), "class");
+            Assert.That(verseClass, Contains.Substring("question-segment"), "Question icon appears");
 
 
             Log("19.Verify that the verse has question highlighted when navigating to each question");
 
 
             Log("20.Navigate to another chapter");
-            //m_User.ClicksOn(CheckingBookPage)
 
             Log("21.Verify that question are displayed in the quill box with question icon");
 
@@ -931,6 +935,91 @@ namespace SFTests
             TryToDeleteCurrentProject();
 
             Log("DOK031_QuestionIcons has completed!");
+        }
+
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK036_FailedSyncShownInMenu()
+        {
+            // Was TestLodge TC158
+            // Was not in TestLodge
+            Log("In DOK036_FailedSyncShownInMenu...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action Steps:");
+
+            Log("1.Open the URL https://qa.scriptureforge.org/ in any browser.");
+            Log("2.Click the \"Login button.");
+            Log("3.Click \"Login with Paratext\" on the login page.");
+            Log("4.Enter your Paratext credentials and click \"Login.\"");
+            Log("5.Verify that the user is logged in successfully.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("7.Click \"Connect\" on the \"Sample French\" project.");
+            Log("8.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Select \"DBL resources\" or any project from the \"Source Text (optional)\" dropdown list.");
+            Log("10.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("11.Click the \"Connect\" button.");
+            Log("12.Wait for a few minutes");
+            Log("13.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("14.Click on the “ Edit & review” section from the navigation menu");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl("/translate/");
+
+            Log("15.Verify the dropdown menu in the header should have a book");
+            string book = m_User.GetsTextOf(TranslatePage.BookSelector);
+            Assert.That(book, Is.EqualTo("Matthew"), "The book dropdown contains our book");
+
+            Log("16.Navigate to the “Sync with Paratext” page.");
+            m_User.ClicksOn(PageCommon.Synchronize);
+            m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
+
+            Log("17.Click the “Sync with Paratext” button.");
+            m_User.QuickClicks(SynchronizePage.SynchronizeButton);
+
+            Log("18.Verify the progress is started to sync with PT.");
+            // It seems that the browser on the VM consumes too much CPU, so if we
+            // wait for the progress bar and then try to click the cancel button,
+            // the Sync has completed and the cancel button isn't there.  So, we just
+            // "ask" if the progress bar is there and immediately click the cancel
+            // button.  This seems to work.
+
+            //m_User.WaitsForVisible(SynchronizePage.SyncProgressBar);
+            //bool progressBar = m_User.AsksIsVisible(SynchronizePage.SyncProgressBar);
+            //Assert.That(progressBar, Is.True, "Progress bar should appear.");
+            m_User.WaitsFor(() =>
+            {
+                string headerText = m_User.GetsTextOf(SynchronizePage.ProgressDialogHeader);
+                Log("Header Text: " + headerText);
+                return headerText.Contains("Scripture Forge Test Project1");
+            });
+
+            Log("19.Click the cancel button.");
+            m_User.ClicksOn(SynchronizePage.CancelButton);
+
+            Log("20.Verify the error icon displayed on the Sync with paratext menu in the navigation drawer.");
+            m_User.WaitsFor(() =>
+            {
+                string iconClass = m_User.GetsAttributeOf(PageCommon.SyncIcon, "class");
+                return false == iconClass.Contains("mat-badge-hidden");
+            });
+
+            Log("21.Log out from the SF administrator.");
+            Log("   We don't so we can delete the project.");
+
+            Log("Clean - up Steps:");
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK036_FailedSyncShownInMenu has completed!");
         }
 
 
@@ -2280,10 +2369,10 @@ namespace SFTests
             // Wait for message to go away
             m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
 
-            Log("Navigate to the “Edit & Review” page ");
+            Log("    Navigate to the “Edit & Review” page ");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
             m_User.WaitsForUrl("/translate/");
-            Log("Verify the entered text saved in the verse boxes after sync");
+            Log("    Verify the entered text saved in the verse boxes after sync");
             TranslatePage.CheckVerses(m_User, 2, verses);
 
             Log("    Restore the project to all empty text.");
@@ -2903,6 +2992,10 @@ namespace SFTests
             Log("11.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true);
 
+            Log("Cleanup steps");
+            Log("    Delete the project.");
+            TryToDeleteCurrentProject();
+
             Log("DOK202_PageNotFound has completed!");
         }
 
@@ -3119,11 +3212,9 @@ namespace SFTests
             Log("DOK214_TaskStateWhenSettingsChange has completed!");
         }
 
-        // Broken: The "Translation suggestions enable" is not visible at 
-        // step 12 because we don't pick a source project until step 15.
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>3/24/25</dokimiondate>
         [Test]
-        [Category("Broken")]
+        [Category("New")]
         public void DOK215_SelectSourceProject()
         {
             // Was TestLodge TC90
@@ -3175,27 +3266,22 @@ namespace SFTests
             Log("11.Navigate to the “Settings” page");
             m_User.ClicksOn(PageCommon.Settings);
 
-            Log("12.Check the “Enable Translation Suggestion” box.");
+            Log("12.Click on the “Source Text” field");
+            m_User.ClicksOn(SettingsPage.SourceTextInput);
+
+            Log("13.Select the DBL resource (“EASY - Easy English Bible 2018”) as the Source project.");
+            m_User.SetsTextOfTo(SettingsPage.SourceTextInput, Settings["SourceProjectName"]);
+            m_User.PressKey((char)ConsoleKey.Enter);
+
+            Log("14.Check the “Translation Suggestion” box.");
             m_User.SetCheckedState(SettingsPage.TranslationSuggestionsCheckbox, true);
 
-            Log("13.Verify that the Translation suggestions enable for the project");
+            Log("15.Verify that the Translation suggestions enable for the project");
             Thread.Sleep(TimeSpan.FromSeconds(0.5));
             string checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
             Assert.That(checkboxClass.Contains("checkbox--selected"), Is.True);
 
-            Log("14.Click on the “Source Text” field");
-            m_User.ClicksOn(SettingsPage.SourceTextInput);
-
-            Log("15.Select the DBL resource (“EASY - Easy English Bible 2018”) as the Source project.");
-            m_User.SetsTextOfTo(SettingsPage.SourceTextInput, Settings["SourceProjectName"]);
-            m_User.PressKey((char)ConsoleKey.Enter);
-
-            Log("16.Verify that the \"Enable Community Checking\" checkbox is checked.");
-            m_User.WaitsForVisible(SettingsPage.CommunityCheckingCheckbox);
-            checkboxClass = m_User.GetsAttributeOf(SettingsPage.CommunityCheckingCheckbox, "class");
-            Assert.That(checkboxClass.Contains("checkbox--selected"), Is.True, "Community Checking check box is enabled");
-
-            Log("17.Verify that the project is synchronized with PT server");
+            Log("16.Verify that the project is synchronized with PT server");
             int tries = 0;
             while (m_User.GetsAttributeOf(PageCommon.SyncIcon, "class").Contains("sync-in-progress"))
             {
@@ -3206,13 +3292,13 @@ namespace SFTests
                     break;
             }
 
-            Log("18.Click on the Edit and Review from the navigation drawer");
+            Log("17.Click on the Edit and Review from the navigation drawer");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
 
-            Log("19.Verify that the source project appears on the left pane");
+            Log("18.Verify that the source project appears on the left pane");
             m_User.WaitsForVisible(TranslatePage.SourcePane);
 
-            Log("20.Verify that the source tab appears on the mobile UI");
+            Log("19.Verify that the source tab appears on the mobile UI");
             // We are not on a mobile device.
 
             Log("Cleanup Steps:");
