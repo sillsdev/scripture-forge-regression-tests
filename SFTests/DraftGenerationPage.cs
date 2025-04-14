@@ -8,7 +8,7 @@
         public static string SignUpForDraftingButton = "//span[@class='mdc-button__label'][contains(text(), 'Sign up for drafting')]";
         public static string ConfigureSourcesButton = "//span[contains(text(),'Configure sources')]";
         public static string DiagnosticInformationToggle = "//h3[contains(text(), 'Diagnostic Information')]";
-        public static string ServalAdministrationToggle = "//h3[contains(text(), 'Serval Administration')]";
+        public static string ServalAdministrationToggle = "//*[contains(text(), 'Serval Administration')]";
         public static string PreTranslationDraftingEnabledCheckbox = "//input";
         public static string CancelButton = "//span[contains(text(), 'Cancel')]";
 
