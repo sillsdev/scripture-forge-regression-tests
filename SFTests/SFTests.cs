@@ -3214,7 +3214,7 @@ namespace SFTests
 
         /// <dokimiondate>3/24/25</dokimiondate>
         [Test]
-        [Category("New")]
+        [Category("Daily")]
         public void DOK215_SelectSourceProject()
         {
             // Was TestLodge TC90
@@ -3272,6 +3272,9 @@ namespace SFTests
             Log("13.Select the DBL resource (“EASY - Easy English Bible 2018”) as the Source project.");
             m_User.SetsTextOfTo(SettingsPage.SourceTextInput, Settings["SourceProjectName"]);
             m_User.PressKey((char)ConsoleKey.Enter);
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+            m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
+            Thread.Sleep(TimeSpan.FromSeconds(1));
 
             Log("14.Check the “Translation Suggestion” box.");
             m_User.SetCheckedState(SettingsPage.TranslationSuggestionsCheckbox, true);
