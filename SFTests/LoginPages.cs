@@ -5,7 +5,7 @@
     static class LoginPages
     {
         public const string LoginButton = "//a[text()='Log In']";
-        static public string WithParatextButton = "//div[text()='Log in with paratext']";
+        static public string WithParatextButton = "//div[text()='Sign in with paratext']";
         static public string SignUpWithGoogleButton = "//div[text()='Sign up with Google']";
         static public string ParatextEmailInput = "id=email";
         static public string ParatextSubmitButton = "//form[@id='login-form']//button[@type='submit']";
