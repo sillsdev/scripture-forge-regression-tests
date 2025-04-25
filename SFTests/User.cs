@@ -177,40 +177,47 @@ namespace SFTests
         }
 
 
-        public void WaitsForUrl(string urlSubset, bool exactMatch = false, int waitSeconds=30)
+        public void WaitsForUrl(string urlSubset, bool exactMatch = false, int waitSeconds = 30)
         {
             string desiredUrl = urlSubset.ToLower();
-            for (int timeToAppear=0; timeToAppear < waitSeconds*10; timeToAppear++)
+            if (exactMatch)
             {
-                string currentUrl = CurrentUrl.ToLower();
-                bool match = exactMatch ? (currentUrl == desiredUrl) : (currentUrl.Contains(desiredUrl));
-                if (match)
-                {
-                    SFTests.Log($"     It took {(double)timeToAppear / 10.0} seconds for URL {urlSubset} to appear.");
-                    return;
-                }
-
-                Thread.Sleep(TimeSpan.FromMilliseconds(100));
+                WaitsFor(() => CurrentUrl.ToLower() == desiredUrl, waitSeconds, $"URL to equal {urlSubset}");
             }
-            Assert.Fail($"URL {urlSubset} did not appear");
+            else
+            {
+                WaitsFor(() => CurrentUrl.ToLower().Contains(desiredUrl), waitSeconds, $"URL to contain {urlSubset}");
+            }
         }
 
-        public void WaitsForVisible(string selector, PageLocatorOptions? locateOptions=null, LocatorWaitForOptions? options = null) =>
-            m_Page.Locator(selector, locateOptions).WaitForAsync(options).Wait();
 
-        public void WaitsFor(Func<bool> f, int timeoutSeconds = 30)
+        public void WaitsForVisible(string selector, PageLocatorOptions? locateOptions = null, LocatorWaitForOptions? options = null)
         {
-            // Wait up to 30 seconds, checking every 1/10 second
-            for (int timeToBeMet=0; timeToBeMet < (timeoutSeconds * 10); timeToBeMet++)
+            int timeout = 30;
+            if (options != null && options.Timeout != null)
+            {
+                timeout = (int)(options.Timeout / 1000.0);
+            }
+            WaitsFor(() => m_Page.Locator(selector, locateOptions).IsVisibleAsync().Result, timeout, "Locator to be visible");
+        }
+
+
+        public void WaitsFor(Func<bool> f, int timeoutSeconds = 30, string? conditionName = null)
+        {
+            string condition = conditionName == null ? "condition to be met" : conditionName;
+            DateTime start = DateTime.Now;
+            // Wait up to 30 seconds, checking every 1/100 second
+            for (int timeToBeMet=0; timeToBeMet < (timeoutSeconds * 100); timeToBeMet++)
             {
                 if (f())
                 {
-                    SFTests.Log($"     It took {(double)timeToBeMet/10.0} seconds for condition to be met.");
+                    var duration = DateTime.Now - start;
+                    SFTests.Log($"     It took {timeToBeMet+1} tries and {duration.TotalSeconds} seconds for {condition}.");
                     return;
                 }
-                Thread.Sleep(TimeSpan.FromMilliseconds(100));
+                Thread.Sleep(TimeSpan.FromMilliseconds(10));
             }
-            Assert.Fail("Timed out waiting for condition");
+            Assert.Fail($"Timed out waiting for {condition}");
         }
 
         public void RefreshesPage()

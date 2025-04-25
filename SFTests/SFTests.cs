@@ -517,8 +517,16 @@ namespace SFTests
 
             m_User.PressKeysOn(TranslatePage.TargetVerseText(1, 1), "This is my text.");
 
+            m_User.ClearTextOf(TranslatePage.TargetVerseText(1, 2));
+
+            m_User.PressKeysOn(TranslatePage.TargetVerseText(1, 2), "This is more text for verse two.");
+
+            m_User.ClearTextOf(TranslatePage.TargetVerseText(1, 3));
+
+            m_User.PressKeysOn(TranslatePage.TargetVerseText(1, 3), "This is my final text for verse three.");
+
             Log("18.Verify the text saved in the verse boxes when moving the mouse cursor in empty verse boxes");
-            m_User.ClicksOn(TranslatePage.TargetVerseText(1, 2));
+            m_User.ClicksOn(TranslatePage.TargetVerseText(1, 4));
 
             Log("19.Navigate to the Sync with Paratext page");
             m_User.ClicksOn(PageCommon.Synchronize);
@@ -534,15 +542,14 @@ namespace SFTests
             // "ask" if the progress bar is there and immediately click the cancel
             // button.  This seems to work.
 
-            //m_User.WaitsForVisible(SynchronizePage.SyncProgressBar);
+            m_User.WaitsForVisible(SynchronizePage.SyncProgressBar);
             //bool progressBar = m_User.AsksIsVisible(SynchronizePage.SyncProgressBar);
             //Assert.That(progressBar, Is.True, "Progress bar should appear.");
-            m_User.WaitsFor(() =>
-            {
-                string headerText = m_User.GetsTextOf(SynchronizePage.ProgressDialogHeader);
-                Log("Header Text: " + headerText);
-                return headerText.Contains("Scripture Forge Test Project1");
-            });
+            //m_User.WaitsFor(() =>
+            //{
+            //    string headerText = m_User.GetsTextOf(SynchronizePage.ProgressDialogHeader);
+            //    return headerText.Contains("Scripture Forge Test Project1");
+            //});
 
             Log("22.Click the cancel button.");
             m_User.ClicksOn(SynchronizePage.CancelButton);
