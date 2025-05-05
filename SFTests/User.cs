@@ -206,16 +206,19 @@ namespace SFTests
         {
             string condition = conditionName == null ? "condition to be met" : conditionName;
             DateTime start = DateTime.Now;
-            // Wait up to 30 seconds, checking every 1/100 second
-            for (int timeToBeMet=0; timeToBeMet < (timeoutSeconds * 100); timeToBeMet++)
+            DateTime end = start + TimeSpan.FromSeconds(timeoutSeconds);
+            // Wait up to timeoutSeconds, checking every 1/10 second
+            int tries = 1;
+            while (DateTime.Now < end)
             {
                 if (f())
                 {
                     var duration = DateTime.Now - start;
-                    SFTests.Log($"     It took {timeToBeMet+1} tries and {duration.TotalSeconds} seconds for {condition}.");
+                    SFTests.Log($"     It took {tries} tries and {duration.TotalSeconds} seconds for {condition}.");
                     return;
                 }
-                Thread.Sleep(TimeSpan.FromMilliseconds(10));
+                Thread.Sleep(TimeSpan.FromMilliseconds(100));
+                tries++;
             }
             Assert.Fail($"Timed out waiting for {condition}");
         }

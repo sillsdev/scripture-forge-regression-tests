@@ -556,7 +556,9 @@ namespace SFTests
             LocatorWaitForOptions options = new();
             options.Timeout = 10 * 60 * 1000;        // 10 minutes in milliseconds
             m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
-            m_User.WaitsFor(() => m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage) == false);
+
+            Log("   Wait for message to go away");
+            m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
 
             Log("Clean - up Steps:");
             Log("Delete our text and re-sync");
@@ -576,6 +578,9 @@ namespace SFTests
             m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
             m_User.ClicksOn(SynchronizePage.SynchronizeButton);
             m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
+
+            Log("   Wait for message to go away");
+            m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
 
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
@@ -812,7 +817,7 @@ namespace SFTests
             TimeSpan duration = DateTime.Now - start;
             Log($"Synchronization took {duration.TotalSeconds} seconds");
 
-            // Wait for message to go away
+            Log("   Wait for message to go away");
             m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
 
             Log("26.Navigate to the “Edit & review” page after successful synchronization");
@@ -5532,6 +5537,9 @@ namespace SFTests
             LocatorWaitForOptions options = new LocatorWaitForOptions { Timeout = 10 * 60 * 1000 };     // 10 minutes in milliseconds.
             m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
 
+            Log("   Wait for message to go away");
+            m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
+
             Log("25.Navigate to the Generate draft page");
             m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
 
@@ -5833,6 +5841,9 @@ namespace SFTests
             Log("24.Verify a snackbar appeared with a message “Successfully synchronized FrenchTarget with Paratext.” upon successful synchronization");
             LocatorWaitForOptions options = new LocatorWaitForOptions { Timeout = 10 * 60 * 1000 };     // 10 minutes in milliseconds.
             m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
+
+            Log("   Wait for message to go away");
+            m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
 
             Log("25.Navigate to the Generate draft page");
             m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
