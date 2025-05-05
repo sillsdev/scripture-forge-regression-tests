@@ -33,13 +33,18 @@ namespace SFTests
         public static string QuestionHasAnswers(int q) => SelectQuestion(q) + "[contains(@class,'question-has-answers')]";
         public static string NumberUnreadItems(int q) => SelectQuestion(q) + "//a//span";
         public static string NumberQuestions = "//h2/span";
+
         public static string BookDropdown = "//*[@id='book-select']";
-        public static string BookName = "//*[@id='book-select']//span[contains(@class,'mat-mdc-select-min-line')]";
+        public static string SelectedBookName = BookDropdown + "//*[contains(@class,'mat-mdc-select-min-line')]";
         public static string BookInDropDown(int n) => $"//mat-option[{n}]//span[@class='mdc-list-item__primary-text']";
+        public static string SelectBook(string book) => $"//span[@class='mdc-list-item__primary-text'][text()='{book}']";
+        public static string ChapterSelect = "//*[@id='chapter-select']";
+        public static string SelectChapter(int chap) => $"//span[@class='mdc-list-item__primary-text'][text()='{chap}']";
 
         // Scripture text at top right of page
         public static string ScriptureArea = "//app-checking-text";
         public static string QuestionIcon = "//usx-segment[contains(@class,'question-segment')]";
+        public static string Verse(int chapter, int verse) => ScriptureArea + $"//usx-segment[@data-segment='verse_{chapter}_{verse}']";
 
 
         // Items on the bottom of the page

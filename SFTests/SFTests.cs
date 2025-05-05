@@ -838,9 +838,9 @@ namespace SFTests
             Log("DOK030_DetectDuplicateNotes has completed!");
         }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>4/17/25</dokimiondate>
         [Test]
-        [Category("Incomplete")]
+        [Category("Daily")]
         public void DOK031_QuestionIcons()
         {
             // Was TestLodge TC153
@@ -903,7 +903,14 @@ namespace SFTests
             ManageQuestionsPage.AddQuestion(m_User, "MAT", 3, 1, q1);
 
             Log("19.Verify that the newly added question appeared in the Manage Questions section.");
-            ;
+            string count = m_User.GetsTextOf(ManageQuestionsPage.BookQuestionsCount("Matthew"));
+            Assert.That(count, Contains.Substring("1 question"));
+            m_Task.ExpandSelectionTwisty(ManageQuestionsPage.BookIcon("Matthew"));
+            count = m_User.GetsTextOf(ManageQuestionsPage.ChapterQuestionsCount("Matthew", 3));
+            Assert.That(count, Contains.Substring("1 question"));
+            m_Task.ExpandSelectionTwisty(ManageQuestionsPage.ChapterIcon("Matthew", 3));
+            string text = m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 3, 1));
+            Assert.That(text, Contains.Substring(q1));
 
             Log("20.Click on the Add Question button.");
             Log("21.Verify that the New Question dialog box appeared");
@@ -914,7 +921,15 @@ namespace SFTests
             ManageQuestionsPage.AddQuestion(m_User, "MAT", 4, 2, q2);
 
             Log("25.Verify that the newly added question appeared in the Manage Questions section.");
-            ;
+            count = m_User.GetsTextOf(ManageQuestionsPage.BookQuestionsCount("Matthew"));
+            Assert.That(count, Contains.Substring("2 question"));
+            m_Task.ExpandSelectionTwisty(ManageQuestionsPage.BookIcon("Matthew"));
+            count = m_User.GetsTextOf(ManageQuestionsPage.ChapterQuestionsCount("Matthew", 4));
+            Assert.That(count, Contains.Substring("1 question"));
+            m_Task.ExpandSelectionTwisty(ManageQuestionsPage.ChapterIcon("Matthew", 4));
+            text = m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 4, 1));
+            Assert.That(text, Contains.Substring(q2));
+
 
             Log("26.Click on the Add Question button.");
             Log("27.Verify that the New Question dialog box appeared");
@@ -925,16 +940,23 @@ namespace SFTests
             ManageQuestionsPage.AddQuestion(m_User, "MAT", 5, 3, q3);
 
             Log("31.Verify that the newly added question appeared in the Manage Questions section.");
-            ;
+            count = m_User.GetsTextOf(ManageQuestionsPage.BookQuestionsCount("Matthew"));
+            Assert.That(count, Contains.Substring("3 questions"));
+            m_Task.ExpandSelectionTwisty(ManageQuestionsPage.BookIcon("Matthew"));
+            count = m_User.GetsTextOf(ManageQuestionsPage.ChapterQuestionsCount("Matthew", 5));
+            Assert.That(count, Contains.Substring("1 question"));
+            m_Task.ExpandSelectionTwisty(ManageQuestionsPage.ChapterIcon("Matthew", 5));
+            text = m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 5, 1));
+            Assert.That(text, Contains.Substring(q3));
 
             Log("32.Click on the “Questions & Answers” in the navigation drawer under the Community Checking task");
             m_User.ClicksOn(PageCommon.CommunityQandA);
 
             Log("33.Click on the book selection dropdown from the header");
-            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(CheckingBookPage.BookDropdown);
 
             Log("34.Select the book that has three questions(Eg: Genesis )");
-            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
+            m_User.ClicksOn(CheckingBookPage.SelectBook("Matthew"));
 
             Log("35.Click on the questions filter button");
             m_User.ClicksOn(CheckingBookPage.FilterButton);
@@ -954,7 +976,9 @@ namespace SFTests
             m_User.ClicksOn(CheckingBookPage.QuestionText(2));
 
             Log("39.Verify that the verse related to that question is highlighted in the quill box with question icon");
-            ;
+            string attribute = m_User.GetsAttributeOf(CheckingBookPage.Verse(4, 2), "class");
+            Assert.That(attribute, Contains.Substring("highlight-segment"));
+            Assert.That(attribute, Contains.Substring("question-segment"));
 
             Log("40.Click on the questions filter button");
             m_User.ClicksOn(CheckingBookPage.FilterButton);
@@ -963,28 +987,27 @@ namespace SFTests
             m_User.ClicksOn(CheckingBookPage.CurrentChapterButton);
 
             Log("42.Verify that the Chapter selection dropdown is enabled in the header");
-            ;
+            m_User.WaitsFor(() => m_User.AsksIsEnabled(CheckingBookPage.ChapterSelect));
 
             Log("43.Click on the Chapter selection dropdown");
-            m_User.ClicksOn(TranslatePage.ChapterSelector);
+            m_User.ClicksOn(CheckingBookPage.ChapterSelect);
 
             Log("44.Select the chapter number that has a third question(Eg: Chapter 4 )");
-            m_User.ClicksOn(TranslatePage.SelectChapter(3));
+            m_User.ClicksOn(CheckingBookPage.SelectChapter(5));
 
             Log("45.Verify that the verse related to that question is highlighted in the quill box with question icon");
-            ;
+            attribute = m_User.GetsAttributeOf(CheckingBookPage.Verse(5, 3), "class");
+            Assert.That(attribute, Contains.Substring("highlight-segment"));
+            Assert.That(attribute, Contains.Substring("question-segment"));
 
             Log("46.Navigate back to the chapter that has a second question(Eg: Chapter 2)");
-            ;
+            m_User.ClicksOn(CheckingBookPage.ChapterSelect);
+            m_User.ClicksOn(CheckingBookPage.SelectChapter(4));
 
             Log("47.Verify that question is displayed with question icon in the quill box");
-            ;
-
-
-
-            Log("18.Verify that questions are displayed in the quill box with question icons");
-            string verseClass = m_User.GetsAttributeOf(TranslatePage.TargetVerseNote(3, 1), "class");
-            Assert.That(verseClass, Contains.Substring("question-segment"), "Question icon appears");
+            attribute = m_User.GetsAttributeOf(CheckingBookPage.Verse(4, 2), "class");
+            Assert.That(attribute, Contains.Substring("highlight-segment"));
+            Assert.That(attribute, Contains.Substring("question-segment"));
 
 
             Log("Clean-up Steps:");
@@ -2214,7 +2237,7 @@ namespace SFTests
             m_User.ClicksOn(AddQuestionDialog.SaveButton);
 
             Log("24. Verify the newly added question for book 2 (e.g 1JN 1:1) appeared in the question pane.");
-            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingBookPage.BookName) == "Mark");
+            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingBookPage.SelectedBookName) == "Mark");
             m_User.WaitsFor(() => m_User.GetsTextOf(CheckingBookPage.NumberQuestions) == "(1)");
             m_User.WaitsForVisible(CheckingBookPage.SelectQuestion(1));
             visible = m_User.AsksIsVisible(CheckingBookPage.SelectQuestion(2));
