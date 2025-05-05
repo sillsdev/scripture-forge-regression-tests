@@ -90,6 +90,7 @@ namespace SFTests
             }
 
             // Get the browser
+            Log("Start up Playwright");
             IPlaywright playwright = Playwright.CreateAsync().Result;
 
             var options = new BrowserTypeLaunchPersistentContextOptions
@@ -97,8 +98,8 @@ namespace SFTests
                 Headless = false,
                 //SlowMo = 1000, 
                 Channel = "chrome",
-                Permissions = new[] {"clipboard-write", "clipboard-read"}
-
+                Permissions = new[] {"clipboard-write", "clipboard-read"},
+                Args = ["--disable-features=DevToolsDebuggingRestrictions"]
             };
             options.ViewportSize = new ViewportSize();
             options.ViewportSize.Width = 1500;
@@ -110,27 +111,29 @@ namespace SFTests
             // This allows you to re-use the user data so Chrome doesn't think this is an "untrusted app".
             // For linux, this was "/home/vagrant/.config/google-chrome"
             // For Windows, this was "C:\\Users\\Mike\\AppData\\Local\\Google\\Chrome\\User Data"
+            Log("Launch browser");
             m_Context = playwright.Chromium.LaunchPersistentContextAsync(
                 Settings["ChromeConfig"],
                 options).Result;
 
 
-//            // Nathaniel suggested this as a way to convince Chrome that it isn't being run in an automated way:
-//            m_Context.AddInitScriptAsync(@"
-// Object.defineProperty(window, 'navigator', {
-//   value: new Proxy(navigator, {
-//     has: (target, key) => (key === 'webdriver' ? false : key in target),
-//     get: (target, key) =>
-//       key === 'webdriver'
-//         ? undefined
-//         : typeof target[key] === 'function'
-//         ? target[key].bind(target)
-//         : target[key]
-//   })
-// })
-//");
+            //            // Nathaniel suggested this as a way to convince Chrome that it isn't being run in an automated way:
+            //            m_Context.AddInitScriptAsync(@"
+            // Object.defineProperty(window, 'navigator', {
+            //   value: new Proxy(navigator, {
+            //     has: (target, key) => (key === 'webdriver' ? false : key in target),
+            //     get: (target, key) =>
+            //       key === 'webdriver'
+            //         ? undefined
+            //         : typeof target[key] === 'function'
+            //         ? target[key].bind(target)
+            //         : target[key]
+            //   })
+            // })
+            //");
 
             // Start the tracing capability
+            Log("Start Tracing");
             m_Context.Tracing.StartAsync(new()
                 {
                     Screenshots = true,
@@ -141,12 +144,14 @@ namespace SFTests
             m_TracingActive = false;
 
             // Set up our user
+            Log("Open Page");
             m_Page = m_Context.NewPageAsync().Result;
             m_User = new User(m_Page);
             m_Task = new Task(m_User);
 
             m_SavedVersion = false;
 
+            Log("Constructor completed.");
         }
 
 
@@ -829,10 +834,9 @@ namespace SFTests
             Log("DOK030_DetectDuplicateNotes has completed!");
         }
 
-        // Broken: Need guidance on 1 Q per chapter or 3 Q per chapter.
         /// <dokimiondate>12/1/24</dokimiondate>
         [Test]
-        [Category("Broken")]
+        [Category("Incomplete")]
         public void DOK031_QuestionIcons()
         {
             // Was TestLodge TC153
@@ -886,58 +890,100 @@ namespace SFTests
             Log("13.Navigate to the “Manage Questions” page under Community Checking.");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
 
-            Log("14.Add three questions in three different chapters by clicking the \"Add Question\" button");
+            Log("14.Click on the Add Question button.");
+            Log("15.Verify that the New Question dialog box appeared.");
+            Log("16.Select the book and chapter(Eg: Gen 1:1) from the scripture reference dropdown.");
+            Log("17.Type \"Question 1\" in the Question field.");
+            Log("18.Click on the Save button.");
             string q1 = "Question on Matthew 3:1?";
-            string q2 = "Question on Matthew 4:2?";
-            string q3 = "Question on Matthew 5:3?";
             ManageQuestionsPage.AddQuestion(m_User, "MAT", 3, 1, q1);
+
+            Log("19.Verify that the newly added question appeared in the Manage Questions section.");
+            ;
+
+            Log("20.Click on the Add Question button.");
+            Log("21.Verify that the New Question dialog box appeared");
+            Log("22.Select the book and chapter(Eg: Gen 2:1) from the scripture reference dropdown.");
+            Log("23.Type \"Question 2\" in the Question field.");
+            Log("24.Click on the Save button.");
+            string q2 = "Question on Matthew 4:2?";
             ManageQuestionsPage.AddQuestion(m_User, "MAT", 4, 2, q2);
+
+            Log("25.Verify that the newly added question appeared in the Manage Questions section.");
+            ;
+
+            Log("26.Click on the Add Question button.");
+            Log("27.Verify that the New Question dialog box appeared");
+            Log("28.Select the book and chapter(Eg: Gen 4:1)from the scripture reference dropdown.");
+            Log("29.Type \"Question 3\" in the Question field.");
+            Log("30.Click on the Save button.");
+            string q3 = "Question on Matthew 5:3?";
             ManageQuestionsPage.AddQuestion(m_User, "MAT", 5, 3, q3);
 
-            Log("15.Click the “Questions & Answers” in the navigation drawer under the Community Checking task");
+            Log("31.Verify that the newly added question appeared in the Manage Questions section.");
+            ;
+
+            Log("32.Click on the “Questions & Answers” in the navigation drawer under the Community Checking task");
             m_User.ClicksOn(PageCommon.CommunityQandA);
 
-            Log("   Just show current chapter's questions so we can pick a different chapter later.");
-            m_User.ClicksOn(CheckingBookPage.FilterButton);
-            m_User.ClicksOn(CheckingBookPage.CurrentChapterButton);
-            m_User.ClicksOn(CheckingBookPage.FilterButton);
-            m_User.ClicksOn(CheckingBookPage.ShowAllButton);
-
-            Log("16.Select a book by clicking the book list box that has questions");
+            Log("33.Click on the book selection dropdown from the header");
             m_User.ClicksOn(TranslatePage.BookSelector);
+
+            Log("34.Select the book that has three questions(Eg: Genesis )");
             m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
 
-            Log("    Select the empty chapter by clicking the list box.");
-            // Chapter 3 has our first question
-            m_User.ClicksOn(TranslatePage.ChapterSelector);
-            m_User.ClicksOn(TranslatePage.SelectChapter(3));
+            Log("35.Click on the questions filter button");
+            m_User.ClicksOn(CheckingBookPage.FilterButton);
 
-            Log("17.Verify question appeared under the \"Questions\" pane");
+            Log("36.Select the “Current book” filter from the list");
+            m_User.ClicksOn(CheckingBookPage.CurrentBookButton);
+
+            Log("37.Verify that the three added questions are displayed under the \"Questions\" pane.");
             string questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(1));
             Assert.That(questionFromSf, Is.EqualTo(q1));
+            questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(2));
+            Assert.That(questionFromSf, Is.EqualTo(q2));
+            questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(3));
+            Assert.That(questionFromSf, Is.EqualTo(q3));
+
+            Log("38.Click on the second question(Eg: Gen 2:1)");
+            m_User.ClicksOn(CheckingBookPage.QuestionText(2));
+
+            Log("39.Verify that the verse related to that question is highlighted in the quill box with question icon");
+            ;
+
+            Log("40.Click on the questions filter button");
+            m_User.ClicksOn(CheckingBookPage.FilterButton);
+
+            Log("41.Select “Current Chapter” filter from the list");
+            m_User.ClicksOn(CheckingBookPage.CurrentChapterButton);
+
+            Log("42.Verify that the Chapter selection dropdown is enabled in the header");
+            ;
+
+            Log("43.Click on the Chapter selection dropdown");
+            m_User.ClicksOn(TranslatePage.ChapterSelector);
+
+            Log("44.Select the chapter number that has a third question(Eg: Chapter 4 )");
+            m_User.ClicksOn(TranslatePage.SelectChapter(3));
+
+            Log("45.Verify that the verse related to that question is highlighted in the quill box with question icon");
+            ;
+
+            Log("46.Navigate back to the chapter that has a second question(Eg: Chapter 2)");
+            ;
+
+            Log("47.Verify that question is displayed with question icon in the quill box");
+            ;
+
+
 
             Log("18.Verify that questions are displayed in the quill box with question icons");
             string verseClass = m_User.GetsAttributeOf(TranslatePage.TargetVerseNote(3, 1), "class");
             Assert.That(verseClass, Contains.Substring("question-segment"), "Question icon appears");
 
 
-            Log("19.Verify that the verse has question highlighted when navigating to each question");
-
-
-            Log("20.Navigate to another chapter");
-
-            Log("21.Verify that question are displayed in the quill box with question icon");
-
-
-            Log("22.Navigate back to the previous chapter");
-
-
-            Log("23.Verify that question are displayed with question icon in the quill box");
-
-
-            Assert.Fail("This test is incomplete");
-
-            Log("Clean - up Steps:");
+            Log("Clean-up Steps:");
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
 
