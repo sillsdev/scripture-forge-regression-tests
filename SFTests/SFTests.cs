@@ -541,20 +541,12 @@ namespace SFTests
             m_User.QuickClicks(SynchronizePage.SynchronizeButton);
 
             Log("21.Verify the progress bar is running");
-            // It seems that the browser on the VM consumes too much CPU, so if we
-            // wait for the progress bar and then try to click the cancel button,
-            // the Sync has completed and the cancel button isn't there.  So, we just
-            // "ask" if the progress bar is there and immediately click the cancel
-            // button.  This seems to work.
-
-            m_User.WaitsForVisible(SynchronizePage.SyncProgressBar);
-            //bool progressBar = m_User.AsksIsVisible(SynchronizePage.SyncProgressBar);
-            //Assert.That(progressBar, Is.True, "Progress bar should appear.");
-            //m_User.WaitsFor(() =>
-            //{
-            //    string headerText = m_User.GetsTextOf(SynchronizePage.ProgressDialogHeader);
-            //    return headerText.Contains("Scripture Forge Test Project1");
-            //});
+            // We need to wait for the actual project synching, not just the initial steps
+            m_User.WaitsFor(() =>
+            {
+                string headerText = m_User.GetsTextOf(SynchronizePage.ProgressDialogHeader);
+                return headerText.Contains("Scripture Forge Test Project1");
+            });
 
             Log("22.Click the cancel button.");
             m_User.ClicksOn(SynchronizePage.CancelButton);
@@ -578,6 +570,13 @@ namespace SFTests
             m_User.ClicksOn(TranslatePage.TargetVerseText(1, 1));
             Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.ClearTextOf(TranslatePage.TargetVerseText(1, 1));
+            m_User.ClicksOn(TranslatePage.TargetVerseText(1, 2));
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+            m_User.ClearTextOf(TranslatePage.TargetVerseText(1, 2));
+            m_User.ClicksOn(TranslatePage.TargetVerseText(1, 3));
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+            m_User.ClearTextOf(TranslatePage.TargetVerseText(1, 3));
+
             m_User.ClicksOn(PageCommon.Synchronize);
             m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
             m_User.ClicksOn(SynchronizePage.SynchronizeButton);
@@ -1031,6 +1030,33 @@ namespace SFTests
             string book = m_User.GetsTextOf(TranslatePage.BookSelector);
             Assert.That(book, Is.EqualTo("Matthew"), "The book dropdown contains our book");
 
+
+            // Add some text so there is something to sync.
+            Log("   Select the book and chapter from the dropdown in the header");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
+
+            m_User.ClicksOn(TranslatePage.ChapterSelector);
+            m_User.ClicksOn(TranslatePage.SelectChapter(1));
+
+            Log("   Enter some text");
+            m_User.ClicksOn(TranslatePage.TargetVerseText(1, 1));
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+
+            // There might be existing text left over from a previous test, so clear it:
+            m_User.ClearTextOf(TranslatePage.TargetVerseText(1, 1));
+
+            m_User.PressKeysOn(TranslatePage.TargetVerseText(1, 1), "This is some different text.");
+
+            m_User.ClearTextOf(TranslatePage.TargetVerseText(1, 2));
+
+            m_User.PressKeysOn(TranslatePage.TargetVerseText(1, 2), "This is more different text for verse two.");
+
+            m_User.ClearTextOf(TranslatePage.TargetVerseText(1, 3));
+
+            m_User.PressKeysOn(TranslatePage.TargetVerseText(1, 3), "This is my final different text for verse three.");
+
+
             Log("16.Navigate to the “Sync with Paratext” page.");
             m_User.ClicksOn(PageCommon.Synchronize);
             m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
@@ -1039,19 +1065,10 @@ namespace SFTests
             m_User.QuickClicks(SynchronizePage.SynchronizeButton);
 
             Log("18.Verify the progress is started to sync with PT.");
-            // It seems that the browser on the VM consumes too much CPU, so if we
-            // wait for the progress bar and then try to click the cancel button,
-            // the Sync has completed and the cancel button isn't there.  So, we just
-            // "ask" if the progress bar is there and immediately click the cancel
-            // button.  This seems to work.
-
-            //m_User.WaitsForVisible(SynchronizePage.SyncProgressBar);
-            //bool progressBar = m_User.AsksIsVisible(SynchronizePage.SyncProgressBar);
-            //Assert.That(progressBar, Is.True, "Progress bar should appear.");
+            // We need to wait for the actual project synching, not just the initial steps
             m_User.WaitsFor(() =>
             {
                 string headerText = m_User.GetsTextOf(SynchronizePage.ProgressDialogHeader);
-                Log("Header Text: " + headerText);
                 return headerText.Contains("Scripture Forge Test Project1");
             });
 
