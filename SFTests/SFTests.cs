@@ -1123,7 +1123,7 @@ namespace SFTests
 
         /// <dokimiondate>12/1/24</dokimiondate>
         [Test]
-        [Category("New")]
+        [Category("Daily")]
         public void DOK038_InformWhenLackingPermission()
         {
             // Was TestLodge TC161
@@ -1230,6 +1230,79 @@ namespace SFTests
 
 
             Log("DOK038_InformWhenLackingPermission has completed!");
+        }
+
+
+        // Incomplete: There are no books at Action step 14.
+        /// <dokimiondate>12/1/24</dokimiondate>
+        [Test]
+        [Category("Incomplete")]
+        public void DOK044_BooksShowWhenChangeLanguage()
+        {
+            // Was TestLodge TC167
+            Log("In DOK044_BooksShowWhenChanceLanguage...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action Steps:");
+            Log("1.Open the URL https://qa.scriptureforge.org/ in any browser.");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click \"Login with Paratext\" on the login page.");
+            Log("4.Enter your Paratext credentials and click \"Login.\"");
+            Log("5.Verify that the user is logged in successfully.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("7.Click \"Connect\" on the \"Sample French\" project.");
+            Log("8.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Select \"DBL resources\" or any project from the \"Source Text (optional)\" dropdown list.");
+            Log("10.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("11.Click the \"Connect\" button.");
+            Log("12.Wait for a few minutes");
+            Log("13.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("14.Verify the “Translate and community checking” task should have some book in the Navigation drawer.");
+            ;
+
+            Log("15.Click the language icon.");
+            m_User.ClicksOn(PageCommon.LanguageMenu);
+
+            Log("16.Verify the \"Language\" list should appear.");
+            m_User.WaitsForVisible(PageCommon.Spanish);
+
+            Log("17.Select any language(e.g Spanish) from the list box.");
+            m_User.ClicksOn(PageCommon.Spanish);
+
+            Log("18.Verify delay should not appear to show navigation drawer items after selecting a language.");
+            ;
+
+            Log("19.Verify the language switchover should happen within seconds.");
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            Assert.That(m_User.AsksIsVisible(PageCommon.TranslateOverviewSpanish), Is.True);
+            Assert.That(m_User.AsksIsVisible(PageCommon.TranslateEditAndReviewSpanish), Is.True);
+            Assert.That(m_User.AsksIsVisible(PageCommon.TranslateGenerateDraftSpanish), Is.True);
+            Assert.That(m_User.AsksIsVisible(PageCommon.CommunityCheckingManageQuestionsSpanish), Is.True);
+            Assert.That(m_User.AsksIsVisible(PageCommon.CommunityQandASpanish), Is.True);
+
+            Log("20.Logout from the Project administrator.");
+            Log("We don't log out so the Admin can delete the project.");
+
+            Log("Cleanup steps:");
+            Log("     Restore English UI");
+            m_User.ClicksOn(PageCommon.LanguageMenu);
+            m_User.WaitsForVisible(PageCommon.EnglishUS);
+            m_User.ClicksOn(PageCommon.EnglishUS);
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Assert.Fail("This test is incomplete");
+
+            Log("DOK044_BooksShowWhenChanceLanguage has completed!");
         }
 
 
@@ -6289,6 +6362,21 @@ namespace SFTests
 
         /// <dokimiondate>12/1/24</dokimiondate>
         public void DOK037_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK039_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK040_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK041_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK042_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK043_DummyTestcase() { }
 
 
 
