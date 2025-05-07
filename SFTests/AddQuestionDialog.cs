@@ -16,5 +16,9 @@ namespace SFTests
         public static string CancelButton = "id=question-cancel-btn";
         public static string StartReferenceError = "//*[@id='question-scripture-start-helper-text']";
         public static string QuestionTextError = "//mat-error[contains(text(),'Required')]";
+
+        // This is the verse in 
+        public static string Verse(int chapter, int verse) => $"//*[@data-segment='verse_{chapter}_{verse}']";
+
     }
 }

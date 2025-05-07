@@ -1306,6 +1306,92 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>12/1/24</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK045_QuestionHighlightsVerse()
+        {
+            // Was TestLodge TC168
+            Log("In DOK045_QuestionHighlightsVerse...");
+
+            Log("Setup steps:");
+            Log("1.Open the Paratext application.");
+            Log("2.Click on the hamburger(menu) icon.");
+            Log("3.Click on the “Switch to full menu” arrow.");
+            Log("4.Click on ‘New Project.’");
+            Log("5.Verify that the project properties dialog box appeared.");
+            Log("6.Click on the “Edit” button in the Short Name.");
+            Log("7.Verify that the “Edit full name” dialog box appeared.");
+            Log("8.Enter the Project name as ‘Hindi Project’ in the full name field.");
+            Log("9.Click on the Ok button.");
+            Log("10.Verify that the “Edit full name” dialog box disappeared.");
+            Log("11.Select “Hindi” as a project language in the Language dropdown.");
+            Log("12.Select the project type as ‘Standard Translation’ in the Type of the project.");
+            Log("13.Click the Register online button.");
+            Log("14.Verify that the user is redirected to the registry page.");
+            Log("15.Enter the details of the project and click ‘Register’.");
+            Log("16.Verify that the project is registered successfully.");
+            Log("17.Click on the project hamburger icon in the Paratext application.");
+            Log("18.Click on the “Switch to full menu” arrow.");
+            Log("19.Click on ‘Manage Books’ -> ‘Create Books’.");
+            Log("20.Select the books(Genesis, Mathew, Ruth, etc.) to be created in the project and click ‘OK’.");
+            Log("21.Verify that all the selected books have been created in the project.");
+            Log("22.Click on the hamburger icon in the Paratext application.");
+            Log("23.Click on ‘Send / Receive Projects’.");
+            Log("24.Verify that the dialog box has the message “Paratext sent the entire project”.");
+            Log("25.Close the dialog box by clicking the “Close” button.");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action Steps:");
+            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/. ");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click on the \"Login with Paratext\" on the login page.");
+            Log("4.Enter the Paratext admin credentials and click \"Login\".");
+            Log("5.Verify that the admin user is logged in successfully.");
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("7.Click \"Connect\" on the project ‘Hindi Project’ ");
+            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Select the DBL resources or any project as the Source project.");
+            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("11.Click on the “Connect” button");
+            Log("12.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("13.Navigate to the “Manage Questions” page under Community Checking");
+            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+
+            Log("14.Verify the \"Add question\" button should appear");
+            m_User.WaitsForVisible(ManageQuestionsPage.AddQuestionButton);
+
+            Log("15.Click the \"Add question\" button");
+            m_User.ClicksOn(ManageQuestionsPage.AddQuestionButton);
+
+            Log("16.Verify the \"New question\" dialog should appear");
+            m_User.WaitsForVisible(AddQuestionDialog.StartReferenceInput);
+
+            Log("17.Enter the chapter &verse number in the \"Scripture reference\" box.(e.g. 1PE 1:22)");
+            m_User.ClicksOn(AddQuestionDialog.StartReferenceControl);
+            m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceInput, $"ACT 2:40");
+
+            Log("18.Verify the yellow highlight appeared for reference passages");
+            Log("19.Verify the auto - scrolling happened and highlights the specific verse");
+            m_User.WaitsFor(() => m_User.GetsAttributeOf(AddQuestionDialog.Verse(2, 40), "class").Contains("highlight-segment"));
+
+            Log("     Close the Add Question dialog.");
+            m_User.ClicksOn(AddQuestionDialog.CancelButton);
+
+            Log("     Wait for the Add Question dialog to close.");
+            m_User.WaitsFor(() => m_User.AsksIsVisible(AddQuestionDialog.StartReferenceInput) == false);
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK045_QuestionHighlightsVerse has completed!");
+        }
+
+
         /// <dokimiondate>12/2/24</dokimiondate>
         [Test]
         [Category("Daily")]
