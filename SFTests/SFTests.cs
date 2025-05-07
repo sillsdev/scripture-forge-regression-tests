@@ -1121,6 +1121,118 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>12/1/24</dokimiondate>
+        [Test]
+        [Category("New")]
+        public void DOK038_InformWhenLackingPermission()
+        {
+            // Was TestLodge TC161
+            Log("In DOK038_InformWhenLackingPermission...");
+
+            Log("Setup steps");
+            Log("1.Open the Paratext application.");
+            Log("2.Click on the hamburger(menu) icon.");
+            Log("3.Click on the “Switch to full menu” arrow.");
+            Log("4.Click on ‘New Project’.");
+            Log("5.Verify that the Project Properties dialog box appears.");
+            Log("6.Click the “Edit” button next to the Short Name.");
+            Log("7.Verify that the “Edit Full Name” dialog box appears.");
+            Log("8.Enter ‘Sample French’ as the project name in the Full Name field.");
+            Log("9.Click the OK button.");
+            Log("10.Verify that the “Edit Full Name” dialog box disappears.");
+            Log("11.In the Language dropdown, select “French” as the project language.");
+            Log("12.In the Type of Project dropdown, select ‘Back Translation’ as the project type.");
+            Log("13.Select any available project from the Based On dropdown.");
+            Log("14.Verify that the red alert disappears once the base project is selected.");
+            Log("15.Verify that the registration message states: “This type of project inherits the registration of its base project.”");
+            Log("16.Click the OK button.");
+            Log("17.Verify that a Paratext dialog opens with the Create USFM 3 / Create USFM 2 button options.");
+            Log("18.Click the Create USFM 3 button.");
+            Log("19.Verify that the project is successfully created and a new window opens.");
+            Log("20.Click on the project hamburger icon in the Paratext application.");
+            Log("21.Click on the “Switch to full menu” arrow.");
+            Log("22.Click on the project hamburger icon again in the Paratext application.");
+            Log("23.Click on ‘Manage Books’ → ‘Create Books’.");
+            Log("24.Verify that the Create Book(s) dialog box opens.");
+            Log("25.Click the Choose button.");
+            Log("26.Verify that the Book to Create dialog box opens.");
+            Log("27.Select the books(e.g., Genesis, Matthew, Ruth, etc.) to be created in the project.");
+            Log("28.Click the OK button.");
+            Log("29.Verify that all selected books are created in the project.");
+            Log("30.Click on the project hamburger icon in the Paratext application.");
+            Log("31.Click on the “Switch to full menu” arrow.");
+            Log("32.Click Project Settings > User Permissions.");
+            Log("33.Verify that the User Setup dialog box opens.");
+            Log("34.Select the Select All checkbox, then click the OK button.");
+            Log("35.Click the OK button in the User Permissions dialog box.");
+            Log("36.Click on the hamburger icon in the Paratext application.");
+            Log("37.Click  ‘Project Settings’ → ‘User permissions’ → Book Permissions.");
+            Log("38.Uncheck some of the book permission((e.g., Genesis, Matthew) from the Book Permission dialog box.");
+            Log("39.Click the \"OK\" button.");
+            Log("40.Click the \"Other Permission\"  button.");
+            Log("41.Uncheck the permission for the user from the Other Permission dialog box.");
+            Log("42.Click the \"OK\" button.");
+            Log("43.Click on the hamburger icon in the Paratext application.");
+            Log("44.Click on ‘Send / Receive Projects’.");
+            Log("45.Verify that the dialog box displays the message: “Paratext sent the entire project.”");
+            Log("46.Close the dialog box by clicking the Close button.");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action Steps:");
+            Log("1.Open the URL https://qa.scriptureforge.org/ in any browser.");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click \"Login with Paratext\" on the login page.");
+            Log("4.Enter your Paratext credentials and click \"Login.\"");
+            Log("5.Verify that the user is logged in successfully.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("7.Click \"Connect\" on the \"Sample French\" project.");
+            Log("8.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Select \"DBL resources\" or any project from the \"Source Text (optional)\" dropdown list.");
+            Log("10.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("11.Click the \"Connect\" button.");
+            Log("12.Wait for a few minutes");
+            Log("13.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("14.Navigate to the “Edit & Review” page.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl("/translate/");
+
+            Log("15.Select a book by clicking the list box for a book that does not have permission.");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Acts"));
+
+            Log("16.Select the chapter by clicking the list box for a chapter that the book does not have permission to access");
+            Log("17.Verify all chapters do not have permission to edit the text.");
+            Log("18.Verify the warning message should appear above the quill box");
+            Log("19.Verify the warning message should have “ You don't have permission to edit this chapter, even though you have the Administrator role. Permissions can only be changed in Paratext ” text.");
+            string desired = "You don't have permission to edit this chapter, even though you have the Administrator role. Permissions can only be changed in Paratext";
+            for (int chapter = 1; chapter <= 28; chapter++)
+            {
+                m_User.ClicksOn(TranslatePage.ChapterSelector);
+                m_User.ClicksOn(TranslatePage.SelectChapter(chapter));
+                // Give the warning a chance to go away for the new chapter:
+                Thread.Sleep(TimeSpan.FromSeconds(1));
+                m_User.WaitsForVisible(TranslatePage.WarningNotice);
+                string actual = m_User.GetsTextOf(TranslatePage.WarningNotice);
+                Assert.That(actual, Contains.Substring(desired), "Warning matches expected.");
+            }
+
+            Log("20.Log out from the SF administrator.");
+            Log("We don't log out so the Admin can delete the project.");
+
+
+            Log("Clean - up Steps:");
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+
+            Log("DOK038_InformWhenLackingPermission has completed!");
+        }
+
+
         /// <dokimiondate>12/2/24</dokimiondate>
         [Test]
         [Category("Daily")]
@@ -6076,6 +6188,111 @@ namespace SFTests
 
             Log("UseCase_003 has completed!");
         }
+
+
+        // These are placeholders for tests I cannot or will not do for various reasons.
+        // They have dates so I can determine if the test case in Dokimion has changed so I can check 
+        // if the change allows me to automate the test.
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK001_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK002_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK004_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK005_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK006_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK007_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK008_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK009_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK010_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK011_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK012_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK013_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK014_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK015_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK016_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK017_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK018_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK019_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK020_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK021_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK022_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK023_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK024_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK025_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK026_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK027_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK028_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK032_DummyTestcase() { }
+
+        /// <dokimiondate>4/25/25</dokimiondate>
+        public void DOK033_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK034_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK035_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK037_DummyTestcase() { }
+
+
+
+
 
 
         /// <dokimiondate>1/1/01</dokimiondate>

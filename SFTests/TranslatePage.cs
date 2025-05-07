@@ -42,6 +42,7 @@ namespace SFTests
 
         // This may show up for different reasons:
         public static string AppNotice = "//app-notice";
+        public static string WarningNotice = "//*[@class='notice-content']";
 
         public static string SourceVerseText(int chapter, int verse) => SourcePane + $"//usx-segment[@data-segment='verse_{chapter}_{verse}']";
         public static string TargetVerseText(int chapter, int verse) => TargetPane + $"//usx-segment[@data-segment='verse_{chapter}_{verse}']";
