@@ -538,6 +538,7 @@ namespace SFTests
             m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
 
             Log("20.Click on the Sync with Paratext button");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.QuickClicks(SynchronizePage.SynchronizeButton);
 
             Log("21.Verify the progress bar is running");
@@ -581,6 +582,7 @@ namespace SFTests
 
             m_User.ClicksOn(PageCommon.Synchronize);
             m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
+            Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.ClicksOn(SynchronizePage.SynchronizeButton);
             m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
 
@@ -814,6 +816,7 @@ namespace SFTests
             m_User.ClicksOn(PageCommon.Synchronize);
 
             Log("25.Sync the project by clicking on the “Sync With Paratext” button");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
             DateTime start = DateTime.Now;
             m_User.ClicksOn(SynchronizePage.SynchronizeButton);
             LocatorWaitForOptions options = new();
@@ -1090,6 +1093,7 @@ namespace SFTests
             m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
 
             Log("17.Click the “Sync with Paratext” button.");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.QuickClicks(SynchronizePage.SynchronizeButton);
 
             Log("18.Verify the progress is started to sync with PT.");
@@ -2725,6 +2729,7 @@ namespace SFTests
             m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
 
             Log("27.Click the “Sync with Paratext” button");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
             DateTime start = DateTime.Now;
             m_User.ClicksOn(SynchronizePage.SynchronizeButton);
 
@@ -2752,8 +2757,9 @@ namespace SFTests
             m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
 
             Log("    Click the “Synchronize” button");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
             start = DateTime.Now;
-            m_User.ClicksOn(SynchronizePage.SynchronizeButton);
+            m_User.QuickClicks(SynchronizePage.SynchronizeButton);
 
             Log("    Verify the “Successfully synchronized” message appeared after the sync completes");
             m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
