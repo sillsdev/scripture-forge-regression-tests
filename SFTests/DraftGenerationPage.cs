@@ -20,6 +20,7 @@
         public static string LanguageCodesAreCorrectCheckbox = "//label[contains(text(),'language codes are correct')]";
         public static string SaveAndSyncButton = "//span[contains(text(),'Save & sync')]";
         public static string CloseButton = "//span[contains(text(),'Close')]";
+        public static string Notice = "//mat-card-title[contains(text(),'Saving draft sources')]";
 
         // Third page:
         public static string OldTestamentTranslateCheckBox = "//app-book-multi-select[contains(@data-test-id,'draft-stepper-translate-books')]//input[contains(@value,'OT')]";
