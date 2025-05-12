@@ -1396,6 +1396,112 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>12/1/24</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK049_HelpLinksOnFooter()
+        {
+            // Was TestLodge TC172
+            Log("In DOK049_HelpLinksOnFooter...");
+
+            m_Task.LogsOut();
+
+            Log("Action Steps:");
+
+            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/.");
+            m_User.GoesToUrl(SFTests.UrlBase);
+
+            Log("2.Verify that the user navigated to Scripture forge application");
+            m_User.WaitsForUrl(SFTests.UrlBase, true);
+
+            Log("3.Scroll down to the footer");
+            Log("4.Verify that the ‘Help’, ‘Terms’, ‘Privacy’, ‘Learn more’, ‘Community support’ links available on the footer");
+            m_User.WaitsForVisible(LoginPages.HelpButton);
+            m_User.WaitsForVisible(LoginPages.TermsButton);
+            m_User.WaitsForVisible(LoginPages.PrivacyButton);
+            m_User.WaitsForVisible(LoginPages.LearnMoreButton);
+            m_User.WaitsForVisible(LoginPages.CommunitySupportButton);
+
+            Log("5.Click on the ‘Help’ link");
+            m_User.ClicksOn(LoginPages.HelpButton);
+
+            Log("6.Verify that the user redirected to https://help.scriptureforge.org/ ");
+            // The help link opens a new tab, so get a list of pages to see if the correct one opened.
+            Thread.Sleep(TimeSpan.FromSeconds(5));
+            var pages = m_Context.Pages;
+            bool found = false;
+            foreach (var page in pages)
+            {
+                if (page.Url.ToLower().Contains("https://help.scriptureforge.org"))
+                {
+                    Log("Candidate Url for Help: " + page.Url);
+                    found = true;
+                    page.CloseAsync().Wait();
+                    break;
+                }
+            }
+            Assert.That(found, "The correct page was opened.");
+
+            Log("7.Click on the ‘Privacy’ link");
+            m_User.ClicksOn(LoginPages.PrivacyButton);
+
+            Log("8.Verify that the user redirected to https://qa.scriptureforge.org/Privacy ");
+            m_User.WaitsForUrl("https://qa.scriptureforge.org/Privacy", true);
+
+            Log("     Go back to home page.");
+            m_Page.GoBackAsync().Wait();
+
+            Log("9.Click on the ‘Terms’ link");
+            m_User.ClicksOn(LoginPages.TermsButton);
+
+            Log("10.Verify that the user redirected to https://qa.scriptureforge.org/Terms ");
+            m_User.WaitsForUrl("https://qa.scriptureforge.org/Terms", true);
+
+            Log("     Go back to home page.");
+            m_Page.GoBackAsync().Wait();
+
+            Log("11.Verify that the correct version is displayed on the footer");
+            // TODO, once I find out what "correct" means.
+
+            Log("12.Click on the ‘Learn more’ link");
+            m_User.ClicksOn(LoginPages.LearnMoreButton);
+
+            Log("13.Verify that the user redirected to https://qa.scriptureforge.org/learn-more ");
+            m_User.WaitsForUrl("https://help.scriptureforge.org/", true);
+
+            Log("     Go back to home page.");
+            m_Page.GoBackAsync().Wait();
+
+            Log("14.Click on the ‘Community support’ link");
+            m_User.ClicksOn(LoginPages.CommunitySupportButton);
+
+            Log("15.Verify that the user redirected to https://community.scripture.software.sil.org/c/scripture-forge/ ");
+            Thread.Sleep(TimeSpan.FromSeconds(5));
+            // The community support link opens a new tab, so get a list of pages to see if the correct one opened.
+            pages = m_Context.Pages;
+            found = false;
+            foreach (var page in pages)
+            {
+                Log("Candidate Url for Community Support: " + page.Url);
+                if (page.Url.ToLower().Contains("https://community.scripture.software.sil.org/c/scripture-forge"))
+                {
+                    found = true;
+                    page.CloseAsync().Wait();
+                    break;
+                }
+            }
+            Assert.That(found, "The correct page was opened.");
+
+            Log("16.Verify all the links in the footer in Arabic UI");
+            //  TODO?
+
+            Log("     Log back in");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("DOK049_HelpLinksOnFooter has completed!");
+        }
+
+
         /// <dokimiondate>12/2/24</dokimiondate>
         [Test]
         [Category("Daily")]

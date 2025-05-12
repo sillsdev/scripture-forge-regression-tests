@@ -4,7 +4,17 @@
     // logging into Scripture Forge.
     static class LoginPages
     {
+        // On the home page:
         public const string LoginButton = "//a[text()='Log In']";
+
+        // Items in the footer:
+        public const string TermsButton = "//footer//a[text()='Terms']";
+        public const string PrivacyButton = "//footer//a[text()='Privacy']";
+        public const string HelpButton = "//footer//a[text()='Help']";
+        public const string LearnMoreButton = "//footer//a[text()='Learn More']";
+        public const string CommunitySupportButton = "//footer//a[text()='Community Support']";
+
+        // On other pages:
         static public string WithParatextButton = "//div[contains(text(), 'in with Paratext')]";
         static public string SignUpWithGoogleButton = "//div[text()='Sign up with Google']";
         static public string ParatextEmailInput = "id=email";
