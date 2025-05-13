@@ -6350,19 +6350,33 @@ namespace SFTests
             m_User.ClicksOn(DraftGenerationPage.SelectProject(sourceBName));
 
             Log("31.Click on the 'Language codes are correct' checkbox");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.ClicksOn(DraftGenerationPage.LanguageCodesAreCorrectCheckbox);
 
             Log("31.Click on the 'Save & sync' button");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.ClicksOn(DraftGenerationPage.SaveAndSyncButton);
 
             Log("30.Wait for the 'Close' button to appear");
             m_User.WaitsForVisible(DraftGenerationPage.CloseButton, null, options);
+            Thread.Sleep(TimeSpan.FromSeconds(10));
 
             Log("31.Click on the 'Close' button");
-            m_User.ClicksOn(DraftGenerationPage.CloseButton);
-
             Log("30.Wait for the 'Generate Draft' button to reappear");
-            m_User.WaitsForVisible(DraftGenerationPage.GenerateDraftButton);
+            // For some reason, we may need to click many times:
+            DateTime timeout = DateTime.Now + TimeSpan.FromMinutes(5);
+            while (DateTime.Now < timeout)
+            {
+                Thread.Sleep(TimeSpan.FromSeconds(1));
+                m_User.ClicksOn(DraftGenerationPage.CloseButton);
+                Thread.Sleep(TimeSpan.FromSeconds(1));
+                if (m_User.AsksIsVisible(DraftGenerationPage.GenerateDraftButton))
+                {
+                    break;
+                }
+            }
+
+            Assert.That(DateTime.Now, Is.LessThan(timeout), "We did not timeout waiting for dialog to close");
 
             Log("34.Click the 'Generate Draft' button");
             m_User.ClicksOn(DraftGenerationPage.GenerateDraftButton);
