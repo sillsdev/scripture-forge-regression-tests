@@ -1505,9 +1505,9 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>1/1/01</dokimiondate>
+        /// <dokimiondate>12/1/24</dokimiondate>
         [Test]
-        [Category("New")]
+        [Category("Daily")]
         public void DOK052_SyncPortuguese()
         {
             // Was TestLodge TC177
@@ -1588,6 +1588,211 @@ namespace SFTests
             TryToDeleteCurrentProject();
 
             Log("DOK052_SyncPortuguese has completed!");
+        }
+
+
+        /// <dokimiondate>12/11/24</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK055_SendReceiveTimestamp()
+        {
+            // Was TestLodge TC180
+            Log("In DOK055_SendReceiveTimestamp...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action Steps:");
+            
+            Log("1.Open the URL https://qa.scriptureforge.org/  in any browser.");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click \"Login with Paratext\" on the login page.");
+            Log("4.Enter your Paratext credentials and click \"Login.\"");
+            Log("5.Verify that the user is logged in successfully.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("7.Click \"Connect\" on the \"Sample French\" project.");
+            Log("8.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Select \"DBL resources\" or any project from the \"Source Text (optional)\" dropdown list.");
+            Log("10.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("11.Click the \"Connect\" button.");
+            Log("12.Wait for a few minutes");
+            Log("13.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("14.Verify the \"Translator\" and “Community Checking” tasks should appear in the Navigation drawer.");
+            m_User.WaitsForVisible(PageCommon.TranslateSection);
+            m_User.WaitsForVisible(PageCommon.CommunityCheckingSection);
+
+            Log("15.Navigate to the \"Sync with Paratext\" page.");
+            m_User.ClicksOn(PageCommon.Synchronize);
+            m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
+
+            Log("16.Verify the \"Sync with Paratext\" button appeared");
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeButton);
+
+            Log("17.Click the \"Sync with Paratext\" button.");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+            DateTime start = DateTime.Now;
+            m_User.ClicksOn(SynchronizePage.SynchronizeButton);
+
+            Log("18.Verify the green \"Progress\" start.");
+            m_User.WaitsForVisible(SynchronizePage.SyncProgressBar);
+
+            Log("19.Verify the synchronization is complete and a successful message appeared on the snack bar.");
+            LocatorWaitForOptions options = new();
+            options.Timeout = 10 * 60 * 1000;        // 10 minutes in milliseconds
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
+            TimeSpan duration = DateTime.Now - start;
+            Log($"Synchronization took {duration.TotalSeconds} seconds");
+
+            Log("20.Verify the updated timestamp appeared.");
+            string timestamp = m_User.GetsTextOf(SynchronizePage.LastSyncTimestamp);
+            string today = DateTime.Today.ToString("MMMM d, yyyy");
+            Assert.That(timestamp, Contains.Substring(today));
+
+            Log("    Wait for message to go away");
+            m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
+
+            Log("Cleanup steps");
+            Log("   Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK055_SendReceiveTimestamp has completed!");
+        }
+
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK057_RefreshAndSync()
+        {
+            // Was TestLodge TC186
+            Log("In DOK057_RefreshAndSync...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action Steps:");
+            
+            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/. ");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click on the \"Login with Paratext\" on the login page.");
+            Log("4.Enter the Paratext admin credentials and click \"Login\".");
+            Log("5.Verify that the admin user is logged in successfully.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("7.Click \"Connect\" on the project \"Project Alpha\".");
+            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Select the DBL resources or any project as the Source project.");
+            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("11.Click on the “Connect” button");
+            Log("12.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true);
+
+            Log("13.Click on Edit and Review");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl("/translate/");
+
+            Log("14.Enter text content in the verses");
+            Log("   Select a book by clicking the books list box that has an empty chapter.");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
+
+            Log("   Select the empty chapter by clicking the list box. ");
+            // Chapter 1 has some content; Chapter 2 is empty
+            m_User.ClicksOn(TranslatePage.ChapterSelector);
+            m_User.ClicksOn(TranslatePage.SelectChapter(2));
+
+            // Give JavaScript for the page time to load...
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            Log("   Remove any existing text");
+            TranslatePage.EnterVerseText(2, m_User, true);
+
+            Log("   Enter the text");
+            string[] verses = TranslatePage.EnterVerseText(2, m_User);
+
+            // Give scripture forge a chance to digest the text...
+            Thread.Sleep(TimeSpan.FromSeconds(10));
+
+            Log("15.Refresh the webpage");
+            m_User.RefreshesPage();
+
+            Log("16.Verify that the text content in the verses are saved after the page reload");
+            TranslatePage.CheckVerses(m_User, 2, verses);
+
+            Log("17.Click on ‘Sync with Paratext’");
+            m_User.ClicksOn(PageCommon.Synchronize);
+
+            Log("18.Verify that the user navigates to the Synchronize page");
+            m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
+
+            Log("19.Click on  ‘Sync with Paratext’ button");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+            DateTime start = DateTime.Now;
+            m_User.ClicksOn(SynchronizePage.SynchronizeButton);
+
+            Log("20.Verify that the synchronization starts and completes successfully");
+            LocatorWaitForOptions options = new();
+            options.Timeout = 10 * 60 * 1000;        // 10 minutes in milliseconds
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
+            TimeSpan duration = DateTime.Now - start;
+            Log($"Synchronization took {duration.TotalSeconds} seconds");
+
+            // Wait for message to go away
+            m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
+
+            Log("Cleanup:");
+            Log("   Remove entered text.");
+            Log("   Click on Edit and Review");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl("/translate/");
+            Log("   Select a book by clicking the books list box that has an empty chapter.");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
+
+            Log("   Select the empty chapter by clicking the list box. ");
+            // Chapter 1 has some content; Chapter 2 is empty
+            m_User.ClicksOn(TranslatePage.ChapterSelector);
+            m_User.ClicksOn(TranslatePage.SelectChapter(2));
+
+            // Give JavaScript for the page time to load...
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            Log("   Remove the text");
+            TranslatePage.EnterVerseText(2, m_User, true);
+
+            Log("   Resync with removed text.");
+            Log("   Click on ‘Sync with Paratext’");
+            m_User.ClicksOn(PageCommon.Synchronize);
+
+            Log("   Verify that the user navigates to the Synchronize page");
+            m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
+
+            Log("   Click on  ‘Sync with Paratext’ button");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+            start = DateTime.Now;
+            m_User.ClicksOn(SynchronizePage.SynchronizeButton);
+
+            Log("   Verify that the synchronization starts and completes successfully");
+            options = new();
+            options.Timeout = 10 * 60 * 1000;        // 10 minutes in milliseconds
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
+            duration = DateTime.Now - start;
+            Log($"   Synchronization took {duration.TotalSeconds} seconds");
+
+            // Wait for message to go away
+            m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
+
+            Log("   Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK057_RefreshAndSync has completed!");
         }
 
 
@@ -6699,6 +6904,15 @@ namespace SFTests
 
         /// <dokimiondate>12/1/24</dokimiondate>
         public void DOK051_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK053_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK056_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK058_DummyTestcase() { }
 
 
 

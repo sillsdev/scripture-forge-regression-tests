@@ -19,6 +19,7 @@ namespace SFTests
         public static string SynchronizeMessage = "//mat-hint[@id='sync-message']";
         public static string SynchronizeSuccessMessage = "//div[contains(text(),'Successfully synchronized')]";
         public static string SynchronizeFailureMessage = "//*[@id='sync-failure-support-message']";
+        public static string LastSyncTimeStamp = "//*[@id='date-last-sync']";
 
     }
 }
