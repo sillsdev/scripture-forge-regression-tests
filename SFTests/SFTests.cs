@@ -387,6 +387,9 @@ namespace SFTests
             // If there is an error dialog showing, close it
             CloseErrorDialog();
 
+            // Restore language to English if it wasn't already.
+            SetUiLanguageToEnglish();
+
             // Save the trace for this test case
             Log("Saving the trace");
             if (m_TracingActive)
@@ -1499,6 +1502,92 @@ namespace SFTests
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
 
             Log("DOK049_HelpLinksOnFooter has completed!");
+        }
+
+
+        /// <dokimiondate>1/1/01</dokimiondate>
+        [Test]
+        [Category("New")]
+        public void DOK052_SyncPortuguese()
+        {
+            // Was TestLodge TC177
+            Log("In DOK052_SyncPortuguese...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open the URL https://qa.scriptureforge.org/  in any browser.");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click \"Login with Paratext\" on the login page.");
+            Log("4.Enter your Paratext credentials and click \"Login.\"");
+            Log("5.Verify that the user is logged in successfully.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("7.Click \"Connect\" on the \"Sample French\" project.");
+            Log("8.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Select \"DBL resources\" or any project from the \"Source Text (optional)\" dropdown list.");
+            Log("10.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("11.Click the \"Connect\" button.");
+            Log("12.Wait for a few minutes");
+            Log("13.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("14.Verify the “Community checking” task should have some book in the Navigation drawer.");
+            ;   // TODO: Dokimion needs to be updated; it isn't there...
+
+            Log("15.Click the “Questions & Answers” in the navigation drawer under the \"Community checking\" task.");
+            m_User.ClicksOn(PageCommon.CommunityQandA);
+
+            Log("16.Change the UI from English to Portuguese by clicking the language icon.");
+            Log("   Click the language icon.");
+            m_User.ClicksOn(PageCommon.LanguageMenu);
+
+            Log("   Verify the \"Language\" list should appear.");
+            m_User.WaitsForVisible(PageCommon.Portuguese);
+
+            Log("   Select any language(e.g Spanish) from the list box.");
+            m_User.ClicksOn(PageCommon.Portuguese);
+
+            Log("17.Verify the UI component changes to Portuguese.");
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.TranslateSection).Contains("Traduzir"));
+
+            Log("18.Navigate to the \"Syn with Paratext\" page.");
+            m_User.ClicksOn(PageCommon.Synchronize);
+            m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
+
+            Log("19.Verify the \"Syn with Paratext\" button appeared");
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeButton);
+
+            Log("20.Click the \"Sync with Paratext\" button.");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+            m_User.QuickClicks(SynchronizePage.SynchronizeButton);
+
+            Log("21.Verify the green \"Progress\" start.");
+            // We need to wait for the actual project synching, not just the initial steps
+            m_User.WaitsFor(() =>
+            {
+                string headerText = m_User.GetsTextOf(SynchronizePage.ProgressDialogHeader);
+                return headerText.Contains("Scripture Forge Test Project1");
+            });
+
+            Log("22.Click the cancel button when the sync state is in progress.");
+            m_User.ClicksOn(SynchronizePage.CancelButton);
+
+            Log("23.Verify email address appeared for the sync failed message for Portuguese UI.");
+            m_User.WaitsFor(() => m_User.GetsTextOf(SynchronizePage.SynchronizeFailureMessage).Contains("help@scriptureforge.org"));
+
+            Log("Cleanup steps");
+            Log("    Restore the UI language to English");
+            SetUiLanguageToEnglish();
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK052_SyncPortuguese has completed!");
         }
 
 
@@ -3396,7 +3485,7 @@ namespace SFTests
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.Header).Contains("Generar borradores de traducción"));
 
             Log("29.    Click on the Sync with Paratext");
-            m_User.ClicksOn(PageCommon.SynchronizeSpanish);
+            m_User.ClicksOn(PageCommon.Synchronize);
 
             Log("30.    Verify that all the components have been translated to the selected language.");
             m_User.WaitsFor(() => m_User.GetsTextOf(SynchronizePage.Header).Contains("Sincronizar"));
@@ -6596,6 +6685,21 @@ namespace SFTests
         /// <dokimiondate>12/1/24</dokimiondate>
         public void DOK043_DummyTestcase() { }
 
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK046_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK047_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK048_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK050_DummyTestcase() { }
+
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK051_DummyTestcase() { }
+
 
 
 
@@ -6610,8 +6714,15 @@ namespace SFTests
             // Was not in TestLodge
             Log("In DOKxxx_FailingTest...");
 
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
             Assert.Fail("This test is designed to fail to make sure failures are properly reported");
             Assert.Fail("This test is incomplete");
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
 
             Log("DOKxxx_FailingTest has completed!");
         }

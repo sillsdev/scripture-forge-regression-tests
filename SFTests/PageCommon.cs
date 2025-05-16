@@ -24,6 +24,7 @@ namespace SFTests
         // The Language menu items:
         static public string EnglishUS = "//span[text()='English (US)']/ancestor::button";
         static public string Spanish = "//span[text()='Español']/ancestor::button";
+        static public string Portuguese = "//span[text()='Português']/ancestor::button";
 
         // The Help menu items:
         static public string VersionText = "//div[@id='version-number']";
@@ -58,8 +59,7 @@ namespace SFTests
 
         // Items at bottom of left side:
         private const string AdminScope = "//mat-nav-list[@id='admin-pages-menu-list']";
-        static public string Synchronize = AdminScope + "//*[contains(text(),'Sync with Paratext')]";
-        static public string SynchronizeSpanish = AdminScope + "//*[contains(text(),'Sincronizar')]";
+        static public string Synchronize = AdminScope + "//*[@id='sync-icon']";
         static public string SyncIcon = AdminScope + "//*[@id='sync-icon']";
         static public string Users = AdminScope + "//*[contains(text(),'Users')]";
         static public string UsersSpanish = AdminScope + "//*[contains(text(),'Usuarios')]";
