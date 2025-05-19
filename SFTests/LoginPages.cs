@@ -8,6 +8,7 @@
         public const string LoginButton = "//a[text()='Log In']";
 
         // Items in the footer:
+        public const string Copyright = "//li[@class='copyright']";
         public const string TermsButton = "//footer//a[text()='Terms']";
         public const string PrivacyButton = "//footer//a[text()='Privacy']";
         public const string HelpButton = "//footer//a[text()='Help']";
