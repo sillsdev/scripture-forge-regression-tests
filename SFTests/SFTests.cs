@@ -6343,12 +6343,6 @@ namespace SFTests
             Log("31.Click on the 'Close' button");
             m_User.ClicksOn(DraftGenerationPage.CloseButton);
 
-            Log("    Wait for the 'Saving' notice to appear");
-            m_User.WaitsForVisible(DraftGenerationPage.Notice);
-
-            Log("    Click on the 'Close' button");
-            m_User.ClicksOn(DraftGenerationPage.CloseButton);
-
             Log("30.Wait for the 'Generate Draft' button to reappear");
             m_User.WaitsForVisible(DraftGenerationPage.GenerateDraftButton);
 
