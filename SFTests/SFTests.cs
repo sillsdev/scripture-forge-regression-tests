@@ -1,3 +1,5 @@
+// #define PLAYWRIGHT_TRACING
+
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -11,7 +13,6 @@ using NUnit.Framework;
 using NUnit.Framework.Internal;
 
 using TextCopy;     // For ClipboardService
-
 
 namespace SFTests
 {
@@ -29,7 +30,10 @@ namespace SFTests
         private User m_User;
         private Task m_Task;
 
+#if PLAYWRIGHT_TRACING
         private bool m_TracingActive;
+#endif
+
         private bool m_SavedVersion;
         private string m_RootFolder;
 
@@ -132,6 +136,7 @@ namespace SFTests
             // })
             //");
 
+#if PLAYWRIGHT_TRACING
             // Start the tracing capability
             Log("Start Tracing");
             m_Context.Tracing.StartAsync(new()
@@ -140,8 +145,8 @@ namespace SFTests
                     Snapshots = true,
                     Sources = true
                 }).Wait();
-
             m_TracingActive = false;
+#endif
 
             // Set up our user
             Log("Open Page");
@@ -167,11 +172,12 @@ namespace SFTests
         public void OneTimeSetUp()
         {
             Log("In OneTimeSetUp()");
-            
+
+#if PLAYWRIGHT_TRACING
             // Start new trace for setup:
             m_Context.Tracing.StartChunkAsync().Wait();
             m_TracingActive = true;
-
+#endif
             // log in so we can do some initial cleanup
             try
             {
@@ -198,6 +204,7 @@ namespace SFTests
             TryToDeleteCurrentProject();
 
             // Save the setup trace
+#if PLAYWRIGHT_TRACING
             if (m_TracingActive)
             {
                 m_Context.Tracing.StopChunkAsync(new()
@@ -206,15 +213,16 @@ namespace SFTests
                 }).Wait();
                 m_TracingActive = false;
             }
-
+#endif
         }
 
         [OneTimeTearDown]
         public void OneTimeTearDown()
         {
             Log("In OneTimeTearDown()");
-            
+
             // If someone's trace didn't get saved, save it for them
+#if PLAYWRIGHT_TRACING
             if (m_TracingActive)
             {
                 m_Context.Tracing.StopChunkAsync(new()
@@ -237,7 +245,7 @@ namespace SFTests
                     }).Wait();
                 m_TracingActive = false;
             }
-
+#endif
             // Close the browser pages we've been using
             m_Page.CloseAsync().Wait();
             //m_Context.CloseAsync().Wait();
@@ -267,8 +275,10 @@ namespace SFTests
             SetUiLanguageToEnglish();
 
             // Start new trace for this test case:
+#if PLAYWRIGHT_TRACING
             m_Context.Tracing.StartChunkAsync().Wait();
             m_TracingActive = true;
+#endif
 
             // Save the version, once
             if (!m_SavedVersion && m_User.AsksIsVisible(PageCommon.HelpMenu))
@@ -391,6 +401,7 @@ namespace SFTests
             SetUiLanguageToEnglish();
 
             // Save the trace for this test case
+#if PLAYWRIGHT_TRACING
             Log("Saving the trace");
             if (m_TracingActive)
             {
@@ -401,6 +412,7 @@ namespace SFTests
                 }).Wait();
                 m_TracingActive = false;
             }
+#endif
 
             // Delete the current project if it isn't already deleted
             // Don't delete so project remains for others to look at it after test has completed.
@@ -550,7 +562,7 @@ namespace SFTests
             {
                 string headerText = m_User.GetsTextOf(SynchronizePage.ProgressDialogHeader);
                 return headerText.Contains("Scripture Forge Test Project1");
-            });
+            }, 300, "Wait for project name to show in progress");
 
             Log("22.Click the cancel button.");
             m_User.ClicksOn(SynchronizePage.CancelButton);
@@ -1105,7 +1117,7 @@ namespace SFTests
             {
                 string headerText = m_User.GetsTextOf(SynchronizePage.ProgressDialogHeader);
                 return headerText.Contains("Scripture Forge Test Project1");
-            });
+            }, 300, "Wait for project name to show in progress");
 
             Log("19.Click the cancel button.");
             m_User.ClicksOn(SynchronizePage.CancelButton);
@@ -1571,7 +1583,7 @@ namespace SFTests
             {
                 string headerText = m_User.GetsTextOf(SynchronizePage.ProgressDialogHeader);
                 return headerText.Contains("Scripture Forge Test Project1");
-            });
+            }, 300, "Wait for project name to show in progress");
 
             Log("22.Click the cancel button when the sync state is in progress.");
             m_User.ClicksOn(SynchronizePage.CancelButton);
