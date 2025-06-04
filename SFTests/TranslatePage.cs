@@ -119,7 +119,10 @@ namespace SFTests
                 else
                 {
                     user.PressKeysOn(TargetVerseText(chapter, i + 1), verses[i]);
+                    Thread.Sleep(TimeSpan.FromSeconds(5));
+                    user.ClicksOn(TargetVerseText(chapter, i + 2));
                 }
+                Thread.Sleep(TimeSpan.FromSeconds(5));
             }
             return verses;
         }

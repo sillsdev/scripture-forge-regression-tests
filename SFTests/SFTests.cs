@@ -1661,7 +1661,7 @@ namespace SFTests
 
             Log("20.Verify the updated timestamp appeared.");
             string timestamp = m_User.GetsTextOf(SynchronizePage.LastSyncTimestamp);
-            string today = DateTime.Today.ToString("MMMM d, yyyy");
+            string today = DateTime.Today.ToString("MMM d, yyyy");
             Assert.That(timestamp, Contains.Substring(today));
 
             Log("    Wait for message to go away");
