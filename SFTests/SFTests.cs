@@ -1807,6 +1807,77 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>12/1/24</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK060_AddingCheckerUser()
+        {
+            // Was TestLodge TC191
+            // Was not in TestLodge
+            Log("In DOK060_AddingCheckerUser...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action Steps:");
+            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/. ");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click on the \"Login with Paratext\" on the login page.");
+            Log("4.Enter the Paratext admin credentials and click \"Login\".");
+            Log("5.Verify that the admin user is logged in successfully.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("7.Click \"Connect\" on the project \"Project Alpha\".");
+            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Select the DBL resources or any project as the Source project.");
+            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("11.Click on the “Connect” button");
+            Log("12.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("13.Click on the Users page in the Navigation drawer");
+            m_User.ClicksOn(PageCommon.Users);
+
+            Log("14.Click on the Share button");
+            Log("15.Select the role as ‘Community checker’");
+            Log("16.Select the invite language as English");
+            Log("17.Click on the ‘copy link’ button");
+            Log("18.Verify that the invite link is copied to the clipboard");
+            string link = m_Task.GetLink();
+
+            Log("    Since we share one browser instance, logout from Project administrator");
+            m_Task.LogsOut();
+            Thread.Sleep(TimeSpan.FromSeconds(10));
+
+            Log("19.Launch Firefox browser");
+            Log("20.Paste the URL");
+            Log("21.Verify that the user(checker user) redirected to the join page");
+            Log("22.Enter the name of the checker user(e.g.Tom Cruise)");
+            Log("23.Click on the “Join” button");
+            m_Task.LogsInWithLink(Settings["CheckerName"], link);
+
+            Log("24.Verify that the user joins the project as a checker user");
+            // Checking user should see these:
+            m_User.WaitsForVisible(PageCommon.CommunityCheckingSection);
+            m_User.WaitsForVisible(PageCommon.CommunityCheckingMyProgress);
+            m_User.WaitsForVisible(PageCommon.CommunityQandA);
+            // Checking user should not see these:
+            Assert.That(m_User.AsksIsVisible(PageCommon.TranslateOverview), Is.False, "Translate, Overview should not appear");
+            Assert.That(m_User.AsksIsVisible(PageCommon.TranslateEditAndReview), Is.False, "Translate, Edit and Review should not appear");
+            Assert.That(m_User.AsksIsVisible(PageCommon.TranslateGenerateDraft), Is.False, "Translate, Generate Draft should not appear");
+
+            Log("25.Verify that no error message thrown for the checker user");
+            // Done in TearDown
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK060_AddingCheckerUser has completed!");
+        }
+
+
         /// <dokimiondate>12/2/24</dokimiondate>
         [Test]
         [Category("Daily")]

@@ -51,7 +51,8 @@ namespace SFTests
         static public string TranslateEditAndReviewSpanish = NavigationItems + "//span[contains(text(), 'Editar y revisar')]";
         static public string TranslateGenerateDraft = NavigationItems + "//span[contains(text(), 'Generate draft')]";
         static public string TranslateGenerateDraftSpanish = NavigationItems + "//span[contains(text(), 'Generar borrador')]";
-        static public string CommunityCheckingSection = NavigationItems + "/mat-list-item[2]/span";
+        static public string CommunityCheckingSection = NavigationItems + "//span[contains(text(),'Community Checking')]";
+        static public string CommunityCheckingMyProgress = NavigationItems + "//span[contains(text(), 'My progress')]";
         static public string CommunityCheckingManageQuestions = NavigationItems + "//span[contains(text(), 'Manage questions')]";
         static public string CommunityCheckingManageQuestionsSpanish = NavigationItems + "//span[contains(text(), ' Administrar preguntas ')]";
         static public string CommunityQandA = NavigationItems + "//span[contains(text(), 'Questions & answers')]";
