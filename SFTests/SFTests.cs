@@ -3831,6 +3831,9 @@ namespace SFTests
                 m_User.CurrentUrl.Contains(ProjectsPage.UrlSuffix)  // Already logged in
                 );
 
+            // Pause to let SF settle down
+            Thread.Sleep(TimeSpan.FromSeconds(5));
+
             Log("Action steps:");
             Log("1.Click the Login button.");
             Log("2.Click on the Login with Paratext button.");
