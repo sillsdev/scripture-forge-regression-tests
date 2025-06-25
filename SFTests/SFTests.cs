@@ -3455,6 +3455,36 @@ namespace SFTests
             Log("12.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
+
+            Log("Additional setup: Clear out the chapter we will be adding text to...");
+            Log("   Navigate to the “Edit & Review” page ");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl("/translate/");
+            Log("   Select a book by clicking the books list box that has an empty chapter.");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
+            Log("   Select the empty chapter by clicking the list box. ");
+            // Chapter 1 has some content; Chapter 2 is empty
+            m_User.ClicksOn(TranslatePage.ChapterSelector);
+            m_User.ClicksOn(TranslatePage.SelectChapter(2));
+            // Give JavaScript for the page time to load...
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            Log("   Enter some text in the empty 1 to 15 verse boxes");
+            TranslatePage.EnterVerseText(2, m_User, erase: true);
+            Log("   Navigate to the Sync with Paratext page");
+            m_User.ClicksOn(PageCommon.Synchronize);
+            m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
+            Log("   Click on the Sync with Paratext button");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+            m_User.ClicksOn(SynchronizePage.SynchronizeButton);
+            Log("   Verify the message appeared as “Successfully synchronized Sample French with Paratext.” after synchronization.");
+            LocatorWaitForOptions locatorWaitForOptions = new();
+            locatorWaitForOptions.Timeout = 10 * 60 * 1000;        // 10 minutes in milliseconds
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, locatorWaitForOptions);
+            Log("   Wait for message to go away");
+            m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
+
+
             Log("13.Navigate to the Settings page");
             m_User.ClicksOn(PageCommon.Settings);
 
@@ -3497,6 +3527,7 @@ namespace SFTests
 
             Log("22.Observe the trained segments count in the “Suggestion Engine”");
             string trainedSegmentsCount = m_User.GetsTextOf(TranslatePage.TrainedSegmentCount);
+            Log($"The trained segments count is {trainedSegmentsCount}");
 
             // Sometimes gets stuck training and shows zero trained segments:
             if (trainedSegmentsCount == "0")
@@ -3541,12 +3572,40 @@ namespace SFTests
             {
                 Assert.Fail("The trained counts did not increase when retrained. See SF-2740");
             }
+            Log($"The trained segments count is now {trainedSegmentsCount}");
 
             Log("28.Verify the edited book count segment in the “Progress” pane.");
             Assert.That(m_User.GetsTextOf(TranslatePage.BookStatus(1)), Is.EqualTo(countText), "Progress should match after retraining");
 
             Log("29.Verify the progress circle range increased in the book.");
             // TODO
+
+            Log("Additional cleanup: Clear out the chapter so other tests can use it.");
+            Log("   Navigate to the “Edit & Review” page ");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl("/translate/");
+            Log("   Select a book by clicking the books list box that has an empty chapter.");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
+            Log("   Select the empty chapter by clicking the list box. ");
+            // Chapter 1 has some content; Chapter 2 is empty
+            m_User.ClicksOn(TranslatePage.ChapterSelector);
+            m_User.ClicksOn(TranslatePage.SelectChapter(2));
+            // Give JavaScript for the page time to load...
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            Log("   Enter some text in the empty 1 to 15 verse boxes");
+            TranslatePage.EnterVerseText(2, m_User, erase: true);
+            Log("   Navigate to the Sync with Paratext page");
+            m_User.ClicksOn(PageCommon.Synchronize);
+            m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
+            Log("   Click on the Sync with Paratext button");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+            m_User.ClicksOn(SynchronizePage.SynchronizeButton);
+            Log("   Verify the message appeared as “Successfully synchronized Sample French with Paratext.” after synchronization.");
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, locatorWaitForOptions);
+            Log("   Wait for message to go away");
+            m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
+
 
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
