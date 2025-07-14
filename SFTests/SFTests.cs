@@ -23,6 +23,7 @@ namespace SFTests
         public static string ProjectGuid = "";
         public static Dictionary<string, string> Settings = new();
 
+        private BrowserTypeLaunchPersistentContextOptions BrowserOptions;
         private IBrowserContext m_Context;
 
         // Our "user"
@@ -97,7 +98,7 @@ namespace SFTests
             Log("Start up Playwright");
             IPlaywright playwright = Playwright.CreateAsync().Result;
 
-            var options = new BrowserTypeLaunchPersistentContextOptions
+            BrowserOptions = new BrowserTypeLaunchPersistentContextOptions
             {
                 Headless = false,
                 //SlowMo = 1000, 
@@ -105,9 +106,9 @@ namespace SFTests
                 Permissions = new[] {"clipboard-write", "clipboard-read"},
                 Args = ["--disable-features=DevToolsDebuggingRestrictions"]
             };
-            options.ViewportSize = new ViewportSize();
-            options.ViewportSize.Width = 1500;
-            options.ViewportSize.Height = 700;
+            BrowserOptions.ViewportSize = new ViewportSize();
+            BrowserOptions.ViewportSize.Width = 1500;
+            BrowserOptions.ViewportSize.Height = 700;
 
             // Get the context, which is needed for the "Tracing" capability
 
@@ -118,7 +119,7 @@ namespace SFTests
             Log("Launch browser");
             m_Context = playwright.Chromium.LaunchPersistentContextAsync(
                 Settings["ChromeConfig"],
-                options).Result;
+                BrowserOptions).Result;
 
 
             //            // Nathaniel suggested this as a way to convince Chrome that it isn't being run in an automated way:
@@ -248,7 +249,7 @@ namespace SFTests
 #endif
             // Close the browser pages we've been using
             m_Page.CloseAsync().Wait();
-            //m_Context.CloseAsync().Wait();
+            m_Context.CloseAsync().Wait();
             Log("Exiting OneTimeTearDown()");
         }
 
@@ -259,6 +260,25 @@ namespace SFTests
             Log("");
             Log($"In SetupForEachTest() for {TestContext.CurrentContext.Test.Name}");
 
+            // Close the browser pages we've been using
+            Log("Closing browser");
+            m_Page.CloseAsync().Wait();
+            m_Context.CloseAsync().Wait();
+
+            Log("Start up Playwright");
+            IPlaywright playwright = Playwright.CreateAsync().Result;
+
+            Log("Launch browser");
+            m_Context = playwright.Chromium.LaunchPersistentContextAsync(
+                Settings["ChromeConfig"],
+                BrowserOptions).Result;
+
+            // Set up our user
+            Log("Open Page");
+            m_Page = m_Context.NewPageAsync().Result;
+            m_User = new User(m_Page);
+            m_Task = new Task(m_User);
+            
             // If there is an error dialog showing, close it
             CloseErrorDialog();
 
