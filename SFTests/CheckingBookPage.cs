@@ -26,7 +26,7 @@ namespace SFTests
         public static string ResolvedButton = "//span[@class='mat-mdc-menu-item-text'][contains(text(),'Answers marked resolved')]";
 
         public static string QuestionListItems = $"//app-checking-questions//mat-list-item";
-        public static string SelectQuestion(int q) => $"//app-checking-questions/mat-list/mat-list-item[{q}]";
+        public static string SelectQuestion(int q) => $"//app-checking-questions//button[{q}]";
         public static string QuestionText(int q) => SelectQuestion(q) + "//div[@class='question-text']";
         public static string QuestionIsSelected(int q) => SelectQuestion(q) + "[contains(@class,'selected')]";
         public static string QuestionIsUnread(int q) => SelectQuestion(q) + "[contains(@class,'question-unread')]";
