@@ -506,7 +506,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK003_CancelSync()
@@ -519,64 +519,92 @@ namespace SFTests
             Log("   Automation does none of the above; it uses an existing Paratext project.");
 
             Log("Action Steps:");
-            Log("1.Open the URL https://qa.scriptureforge.org/  in any browser");
-            Log("2.Click the 'Login' button.");
-            Log("3.Click on the 'Login with Paratext' on the login page.");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click the 'Login' button.");
+            Log("4.Click on the 'Login with Paratext' on the login page.");
             Log("4.Enter the Paratext credentials and click 'Login'.");
-            Log("5.Verify that the user is logged in successfully.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
 
-            Log("6.Verify that the user lands on the 'My projects' page upon successful login.");
-            Log("7.Click 'Connect' on the project 'Sample French'.");
-            Log("8.Verify that the page is redirected to the 'Connect Paratext Project' page.");
-            Log("9.Select the DBL resources or any project from the Source text(optional) dropdown list.");
-            Log("10.Verify that the 'Enable Community Checking' checkbox is checked.");
-            Log("11.Click the “Connect” button.");
-            Log("12.Wait for a few minutes for the progress to complete.");
-            Log("13.Verify that the project is connected successfully.");
+            Log("10.Verify that the user lands on the 'My projects' page upon successful login.");
+            Log("11.Click 'Connect' on the project 'Sample French'.");
+            Log("12.Verify that the page is redirected to the 'Connect Paratext Project' page.");
+            Log("13.Select the DBL resources or any project from the Source text(optional) dropdown list.");
+            Log("14.Verify that the 'Enable Community Checking' checkbox is checked.");
+            Log("15.Click the “Connect” button.");
+            Log("16.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
-            Log("14.Click on the “Edit & review” section from the navigation menu");
+            Log("17.Click on the “Edit & review” section from the navigation menu");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
             m_User.WaitsForUrl("/translate/");
 
-            Log("15.Select the book and chapter from the dropdown in the header");
+            Log("18.Select the book and chapter from the dropdown in the header");
             m_User.ClicksOn(TranslatePage.BookSelector);
             m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
 
             m_User.ClicksOn(TranslatePage.ChapterSelector);
             m_User.ClicksOn(TranslatePage.SelectChapter(1));
 
-            Log("16.Click on the empty verse");
-            Log("17.Enter some text in the empty verse boxes from(v5 to v15)");
+            Log("19.Enter some text content in the empty verse boxes from verse 1 to verse 5.");
+            // At least some of these Sleeps are necessary for the text to be
+            // correct when we read it back after the refresh.  I didn't take the 
+            // time to figure out which ones and for how long.  But these were 
+            // enough for the test to pass fairly consistently.
             m_User.ClicksOn(TranslatePage.TargetVerseText(1, 1));
             Thread.Sleep(TimeSpan.FromSeconds(1));
 
             // There might be existing text left over from a previous test, so clear it:
             m_User.ClearTextOf(TranslatePage.TargetVerseText(1, 1));
+            Thread.Sleep(TimeSpan.FromSeconds(2));
 
             m_User.PressKeysOn(TranslatePage.TargetVerseText(1, 1), "This is my text.");
+            Thread.Sleep(TimeSpan.FromSeconds(2));
 
             m_User.ClearTextOf(TranslatePage.TargetVerseText(1, 2));
+            Thread.Sleep(TimeSpan.FromSeconds(2));
 
             m_User.PressKeysOn(TranslatePage.TargetVerseText(1, 2), "This is more text for verse two.");
+            Thread.Sleep(TimeSpan.FromSeconds(2));
 
             m_User.ClearTextOf(TranslatePage.TargetVerseText(1, 3));
+            Thread.Sleep(TimeSpan.FromSeconds(2));
 
             m_User.PressKeysOn(TranslatePage.TargetVerseText(1, 3), "This is my final text for verse three.");
+            Thread.Sleep(TimeSpan.FromSeconds(2));
 
-            Log("18.Verify the text saved in the verse boxes when moving the mouse cursor in empty verse boxes");
+            // Click somewhere else to indicate we are done with verse 3:
             m_User.ClicksOn(TranslatePage.TargetVerseText(1, 4));
 
-            Log("19.Navigate to the Sync with Paratext page");
+            Log("20.Reload the webpage");
+
+            m_User.RefreshesPage();
+
+            // Give a chance for the old page to go away and a new one appear:
+            Thread.Sleep(TimeSpan.FromSeconds(10));
+
+            Log("21.Verify that the text content entered in the previous step persists after page refresh");
+            string text = m_User.GetsTextOf(TranslatePage.TargetVerseText(1, 1));
+            Assert.That(text, Is.EqualTo("This is my text."));
+            text = m_User.GetsTextOf(TranslatePage.TargetVerseText(1, 2));
+            Assert.That(text, Is.EqualTo("This is more text for verse two."));
+            text = m_User.GetsTextOf(TranslatePage.TargetVerseText(1, 3));
+            Assert.That(text, Is.EqualTo("This is my final text for verse three."));
+
+            Log("22.Navigate to the Sync with Paratext page from the navigation drawer.");
             m_User.ClicksOn(PageCommon.Synchronize);
             m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
 
-            Log("20.Click on the Sync with Paratext button");
+            Log("23.Click on the Sync with Paratext button");
             Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.QuickClicks(SynchronizePage.SynchronizeButton);
 
-            Log("21.Verify the progress bar is running");
+            Log("24.Verify the progress bar is running");
             // We need to wait for the actual project synching, not just the initial steps
             m_User.WaitsFor(() =>
             {
@@ -584,16 +612,16 @@ namespace SFTests
                 return headerText.Contains("Scripture Forge Test Project1");
             }, 300, "Wait for project name to show in progress");
 
-            Log("22.Click the cancel button.");
+            Log("25.Click the cancel button.");
             m_User.ClicksOn(SynchronizePage.CancelButton);
 
-            Log("23.Verify that the Sync is cancelled and displayed with this message, “Something went wrong the last time Scripture Forge attempted to synchronize the project with Paratext.If it still doesn't work after you try again, please report the problem by writing to help@scriptureforge.org.”");
+            Log("26.Verify that the Sync is cancelled and displayed with this message, “Something went wrong the last time Scripture Forge attempted to synchronize the project with Paratext.If it still doesn't work after you try again, please report the problem by writing to help@scriptureforge.org.”");
             m_User.WaitsForVisible(SynchronizePage.SynchronizeFailureMessage);
 
-            Log("24.Click on the Sync with Paratext button");
+            Log("27.Click on the Sync with Paratext button");
             m_User.ClicksOn(SynchronizePage.SynchronizeButton);
 
-            Log("25.Verify the message appeared as “Successfully synchronized Sample French with Paratext.” after synchronization.");
+            Log("28.Verify the message appeared as “Successfully synchronized Sample French with Paratext.” after synchronization.");
             LocatorWaitForOptions options = new();
             options.Timeout = 10 * 60 * 1000;        // 10 minutes in milliseconds
             m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
@@ -750,7 +778,7 @@ namespace SFTests
         }
 
         // Can't do Action step 22
-        /// <dokimiondate>3/16/25</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         [Test]
         [Category("Can't Do")]
         public void DOK030_DetectDuplicateNotes()
@@ -6938,127 +6966,127 @@ namespace SFTests
         // They have dates so I can determine if the test case in Dokimion has changed so I can check 
         // if the change allows me to automate the test.
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK001_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK002_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK004_DummyTestcase() { }
 
         /// <dokimiondate>12/1/24</dokimiondate>
         public void DOK005_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK006_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK007_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK008_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK009_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK010_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK011_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK012_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK013_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK014_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK015_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK016_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK017_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK018_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK019_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK020_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK021_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK022_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK023_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK024_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK025_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK026_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK027_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK028_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK032_DummyTestcase() { }
 
         /// <dokimiondate>4/25/25</dokimiondate>
         public void DOK033_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK034_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK035_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK037_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK039_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK040_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK041_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK042_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK043_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK046_DummyTestcase() { }
 
         /// <dokimiondate>12/1/24</dokimiondate>
         public void DOK047_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK048_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK050_DummyTestcase() { }
 
         /// <dokimiondate>12/1/24</dokimiondate>
