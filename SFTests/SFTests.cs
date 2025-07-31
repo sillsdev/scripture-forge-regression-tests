@@ -840,34 +840,38 @@ namespace SFTests
             Log("   Automation does none of the above; it uses an existing Paratext project.");
 
             Log("Action Steps:");
-            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/. ");
-            Log("2.Click the \"Login\" button.");
-            Log("3.Click on the \"Login with Paratext\" on the login page.");
-            Log("4.Enter the Paratext admin credentials and click \"Login\".");
-            Log("5.Verify that the admin user is logged in successfully.");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click the 'Login' button.");
+            Log("4.Click on the 'Login with Paratext' on the login page.");
+            Log("4.Enter the Paratext credentials and click 'Login'.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
 
-            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            Log("7.Click \"Connect\" on the project \"French target\"");
-            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
-            Log("9.Select the DBL resources or any project as the Source project.");
-            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
-            Log("11.Click on the “Connect” button");
-            Log("12.Verify that the project is connected successfully.");
+            Log("10.Verify that the user lands on the 'My projects' page upon successful login.");
+            Log("11.Click 'Connect' on the project 'Sample French'.");
+            Log("12.Verify that the page is redirected to the 'Connect Paratext Project' page.");
+            Log("13.Select the DBL resources or any project from the Source text(optional) dropdown list.");
+            Log("14.Verify that the 'Enable Community Checking' checkbox is checked.");
+            Log("15.Click the “Connect” button.");
+            Log("16.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
-            Log("13.Navigate to the “Manage Questions” page under Community Checking.");
+            Log("17.Navigate to the “Manage Questions” page from the navigation drawer.");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
 
-            Log("14.Click on the Add Question button.");
-            Log("15.Verify that the New Question dialog box appeared.");
-            Log("16.Select the book and chapter(Eg: Gen 1:1) from the scripture reference dropdown.");
-            Log("17.Type \"Question 1\" in the Question field.");
-            Log("18.Click on the Save button.");
+            Log("18.Click on the 'Add Questions' button.");
+            Log("19.Click on the Scripture Reference and Enter the reference as ‘GEN 1:1’");
+            Log("20.Enter the text content in the ‘Questions’ input field");
+            Log("21.Click on the Save button.");
             string q1 = "Question on Matthew 3:1?";
             ManageQuestionsPage.AddQuestion(m_User, "MAT", 3, 1, q1);
 
-            Log("19.Verify that the newly added question appeared in the Manage Questions section.");
+            Log("22.Verify that the question is created successfully.");
             string count = m_User.GetsTextOf(ManageQuestionsPage.BookQuestionsCount("Matthew"));
             Assert.That(count, Contains.Substring("1 question"));
             m_Task.ExpandSelectionTwisty(ManageQuestionsPage.BookIcon("Matthew"));
@@ -877,15 +881,16 @@ namespace SFTests
             string text = m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 3, 1));
             Assert.That(text, Contains.Substring(q1));
 
-            Log("20.Click on the Add Question button.");
-            Log("21.Verify that the New Question dialog box appeared");
-            Log("22.Select the book and chapter(Eg: Gen 2:1) from the scripture reference dropdown.");
-            Log("23.Type \"Question 2\" in the Question field.");
-            Log("24.Click on the Save button.");
+            Log("23.Add two more questions in the reference verse (GEN 2:1) by following the above 5 steps");
+            Log("   Click on the Add Question button.");
+            Log("   Verify that the New Question dialog box appeared");
+            Log("   Select the book and chapter(Eg: Gen 2:1) from the scripture reference dropdown.");
+            Log("   Type \"Question 2\" in the Question field.");
+            Log("   Click on the Save button.");
             string q2 = "Question on Matthew 4:2?";
             ManageQuestionsPage.AddQuestion(m_User, "MAT", 4, 2, q2);
 
-            Log("25.Verify that the newly added question appeared in the Manage Questions section.");
+            Log("   Verify that the newly added question appeared in the Manage Questions section.");
             count = m_User.GetsTextOf(ManageQuestionsPage.BookQuestionsCount("Matthew"));
             Assert.That(count, Contains.Substring("2 question"));
             m_Task.ExpandSelectionTwisty(ManageQuestionsPage.BookIcon("Matthew"));
@@ -896,40 +901,38 @@ namespace SFTests
             Assert.That(text, Contains.Substring(q2));
 
 
-            Log("26.Click on the Add Question button.");
-            Log("27.Verify that the New Question dialog box appeared");
-            Log("28.Select the book and chapter(Eg: Gen 4:1)from the scripture reference dropdown.");
-            Log("29.Type \"Question 3\" in the Question field.");
-            Log("30.Click on the Save button.");
-            string q3 = "Question on Matthew 5:3?";
-            ManageQuestionsPage.AddQuestion(m_User, "MAT", 5, 3, q3);
+            Log("   Click on the Add Question button.");
+            Log("   Verify that the New Question dialog box appeared");
+            Log("   Select the book and chapter(Eg: Gen 4:1)from the scripture reference dropdown.");
+            Log("   Type \"Question 3\" in the Question field.");
+            Log("   Click on the Save button.");
+            string q3 = "Second question on Matthew 4:2?";
+            ManageQuestionsPage.AddQuestion(m_User, "MAT", 4, 2, q3);
 
-            Log("31.Verify that the newly added question appeared in the Manage Questions section.");
+            Log("   Verify that the newly added question appeared in the Manage Questions section.");
             count = m_User.GetsTextOf(ManageQuestionsPage.BookQuestionsCount("Matthew"));
             Assert.That(count, Contains.Substring("3 questions"));
             m_Task.ExpandSelectionTwisty(ManageQuestionsPage.BookIcon("Matthew"));
-            count = m_User.GetsTextOf(ManageQuestionsPage.ChapterQuestionsCount("Matthew", 5));
-            Assert.That(count, Contains.Substring("1 question"));
-            m_Task.ExpandSelectionTwisty(ManageQuestionsPage.ChapterIcon("Matthew", 5));
-            text = m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 5, 1));
+            count = m_User.GetsTextOf(ManageQuestionsPage.ChapterQuestionsCount("Matthew", 4));
+            Assert.That(count, Contains.Substring("2 questions"));
+            m_Task.ExpandSelectionTwisty(ManageQuestionsPage.ChapterIcon("Matthew", 4));
+            text = m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 4, 2));
             Assert.That(text, Contains.Substring(q3));
 
-            Log("32.Click on the “Questions & Answers” in the navigation drawer under the Community Checking task");
+            Log("24.Click on the “Questions & Answers” in the navigation drawer.");
             m_User.ClicksOn(PageCommon.CommunityQandA);
 
-            Log("33.Click on the book selection dropdown from the header");
+            Log("25.Select the book “Genesis” by clicking the books dropdown list box");
             m_User.ClicksOn(CheckingBookPage.BookDropdown);
-
-            Log("34.Select the book that has three questions(Eg: Genesis )");
             m_User.ClicksOn(CheckingBookPage.SelectBook("Matthew"));
 
-            Log("35.Click on the questions filter button");
+            Log("   Click on the questions filter button");
             m_User.ClicksOn(CheckingBookPage.FilterButton);
 
-            Log("36.Select the “Current book” filter from the list");
+            Log("   Select the “Current book” filter from the list");
             m_User.ClicksOn(CheckingBookPage.CurrentBookButton);
 
-            Log("37.Verify that the three added questions are displayed under the \"Questions\" pane.");
+            Log("26.Verify that the three added questions are displayed under the \"Questions\" pane.");
             string questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(1));
             Assert.That(questionFromSf, Is.EqualTo(q1));
             questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(2));
@@ -937,43 +940,31 @@ namespace SFTests
             questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(3));
             Assert.That(questionFromSf, Is.EqualTo(q3));
 
-            Log("38.Click on the second question(Eg: Gen 2:1)");
-            m_User.ClicksOn(CheckingBookPage.QuestionText(2));
-
-            Log("39.Verify that the verse related to that question is highlighted in the quill box with question icon");
-            string attribute = m_User.GetsAttributeOf(CheckingBookPage.Verse(4, 2), "class");
-            Assert.That(attribute, Contains.Substring("highlight-segment"));
-            Assert.That(attribute, Contains.Substring("question-segment"));
-
-            Log("40.Click on the questions filter button");
-            m_User.ClicksOn(CheckingBookPage.FilterButton);
-
-            Log("41.Select “Current Chapter” filter from the list");
-            m_User.ClicksOn(CheckingBookPage.CurrentChapterButton);
-
-            Log("42.Verify that the Chapter selection dropdown is enabled in the header");
-            m_User.WaitsFor(() => m_User.AsksIsEnabled(CheckingBookPage.ChapterSelect));
-
-            Log("43.Click on the Chapter selection dropdown");
+            Log("   Select Chapter 3");
             m_User.ClicksOn(CheckingBookPage.ChapterSelect);
+            m_User.ClicksOn(CheckingBookPage.SelectChapter(3));
 
-            Log("44.Select the chapter number that has a third question(Eg: Chapter 4 )");
-            m_User.ClicksOn(CheckingBookPage.SelectChapter(5));
-
-            Log("45.Verify that the verse related to that question is highlighted in the quill box with question icon");
-            attribute = m_User.GetsAttributeOf(CheckingBookPage.Verse(5, 3), "class");
-            Assert.That(attribute, Contains.Substring("highlight-segment"));
+            Log("27.Verify that the question icon is appeared at the first verse (GEN 1:1) on the quill box");
+            string attribute = m_User.GetsAttributeOf(CheckingBookPage.Verse(3, 1), "class");
             Assert.That(attribute, Contains.Substring("question-segment"));
 
-            Log("46.Navigate back to the chapter that has a second question(Eg: Chapter 2)");
+            Log("28.Verify that the verse text content is highlighted");
+            Assert.That(attribute, Contains.Substring("highlight-segment"));
+
+            Log("29.Navigate to next chapter of Genesis, chapter 2");
+            Log("   Select Chapter 4");
             m_User.ClicksOn(CheckingBookPage.ChapterSelect);
             m_User.ClicksOn(CheckingBookPage.SelectChapter(4));
 
-            Log("47.Verify that question is displayed with question icon in the quill box");
-            attribute = m_User.GetsAttributeOf(CheckingBookPage.Verse(4, 2), "class");
-            Assert.That(attribute, Contains.Substring("highlight-segment"));
+            Log("30.Verify that question icon (?2) appeared on the first verse");
+            attribute = m_User.GetsAttributeOf(CheckingBookPage.Verse(4, 2), "data-question-count");
+            Assert.That(attribute, Contains.Substring("2"));
+            attribute = m_User.GetsAttributeOf(CheckingBookPage.Verse(4,2), "class");
             Assert.That(attribute, Contains.Substring("question-segment"));
 
+            Log("31.Verify that the verse text content is highlighted");
+            attribute = m_User.GetsAttributeOf(CheckingBookPage.Verse(4, 2), "class");
+            Assert.That(attribute, Contains.Substring("highlight-segment"));
 
             Log("Clean-up Steps:");
             Log("     Delete the project.");
