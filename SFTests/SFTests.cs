@@ -629,7 +629,7 @@ namespace SFTests
             Log("   Wait for message to go away");
             m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
 
-            Log("Clean - up Steps:");
+            Log("Clean-up Steps:");
             Log("Delete our text and re-sync");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
             m_User.WaitsForUrl("/translate/");
@@ -673,27 +673,32 @@ namespace SFTests
 
 
             Log("Action Steps:");
-            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/. ");
-            Log("2.Click the \"Login\" button.");
-            Log("3.Click on the \"Login with Paratext\" on the login page.");
-            Log("4.Enter the Paratext admin credentials and click \"Login\".");
-            Log("5.Verify that the admin user is logged in successfully.");
-            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click the 'Login' button.");
+            Log("4.Click on the 'Login with Paratext' on the login page.");
+            Log("4.Enter the Paratext credentials and click 'Login'.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
 
-            Log("7.Click \"Connect\" on the project ‘Hindi Project’ ");
-            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
-            Log("9.Select the DBL resources or any project as the Source project.");
-            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
-            Log("11.Click on the “Connect” button");
-            Log("12.Verify that the project is connected successfully.");
+            Log("10.Verify that the user lands on the 'My projects' page upon successful login.");
+            Log("11.Click 'Connect' on the project 'Sample French'.");
+            Log("12.Verify that the page is redirected to the 'Connect Paratext Project' page.");
+            Log("13.Select the DBL resources or any project from the Source text(optional) dropdown list.");
+            Log("14.Verify that the 'Enable Community Checking' checkbox is checked.");
+            Log("15.Click the “Connect” button.");
+            Log("16.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
-            Log("13.Click on the “Edit & review” section from the navigation menu");
+            Log("17.Click on the “Edit & review” section from the navigation menu");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
             m_User.WaitsForUrl("/translate/");
 
-            Log("14.Verify the drop-down menu in the header should have the added books");
+            Log("18.Verify the book drop-down menu in the header should have the added books");
             m_User.ClicksOn(TranslatePage.BookSelector);
             string bookName = m_User.GetsTextOf(TranslatePage.BookInDropDown(1));
             Assert.That(bookName, Is.EqualTo("Matthew"), "First book should be Matthew");
@@ -702,43 +707,13 @@ namespace SFTests
             // Close the dropdown:
             m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
 
-            Log("15.Navigate to the “Manage Questions” page under the “Community Checking” task");
-            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
-            m_User.WaitsForUrl("/checking");
-
-            Log("16.Click on the Add Question Button and add a question for two books");
-            Thread.Sleep(TimeSpan.FromMilliseconds(3000));
-
-            m_User.ClicksOn(ManageQuestionsPage.AddQuestionButton);
-            m_User.WaitsForVisible(AddQuestionDialog.StartReferenceInput);
-            m_User.ClicksOn(AddQuestionDialog.StartReferenceControl);
-            m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceInput, "MRK 1:1");
-            m_User.ClicksOn(AddQuestionDialog.EndReferenceControl);
-            m_User.SetsTextOfTo(AddQuestionDialog.EndReferenceInput, "MRK 1:2");
-            string desiredQuestionText1 = "This is my question on Mark.";
-            m_User.ClicksOn(AddQuestionDialog.QuestionText);
-            m_User.SetsTextOfTo(AddQuestionDialog.QuestionText, desiredQuestionText1);
-            m_User.ClicksOn(AddQuestionDialog.SaveButton);
-
-            m_User.ClicksOn(ManageQuestionsPage.AddQuestionButton);
-            m_User.WaitsForVisible(AddQuestionDialog.StartReferenceInput);
-            m_User.ClicksOn(AddQuestionDialog.StartReferenceControl);
-            m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceInput, "MAT 1:1");
-            m_User.ClicksOn(AddQuestionDialog.EndReferenceControl);
-            m_User.SetsTextOfTo(AddQuestionDialog.EndReferenceInput, "MAT 1:2");
-            string desiredQuestionText2 = "This is my question on Matthew.";
-            m_User.ClicksOn(AddQuestionDialog.QuestionText);
-            m_User.SetsTextOfTo(AddQuestionDialog.QuestionText, desiredQuestionText2);
-            m_User.ClicksOn(AddQuestionDialog.SaveButton);
-
-            Log("17.Navigate to the “Questions & answers” page");
+            Log("19.Navigate to the “Questions & answers” page");
             m_User.ClicksOn(PageCommon.CommunityQandA);
 
-            Log("18.Click on the dropdown above the quill box");
+            Log("20.Click on the dropdown above the quill box");
             m_User.ClicksOn(CheckingBookPage.BookDropdown);
 
-            Log("19.Observe the book order in the dropdown list");
-            Log("20.Verify the dropdown list book order should match the book order in the “ Edit & review” section");
+            Log("21.Verify the dropdown list book order should match the book order in the “ Edit & review” section");
             bookName = m_User.GetsTextOf(CheckingBookPage.BookInDropDown(1));
             Assert.That(bookName, Is.EqualTo("Matthew"), "First book should be Matthew");
             bookName = m_User.GetsTextOf(CheckingBookPage.BookInDropDown(2));
@@ -746,7 +721,7 @@ namespace SFTests
             // Close the dropdown:
             m_User.ClicksOn(CheckingBookPage.BookInDropDown(1));
 
-            Log("Clean - up Steps:");
+            Log("Clean-up Steps:");
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
 
@@ -845,7 +820,7 @@ namespace SFTests
             Log("27.Verify that the note position should appeared in the same position before deleting its content");
 
 
-            Log("Clean - up Steps:");
+            Log("Clean-up Steps:");
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
 
@@ -1104,7 +1079,7 @@ namespace SFTests
             Log("21.Log out from the SF administrator.");
             Log("   We don't so we can delete the project.");
 
-            Log("Clean - up Steps:");
+            Log("Clean-up Steps:");
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
 
@@ -1170,7 +1145,7 @@ namespace SFTests
             Log("We don't log out so the Admin can delete the project.");
 
 
-            Log("Clean - up Steps:");
+            Log("Clean-up Steps:");
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
 
@@ -5083,7 +5058,7 @@ namespace SFTests
             Log("   Close the dialog");
             m_User.ClicksOn(TranslatePage.CloseButton);
 
-            Log("Clean - up Steps:");
+            Log("Clean-up Steps:");
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
 
@@ -5137,7 +5112,7 @@ namespace SFTests
             string appNotice = m_User.GetsTextOf(TranslatePage.AppNotice);
             Assert.That(appNotice.Contains("This chapter cannot be edited"), "Notice should contain proper text");
 
-            Log("Clean - up Steps:");
+            Log("Clean-up Steps:");
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
 
