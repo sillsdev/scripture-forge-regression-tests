@@ -659,7 +659,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK029_BookOrder()
@@ -827,7 +827,7 @@ namespace SFTests
             Log("DOK030_DetectDuplicateNotes has completed!");
         }
 
-        /// <dokimiondate>4/17/25</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK031_QuestionIcons()
@@ -974,7 +974,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK036_FailedSyncShownInMenu()
@@ -1078,7 +1078,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK038_InformWhenLackingPermission()
@@ -1158,7 +1158,7 @@ namespace SFTests
 
 
         // Incomplete: There are no books at Action step 14.
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         [Test]
         [Category("Incomplete")]
         public void DOK044_BooksShowWhenChangeLanguage()
@@ -1230,7 +1230,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK045_QuestionHighlightsVerse()
@@ -1243,41 +1243,52 @@ namespace SFTests
             Log("   Automation does none of the above; it uses an existing Paratext project.");
 
             Log("Action Steps:");
-            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/. ");
-            Log("2.Click the \"Login\" button.");
-            Log("3.Click on the \"Login with Paratext\" on the login page.");
-            Log("4.Enter the Paratext admin credentials and click \"Login\".");
-            Log("5.Verify that the admin user is logged in successfully.");
-            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click the 'Login' button.");
+            Log("4.Click on the 'Login with Paratext' on the login page.");
+            Log("4.Enter the Paratext credentials and click 'Login'.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
 
-            Log("7.Click \"Connect\" on the project ‘Hindi Project’ ");
-            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
-            Log("9.Select the DBL resources or any project as the Source project.");
-            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
-            Log("11.Click on the “Connect” button");
-            Log("12.Verify that the project is connected successfully.");
+            Log("10.Verify that the user lands on the 'My projects' page upon successful login.");
+            Log("11.Click 'Connect' on the project 'Sample French'.");
+            Log("12.Verify that the page is redirected to the 'Connect Paratext Project' page.");
+            Log("13.Select the DBL resources or any project from the Source text(optional) dropdown list.");
+            Log("14.Verify that the 'Enable Community Checking' checkbox is checked.");
+            Log("15.Click the “Connect” button.");
+            Log("16.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
-            Log("13.Navigate to the “Manage Questions” page under Community Checking");
+            Log("   Navigate to the “Manage Questions” page under Community Checking");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
 
-            Log("14.Verify the \"Add question\" button should appear");
+            Log("   Verify the \"Add question\" button should appear");
             m_User.WaitsForVisible(ManageQuestionsPage.AddQuestionButton);
 
-            Log("15.Click the \"Add question\" button");
+            Log("17.Click the \"Add question\" button");
             m_User.ClicksOn(ManageQuestionsPage.AddQuestionButton);
 
-            Log("16.Verify the \"New question\" dialog should appear");
+            Log("18.Verify the \"New question\" dialog should appear");
             m_User.WaitsForVisible(AddQuestionDialog.StartReferenceInput);
 
-            Log("17.Enter the chapter &verse number in the \"Scripture reference\" box.(e.g. 1PE 1:22)");
+            Log("19.Enter the Scripture reference as “GEN 1:50” in the Scripture reference field");
             m_User.ClicksOn(AddQuestionDialog.StartReferenceControl);
             m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceInput, $"ACT 2:40");
 
-            Log("18.Verify the yellow highlight appeared for reference passages");
-            Log("19.Verify the auto - scrolling happened and highlights the specific verse");
+            Log("20.Verify that the 50th verse is focused and highlighted in yellow colour");
             m_User.WaitsFor(() => m_User.GetsAttributeOf(AddQuestionDialog.Verse(2, 40), "class").Contains("highlight-segment"));
+
+            Log("21.Update the Scripture reference as “GEN 1:10” in the Scripture reference field");
+            m_User.ClicksOn(AddQuestionDialog.StartReferenceControl);
+            m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceInput, $"ACT 2:10");
+
+            Log("22.Verify that the 10th verse is focused and highlighted in yellow colour");
+            m_User.WaitsFor(() => m_User.GetsAttributeOf(AddQuestionDialog.Verse(2, 10), "class").Contains("highlight-segment"));
 
             Log("     Close the Add Question dialog.");
             m_User.ClicksOn(AddQuestionDialog.CancelButton);
@@ -1292,7 +1303,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>5/16/25</dokimiondate>
+        /// <dokimiondate>7/25/25</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK049_HelpLinksOnFooter()
@@ -1311,12 +1322,12 @@ namespace SFTests
             m_User.WaitsForUrl(SFTests.UrlBase, true);
 
             Log("3.Scroll down to the footer");
-            Log("4.Verify that the ‘Help’, ‘Terms’, ‘Privacy’, ‘Learn more’, ‘Community support’ links available on the footer");
-            m_User.WaitsForVisible(LoginPages.HelpButton);
+            Log("4.Verify that the ‘Terms’, ‘Privacy’, ‘Learn more’, ‘Community support’, ‘Help’ links available on the footer");
             m_User.WaitsForVisible(LoginPages.TermsButton);
             m_User.WaitsForVisible(LoginPages.PrivacyButton);
             m_User.WaitsForVisible(LoginPages.LearnMoreButton);
             m_User.WaitsForVisible(LoginPages.CommunitySupportButton);
+            m_User.WaitsForVisible(LoginPages.HelpButton);
 
             Log("5.Click on the ‘Help’ link");
             m_User.ClicksOn(LoginPages.HelpButton);
@@ -1397,7 +1408,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>8/3/25</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK052_SyncPortuguese()
@@ -1411,54 +1422,54 @@ namespace SFTests
 
 
             Log("Action Steps:");
-            Log("1.Open the URL https://qa.scriptureforge.org/  in any browser.");
-            Log("2.Click the \"Login\" button.");
-            Log("3.Click \"Login with Paratext\" on the login page.");
-            Log("4.Enter your Paratext credentials and click \"Login.\"");
-            Log("5.Verify that the user is logged in successfully.");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click the 'Login' button.");
+            Log("4.Click on the 'Login with Paratext' on the login page.");
+            Log("4.Enter the Paratext credentials and click 'Login'.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
 
-            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            Log("7.Click \"Connect\" on the \"Sample French\" project.");
-            Log("8.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
-            Log("9.Select \"DBL resources\" or any project from the \"Source Text (optional)\" dropdown list.");
-            Log("10.Verify that the \"Enable Community Checking\" checkbox is checked.");
-            Log("11.Click the \"Connect\" button.");
-            Log("12.Wait for a few minutes");
-            Log("13.Verify that the project is connected successfully.");
+            Log("10.Verify that the user lands on the 'My projects' page upon successful login.");
+            Log("11.Click 'Connect' on the project 'Sample French'.");
+            Log("12.Verify that the page is redirected to the 'Connect Paratext Project' page.");
+            Log("13.Select the DBL resources or any project from the Source text(optional) dropdown list.");
+            Log("14.Verify that the 'Enable Community Checking' checkbox is checked.");
+            Log("15.Click the “Connect” button.");
+            Log("16.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
-            Log("14.Verify the “Community checking” task should have some book in the Navigation drawer.");
-            ;   // TODO: Dokimion needs to be updated; it isn't there...
-
-            Log("15.Click the “Questions & Answers” in the navigation drawer under the \"Community checking\" task.");
+            Log("17.Navigate to the Questions & Answers page.");
             m_User.ClicksOn(PageCommon.CommunityQandA);
 
-            Log("16.Change the UI from English to Portuguese by clicking the language icon.");
-            Log("   Click the language icon.");
+            Log("18.Click the language icon in the header");
             m_User.ClicksOn(PageCommon.LanguageMenu);
 
             Log("   Verify the \"Language\" list should appear.");
             m_User.WaitsForVisible(PageCommon.Portuguese);
 
-            Log("   Select any language(e.g Spanish) from the list box.");
+            Log("19.Select the Portuguese language ");
             m_User.ClicksOn(PageCommon.Portuguese);
 
-            Log("17.Verify the UI component changes to Portuguese.");
+            Log("20.Verify the UI component changes to Portuguese.");
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.TranslateSection).Contains("Traduzir"));
 
-            Log("18.Navigate to the \"Syn with Paratext\" page.");
+            Log("21.Navigate to the Sync with Paratext page.");
             m_User.ClicksOn(PageCommon.Synchronize);
             m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
 
-            Log("19.Verify the \"Syn with Paratext\" button appeared");
+            Log("22.Verify the Syn with Paratext button is visible");
             m_User.WaitsForVisible(SynchronizePage.SynchronizeButton);
 
-            Log("20.Click the \"Sync with Paratext\" button.");
+            Log("23.Click the Sync with Paratext button.");
             Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.QuickClicks(SynchronizePage.SynchronizeButton);
 
-            Log("21.Verify the green \"Progress\" start.");
+            Log("24.Verify that the Progress bar starts loading.");
             // We need to wait for the actual project synching, not just the initial steps
             m_User.WaitsFor(() =>
             {
@@ -1466,11 +1477,14 @@ namespace SFTests
                 return headerText.Contains("Scripture Forge Test Project1");
             }, 300, "Wait for project name to show in progress");
 
-            Log("22.Click the cancel button when the sync state is in progress.");
+            Log("25.Click the Cancel button when the sync is in progress.");
             m_User.ClicksOn(SynchronizePage.CancelButton);
 
-            Log("23.Verify email address appeared for the sync failed message for Portuguese UI.");
-            m_User.WaitsFor(() => m_User.GetsTextOf(SynchronizePage.SynchronizeFailureMessage).Contains("help@scriptureforge.org"));
+            Log("26.Verify that the sync failed message appeared in Portuguese “Algo deu errado na última vez que o Scripture Forge tentou sincronizar o projeto com o Paratext. Se não funcionar mesmo depois de tentar novamente, por favor, envie um relatório de problemas escrevendo para help@scriptureforge.org.”");
+            m_User.WaitsFor(() => m_User.GetsTextOf(SynchronizePage.SynchronizeFailureMessage).Contains("Algo deu errado na última vez que o Scripture Forge tentou sincronizar o projeto com o Paratext. Se não funcionar mesmo depois de tentar novamente, por favor, envie um relatório de problemas escrevendo para help@scriptureforge.org."));
+
+            Log("27.Verify the above step in all other supported locales.");
+            // TODO???
 
             Log("Cleanup steps");
             Log("    Restore the UI language to English");
@@ -6094,7 +6108,7 @@ namespace SFTests
         /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK050_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>8/3/25</dokimiondate>
         public void DOK051_DummyTestcase() { }
 
         /// <dokimiondate>12/1/24</dokimiondate>
