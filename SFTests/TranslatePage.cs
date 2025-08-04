@@ -28,6 +28,7 @@ namespace SFTests
         public static string SelectBook(string book) => $"//span[@class='mdc-list-item__primary-text'][text()='{book}']";
         public static string ChapterSelector = "//mat-select[@panelclass='chapter-select-menu']";
         public static string SelectChapter(int chap) => $"//span[@class='mdc-list-item__primary-text'][text()='{chap}']";
+        public static string NextChapter = "//button[@title='Next chapter']";
         public static string TranslatorSettings = "//button[@id='settings-btn']";
 
         // The major panes:

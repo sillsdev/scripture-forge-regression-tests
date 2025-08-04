@@ -1091,40 +1091,43 @@ namespace SFTests
             Log("   Automation does none of the above; it uses an existing Paratext project.");
 
             Log("Action Steps:");
-            Log("1.Open the URL https://qa.scriptureforge.org/ in any browser.");
-            Log("2.Click the \"Login\" button.");
-            Log("3.Click \"Login with Paratext\" on the login page.");
-            Log("4.Enter your Paratext credentials and click \"Login.\"");
-            Log("5.Verify that the user is logged in successfully.");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click the 'Login' button.");
+            Log("4.Click on the 'Login with Paratext' on the login page.");
+            Log("4.Enter the Paratext credentials and click 'Login'.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
 
-            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            Log("7.Click \"Connect\" on the \"Sample French\" project.");
-            Log("8.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
-            Log("9.Select \"DBL resources\" or any project from the \"Source Text (optional)\" dropdown list.");
-            Log("10.Verify that the \"Enable Community Checking\" checkbox is checked.");
-            Log("11.Click the \"Connect\" button.");
-            Log("12.Wait for a few minutes");
-            Log("13.Verify that the project is connected successfully.");
+            Log("10.Verify that the user lands on the 'My projects' page upon successful login.");
+            Log("11.Click 'Connect' on the project 'Sample French'.");
+            Log("12.Verify that the page is redirected to the 'Connect Paratext Project' page.");
+            Log("13.Select the DBL resources or any project from the Source text(optional) dropdown list.");
+            Log("14.Verify that the 'Enable Community Checking' checkbox is checked.");
+            Log("15.Click the “Connect” button.");
+            Log("16.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
-            Log("14.Navigate to the “Edit & Review” page.");
+            Log("17.Navigate to the “Edit & Review” section from the navigation menu.");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
             m_User.WaitsForUrl("/translate/");
 
-            Log("15.Select a book by clicking the list box for a book that does not have permission.");
+            Log("18.Select the book “Genesis” from the dropdown.");
             m_User.ClicksOn(TranslatePage.BookSelector);
             m_User.ClicksOn(TranslatePage.SelectBook("Acts"));
 
-            Log("16.Select the chapter by clicking the list box for a chapter that the book does not have permission to access");
-            Log("17.Verify all chapters do not have permission to edit the text.");
-            Log("18.Verify the warning message should appear above the quill box");
-            Log("19.Verify the warning message should have “ You don't have permission to edit this chapter, even though you have the Administrator role. Permissions can only be changed in Paratext ” text.");
+            Log("19.Select the different chapter by clicking next chapter button");
+            Log("20.Verify that all the chapters do not have permission to edit the text.");
+            Log("21.Verify that the warning message should appeared with the message “ You don't have permission to edit this chapter, even though you have the Administrator role. Permissions can only be changed in Paratext ”.");
+
             string desired = "You don't have permission to edit this chapter, even though you have the Administrator role. Permissions can only be changed in Paratext";
-            for (int chapter = 1; chapter <= 28; chapter++)
+            for (int nextChapter = 2; nextChapter <= 28; nextChapter++)
             {
-                m_User.ClicksOn(TranslatePage.ChapterSelector);
-                m_User.ClicksOn(TranslatePage.SelectChapter(chapter));
+                m_User.ClicksOn(TranslatePage.NextChapter);
                 // Give the warning a chance to go away for the new chapter:
                 Thread.Sleep(TimeSpan.FromSeconds(1));
                 m_User.WaitsForVisible(TranslatePage.WarningNotice);
@@ -1132,9 +1135,18 @@ namespace SFTests
                 Assert.That(actual, Contains.Substring(desired), "Warning matches expected.");
             }
 
-            Log("20.Log out from the SF administrator.");
-            Log("We don't log out so the Admin can delete the project.");
+            Log("22.Click on the book “Ruth” and chapter 1 from the dropdown");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
 
+            m_User.ClicksOn(TranslatePage.ChapterSelector);
+            m_User.ClicksOn(TranslatePage.SelectChapter(1));
+
+            Log("23.Verify that the user is able to edit the text in the book “Ruth”");
+            // Give the warning a chance to go away for the new chapter:
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+            bool visible = m_User.AsksIsVisible(TranslatePage.WarningNotice);
+            Assert.That(visible, Is.False, "Warning message should not be visible.");
 
             Log("Clean-up Steps:");
             Log("     Delete the project.");
