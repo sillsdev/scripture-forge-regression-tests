@@ -1497,7 +1497,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>8/3/25</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK055_SendReceiveTimestamp()
@@ -1570,7 +1570,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>8/3/25</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK057_RefreshAndSync()
@@ -1702,7 +1702,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>8/3/25</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK060_AddingCheckerUser()
@@ -1716,44 +1716,52 @@ namespace SFTests
             Log("   Automation does none of the above; it uses an existing Paratext project.");
 
             Log("Action Steps:");
-            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/. ");
-            Log("2.Click the \"Login\" button.");
-            Log("3.Click on the \"Login with Paratext\" on the login page.");
-            Log("4.Enter the Paratext admin credentials and click \"Login\".");
-            Log("5.Verify that the admin user is logged in successfully.");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click the 'Login' button.");
+            Log("4.Click on the 'Login with Paratext' on the login page.");
+            Log("4.Enter the Paratext credentials and click 'Login'.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
 
-            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            Log("7.Click \"Connect\" on the project \"Project Alpha\".");
-            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
-            Log("9.Select the DBL resources or any project as the Source project.");
-            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
-            Log("11.Click on the “Connect” button");
-            Log("12.Verify that the project is connected successfully.");
+            Log("10.Verify that the user lands on the 'My projects' page upon successful login.");
+            Log("11.Click 'Connect' on the project 'Sample French'.");
+            Log("12.Verify that the page is redirected to the 'Connect Paratext Project' page.");
+            Log("13.Select the DBL resources or any project from the Source text(optional) dropdown list.");
+            Log("14.Verify that the 'Enable Community Checking' checkbox is checked.");
+            Log("15.Click the “Connect” button.");
+            Log("16.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
-            Log("13.Click on the Users page in the Navigation drawer");
+            Log("17.Click on the Users page in the Navigation drawer");
             m_User.ClicksOn(PageCommon.Users);
 
-            Log("14.Click on the Share button");
-            Log("15.Select the role as ‘Community checker’");
-            Log("16.Select the invite language as English");
-            Log("17.Click on the ‘copy link’ button");
-            Log("18.Verify that the invite link is copied to the clipboard");
+            Log("18.Click on the Share button");
+            Log("19.Verify that the Share dialog opens.");
+            Log("  Select the role as ‘Community checker’");
+            Log("20.Select English (US) by clicking Change from \"Invitation will be shared in\".");
+            Log("21.Click on the ‘copy link’ button");
+            Log("   Verify that the invite link is copied to the clipboard");
+            Log("22.Verify that the snackbar message appears: \"Link copied to clipboard\".");
+            Log("23.Close the share dialog by clicking the \"X\" button.");
             string link = m_Task.GetLink();
 
             Log("    Since we share one browser instance, logout from Project administrator");
             m_Task.LogsOut();
             Thread.Sleep(TimeSpan.FromSeconds(10));
 
-            Log("19.Launch Firefox browser");
-            Log("20.Paste the URL");
-            Log("21.Verify that the user(checker user) redirected to the join page");
-            Log("22.Enter the name of the checker user(e.g.Tom Cruise)");
-            Log("23.Click on the “Join” button");
+            Log("24.Open a web browser");
+            Log("25.Open the invite URL shared by the Admin");
+            Log("26.Verify that the user lands on the Join project page");
+            Log("27.Enter the user name in the Name input field");
+            Log("28.Click on the Join button on the project “Scriptureforge QA”");
             m_Task.LogsInWithLink(Settings["CheckerName"], link);
 
-            Log("24.Verify that the user joins the project as a checker user");
+            Log("29.Verify that the user joins the project successfully");
             // Checking user should see these:
             m_User.WaitsForVisible(PageCommon.CommunityCheckingSection);
             m_User.WaitsForVisible(PageCommon.CommunityCheckingMyProgress);
@@ -1763,7 +1771,7 @@ namespace SFTests
             Assert.That(m_User.AsksIsVisible(PageCommon.TranslateEditAndReview), Is.False, "Translate, Edit and Review should not appear");
             Assert.That(m_User.AsksIsVisible(PageCommon.TranslateGenerateDraft), Is.False, "Translate, Generate Draft should not appear");
 
-            Log("25.Verify that no error message thrown for the checker user");
+            Log("30.Verify that no error message thrown for the checker user");
             // Done in TearDown
 
             Log("     Delete the project.");
@@ -6117,7 +6125,7 @@ namespace SFTests
         /// <dokimiondate>12/1/24</dokimiondate>
         public void DOK056_DummyTestcase() { }
 
-        /// <dokimiondate>12/1/24</dokimiondate>
+        /// <dokimiondate>8/3/25</dokimiondate>
         public void DOK058_DummyTestcase() { }
 
 

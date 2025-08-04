@@ -500,7 +500,13 @@ namespace SFTests
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
             m_User.ClicksOn(ShareDialog.CopyLinkButton);
 
-            SFTests.Log("  h. Get link from clipboard");
+            SFTests.Log("  h. Verify that the snackbar message appears: \"Link copied to clipboard\"");
+            m_User.WaitsForVisible(ShareDialog.SnackBar);
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            string text = m_User.GetsTextOf(ShareDialog.SnackBar);
+            Assert.That(text.Contains("Link copied to clipboard"));
+
+            SFTests.Log("  i. Get link from clipboard");
             string? link = ClipboardService.GetText();
             if (string.IsNullOrEmpty(link))
             {
@@ -508,10 +514,10 @@ namespace SFTests
             }
             SFTests.Log("     Link retrieved from clipboard: " + link);
 
-            SFTests.Log("  i. Click the Share dialog close button");
+            SFTests.Log("  j. Click the Share dialog close button");
             m_User.ClicksOn(ShareDialog.CloseButton);
 
-            SFTests.Log("  j. Wait for dialog to close");
+            SFTests.Log("  k. Wait for dialog to close");
             m_User.WaitsFor(() => false == m_User.AsksIsVisible(ShareDialog.DialogTitle));
             return link;
         }
