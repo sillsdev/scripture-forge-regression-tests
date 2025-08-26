@@ -155,6 +155,11 @@ namespace SFTests
             // Sometimes the menu is going away when entering this function, so
             // give it time to complete going away before we try to reopen it.
             Thread.Sleep(TimeSpan.FromMilliseconds(1000));
+            if (m_User.AsksIsVisible(LoginPages.LoginButton))
+            {
+                // We are already logged out, so just return
+                return;
+            }
             if (false == m_User.AsksIsVisible(PageCommon.LogoutButton))
             {
                 SFTests.Log("   Click on user menu the first time");

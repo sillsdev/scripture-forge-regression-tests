@@ -544,7 +544,7 @@ namespace SFTests
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
             m_User.WaitsForUrl("/translate/");
 
-            Log("18.Select the book and chapter from the dropdown in the header");
+            Log("18.Select the book “Genesis” and Chapter 1 from the dropdown.");
             m_User.ClicksOn(TranslatePage.BookSelector);
             m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
 
@@ -656,6 +656,79 @@ namespace SFTests
             TryToDeleteCurrentProject();
 
             Log("DOK003_CancelSync has completed!");
+        }
+
+
+        /// <dokimiondate>8/15/25</dokimiondate>
+        [Test]
+        [Category("New")]
+        public void DOK005_LocalLanguageForLogin()
+        {
+            // Was TestLodge TC067
+            Log("In DOK005_LocalLanguageForLogin...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Log out so we can log back in");
+            m_Task.LogsOut();
+
+            Log("Actions Steps");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            m_User.GoesToUrl("https://qa.scriptureforge.org/");
+
+            Log("3.Verify that the user is redirected to Scripture forge home page");
+            m_User.WaitsForUrl("https://qa.scriptureforge.org/");
+
+            Log("4.Verify that the user is able to change the UI to French language");
+            m_User.ClicksOn(LoginPages.SelectLanguage);
+            m_User.SelectOption(LoginPages.SelectLanguage, "fr");
+
+            Log("5.Verify that the UI is changed to selected language French");
+            m_User.WaitsFor(() => m_User.GetsTextOf(LoginPages.BigText).Contains("Une application en ligne"));
+
+            Log("6.Click on the Sign Up button");
+            m_User.ClicksOn(LoginPages.SignUpButton);
+
+            Log("7.Verify that the UI of auth0 is translated to the selected language French");
+            m_User.WaitsFor(() => m_User.GetsTextOf(LoginPages.WithParatextButton).Contains("avec Paratext"));
+
+            Log("8.Click on the back button in the browser");
+            m_User.GoesBack();
+
+            Log("9.Verify that the user is redirected to the home page");
+            m_User.WaitsForUrl("https://qa.scriptureforge.org/");
+
+            Log("10.Click on the Login button in the home page");
+            m_User.ClicksOn(LoginPages.LoginButton);
+
+            Log("11.Verify that the UI of auth0 is translated to the selected language French");
+            m_User.WaitsFor(() => m_User.GetsTextOf(LoginPages.WithParatextButton).Contains("avec Paratext"));
+
+            Log("12.Click on the ‘Login with Paratext’");
+            m_User.ClicksOn(LoginPages.WithParatextButton);
+
+            Log("13.Verify that the UI of paratext registry page is in selected language French");
+            m_User.WaitsFor(() => m_User.GetsTextOf(LoginPages.ParatextLoginTitle).Contains("aimerait"));
+
+            Log("Cleanup:");
+            Log("Restore the language to English");
+            Log("Open the URL https://qa.scriptureforge.org/");
+            m_User.GoesToUrl("https://qa.scriptureforge.org/");
+
+            Log("Verify that the user is redirected to Scripture forge home page");
+            m_User.WaitsForUrl("https://qa.scriptureforge.org/");
+
+            Log("Verify that the user is able to change the UI to English language");
+            m_User.ClicksOn(LoginPages.SelectLanguage);
+            m_User.SelectOption(LoginPages.SelectLanguage, "en");
+
+            Log("Verify that the UI is changed to selected language English");
+            m_User.WaitsFor(() => m_User.GetsTextOf(LoginPages.BigText).Contains("An online app for team-based translation"));
+
+            Log("DOK005_LocalLanguageForLogin has completed!");
         }
 
 
@@ -1230,7 +1303,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>7/25/25</dokimiondate>
+        /// <dokimiondate>8/15/25</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK045_QuestionHighlightsVerse()
@@ -1264,30 +1337,28 @@ namespace SFTests
             Log("16.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
-            Log("   Navigate to the “Manage Questions” page under Community Checking");
+            Log("17.Navigate to the “Manage Questions” page under Community Checking");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
 
-            Log("   Verify the \"Add question\" button should appear");
+            Log("18.Click the \"Add question\" button");
             m_User.WaitsForVisible(ManageQuestionsPage.AddQuestionButton);
-
-            Log("17.Click the \"Add question\" button");
             m_User.ClicksOn(ManageQuestionsPage.AddQuestionButton);
 
-            Log("18.Verify the \"New question\" dialog should appear");
+            Log("19.Verify the \"New question\" dialog should appear");
             m_User.WaitsForVisible(AddQuestionDialog.StartReferenceInput);
 
-            Log("19.Enter the Scripture reference as “GEN 1:50” in the Scripture reference field");
+            Log("20.Enter the Scripture reference as “GEN 1:50” in the Scripture reference field");
             m_User.ClicksOn(AddQuestionDialog.StartReferenceControl);
             m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceInput, $"ACT 2:40");
 
-            Log("20.Verify that the 50th verse is focused and highlighted in yellow colour");
+            Log("21.Verify that the 50th verse is focused and highlighted in yellow colour");
             m_User.WaitsFor(() => m_User.GetsAttributeOf(AddQuestionDialog.Verse(2, 40), "class").Contains("highlight-segment"));
 
-            Log("21.Update the Scripture reference as “GEN 1:10” in the Scripture reference field");
+            Log("22.Update the Scripture reference as “GEN 1:10” in the Scripture reference field");
             m_User.ClicksOn(AddQuestionDialog.StartReferenceControl);
             m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceInput, $"ACT 2:10");
 
-            Log("22.Verify that the 10th verse is focused and highlighted in yellow colour");
+            Log("23.Verify that the 10th verse is focused and highlighted in yellow colour");
             m_User.WaitsFor(() => m_User.GetsAttributeOf(AddQuestionDialog.Verse(2, 10), "class").Contains("highlight-segment"));
 
             Log("     Close the Add Question dialog.");
@@ -5993,17 +6064,14 @@ namespace SFTests
         // They have dates so I can determine if the test case in Dokimion has changed so I can check 
         // if the change allows me to automate the test.
 
-        /// <dokimiondate>7/25/25</dokimiondate>
+        /// <dokimiondate>8/15/25</dokimiondate>
         public void DOK001_DummyTestcase() { }
 
-        /// <dokimiondate>7/25/25</dokimiondate>
+        /// <dokimiondate>8/13/25</dokimiondate>
         public void DOK002_DummyTestcase() { }
 
-        /// <dokimiondate>7/25/25</dokimiondate>
+        /// <dokimiondate>8/15/25</dokimiondate>
         public void DOK004_DummyTestcase() { }
-
-        /// <dokimiondate>12/1/24</dokimiondate>
-        public void DOK005_DummyTestcase() { }
 
         /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK006_DummyTestcase() { }

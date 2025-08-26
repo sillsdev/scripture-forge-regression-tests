@@ -5,7 +5,14 @@
     static class LoginPages
     {
         // On the home page:
-        public const string LoginButton = "//a[text()='Log In']";
+        // There are two signup buttons.  This is at the top of the page:
+        public const string SignUpButton = "//div[contains(@class,'login-buttons')]/a[@href='/login?sign-up=true'][1]";
+
+        public const string LoginButton = "//a[@href='/login']";
+        public const string SelectLanguage = "//select[@id='requestCulture_RequestCulture_UICulture_Name']";
+        public const string SelectEnglish = "//option[@value='en']";
+        public const string SelectFrench = "//option[@value='fr']";
+        public const string BigText = "//h1";
 
         // Items in the footer:
         public const string Copyright = "//li[@class='copyright']";
@@ -16,8 +23,10 @@
         public const string CommunitySupportButton = "//footer//a[text()='Community Support']";
 
         // On other pages:
-        static public string WithParatextButton = "//div[contains(text(), 'in with Paratext')]";
-        static public string SignUpWithGoogleButton = "//div[text()='Sign up with Google']";
+        static public string WithParatextButton = "//a[@data-provider='oauth2']";
+        static public string SignUpWithGoogleButton = "//a[@data-provider='google-oauth2']";
+
+        static public string ParatextLoginTitle = "//div[@class='consent-request']//p";
         static public string ParatextEmailInput = "id=email";
         static public string ParatextSubmitButton = "//form[@id='login-form']//button[@type='submit']";
         static public string GoogleUserButton(string user) => $"//div[text()='{user}']";

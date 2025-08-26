@@ -3,7 +3,7 @@ DOK001,TC61,Can’t do,"Needs to be able to log in two users, not just use link.
 DOK002,TC62,Can’t do,Requires interaction with Paratext to delete a book.
 DOK003,TC63,Done,
 DOK004,TC65,Can’t do,"Needs to be able to log in two users, not just use link."
-DOK005,TC67,,“To do” now that Dokimion has changed.
+DOK005,TC67,Done,
 DOK006,TC69,Can’t do,Can’t disconnect and reconnect internet
 DOK007,TC72,Can’t do,I don’t know Arabic
 DOK008,TC78,Can’t do,I don’t know Arabic
@@ -27,27 +27,27 @@ DOK025,TC147,Can’t do,I don’t know Arabic to know if RTL is correct.
 DOK026,TC148,Can’t do,I don’t know Arabic to know if RTL is correct.
 DOK027,TC149,Can’t do,I don’t know Arabic to know if RTL is correct.
 DOK028,TC150,Can’t do,I don’t know Arabic to know if RTL is correct.
-DOK029,TC151,,Need to update per changes in Dokimion
+DOK029,TC151,Done,
 DOK030,TC152,Can’t do,Can’t get text when split into multiple parts.
 DOK031,TC153,,Need to update per changes in Dokimion
 DOK032,TC154,Can’t do,Need two Paratext users
 DOK033,TC155,Can’t do,Can’t look up OTP on phone 
 DOK034,TC156,Can’t do,Need two Paratext users
 DOK035,TC157,Can’t do,Need to drive two browsers
-DOK036,TC158,,Need to update per changes in Dokimion
+DOK036,TC158,Done,
 DOK037,TC160,Can’t do,Need two Paratext users
-DOK038,TC161,,Need to update per changes in Dokimion
+DOK038,TC161,Done,
 DOK039,TC162,Won’t do,I won’t sit for 2 hours
 DOK040,TC163,Can’t do,Need two Paratext users
 DOK041,TC164,Won’t do,Subset of DOK030
 DOK042,TC165,Can’t do,I don’t know Arabic to know if RTL is correct.
 DOK043,TC166,Can’t do,Can’t tell if mouse cursor appears in browser or not.
-DOK044,TC167,,Incomplete: Is SF or Test case wrong?
-DOK045,TC168,,Need to update per changes in Dokimion
+DOK044,TC167,Done,
+DOK045,TC168,Done,
 DOK046,TC169,Can’t do,Need two Paratext users
 DOK047,TC170,Can’t do,I don’t know Arabic to know if RTL is correct.
 DOK048,TC171,Can't do,I can't turn off the internet
-DOK049,TC172,,Need to update per changes in Dokimion
+DOK049,TC172,Done,
 DOK050,TC174,Can’t do,Need to interact with Paratext during test case execution
 DOK051,TC176,Can’t do,I don’t know Arabic to know if RTL is correct.
 DOK052,TC177,Done,

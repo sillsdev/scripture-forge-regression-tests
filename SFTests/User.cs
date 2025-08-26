@@ -42,6 +42,11 @@ namespace SFTests
             }
         }
 
+        public void GoesBack()
+        {
+            m_Page.GoBackAsync().Wait();
+        }
+
         public void ClicksOn(string selector, PageLocatorOptions? locateOptions = null, LocatorClickOptions? clickOptions = null, bool first = false)
         {
             if (first)
@@ -81,6 +86,11 @@ namespace SFTests
 
         public void SetCheckedState(string selector, bool desiredState, PageLocatorOptions? locateOptions=null, LocatorSetCheckedOptions? setCheckedOptions=null) =>
             m_Page.Locator(selector, locateOptions).SetCheckedAsync(desiredState, setCheckedOptions).Wait();
+
+        public void SelectOption(string selector, string choice, PageLocatorOptions? locateOptions = null)
+        {
+            m_Page.Locator(selector, locateOptions).SelectOptionAsync(choice).Wait();
+        }
 
         public bool AsksIsVisible(string selector, PageLocatorOptions? locateOptions=null, LocatorIsVisibleOptions? visibilityOptions = null, bool first=false)
         {
