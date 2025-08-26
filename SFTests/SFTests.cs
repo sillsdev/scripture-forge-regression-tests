@@ -5402,6 +5402,7 @@ namespace SFTests
             m_User.ClicksOn(DraftGenerationPage.NewTestamentTrainingCheckBox);
 
             Log("35.Click on the “Next” button");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.ClicksOn(DraftGenerationPage.NextButton);
 
             Log("36.Verify that the page redirected to the summary page");
