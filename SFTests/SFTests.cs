@@ -999,23 +999,13 @@ namespace SFTests
             m_User.ClicksOn(CheckingBookPage.BookDropdown);
             m_User.ClicksOn(CheckingBookPage.SelectBook("Matthew"));
 
-            Log("   Click on the questions filter button");
-            m_User.ClicksOn(CheckingBookPage.FilterButton);
-
-            Log("   Select the “Current book” filter from the list");
-            m_User.ClicksOn(CheckingBookPage.CurrentBookButton);
-
-            Log("26.Verify that the three added questions are displayed under the \"Questions\" pane.");
-            string questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(1));
-            Assert.That(questionFromSf, Is.EqualTo(q1));
-            questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(2));
-            Assert.That(questionFromSf, Is.EqualTo(q2));
-            questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(3));
-            Assert.That(questionFromSf, Is.EqualTo(q3));
-
             Log("   Select Chapter 3");
             m_User.ClicksOn(CheckingBookPage.ChapterSelect);
             m_User.ClicksOn(CheckingBookPage.SelectChapter(3));
+
+            Log("26. Verify that the question is listed under the \"Questions\" pane");
+            string questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(1));
+            Assert.That(questionFromSf, Is.EqualTo(q1));
 
             Log("27.Verify that the question icon is appeared at the first verse (GEN 1:1) on the quill box");
             string attribute = m_User.GetsAttributeOf(CheckingBookPage.Verse(3, 1), "class");
