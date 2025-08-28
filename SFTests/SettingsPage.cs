@@ -14,6 +14,7 @@ namespace SFTests
         public static string SourceTextSelector(int i) => $"//mat-optgroup[1]//mat-option[{i}]";
 
         public static string TranslationSuggestionsCheckbox = "//input[@id='checkbox-translation-suggestions-input']";
+        public static string TranslationSuggestionsTickMark = TranslationSuggestionsCheckbox + "//ancestor::mat-checkbox/parent::div//app-write-status";
         public static string TranslateShareCheckbox = "//label[@for='checkbox-translate-share-input']";
         public static string TranslateSpecificRadioButton = "//label[@for='radio-translateShareLevel-specific-input']";
 

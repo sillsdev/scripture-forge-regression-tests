@@ -1842,6 +1842,188 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>8/3/25</dokimiondate>
+        [Test]
+        [Category("Incomplete")]
+        public void DOK064_TranslationSuggestions()
+        {
+            // Was TestLodge TC204
+            Log("In DOK064_TranslationSuggestions...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("17.Click on Settings page");
+            m_User.ClicksOn(PageCommon.Settings);
+
+            Log("18.Check the Translation Suggestions check box");
+            string checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
+            Assert.That(checkboxClass.Contains("checkbox--selected"), Is.False);
+            m_User.ClicksOn(SettingsPage.TranslationSuggestionsCheckbox);
+
+            Log("19.Verify that the green tick appeared");
+            m_User.WaitsForVisible(SettingsPage.TranslationSuggestionsTickMark);
+
+            Log("20.Click the ‘Overview’ from Navigation bar");
+            m_User.ClicksOn(PageCommon.TranslateOverview);
+
+            Log("21.Verify that the Suggestion Engine section appeared with Train button");
+            m_User.WaitsForVisible(TranslatePage.RetrainButton);
+
+            Log("22.Click on the Train button");
+            m_User.ClicksOn(TranslatePage.RetrainButton);
+
+            Log("23.Verify that the progress bar loading above the Suggestion Engine");
+            m_User.WaitsFor(() => m_User.GetsAttributeOf(TranslatePage.TrainingProgressBar, "class").Contains("mat-progress-bar--closed") == false);
+
+            Log("24.Verify that the training dialog at the bottom right is updated with a \"Completed\" message.");
+            Log("25.Click on the \"Edit & Review\" section from the navigation menu.");
+            Log("26.Select the book “Genesis” and Chapter 1 from the dropdown.");
+            Log("27.Enter text to all the verses in the chapter");
+            Log("28.Click on the configure translator suggestion icon");
+            Log("29.Verify that the Translator settings dialog appeared");
+            Log("30.Click on the Number of suggestions dropdown");
+            Log("31.Click the number 5");
+            Log("32.Set the suggestion confidence to 1 %");
+            Log("33.Click on the close button");
+            Log("34.Select the book “Genesis” and Chapter 1 from the dropdown");
+            Log("35.Click on the verse 2");
+            Log("36.Enter some text in the verse");
+            Log("37.Verify that the auto - suggestion list appeared along with the percentage of suggestion confidence");
+            Log("38.Verify that the suggestions does not repeat on the auto - suggestion list");
+            Log("39.Verify that the list shows up to a maximum of 5 suggestions.");
+
+
+            Assert.Fail("This test is incomplete");
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK064_TranslationSuggestions has completed!");
+        }
+
+
+        /// <dokimiondate>8/3/25</dokimiondate>
+        [Test]
+        [Category("New")]
+        public void DOK065_VerseHighlighting()
+        {
+            // Was TestLodge TC205
+            Log("In DOK065_VerseHighlighting...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action Steps:");
+            Log("38.    Open a web browser");
+            Log("39.    Open the URL https://qa.scriptureforge.org/");
+            Log("40.    Click on the \"Log in\" button.");
+            Log("41.    Click \"Log in with Paratext\" on the login page.");
+            Log("42.    Verify that the page redirected to the “Authorise Application” page");
+            Log("43.    Enter valid Paratext email id and hit \"Enter\"");
+            Log("44.    Verify that the page redirected to the “Google sign in” page");
+            Log("45.    Click the Next button on the “Google sign in” page");
+            Log("46.    Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+
+            Log("47.    Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("48.    Click on the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("49.    Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("50.    Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("51.    Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("52.    Click on the \"Connect\" button.");
+            Log("53.    Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("54.    Click on the \"Edit & Review\" section from the navigation menu.");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+
+            Log("55.    Select the book “Genesis” and Chapter 1 from the dropdown.");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
+
+            Log("56.     Click on the verse 1");
+            m_User.ClicksOn(TranslatePage.TargetVerseText(1, 1));
+
+            Log("57.    Verify that the ‘Add comment’ (fab) icon appeared");
+            m_User.WaitsForVisible(TranslatePage.AddCommentButton);
+
+            Log("58.    Click on the Add comment icon");
+            m_User.ClicksOn(TranslatePage.AddCommentButton);
+
+            Log("59.    Verify that the dialog box appeared with the “Your Comment” text box");
+            m_User.WaitsForVisible(TranslatePage.AddCommentLabel);
+
+            Log("60.    Enter the text in the “Your Comment” text box");
+            m_User.SetsTextOfTo(TranslatePage.AddCommentTextArea, "This is my comment on verse 1");
+
+            Log("61.    Click on the Save button");
+            m_User.ClicksOn(TranslatePage.AddCommentSaveButton);
+
+            Log("62.    Verify that the SF note (star) icon appeared in verse 1");
+            m_User.WaitsForVisible(TranslatePage.TargetVerseNote(1, 1));
+
+            Log("63.    Navigate to the ‘chapter 2’ by clicking on the chapter next icon");
+            m_User.ClicksOn(TranslatePage.NextChapter);
+            m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.TargetChapterNumber) == "2");
+
+            Log("64.    Navigate back to the ‘chapter 1’ where the SF note added");
+            m_User.ClicksOn(TranslatePage.PreviousChapter);
+            m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.TargetChapterNumber) == "1");
+
+            Log("65.    Open the note dialog by clicking the SF note icon");
+            m_User.ClicksOn(TranslatePage.SourceVerseNote(1, 1));
+            m_User.WaitsForVisible(TranslatePage.AddCommentLabel);
+
+            Log("66.    Close the note dialog by clicking the “Close” button");
+            m_User.ClicksOn(TranslatePage.AddCommentCloseButton);
+
+            Log("67.    Click on the verse 3");
+            m_User.ClicksOn(TranslatePage.TargetVerseText(1, 3));
+
+            Log("68.    Verify that only verse 3 is highlighted and verse 1 that has a note icon is not highlighted ");
+            string attribute = m_User.GetsAttributeOf(TranslatePage.TargetVerseText(1,3), "class");
+            Assert.That(attribute.Contains("highlight"), Is.True, "Verse 3 should be highlighted");
+            attribute = m_User.GetsAttributeOf(TranslatePage.TargetVerseText(1, 1), "class");
+            Assert.That(attribute.Contains("highlight"), Is.False, "Verse 1 should NOT be highlighted");
+
+            Log("69.    Create three notes at different verses in the same chapter");
+            Log("70.    Click any one of the three notes");
+            Log("71.    Verify that only the selected note's verse number is highlighted");
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Assert.Fail("This test is incomplete");
+
+            Log("DOK065_VerseHighlighting has completed!");
+        }
+
+
         /// <dokimiondate>12/2/24</dokimiondate>
         [Test]
         [Category("Daily")]

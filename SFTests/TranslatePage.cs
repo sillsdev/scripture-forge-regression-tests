@@ -3,6 +3,7 @@ using System.Threading;
 using System;
 using NUnit.Framework;
 using System.Net.NetworkInformation;
+using Microsoft.Playwright;
 
 namespace SFTests
 {
@@ -16,6 +17,7 @@ namespace SFTests
         public static string BookStatus(int bookNum) => ProgressArea + $"//mat-list-item[{bookNum}]/span/span[2]";
 
         public static string SuggestionEngineArea = "//mat-card[2]";
+        public static string TrainingProgressBar = "//*[@id='training-progress-bar']";
         public static string TrainedSegmentCount = "//span[@class='engine-card-segments-count']";
         public static string RetrainButton = "//button[@id='retrain-button']";
         public static string RetrainButtonLabel = RetrainButton + "//*[@class='mdc-button__label']";
@@ -28,6 +30,7 @@ namespace SFTests
         public static string SelectBook(string book) => $"//span[@class='mdc-list-item__primary-text'][text()='{book}']";
         public static string ChapterSelector = "//mat-select[@panelclass='chapter-select-menu']";
         public static string SelectChapter(int chap) => $"//span[@class='mdc-list-item__primary-text'][text()='{chap}']";
+        public static string PreviousChapter = "//button[@title='Previous chapter']";
         public static string NextChapter = "//button[@title='Next chapter']";
         public static string TranslatorSettings = "//button[@id='settings-btn']";
 
@@ -40,6 +43,7 @@ namespace SFTests
         public static string HistoryChoice = "//*[text() = 'History']//ancestor::button";
         public static string ResourceChoice = "//*[text() = 'Resource...']//ancestor::button";
         public static string BiblicalTermsTab = "//*[@data-mat-icon-name='biblical_terms']//ancestor::app-tab-header";
+        public static string TargetChapterNumber = TargetPane + "//usx-chapter/span"; 
 
         // This may show up for different reasons:
         public static string AppNotice = "//app-notice";
@@ -49,7 +53,13 @@ namespace SFTests
         public static string TargetVerseText(int chapter, int verse) => TargetPane + $"//usx-segment[@data-segment='verse_{chapter}_{verse}']";
         public static string SourceVerseNote(int chapter, int verse, int note=1) => SourceVerseText(chapter, verse) + $"//display-text-anchor[{note}]//display-note";
         public static string TargetVerseNote(int chapter, int verse, int note=1) => TargetVerseText(chapter, verse) + $"//display-text-anchor[{note}]//display-note";
-        
+
+        public static string AddCommentButton = "//button[@title='Add Comment']";
+        public static string AddCommentLabel = "//mat-label[text()='Your comment']";
+        public static string AddCommentTextArea = "//textarea";
+        public static string AddCommentCloseButton = "//button[contains(@class,'close-button')]";
+        public static string AddCommentSaveButton = "//button[@id='mat-button-toggle-1-button']";
+
         // This is in the popup when clicking on the VerseNote in the text:
         public static string NotesDialog = "//mat-dialog-content";
         public static string NotesMenu = NotesDialog + "//*[@id='text-menu-button']";
