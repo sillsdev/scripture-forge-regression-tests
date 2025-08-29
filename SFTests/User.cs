@@ -201,14 +201,9 @@ namespace SFTests
         }
 
 
-        public void WaitsForVisible(string selector, PageLocatorOptions? locateOptions = null, LocatorWaitForOptions? options = null)
+        public void WaitsForVisible(string selector, PageLocatorOptions? locateOptions = null, LocatorWaitForOptions? options = null, int waitSeconds = 30)
         {
-            int timeout = 30;
-            if (options != null && options.Timeout != null)
-            {
-                timeout = (int)(options.Timeout / 1000.0);
-            }
-            WaitsFor(() => m_Page.Locator(selector, locateOptions).IsVisibleAsync().Result, timeout, "Locator to be visible");
+            WaitsFor(() => m_Page.Locator(selector, locateOptions).IsVisibleAsync().Result, waitSeconds, "Locator to be visible");
         }
 
 

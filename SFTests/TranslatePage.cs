@@ -21,7 +21,7 @@ namespace SFTests
         public static string TrainedSegmentCount = "//span[@class='engine-card-segments-count']";
         public static string RetrainButton = "//button[@id='retrain-button']";
         public static string RetrainButtonLabel = RetrainButton + "//*[@class='mdc-button__label']";
-
+        public static string RetrainResults = "//div[contains(@class,'training-content')]";
 
         // Edit and Review
         public static string BookSelector = "//mat-select[@panelclass='book-select-menu']";
@@ -33,6 +33,7 @@ namespace SFTests
         public static string PreviousChapter = "//button[@title='Previous chapter']";
         public static string NextChapter = "//button[@title='Next chapter']";
         public static string TranslatorSettings = "//button[@id='settings-btn']";
+        public static string ShareButton = "//button[@id='share-btn']";
 
         // The major panes:
         public static string SourcePane = "//*[@id='source-text-area']";
@@ -51,8 +52,8 @@ namespace SFTests
 
         public static string SourceVerseText(int chapter, int verse) => SourcePane + $"//usx-segment[@data-segment='verse_{chapter}_{verse}']";
         public static string TargetVerseText(int chapter, int verse) => TargetPane + $"//usx-segment[@data-segment='verse_{chapter}_{verse}']";
-        public static string SourceVerseNote(int chapter, int verse, int note=1) => SourceVerseText(chapter, verse) + $"//display-text-anchor[{note}]//display-note";
-        public static string TargetVerseNote(int chapter, int verse, int note=1) => TargetVerseText(chapter, verse) + $"//display-text-anchor[{note}]//display-note";
+        public static string SourceVerseNote(int chapter, int verse, int note=1) => SourceVerseText(chapter, verse) + $"//display-note[{note}]";
+        public static string TargetVerseNote(int chapter, int verse, int note=1) => TargetVerseText(chapter, verse) + $"//display-note[{note}]";
 
         public static string AddCommentButton = "//button[@title='Add Comment']";
         public static string AddCommentLabel = "//mat-label[text()='Your comment']";

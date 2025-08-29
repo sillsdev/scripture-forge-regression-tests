@@ -123,16 +123,17 @@ namespace SFTests
 
         }
 
-        public void LogsInWithLink(string userName, string link, bool retry = true)
+        public void LogsInWithLink(string userName, string link, string? urlSuffix = null)
         {
             Thread.Sleep(TimeSpan.FromSeconds(2));
             SFTests.Log($"  a. Going to {link}");
             m_User.GoesToUrl(link);
             m_User.WaitsFor(() => (m_User.CurrentUrl.Contains(JoinProjectPage.UrlSuffix) || 
-                (m_User.CurrentUrl.Contains("/project") && false == m_User.CurrentUrl.Contains("sharing"))));
+                (m_User.CurrentUrl.Contains("/project") && false == m_User.CurrentUrl.Contains("sharing")) ||
+                (m_User.CurrentUrl.Contains("/translate"))));
             string currentUrl = m_User.CurrentUrl;
             SFTests.Log($"  b. Went to {currentUrl}");
-            if (currentUrl.Contains("/project"))
+            if ((currentUrl.Contains("/project")) || (currentUrl.Contains("/translate")))
             {
                 SFTests.Log("    We are already logged in");
                 return;
@@ -145,8 +146,12 @@ namespace SFTests
             m_User.ClicksOn(JoinProjectPage.JoinButton);
 
             SFTests.Log($"  e. Waiting for navigation");
+            if (urlSuffix == null)
+            {
+                urlSuffix = ManageQuestionsPage.UrlSuffix;
+            }
             m_User.WaitsForUrl(SFTests.UrlBase);
-            m_User.WaitsForUrl(ManageQuestionsPage.UrlSuffix);
+            m_User.WaitsForUrl(urlSuffix);
         }
 
         public void LogsOut()
@@ -472,10 +477,14 @@ namespace SFTests
             m_User.ClicksOn(AddQuestionDialog.SaveButton);
         }
 
-        public string GetLink()
+        public string GetLink(string? shareLinkButton = null, string? roleLocator = null)
         {
-            SFTests.Log("  a. Click Share Link button on User page");
-            m_User.ClicksOn(UsersPage.ShareLinkButton);
+            if (shareLinkButton == null)
+            {
+                shareLinkButton = UsersPage.ShareLinkButton;
+            }
+            SFTests.Log("  a. Click Share Link button");
+            m_User.ClicksOn(shareLinkButton);
 
             SFTests.Log("  b. Wait for dialog to show");
             m_User.WaitsForVisible(ShareDialog.DialogTitle);
@@ -490,6 +499,14 @@ namespace SFTests
             m_User.WaitsForVisible(ShareDialog.AnyoneChoice);
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
             m_User.ClicksOn(ShareDialog.AnyoneChoice);
+
+            if (roleLocator != null)
+            {
+                m_User.ClicksOn(ShareDialog.ChangeRoleButton);
+                m_User.WaitsForVisible(roleLocator);
+                Thread.Sleep(TimeSpan.FromMilliseconds(500));
+                m_User.ClicksOn(roleLocator);
+            }
 
             SFTests.Log("  e. Select Language");
             m_User.WaitsForVisible(ShareDialog.ChangeLanguageButton);
