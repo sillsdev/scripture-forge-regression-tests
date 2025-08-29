@@ -1842,9 +1842,11 @@ namespace SFTests
         }
 
 
+        // BROKEN: I don't see a "completed" message at step 24.
+        // Also, I see "retrain" instead of "train" at steps 21 and 22.
         /// <dokimiondate>8/3/25</dokimiondate>
         [Test]
-        [Category("Incomplete")]
+        [Category("Broken")]
         public void DOK064_TranslationSuggestions()
         {
             // Was TestLodge TC204
@@ -1927,7 +1929,7 @@ namespace SFTests
 
         /// <dokimiondate>8/3/25</dokimiondate>
         [Test]
-        [Category("New")]
+        [Category("Daily")]
         public void DOK065_VerseHighlighting()
         {
             // Was TestLodge TC205
@@ -1996,7 +1998,8 @@ namespace SFTests
             m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.TargetChapterNumber) == "1");
 
             Log("65.    Open the note dialog by clicking the SF note icon");
-            m_User.ClicksOn(TranslatePage.SourceVerseNote(1, 1));
+            m_User.WaitsForVisible(TranslatePage.TargetVerseNote(1, 1));
+            m_User.ClicksOn(TranslatePage.TargetVerseNote(1, 1));
             m_User.WaitsForVisible(TranslatePage.AddCommentLabel);
 
             Log("66.    Close the note dialog by clicking the “Close” button");
@@ -2006,19 +2009,60 @@ namespace SFTests
             m_User.ClicksOn(TranslatePage.TargetVerseText(1, 3));
 
             Log("68.    Verify that only verse 3 is highlighted and verse 1 that has a note icon is not highlighted ");
-            string attribute = m_User.GetsAttributeOf(TranslatePage.TargetVerseText(1,3), "class");
+            string attribute;
+            attribute= m_User.GetsAttributeOf(TranslatePage.TargetVerseText(1,3), "class");
             Assert.That(attribute.Contains("highlight"), Is.True, "Verse 3 should be highlighted");
             attribute = m_User.GetsAttributeOf(TranslatePage.TargetVerseText(1, 1), "class");
             Assert.That(attribute.Contains("highlight"), Is.False, "Verse 1 should NOT be highlighted");
 
             Log("69.    Create three notes at different verses in the same chapter");
+            Log("       Add a comment on verse 7");
+            m_User.ClicksOn(TranslatePage.TargetVerseText(1, 7));
+            m_User.WaitsForVisible(TranslatePage.AddCommentButton);
+            m_User.ClicksOn(TranslatePage.AddCommentButton);
+            m_User.WaitsForVisible(TranslatePage.AddCommentLabel);
+            m_User.SetsTextOfTo(TranslatePage.AddCommentTextArea, "This is my comment on verse 7");
+            m_User.ClicksOn(TranslatePage.AddCommentSaveButton);
+            m_User.WaitsForVisible(TranslatePage.TargetVerseNote(1, 7));
+
+            Log("       Add a comment on verse 11");
+            m_User.ClicksOn(TranslatePage.TargetVerseText(1, 11));
+            m_User.WaitsForVisible(TranslatePage.AddCommentButton);
+            m_User.ClicksOn(TranslatePage.AddCommentButton);
+            m_User.WaitsForVisible(TranslatePage.AddCommentLabel);
+            m_User.SetsTextOfTo(TranslatePage.AddCommentTextArea, "This is my comment on verse 11");
+            m_User.ClicksOn(TranslatePage.AddCommentSaveButton);
+            m_User.WaitsForVisible(TranslatePage.TargetVerseNote(1, 11));
+
+            Log("       Add a comment on verse 15");
+            m_User.ClicksOn(TranslatePage.TargetVerseText(1, 15));
+            m_User.WaitsForVisible(TranslatePage.AddCommentButton);
+            m_User.ClicksOn(TranslatePage.AddCommentButton);
+            m_User.WaitsForVisible(TranslatePage.AddCommentLabel);
+            m_User.SetsTextOfTo(TranslatePage.AddCommentTextArea, "This is my comment on verse 15");
+            m_User.ClicksOn(TranslatePage.AddCommentSaveButton);
+            m_User.WaitsForVisible(TranslatePage.TargetVerseNote(1, 15));
+
             Log("70.    Click any one of the three notes");
+            m_User.ClicksOn(TranslatePage.TargetVerseNote(1, 11));
+            m_User.WaitsForVisible(TranslatePage.AddCommentLabel);
+            Log("       Close the note dialog by clicking the “Close” button");
+            m_User.ClicksOn(TranslatePage.AddCommentCloseButton);
+
             Log("71.    Verify that only the selected note's verse number is highlighted");
+            attribute = m_User.GetsAttributeOf(TranslatePage.TargetVerseText(1, 11), "class");
+            Assert.That(attribute.Contains("highlight"), Is.True, "Verse 11 should be highlighted");
+            attribute = m_User.GetsAttributeOf(TranslatePage.TargetVerseText(1, 1), "class");
+            Assert.That(attribute.Contains("highlight"), Is.False, "Verse 1 should NOT be highlighted");
+            attribute = m_User.GetsAttributeOf(TranslatePage.TargetVerseText(1, 2), "class");
+            Assert.That(attribute.Contains("highlight"), Is.False, "Verse 2 should NOT be highlighted");
+            attribute = m_User.GetsAttributeOf(TranslatePage.TargetVerseText(1, 7), "class");
+            Assert.That(attribute.Contains("highlight"), Is.False, "Verse 7 should NOT be highlighted");
+            attribute = m_User.GetsAttributeOf(TranslatePage.TargetVerseText(1, 15), "class");
+            Assert.That(attribute.Contains("highlight"), Is.False, "Verse 15 should NOT be highlighted");
 
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
-
-            Assert.Fail("This test is incomplete");
 
             Log("DOK065_VerseHighlighting has completed!");
         }

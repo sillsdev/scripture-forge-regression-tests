@@ -58,7 +58,7 @@ namespace SFTests
         public static string AddCommentLabel = "//mat-label[text()='Your comment']";
         public static string AddCommentTextArea = "//textarea";
         public static string AddCommentCloseButton = "//button[contains(@class,'close-button')]";
-        public static string AddCommentSaveButton = "//button[@id='mat-button-toggle-1-button']";
+        public static string AddCommentSaveButton = "//mat-button-toggle/button";
 
         // This is in the popup when clicking on the VerseNote in the text:
         public static string NotesDialog = "//mat-dialog-content";
