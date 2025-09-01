@@ -5682,8 +5682,8 @@ namespace SFTests
             Log("37.Click on the “Generate draft” button");
             m_User.ClicksOn(DraftGenerationPage.GenerateDraftButton);
 
-            Log("38.Verify that the spin wheel loading with a Cancel button");
-            m_User.WaitsForVisible(DraftGenerationPage.SpinningWheels);
+            Log("38.Verify that the progress dialog with a Cancel button appears");
+            m_User.WaitsForVisible(DraftGenerationPage.ProgressDialog);
             m_User.WaitsForVisible(DraftGenerationPage.CancelButton);
 
             Log("39.Wait until the draft completed");
@@ -5988,8 +5988,8 @@ namespace SFTests
             Log("44.Click on the “Generate draft” button");
             m_User.ClicksOn(DraftGenerationPage.GenerateDraftButton);
 
-            Log("45.Verify that the spin wheel loading with a Cancel button");
-            m_User.WaitsForVisible(DraftGenerationPage.SpinningWheels);
+            Log("45.Verify that the progress dialog with a Cancel button appears");
+            m_User.WaitsForVisible(DraftGenerationPage.ProgressDialog);
             m_User.WaitsForVisible(DraftGenerationPage.CancelButton);
 
             Log("46.Wait until the draft completed");
@@ -6310,8 +6310,8 @@ namespace SFTests
             Log("44.Click on the “Generate draft” button");
             m_User.ClicksOn(DraftGenerationPage.GenerateDraftButton);
 
-            Log("45.Verify that the spin wheel loading with a Cancel button");
-            m_User.WaitsForVisible(DraftGenerationPage.SpinningWheels);
+            Log("45.Verify that the progress dialog with a Cancel button appears");
+            m_User.WaitsForVisible(DraftGenerationPage.ProgressDialog);
             m_User.WaitsForVisible(DraftGenerationPage.CancelButton);
 
             Log("46.Wait until the draft completed");

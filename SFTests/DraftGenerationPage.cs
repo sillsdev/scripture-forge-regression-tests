@@ -10,7 +10,7 @@
         public static string DiagnosticInformationToggle = "//h3[contains(text(), 'Diagnostic Information')]";
         public static string ServalAdministrationToggle = "//*[contains(text(), 'Serval Administration')]";
         public static string PreTranslationDraftingEnabledCheckbox = "//input";
-        public static string CancelButton = "//span[contains(text(), 'Cancel')]";
+        public static string CancelButton = "//mat-card//button";
 
         // Second page:
         public static string RefProjectsDropdown = "//span[contains(text(),'Reference projects')]";
@@ -38,8 +38,8 @@
         public static string NextButton = "//div[contains(@style,'visibility: inherit')]//button//span[contains(text(),'Next')]";
 
         // Completed page:
-        public static string SpinningWheels = "//app-working-animated-indicator";
-        public static string DraftReady = "//mat-card-title";
+        public static string ProgressDialog = "//mat-card-title";
+        public static string DraftReady = "//app-draft-history-list//h2";
         public static string ShowFirstBook = "//mat-button-toggle[1]/button/span";
     }
 }
