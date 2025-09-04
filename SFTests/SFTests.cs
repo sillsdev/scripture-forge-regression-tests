@@ -619,9 +619,7 @@ namespace SFTests
             m_User.ClicksOn(SynchronizePage.SynchronizeButton);
 
             Log("28.Verify the message appeared as “Successfully synchronized Sample French with Paratext.” after synchronization.");
-            LocatorWaitForOptions options = new();
-            options.Timeout = 10 * 60 * 1000;        // 10 minutes in milliseconds
-            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, waitSeconds:600);
 
             Log("   Wait for message to go away");
             m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
@@ -644,7 +642,7 @@ namespace SFTests
             m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
             Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.ClicksOn(SynchronizePage.SynchronizeButton);
-            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, waitSeconds:600);
 
             Log("   Wait for message to go away");
             m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
@@ -876,8 +874,7 @@ namespace SFTests
             DateTime start = DateTime.Now;
             m_User.ClicksOn(SynchronizePage.SynchronizeButton);
             LocatorWaitForOptions options = new();
-            options.Timeout = 10 * 60 * 1000;        // 10 minutes in milliseconds
-            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, waitSeconds:600);
             TimeSpan duration = DateTime.Now - start;
             Log($"Synchronization took {duration.TotalSeconds} seconds");
 
@@ -1606,9 +1603,7 @@ namespace SFTests
             m_User.WaitsForVisible(SynchronizePage.SyncProgressBar);
 
             Log("19.Verify the synchronization is complete and a successful message appeared on the snack bar.");
-            LocatorWaitForOptions options = new();
-            options.Timeout = 10 * 60 * 1000;        // 10 minutes in milliseconds
-            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, waitSeconds:600);
             TimeSpan duration = DateTime.Now - start;
             Log($"Synchronization took {duration.TotalSeconds} seconds");
 
@@ -1702,9 +1697,7 @@ namespace SFTests
             m_User.ClicksOn(SynchronizePage.SynchronizeButton);
 
             Log("20.Verify that the synchronization starts and completes successfully");
-            LocatorWaitForOptions options = new();
-            options.Timeout = 10 * 60 * 1000;        // 10 minutes in milliseconds
-            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, waitSeconds:600);
             TimeSpan duration = DateTime.Now - start;
             Log($"Synchronization took {duration.TotalSeconds} seconds");
 
@@ -1744,9 +1737,7 @@ namespace SFTests
             m_User.ClicksOn(SynchronizePage.SynchronizeButton);
 
             Log("   Verify that the synchronization starts and completes successfully");
-            options = new();
-            options.Timeout = 10 * 60 * 1000;        // 10 minutes in milliseconds
-            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, waitSeconds:600);
             duration = DateTime.Now - start;
             Log($"   Synchronization took {duration.TotalSeconds} seconds");
 
@@ -3207,9 +3198,7 @@ namespace SFTests
             m_User.ClicksOn(SynchronizePage.SynchronizeButton);
 
             Log("28.Verify the “Successfully synchronized” message appeared after the sync completes");
-            LocatorWaitForOptions options = new();
-            options.Timeout = 10 * 60 * 1000;        // 10 minutes in milliseconds
-            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, waitSeconds:600);
             TimeSpan duration = DateTime.Now - start;
             Log($"Synchronization took {duration.TotalSeconds} seconds");
 
@@ -3235,7 +3224,7 @@ namespace SFTests
             m_User.QuickClicks(SynchronizePage.SynchronizeButton);
 
             Log("    Verify the “Successfully synchronized” message appeared after the sync completes");
-            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, waitSeconds:600);
             duration = DateTime.Now - start;
             Log($"Synchronization took {duration.TotalSeconds} seconds");
 
@@ -3421,9 +3410,7 @@ namespace SFTests
             Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.ClicksOn(SynchronizePage.SynchronizeButton);
             Log("   Verify the message appeared as “Successfully synchronized Sample French with Paratext.” after synchronization.");
-            LocatorWaitForOptions locatorWaitForOptions = new();
-            locatorWaitForOptions.Timeout = 10 * 60 * 1000;        // 10 minutes in milliseconds
-            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, locatorWaitForOptions);
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, waitSeconds:600);
             Log("   Wait for message to go away");
             m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
 
@@ -3545,7 +3532,7 @@ namespace SFTests
             Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.ClicksOn(SynchronizePage.SynchronizeButton);
             Log("   Verify the message appeared as “Successfully synchronized Sample French with Paratext.” after synchronization.");
-            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, locatorWaitForOptions);
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, waitSeconds:600);
             Log("   Wait for message to go away");
             m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
 
@@ -5599,13 +5586,12 @@ namespace SFTests
             Thread.Sleep(TimeSpan.FromSeconds(2));
 
             Log("23.Verify that the Generate draft button appeared after the approval");
-            LocatorWaitForOptions options = new LocatorWaitForOptions { Timeout = 10 * 60 * 1000 };     // 10 minutes in milliseconds.
-            m_User.WaitsForVisible(DraftGenerationPage.GenerateDraftButton, null, options);
-            Thread.Sleep(TimeSpan.FromSeconds(2));
+            m_User.WaitsForVisible(DraftGenerationPage.GenerateDraftButton, waitSeconds:600);
+            Thread.Sleep(TimeSpan.FromSeconds(60));
 
             Log("24.Click on the Generate draft button");
             m_User.ClicksOn(DraftGenerationPage.GenerateDraftButton);
-            Thread.Sleep(TimeSpan.FromSeconds(2));
+            Thread.Sleep(TimeSpan.FromSeconds(60));
 
             Log("27.Click the 'Next' button");
             m_User.ClicksOn(DraftGenerationPage.NextButton);
@@ -5687,8 +5673,7 @@ namespace SFTests
             m_User.WaitsForVisible(DraftGenerationPage.CancelButton);
 
             Log("39.Wait until the draft completed");
-            options.Timeout = 24 * 60 * 60 * 1000; // 24 hours in milliseconds
-            m_User.WaitsForVisible(DraftGenerationPage.DraftReady, null, options);
+            m_User.WaitsForVisible(DraftGenerationPage.DraftReady, waitSeconds:(24*60*60));
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.DraftReady).Contains("draft is ready"));
 
             Log("40.Verify that the draft is generated Successfully for GEN book");
@@ -5749,8 +5734,7 @@ namespace SFTests
 
             Log("7.Click on the connect button on the “Use Case 2 Target C” project");
             //Wait for "Connect" button to show
-            LocatorWaitForOptions waitOptions = new() { Timeout = 5 * 60 * 1000 };  // 5 minutes in milliseconds
-            m_User.WaitsForVisible(ProjectsPage.ConnectOtherProjectButtonByName(targetName), null, waitOptions);
+            m_User.WaitsForVisible(ProjectsPage.ConnectOtherProjectButtonByName(targetName), waitSeconds:300);
             //Click the "Connect" button
             m_User.ClicksOn(ProjectsPage.ConnectOtherProjectButtonByName(targetName));
 
@@ -5842,8 +5826,7 @@ namespace SFTests
             }
 
             Log("24.Verify a snackbar appeared with a message “Successfully synchronized Use Case 2 Target C with Paratext.” upon successful synchronization");
-            LocatorWaitForOptions options = new LocatorWaitForOptions { Timeout = 10 * 60 * 1000 };     // 10 minutes in milliseconds.
-            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, waitSeconds:600);
 
             Log("   Wait for message to go away");
             m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
@@ -5856,6 +5839,7 @@ namespace SFTests
 
             Log("27.Click on the “Serval Administration” dropdown.");
             m_User.ClicksOn(DraftGenerationPage.ServalAdministrationToggle);
+            Thread.Sleep(TimeSpan.FromSeconds(2));
 
             Log("28.Verify that the “Pre - Translation Drafting Enabled” checkbox is not checked.");
             checkboxClass = m_User.GetsAttributeOf(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox, "class");
@@ -5863,11 +5847,11 @@ namespace SFTests
 
             Log("29.Click the “Pre - Translation Drafting Enabled” checkbox so it is now checked.");
             m_User.ClicksOn(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox);
+            Thread.Sleep(TimeSpan.FromSeconds(2));
 
             Log("30.Verify that the Generate draft button appeared");
-            options.Timeout = 5 * 60 * 1000;
-            m_User.WaitsForVisible(DraftGenerationPage.GenerateDraftButton, null, options);
-            Thread.Sleep(TimeSpan.FromSeconds(2));
+            m_User.WaitsForVisible(DraftGenerationPage.GenerateDraftButton, waitSeconds:600);
+            Thread.Sleep(TimeSpan.FromSeconds(60));
 
             Log("30.Verify that the Configure Sources button appeared");
             m_User.WaitsForVisible(DraftGenerationPage.ConfigureSourcesButton);
@@ -5901,16 +5885,18 @@ namespace SFTests
             m_User.ClicksOn(DraftGenerationPage.SaveAndSyncButton);
 
             Log("30.Wait for the 'Close' button to appear");
-            m_User.WaitsForVisible(DraftGenerationPage.CloseButton, null, options);
+            m_User.WaitsForVisible(DraftGenerationPage.CloseButton, waitSeconds:300);
 
             Log("31.Click on the 'Close' button");
             m_User.ClicksOn(DraftGenerationPage.CloseButton);
 
             Log("30.Wait for the 'Generate Draft' button to reappear");
             m_User.WaitsForVisible(DraftGenerationPage.GenerateDraftButton);
+            Thread.Sleep(TimeSpan.FromSeconds(60));
 
             Log("31.Click on the Generate draft button");
             m_User.ClicksOn(DraftGenerationPage.GenerateDraftButton);
+            Thread.Sleep(TimeSpan.FromSeconds(60));
 
             Log("39.Verify that the page redirected to the Review Draft page");
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.PageTitle).Contains("Review draft setup"));
@@ -5993,8 +5979,7 @@ namespace SFTests
             m_User.WaitsForVisible(DraftGenerationPage.CancelButton);
 
             Log("46.Wait until the draft completed");
-            options.Timeout = 24 * 60 * 60 * 1000; // 24 hours in milliseconds
-            m_User.WaitsForVisible(DraftGenerationPage.DraftReady, null, options);
+            m_User.WaitsForVisible(DraftGenerationPage.DraftReady, waitSeconds:(24*60*60));
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.DraftReady).Contains("draft is ready"));
 
             Log("47.Verify that the draft is generated Successfully for Genesis book");
@@ -6055,8 +6040,7 @@ namespace SFTests
 
             Log("7.Click on the connect button on the “Use Case 3 Target C” project");
             //Wait for "Connect" button to show
-            LocatorWaitForOptions waitOptions = new() { Timeout = 5 * 60 * 1000 };  // 5 minutes in milliseconds
-            m_User.WaitsForVisible(ProjectsPage.ConnectOtherProjectButtonByName(targetName), null, waitOptions);
+            m_User.WaitsForVisible(ProjectsPage.ConnectOtherProjectButtonByName(targetName), waitSeconds:300);
             //Click the "Connect" button
             m_User.ClicksOn(ProjectsPage.ConnectOtherProjectButtonByName(targetName));
 
@@ -6148,8 +6132,7 @@ namespace SFTests
             }
 
             Log("24.Verify a snackbar appeared with a message “Successfully synchronized FrenchTarget with Paratext.” upon successful synchronization");
-            LocatorWaitForOptions options = new LocatorWaitForOptions { Timeout = 10 * 60 * 1000 };     // 10 minutes in milliseconds.
-            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, options);
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, waitSeconds:600);
 
             Log("   Wait for message to go away");
             m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
@@ -6169,11 +6152,11 @@ namespace SFTests
 
             Log("29.Click the “Pre - Translation Drafting Enabled” checkbox so it is now checked.");
             m_User.ClicksOn(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox);
+            Thread.Sleep(TimeSpan.FromSeconds(2));
 
             Log("30.Verify that the Generate draft button appeared");
-            options.Timeout = 5 * 60 * 1000;
-            m_User.WaitsForVisible(DraftGenerationPage.GenerateDraftButton, null, options);
-            Thread.Sleep(TimeSpan.FromSeconds(2));
+            m_User.WaitsForVisible(DraftGenerationPage.GenerateDraftButton, waitSeconds:600);
+            Thread.Sleep(TimeSpan.FromSeconds(60));
 
             Log("30.Verify that the Configure Sources button appeared");
             m_User.WaitsForVisible(DraftGenerationPage.ConfigureSourcesButton);
@@ -6209,7 +6192,7 @@ namespace SFTests
             m_User.ClicksOn(DraftGenerationPage.SaveAndSyncButton);
 
             Log("30.Wait for the 'Close' button to appear");
-            m_User.WaitsForVisible(DraftGenerationPage.CloseButton, null, options);
+            m_User.WaitsForVisible(DraftGenerationPage.CloseButton, waitSeconds:300);
             Thread.Sleep(TimeSpan.FromSeconds(10));
 
             Log("31.Click on the 'Close' button");
@@ -6228,9 +6211,11 @@ namespace SFTests
             }
 
             Assert.That(DateTime.Now, Is.LessThan(timeout), "We did not timeout waiting for dialog to close");
+            Thread.Sleep(TimeSpan.FromSeconds(60));
 
             Log("34.Click the 'Generate Draft' button");
             m_User.ClicksOn(DraftGenerationPage.GenerateDraftButton);
+            Thread.Sleep(TimeSpan.FromSeconds(60));
 
             Log("39.Verify that the page redirected to the Review Draft page");
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.PageTitle).Contains("Review draft setup"));
@@ -6315,8 +6300,7 @@ namespace SFTests
             m_User.WaitsForVisible(DraftGenerationPage.CancelButton);
 
             Log("46.Wait until the draft completed");
-            options.Timeout = 24 * 60 * 60 * 1000; // 24 hours in milliseconds
-            m_User.WaitsForVisible(DraftGenerationPage.DraftReady, null, options);
+            m_User.WaitsForVisible(DraftGenerationPage.DraftReady, waitSeconds:(24*60*60));
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.DraftReady).Contains("draft is ready"));
 
             Log("47.Verify that the draft is generated Successfully for PSA book");
