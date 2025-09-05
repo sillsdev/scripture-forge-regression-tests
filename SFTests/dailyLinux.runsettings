@@ -1,0 +1,6 @@
+﻿<RunSettings>
+  <NUnit>
+    <Where>(test =~ SFTests) and (cat == Daily)</Where>
+    <TestOutputXml>../../..</TestOutputXml>
+  </NUnit>
+</RunSettings>
