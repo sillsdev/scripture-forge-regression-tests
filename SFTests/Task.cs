@@ -30,7 +30,7 @@ namespace SFTests
             m_User = user;
         }
 
-        public void LogsIn(string userEmail, string desiredUserName)
+        public void LogsIn(string userEmail, string desiredUserName, string? password=null)
         {
             SFTests.Log("Trying to log in: "+ desiredUserName);
 
@@ -101,12 +101,29 @@ namespace SFTests
                     LocatorWaitForOptions waitForOptions = new();
                     m_User.WaitsForVisible(LoginPages.ParatextEmailInput, null, 300);
                     Thread.Sleep(TimeSpan.FromMilliseconds(500));
+                    if (m_User.AsksIsChecked(LoginPages.ParatextRememberMeCheckbox))
+                    {
+                        m_User.ClicksOn(LoginPages.ParatextRememberMeCheckbox);
+                    }
                     SFTests.Log("Enter User email");
                     m_User.SetsTextOfTo(LoginPages.ParatextEmailInput, userEmail);
                     SFTests.Log("Click Submit");
                     LocatorClickOptions options = new LocatorClickOptions();
                     options.Timeout = 120*1000;
                     m_User.ClicksOn(LoginPages.ParatextSubmitButton, null, options);
+                    Thread.Sleep(TimeSpan.FromSeconds(2));
+                    if (m_User.AsksIsVisible(LoginPages.ParatextPasswordInput) && password != null)
+                    {
+                        SFTests.Log("Enter User password");
+                        m_User.SetsTextOfTo(LoginPages.ParatextPasswordInput, password);
+                        SFTests.Log("Click Submit again");
+                        m_User.ClicksOn(LoginPages.ParatextSubmitButton, null, options);
+                    }
+                    Thread.Sleep(TimeSpan.FromSeconds(5));
+                    if (m_User.AsksIsVisible(LoginPages.ParatextAcceptButton))
+                    {
+                        m_User.ClicksOn(LoginPages.ParatextAcceptButton, null, options);
+                    }
                     m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
                     Thread.Sleep(TimeSpan.FromSeconds(5));
                 }
