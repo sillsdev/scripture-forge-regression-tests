@@ -20,7 +20,8 @@ namespace SFTests
         public static string ProjectGuid = "";
         public static Dictionary<string, string> Settings = new();
 
-        private BrowserTypeLaunchPersistentContextOptions BrowserOptions;
+        private BrowserTypeLaunchOptions BrowserOptions;
+        private BrowserNewContextOptions ContextOptions;
         private IBrowserContext m_Context;
 
         // Our "user"
@@ -91,48 +92,26 @@ namespace SFTests
                 throw new Exception($"Must specify a ProjectGuid in the settings file.");
             }
 
-            // Get the browser
             Log("Start up Playwright");
             IPlaywright playwright = Playwright.CreateAsync().Result;
 
-            BrowserOptions = new BrowserTypeLaunchPersistentContextOptions
+            Log("Launch browser");
+            BrowserOptions = new BrowserTypeLaunchOptions
             {
                 Headless = false,
                 //SlowMo = 1000, 
                 Channel = "chrome",
-                Permissions = new[] {"clipboard-write", "clipboard-read"},
                 Args = ["--disable-features=DevToolsDebuggingRestrictions"]
             };
-            BrowserOptions.ViewportSize = new ViewportSize();
-            BrowserOptions.ViewportSize.Width = 1500;
-            BrowserOptions.ViewportSize.Height = 700;
 
-            // Get the context, which is needed for the "Tracing" capability
+            var browser = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
 
-            // The ChromeConfig setting needs to point to the user data for the Admin user.
-            // This allows you to re-use the user data so Chrome doesn't think this is an "untrusted app".
-            // For linux, this was "/home/vagrant/.config/google-chrome"
-            // For Windows, this was "C:\\Users\\Mike\\AppData\\Local\\Google\\Chrome\\User Data"
-            Log("Launch browser");
-            m_Context = playwright.Chromium.LaunchPersistentContextAsync(
-                Settings["ChromeConfig"],
-                BrowserOptions).Result;
-
-
-            //            // Nathaniel suggested this as a way to convince Chrome that it isn't being run in an automated way:
-            //            m_Context.AddInitScriptAsync(@"
-            // Object.defineProperty(window, 'navigator', {
-            //   value: new Proxy(navigator, {
-            //     has: (target, key) => (key === 'webdriver' ? false : key in target),
-            //     get: (target, key) =>
-            //       key === 'webdriver'
-            //         ? undefined
-            //         : typeof target[key] === 'function'
-            //         ? target[key].bind(target)
-            //         : target[key]
-            //   })
-            // })
-            //");
+            ContextOptions = new BrowserNewContextOptions();
+            ContextOptions.Permissions = new[] { "clipboard-write", "clipboard-read" };
+            ContextOptions.ViewportSize = new ViewportSize();
+            ContextOptions.ViewportSize.Width = 1500;
+            ContextOptions.ViewportSize.Height = 700;
+            m_Context = browser.NewContextAsync(ContextOptions).Result;
 
 #if PLAYWRIGHT_TRACING
             // Start the tracing capability
@@ -266,9 +245,8 @@ namespace SFTests
             IPlaywright playwright = Playwright.CreateAsync().Result;
 
             Log("Launch browser");
-            m_Context = playwright.Chromium.LaunchPersistentContextAsync(
-                Settings["ChromeConfig"],
-                BrowserOptions).Result;
+            var browser = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Context = browser.NewContextAsync(ContextOptions).Result;
 
             // Set up our user
             Log("Open Page");
