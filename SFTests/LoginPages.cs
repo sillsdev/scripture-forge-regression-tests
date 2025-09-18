@@ -27,8 +27,11 @@
         static public string SignUpWithGoogleButton = "//a[@data-provider='google-oauth2']";
 
         static public string ParatextLoginTitle = "//div[@class='consent-request']//p";
-        static public string ParatextEmailInput = "id=email";
+        static public string ParatextEmailInput = "//*[@id='email']";
+        static public string ParatextPasswordInput = "//*[@id='password']";
         static public string ParatextSubmitButton = "//form[@id='login-form']//button[@type='submit']";
+        static public string ParatextAcceptButton = "//form[@id='consent-form']//button[@type='submit']";
+        static public string ParatextRememberMeCheckbox = "//*[@id='remember-me']";
         static public string GoogleUserButton(string user) => $"//div[text()='{user}']";
         static public string LogoutConfirmButton = "//*[contains(text(),'Yes, log out')]";
     }

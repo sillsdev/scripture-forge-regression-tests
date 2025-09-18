@@ -20,7 +20,8 @@ namespace SFTests
         public static string ProjectGuid = "";
         public static Dictionary<string, string> Settings = new();
 
-        private BrowserTypeLaunchPersistentContextOptions BrowserOptions;
+        private BrowserTypeLaunchOptions BrowserOptions;
+        private BrowserNewContextOptions ContextOptions;
         private IBrowserContext m_Context;
 
         // Our "user"
@@ -91,48 +92,26 @@ namespace SFTests
                 throw new Exception($"Must specify a ProjectGuid in the settings file.");
             }
 
-            // Get the browser
             Log("Start up Playwright");
             IPlaywright playwright = Playwright.CreateAsync().Result;
 
-            BrowserOptions = new BrowserTypeLaunchPersistentContextOptions
+            Log("Launch browser");
+            BrowserOptions = new BrowserTypeLaunchOptions
             {
                 Headless = false,
                 //SlowMo = 1000, 
                 Channel = "chrome",
-                Permissions = new[] {"clipboard-write", "clipboard-read"},
                 Args = ["--disable-features=DevToolsDebuggingRestrictions"]
             };
-            BrowserOptions.ViewportSize = new ViewportSize();
-            BrowserOptions.ViewportSize.Width = 1500;
-            BrowserOptions.ViewportSize.Height = 700;
 
-            // Get the context, which is needed for the "Tracing" capability
+            var browser = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
 
-            // The ChromeConfig setting needs to point to the user data for the Admin user.
-            // This allows you to re-use the user data so Chrome doesn't think this is an "untrusted app".
-            // For linux, this was "/home/vagrant/.config/google-chrome"
-            // For Windows, this was "C:\\Users\\Mike\\AppData\\Local\\Google\\Chrome\\User Data"
-            Log("Launch browser");
-            m_Context = playwright.Chromium.LaunchPersistentContextAsync(
-                Settings["ChromeConfig"],
-                BrowserOptions).Result;
-
-
-            //            // Nathaniel suggested this as a way to convince Chrome that it isn't being run in an automated way:
-            //            m_Context.AddInitScriptAsync(@"
-            // Object.defineProperty(window, 'navigator', {
-            //   value: new Proxy(navigator, {
-            //     has: (target, key) => (key === 'webdriver' ? false : key in target),
-            //     get: (target, key) =>
-            //       key === 'webdriver'
-            //         ? undefined
-            //         : typeof target[key] === 'function'
-            //         ? target[key].bind(target)
-            //         : target[key]
-            //   })
-            // })
-            //");
+            ContextOptions = new BrowserNewContextOptions();
+            ContextOptions.Permissions = new[] { "clipboard-write", "clipboard-read" };
+            ContextOptions.ViewportSize = new ViewportSize();
+            ContextOptions.ViewportSize.Width = 1500;
+            ContextOptions.ViewportSize.Height = 700;
+            m_Context = browser.NewContextAsync(ContextOptions).Result;
 
 #if PLAYWRIGHT_TRACING
             // Start the tracing capability
@@ -179,7 +158,7 @@ namespace SFTests
             // log in so we can do some initial cleanup
             try
             {
-                m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+                m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
             }
             catch
             {
@@ -266,9 +245,8 @@ namespace SFTests
             IPlaywright playwright = Playwright.CreateAsync().Result;
 
             Log("Launch browser");
-            m_Context = playwright.Chromium.LaunchPersistentContextAsync(
-                Settings["ChromeConfig"],
-                BrowserOptions).Result;
+            var browser = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Context = browser.NewContextAsync(ContextOptions).Result;
 
             // Set up our user
             Log("Open Page");
@@ -455,7 +433,7 @@ namespace SFTests
                 {
                     Log($"{username} is not the admin ({adminName}) so we are logging them out.");
                     m_Task.LogsOut();
-                    m_Task.LogsIn(Settings["AdminEmail"], adminName);
+                    m_Task.LogsIn(Settings["AdminEmail"], adminName, Settings["AdminPassword"]);
                 }
 
                 // Delete the current project
@@ -465,7 +443,7 @@ namespace SFTests
             else
             {
                 Log("Nobody is logged in, so log in Admin to delete current project.");
-                m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+                m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
                 // Delete the current project
                 m_Task.DeleteCurrentProject();
             }
@@ -485,7 +463,7 @@ namespace SFTests
             Log("3.Click on the \"Login with Paratext\" on the login page.");
             Log("4.Enter the Paratext admin credentials and click \"Login\".");
             Log("5.Verify that the admin user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
             Log("7.Click \"Connect\" on the project \"Project SIL\".");
@@ -526,7 +504,7 @@ namespace SFTests
             Log("7.Verify that the page redirected to the “Google sign in” page");
             Log("8.Click the Next button on the “Google sign in” page");
             Log("9.Enter valid password and Click the Next button");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("10.Verify that the user lands on the 'My projects' page upon successful login.");
             Log("11.Click 'Connect' on the project 'Sample French'.");
@@ -751,7 +729,7 @@ namespace SFTests
             Log("7.Verify that the page redirected to the “Google sign in” page");
             Log("8.Click the Next button on the “Google sign in” page");
             Log("9.Enter valid password and Click the Next button");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("10.Verify that the user lands on the 'My projects' page upon successful login.");
             Log("11.Click 'Connect' on the project 'Sample French'.");
@@ -815,7 +793,7 @@ namespace SFTests
             Log("3.Click on the \"Login with Paratext\" on the login page.");
             Log("4.Enter the Paratext admin credentials and click \"Login\".");
             Log("5.Verify that the admin user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
             Log("7.Click \"Connect\" on the project “TestProject”");
@@ -917,7 +895,7 @@ namespace SFTests
             Log("7.Verify that the page redirected to the “Google sign in” page");
             Log("8.Click the Next button on the “Google sign in” page");
             Log("9.Enter valid password and Click the Next button");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("10.Verify that the user lands on the 'My projects' page upon successful login.");
             Log("11.Click 'Connect' on the project 'Sample French'.");
@@ -1051,7 +1029,7 @@ namespace SFTests
             Log("3.Click \"Login with Paratext\" on the login page.");
             Log("4.Enter your Paratext credentials and click \"Login.\"");
             Log("5.Verify that the user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
             Log("7.Click \"Connect\" on the \"Sample French\" project.");
@@ -1131,7 +1109,7 @@ namespace SFTests
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
 
-            Log("DOK036_FailedSyncShownInMenu has completed!");
+            Log("DOK036_FailedSynShownInMenu has completed!");
         }
 
 
@@ -1158,7 +1136,7 @@ namespace SFTests
             Log("7.Verify that the page redirected to the “Google sign in” page");
             Log("8.Click the Next button on the “Google sign in” page");
             Log("9.Enter valid password and Click the Next button");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("10.Verify that the user lands on the 'My projects' page upon successful login.");
             Log("11.Click 'Connect' on the project 'Sample French'.");
@@ -1233,7 +1211,7 @@ namespace SFTests
             Log("3.Click \"Login with Paratext\" on the login page.");
             Log("4.Enter your Paratext credentials and click \"Login.\"");
             Log("5.Verify that the user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
             Log("7.Click \"Connect\" on the \"Sample French\" project.");
@@ -1310,7 +1288,7 @@ namespace SFTests
             Log("7.Verify that the page redirected to the “Google sign in” page");
             Log("8.Click the Next button on the “Google sign in” page");
             Log("9.Enter valid password and Click the Next button");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("10.Verify that the user lands on the 'My projects' page upon successful login.");
             Log("11.Click 'Connect' on the project 'Sample French'.");
@@ -1439,7 +1417,7 @@ namespace SFTests
             //  TODO?
 
             Log("     Log back in");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("DOK049_HelpLinksOnFooter has completed!");
         }
@@ -1487,7 +1465,7 @@ namespace SFTests
             Log("7.Verify that the page redirected to the “Google sign in” page");
             Log("8.Click the Next button on the “Google sign in” page");
             Log("9.Enter valid password and Click the Next button");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("10.Verify that the user lands on the 'My projects' page upon successful login.");
             Log("11.Click 'Connect' on the project 'Sample French'.");
@@ -1571,7 +1549,7 @@ namespace SFTests
             Log("3.Click \"Login with Paratext\" on the login page.");
             Log("4.Enter your Paratext credentials and click \"Login.\"");
             Log("5.Verify that the user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
             Log("7.Click \"Connect\" on the \"Sample French\" project.");
@@ -1642,7 +1620,7 @@ namespace SFTests
             Log("3.Click on the \"Login with Paratext\" on the login page.");
             Log("4.Enter the Paratext admin credentials and click \"Login\".");
             Log("5.Verify that the admin user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
             Log("7.Click \"Connect\" on the project \"Project Alpha\".");
@@ -1775,7 +1753,7 @@ namespace SFTests
             Log("7.Verify that the page redirected to the “Google sign in” page");
             Log("8.Click the Next button on the “Google sign in” page");
             Log("9.Enter valid password and Click the Next button");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("10.Verify that the user lands on the 'My projects' page upon successful login.");
             Log("11.Click 'Connect' on the project 'Sample French'.");
@@ -1852,7 +1830,7 @@ namespace SFTests
             Log("44.    Verify that the page redirected to the “Google sign in” page");
             Log("45.    Click the Next button on the “Google sign in” page");
             Log("46.    Enter valid password and Click the Next button");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("47.    Verify that the user lands on the \"My Projects\" page upon successful login.");
             Log("48.    Click on the \"Connect\" button for the \"Scriptureforge QA\" project.");
@@ -1994,7 +1972,7 @@ namespace SFTests
             Log("7.    Verify that the page redirected to the “Google sign in” page");
             Log("8.    Click the Next button on the “Google sign in” page");
             Log("9.    Enter valid password and Click the Next button");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("10.    Verify that the user lands on the \"My Projects\" page upon successful login.");
             Log("11.    Click on the \"Connect\" button for the \"Scriptureforge QA\" project.");
@@ -2133,7 +2111,7 @@ namespace SFTests
             Log("3.Click on the \"Login with Paratext\" on the login page.");
             Log("4.Enter the Paratext admin credentials and click \"Login\".");
             Log("5.Verify that the admin user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
             Log("7.Click \"Connect\" on the project \"Project SIL\".");
@@ -2254,7 +2232,7 @@ namespace SFTests
             Log("3.Click on the \"Login with Paratext\" on the login page.");
             Log("4.Enter the Paratext admin credentials and click \"Login\".");
             Log("5.Verify that the admin user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
             Log("7.Click \"Connect\" on the project \"Project SIL\".");
@@ -2371,7 +2349,7 @@ namespace SFTests
             Log("3.Click on the \"Login with Paratext\" on the login page.");
             Log("4.Enter the Paratext admin credentials and click \"Login\".");
             Log("5.Verify that the admin user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
             Log("7.Click \"Connect\" on the project \"Project SIL\".");
@@ -2524,7 +2502,7 @@ namespace SFTests
             Log("3.Click on the \"Login with Paratext\" on the login page.");
             Log("4.Enter the Paratext admin credentials and click \"Login\".");
             Log("5.Verify that the admin user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
             Log("7.Click \"Connect\" on the project \"Project SIL\".");
@@ -2619,7 +2597,7 @@ namespace SFTests
             Log("3.Click on the \"Login with Paratext\" on the login page.");
             Log("4.Enter the Paratext admin credentials and click \"Login\".");
             Log("5.Verify that the admin user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
             Log("7.Click \"Connect\" on the project \"Project Alpha\".");
@@ -2705,7 +2683,7 @@ namespace SFTests
             Log("3.Click on the \"Login with Paratext\" on the login page.");
             Log("4.Enter the Paratext admin credentials and click \"Login\".");
             Log("5.Verify that the admin user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
             Log("7.Click \"Connect\" on the project \"Project SIL\".");
@@ -2836,7 +2814,7 @@ namespace SFTests
             Log("3.Click on the \"Login with Paratext\" on the login page.");
             Log("4.Enter the Paratext admin credentials and click \"Login\".");
             Log("5.Verify that the admin user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
             Log("7.Click \"Connect\" on the project \"Sample French\".");
@@ -2957,7 +2935,7 @@ namespace SFTests
             Log("3.Click on the \"Login with Paratext\" on the login page.");
             Log("4.Enter the Paratext admin credentials and click \"Login\".");
             Log("5.Verify that the admin user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
             Log("7.Click \"Connect\" on the project \"Project SIL\".");
@@ -3056,7 +3034,7 @@ namespace SFTests
             Log("3.Click on the \"Login with Paratext\" on the login page.");
             Log("4.Enter the Paratext admin credentials and click \"Login\".");
             Log("5.Verify that the admin user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
             Log("7.Click \"Connect\" on the project \"Project SIL\".");
@@ -3152,7 +3130,7 @@ namespace SFTests
             Log("3.Click on the \"Login with Paratext\" on the login page.");
             Log("4.Enter the Paratext admin credentials and click \"Login\".");
             Log("5.Verify that the admin user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
             Log("7.Click \"Connect\" on the project \"Project SIL\".");
@@ -3257,7 +3235,7 @@ namespace SFTests
             Log("3.Click on the \"Login with Paratext\" on the login page.");
             Log("4.Enter the Paratext admin credentials and click \"Login\".");
             Log("5.Verify that the admin user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
             Log("7.Click \"Connect\" on the project \"Project SIL\".");
@@ -3376,7 +3354,7 @@ namespace SFTests
             Log("3.Click on the \"Login with Paratext\" on the login page.");
             Log("4.Enter the Paratext admin credentials and click \"Login\".");
             Log("5.Verify that the admin user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
             Log("7.Click \"Connect\" on the project \"Project SIL\".");
@@ -3562,7 +3540,7 @@ namespace SFTests
             Log("3.Click on the \"Login with Paratext\" on the login page.");
             Log("4.Enter the Paratext admin credentials and click \"Login\".");
             Log("5.Verify that the admin user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
             Log("7.Click \"Connect\" on the project \"Project SIL\".");
@@ -3643,7 +3621,7 @@ namespace SFTests
             Log("3.Click on the \"Login with Paratext\" on the login page.");
             Log("4.Enter the Paratext admin credentials and click \"Login\".");
             Log("5.Verify that the admin user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
             Log("7.Click \"Connect\" on the project \"Project SIL\".");
@@ -3780,7 +3758,7 @@ namespace SFTests
             Log("2.Click on the Login with Paratext button.");
             Log("3.Enter the Paratext admin credentials and click \"Login\"");
             Log("4.Verify that the admin user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("5.Verify that the user lands on the \"My Projects\" page upon successful login.");
             m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
@@ -3819,7 +3797,7 @@ namespace SFTests
             Log("3.Click on the \"Login with Paratext\" on the login page.");
             Log("4.Enter the Paratext admin credentials and click \"Login\".");
             Log("5.Verify that the admin user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
             Log("7.Click \"Connect\" on the project \"French Target\".");
@@ -3900,7 +3878,7 @@ namespace SFTests
             Log("3.Click on the \"Login with Paratext\" on the login page.");
             Log("4.Enter the Paratext admin credentials and click \"Login\".");
             Log("5.Verify that the admin user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
             Log("7.Click \"Connect\" on the project \"Project SIL\".");
@@ -3983,7 +3961,7 @@ namespace SFTests
             Log("3.Click on the \"Login with Paratext\" on the login page.");
             Log("4.Enter the Paratext admin credentials and click \"Login\".");
             Log("5.Verify that the admin user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
             Log("7.Click \"Connect\" on the project \"Project Alpha\".");
@@ -4059,7 +4037,7 @@ namespace SFTests
             Log("3.Click on the \"Login with Paratext\" on the login page.");
             Log("4.Enter the Paratext admin credentials and click \"Login\".");
             Log("5.Verify that the admin user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
             Log("7.Click \"Connect\" on the project \"Project SIL\".");
@@ -4213,7 +4191,7 @@ namespace SFTests
             Log("4. Enter the project admin credentials.");
             Log("5.    Verify that the user is logged in successfully.");
             Log("6.    Verify that the user lands on the \"My Projects\" page upon successful login.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("   Navigate to the “Connect-Project” page");
             ConnectProjectPage.NavigateToConnectToProject(m_User);
@@ -4273,7 +4251,7 @@ namespace SFTests
             Log("4. Enter the project admin credentials.");
             Log("5. Verify that the user is logged in successfully.");
             Log("6. Verify that the user lands on the \"My Projects\" page upon successful login.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("   Navigate to the “Connect-Project” page");
             ConnectProjectPage.NavigateToConnectToProject(m_User);
@@ -4353,7 +4331,7 @@ namespace SFTests
             Log("4. Enter the project admin credentials.");
             Log("5. Verify that the user is logged in successfully.");
             Log("6. Verify that the user lands on the \"My Projects\" page upon successful login.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("   Navigate to the “Connect-Project” page");
             ConnectProjectPage.NavigateToConnectToProject(m_User);
@@ -4375,7 +4353,7 @@ namespace SFTests
 
             Log("16.Observe the existing users under the “Filter Users” text box.");
             Log("17.Enter the username in the “Filter users” box which users have already added to the project.");
-            m_User.SetsTextOfTo(UsersPage.FilterInput, "TesterA");
+            m_User.SetsTextOfTo(UsersPage.FilterInput, "Tester A");
             // For some reason, SF doesn't process the filter when automation enters it
             m_User.PressKeysOn(UsersPage.FilterInput, "\r");
 
@@ -4384,7 +4362,7 @@ namespace SFTests
             m_User.WaitsFor(() => m_User.GetsTextOf(UsersPage.OldUserName).Contains(Settings["AdminName"]));
 
             Log("19.Enter the username in the “Filter users” box which users do not add to the project.");
-            m_User.SetsTextOfTo(UsersPage.FilterInput, "TesterB");
+            m_User.SetsTextOfTo(UsersPage.FilterInput, "Tester B");
             // For some reason, SF doesn't process the filter when automation enters it
             m_User.PressKeysOn(UsersPage.FilterInput, "\r");
 
@@ -4419,7 +4397,7 @@ namespace SFTests
             Log("4. Enter the project admin credentials.");
             Log("5. Verify that the user is logged in successfully.");
             Log("6. Verify that the user lands on the \"My Projects\" page upon successful login.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("   Navigate to the “Connect-Project” page");
             ConnectProjectPage.NavigateToConnectToProject(m_User);
@@ -4505,7 +4483,7 @@ namespace SFTests
             Log("4. Enter the project admin credentials.");
             Log("5. Verify that the user is logged in successfully.");
             Log("6. Verify that the user lands on the \"My Projects\" page upon successful login.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("   Navigate to the “Connect-Project” page");
             ConnectProjectPage.NavigateToConnectToProject(m_User);
@@ -4622,7 +4600,7 @@ namespace SFTests
             Log("4. Enter the project admin credentials.");
             Log("5. Verify that the user is logged in successfully.");
             Log("6. Verify that the user lands on the \"My Projects\" page upon successful login.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("   Navigate to the “Connect-Project” page");
             ConnectProjectPage.NavigateToConnectToProject(m_User);
@@ -4715,7 +4693,7 @@ namespace SFTests
             Log("3.Click the Login button on the “landing” page.");
             Log("4.Click the “Log In With Paratext” button.");
             Log("5.Enter the project admin credentials.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("6.Select the project which already has a community checker task and transcelerator import dialog.");
             m_Task.SetUpTestCase(true);
@@ -4894,7 +4872,7 @@ namespace SFTests
             Log("4. Enter the project admin credentials.");
             Log("5. Verify that the user is logged in successfully.");
             Log("6. Verify that the user lands on the \"My Projects\" page upon successful login.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("   Navigate to the “Connect-Project” page");
             ConnectProjectPage.NavigateToConnectToProject(m_User);
@@ -4958,7 +4936,7 @@ namespace SFTests
             Log("4. Enter the project admin credentials.");
             Log("5. Verify that the user is logged in successfully.");
             Log("6. Verify that the user lands on the \"My Projects\" page upon successful login.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("   Navigate to the “Connect-Project” page");
             ConnectProjectPage.NavigateToConnectToProject(m_User);
@@ -5047,7 +5025,7 @@ namespace SFTests
             Log("4. Enter the project admin credentials.");
             Log("5. Verify that the user is logged in successfully.");
             Log("6. Verify that the user lands on the \"My Projects\" page upon successful login.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("   Navigate to the “Connect-Project” page");
             ConnectProjectPage.NavigateToConnectToProject(m_User);
@@ -5149,7 +5127,7 @@ namespace SFTests
             Log("4. Enter the project admin credentials.");
             Log("5. Verify that the user is logged in successfully.");
             Log("6. Verify that the user lands on the \"My Projects\" page upon successful login.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("   Navigate to the “Connect-Project” page");
             ConnectProjectPage.NavigateToConnectToProject(m_User);
@@ -5217,7 +5195,7 @@ namespace SFTests
             Log("4. Enter the project admin credentials.");
             Log("5. Verify that the user is logged in successfully.");
             Log("6. Verify that the user lands on the \"My Projects\" page upon successful login.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("   Navigate to the “Connect-Project” page");
             ConnectProjectPage.NavigateToConnectToProject(m_User);
@@ -5268,7 +5246,7 @@ namespace SFTests
             Log("4. Enter the project admin credentials.");
             Log("5. Verify that the user is logged in successfully.");
             Log("6. Verify that the user lands on the \"My Projects\" page upon successful login.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("   Navigate to the “Connect-Project” page");
             ConnectProjectPage.NavigateToConnectToProject(m_User);
@@ -5338,7 +5316,7 @@ namespace SFTests
             Log("4.Enter the Paratext admin credentials and click \"Login\".");
             Log("5.Verify that the admin user is logged in successfully.");
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("7.Click \"Connect\" on the project \"French target\".");
             ConnectProjectPage.NavigateToConnectToProject(m_User);
@@ -5439,7 +5417,7 @@ namespace SFTests
             Log("4.Enter the Paratext admin credentials and click \"Login\".");
             Log("5.Verify that the admin user is logged in successfully.");
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("7.Click \"Connect\" on the project “Project Alpha”.");
             ConnectProjectPage.NavigateToConnectToProject(m_User);
@@ -5495,7 +5473,7 @@ namespace SFTests
             Log("3.Click the Login button on the “landing” page.");
             Log("4.Click the “Log In With Paratext” button.");
             Log("5.Enter the project admin credentials.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("Delete our projects so we start clean");
             m_Task.DeleteCurrentProject(targetName);
@@ -5727,7 +5705,7 @@ namespace SFTests
             Log("3.Click the Login button on the “landing” page.");
             Log("4.Click the “Log In With Paratext” button.");
             Log("5.Enter the project admin credentials.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login");
             m_User.WaitsFor(() => m_User.CurrentUrl.EndsWith(ProjectsPage.UrlSuffix));
@@ -6033,7 +6011,7 @@ namespace SFTests
             Log("3.Click the Login button on the “landing” page.");
             Log("4.Click the “Log In With Paratext” button.");
             Log("5.Enter the project admin credentials.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"]);
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login");
             m_User.WaitsFor(() => m_User.CurrentUrl.EndsWith(ProjectsPage.UrlSuffix));
