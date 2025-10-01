@@ -39,7 +39,9 @@ namespace SFTests
         public SFTests()
         {
             // Get the name of the setup file based on which server we are testing
-            string? server = Environment.GetEnvironmentVariable("server");
+            // I couldn't get this to work in Linux
+            //string? server = Environment.GetEnvironmentVariable("SERVER");
+            string server = "Qa";
             if (string.IsNullOrEmpty(server))
             {
                 server = "Local";
@@ -52,7 +54,7 @@ namespace SFTests
 
             // ... so we can get the location of the setup file
             m_RootFolder = td + "/../../../../";
-            string setupPath = m_RootFolder + $"{server}TestSetup.json";
+            string setupPath = Path.Combine(m_RootFolder, $"{server}TestSetup.json");
             Log("Setup Path: " + setupPath);
 
             //Decode the test setup file
@@ -98,7 +100,7 @@ namespace SFTests
             Log("Launch browser");
             BrowserOptions = new BrowserTypeLaunchOptions
             {
-                Headless = false,
+                Headless = true,
                 //SlowMo = 1000, 
                 Channel = "chrome",
                 Args = ["--disable-features=DevToolsDebuggingRestrictions"]
@@ -266,6 +268,9 @@ namespace SFTests
                 Thread.Sleep(TimeSpan.FromSeconds(5));
             }
 
+            // Log in so we can do the rest of the setup
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
             // Set UI language to English, if it isn't already
             SetUiLanguageToEnglish();
 
@@ -281,7 +286,9 @@ namespace SFTests
                 m_User.ClicksOn(PageCommon.HelpMenu);
                 string version = m_User.GetsTextOf(PageCommon.VersionText);
                 Log(version);
-                File.WriteAllText(m_RootFolder + "Version.txt", version);
+                string versionPath = Path.Combine(m_RootFolder, "Version.txt");
+                Log($"VersionPath: {versionPath}");
+                File.WriteAllText(versionPath, version);
                 m_User.ClicksOn(PageCommon.MenuBackdrop);   // Close the menu by clicking outside it
                 m_SavedVersion = true;
             }
@@ -380,7 +387,7 @@ namespace SFTests
                 Log($"{TestContext.CurrentContext.Test.Name} failed so we will save a screenshot.");
                 string path = Path.GetRandomFileName();
                 path = Path.GetFileNameWithoutExtension(path) + "_" + TestContext.CurrentContext.Test.Name + ".png";
-                path = Path.Combine(@"..\..\..\Screenshots", path);
+                path = Path.Combine(@"..","..","..","Screenshots", path);
                 Log("Saving screenshot at " + path);
                 var _ = m_Page.ScreenshotAsync(new()
                 {

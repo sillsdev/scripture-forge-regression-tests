@@ -1,3 +1,5 @@
+#!/bin/bash
+
 # For cron: Go to where we want to be when running this script
 cd /home/michael_pelley/repos/ScriptureForge/SFTests
 
