@@ -926,10 +926,10 @@ namespace SFTests
             Log("22.Verify that the question is created successfully.");
             string count = m_User.GetsTextOf(ManageQuestionsPage.BookQuestionsCount("Matthew"));
             Assert.That(count, Contains.Substring("1 question"));
-            m_Task.ExpandSelectionTwisty(ManageQuestionsPage.BookIcon("Matthew"));
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.BookIcon("Matthew"));
             count = m_User.GetsTextOf(ManageQuestionsPage.ChapterQuestionsCount("Matthew", 3));
             Assert.That(count, Contains.Substring("1 question"));
-            m_Task.ExpandSelectionTwisty(ManageQuestionsPage.ChapterIcon("Matthew", 3));
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.ChapterIcon("Matthew", 3));
             string text = m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 3, 1));
             Assert.That(text, Contains.Substring(q1));
 
@@ -945,10 +945,10 @@ namespace SFTests
             Log("   Verify that the newly added question appeared in the Manage Questions section.");
             count = m_User.GetsTextOf(ManageQuestionsPage.BookQuestionsCount("Matthew"));
             Assert.That(count, Contains.Substring("2 question"));
-            m_Task.ExpandSelectionTwisty(ManageQuestionsPage.BookIcon("Matthew"));
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.BookIcon("Matthew"));
             count = m_User.GetsTextOf(ManageQuestionsPage.ChapterQuestionsCount("Matthew", 4));
             Assert.That(count, Contains.Substring("1 question"));
-            m_Task.ExpandSelectionTwisty(ManageQuestionsPage.ChapterIcon("Matthew", 4));
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.ChapterIcon("Matthew", 4));
             text = m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 4, 1));
             Assert.That(text, Contains.Substring(q2));
 
@@ -964,10 +964,10 @@ namespace SFTests
             Log("   Verify that the newly added question appeared in the Manage Questions section.");
             count = m_User.GetsTextOf(ManageQuestionsPage.BookQuestionsCount("Matthew"));
             Assert.That(count, Contains.Substring("3 questions"));
-            m_Task.ExpandSelectionTwisty(ManageQuestionsPage.BookIcon("Matthew"));
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.BookIcon("Matthew"));
             count = m_User.GetsTextOf(ManageQuestionsPage.ChapterQuestionsCount("Matthew", 4));
             Assert.That(count, Contains.Substring("2 questions"));
-            m_Task.ExpandSelectionTwisty(ManageQuestionsPage.ChapterIcon("Matthew", 4));
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.ChapterIcon("Matthew", 4));
             text = m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 4, 2));
             Assert.That(text, Contains.Substring(q3));
 
@@ -2661,8 +2661,8 @@ namespace SFTests
 
             Log("26.Verify that the Question has been moved to the Archived section at the bottom");
             // We need to expand the twisties to see the question:
-            m_Task.ExpandSelectionTwisty(ManageQuestionsPage.ArchivedBookIcon);
-            m_Task.ExpandSelectionTwisty(ManageQuestionsPage.ArchivedChapterIcon(1));
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.ArchivedBookIcon);
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.ArchivedChapterIcon(1));
             m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.ArchivedQuestionText(1, 1)).Contains(desiredQuestionText));
 
             Log("     Delete the project.");
@@ -2732,8 +2732,8 @@ namespace SFTests
             m_User.ClicksOn(AddQuestionDialog.SaveButton);
 
             Log("22. Verify the Question is added with text in the overview page without any issues");
-            m_Task.ExpandSelectionTwisty(ManageQuestionsPage.BookIcon("Matthew"));
-            m_Task.ExpandSelectionTwisty(ManageQuestionsPage.ChapterIcon("Matthew", 1));
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.BookIcon("Matthew"));
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.ChapterIcon("Matthew", 1));
 
             string questionFromSf = m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 1, 1));
             Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
@@ -2790,8 +2790,8 @@ namespace SFTests
             Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
             // Go to the Overview page:
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
-            m_Task.ExpandSelectionTwisty(ManageQuestionsPage.BookIcon("Matthew"));
-            m_Task.ExpandSelectionTwisty(ManageQuestionsPage.ChapterIcon("Matthew", 1));
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.BookIcon("Matthew"));
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.ChapterIcon("Matthew", 1));
 
             questionFromSf = m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 1, 2));
             Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
@@ -2864,8 +2864,8 @@ namespace SFTests
             m_User.ClicksOn(AddQuestionDialog.SaveButton);
 
             Log("21. Verify the Question is added with text in the overview page without any issues");
-            m_Task.ExpandSelectionTwisty(ManageQuestionsPage.BookIcon("Matthew"));
-            m_Task.ExpandSelectionTwisty(ManageQuestionsPage.ChapterIcon("Matthew", 1));
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.BookIcon("Matthew"));
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.ChapterIcon("Matthew", 1));
 
             string questionFromSf = m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 1, 1));
             Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
@@ -2912,8 +2912,8 @@ namespace SFTests
 
             Log("Verify that the question is archived and moved to the \"Archived Questions\" section");
             // We need to expand the twisties to see the question:
-            m_Task.ExpandSelectionTwisty(ManageQuestionsPage.ArchivedBookIcon);
-            m_Task.ExpandSelectionTwisty(ManageQuestionsPage.ArchivedChapterIcon(1));
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.ArchivedBookIcon);
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.ArchivedChapterIcon(1));
 
             m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.ArchivedQuestionText(1, 1)) == desiredQuestionText);
 
@@ -3066,8 +3066,8 @@ namespace SFTests
             m_User.WaitsFor(() => m_User.GetsTextOf(locator).Contains("2 questions"));
 
             Log("16.  Navigate to the book and chapter row");
-            m_Task.ExpandSelectionTwisty(ManageQuestionsPage.BookIcon("Matthew"));
-            m_Task.ExpandSelectionTwisty(ManageQuestionsPage.ChapterIcon("Matthew", 2));
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.BookIcon("Matthew"));
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.ChapterIcon("Matthew", 2));
 
             Log("      Verify questions appear");
             m_User.WaitsFor(() => m_User.GetsCountOf(ManageQuestionsPage.QuestionsAreaQuestions("Matthew", 2)) == 2);
@@ -3086,8 +3086,8 @@ namespace SFTests
             Log("19.  Verify the question moved in the \"Archived Questions\" pane.");
             m_User.WaitsFor(() => m_User.GetsCountOf(ManageQuestionsPage.QuestionsAreaQuestions("Matthew", 2)) == 0);
 
-            m_Task.ExpandSelectionTwisty(ManageQuestionsPage.ArchivedBookIcon);
-            m_Task.ExpandSelectionTwisty(ManageQuestionsPage.ArchivedChapterIcon(1));
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.ArchivedBookIcon);
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.ArchivedChapterIcon(1));
 
             m_User.WaitsFor(() => m_User.GetsCountOf(ManageQuestionsPage.ArchivedAreaQuestions) == 2);
 
@@ -3104,8 +3104,8 @@ namespace SFTests
             m_User.ClicksOn(ManageQuestionsPage.RepublishButton(2));
 
             Log("24.  Verify the question moved in the \"Manage Questions\" pane.");
-            m_Task.ExpandSelectionTwisty(ManageQuestionsPage.BookIcon("Matthew"));
-            m_Task.ExpandSelectionTwisty(ManageQuestionsPage.ChapterIcon("Matthew", 2));
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.BookIcon("Matthew"));
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.ChapterIcon("Matthew", 2));
 
             m_User.WaitsFor(() => m_User.GetsCountOf(ManageQuestionsPage.QuestionsAreaQuestions("Matthew", 2)) == 1);
             m_User.WaitsFor(() => m_User.GetsCountOf(ManageQuestionsPage.ArchivedAreaQuestions) == 1);
