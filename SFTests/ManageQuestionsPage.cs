@@ -1,3 +1,4 @@
+using System;
 using System.Threading;
 
 namespace SFTests
@@ -21,13 +22,13 @@ namespace SFTests
         public static string ManageQuestionsAreaHeader = "//div[contains(@class,'header')][1]/h1";
 
         public static string BookQuestionsArea(string book) => QuestionsArea + $"//span[text()='{book}']//ancestor::mat-expansion-panel-header";
-        public static string BookIcon(string book) => BookQuestionsArea(book) + "//*[contains(@class,'mat-expansion-indicator')]";
+        public static string BookIcon(string book) => BookQuestionsArea(book) + "";
         public static string BookQuestionsCount(string book) => BookQuestionsArea(book) + "//span[contains(@class,'questions-count')]";
         public static string BookAnswersCount(string book) => BookQuestionsCount(book) + "/following-sibling::span[1]";
         public static string ArchiveBookButton(string book) => BookQuestionsArea(book) + "//button[contains(@class,'archive-btn')]";
 
         public static string ChapterQuestionsArea(string book, int chapter) => QuestionsArea + $"//span[text()='{book} {chapter} ']//ancestor::mat-expansion-panel-header";
-        public static string ChapterIcon(string book, int chapter) => ChapterQuestionsArea(book, chapter) + "//*[contains(@class,'mat-expansion-indicator')]";
+        public static string ChapterIcon(string book, int chapter) => ChapterQuestionsArea(book, chapter) + "";
         public static string ChapterQuestionsCount(string book, int chapter) => ChapterQuestionsArea(book, chapter) + "//span[contains(@class,'questions-count')]";
         public static string ChapterAnswersCount(string book, int chapter) => ChapterQuestionsCount(book, chapter) + "/following-sibling::span[1]";
 
@@ -53,9 +54,9 @@ namespace SFTests
         private const string ArchivedArea = "//*[@id='text-with-archived-questions']";
         public static string ArchivedAreaQuestions = $"{ArchivedArea}//mat-list-item";
         public const string ArchivedBookArea = $"{ArchivedArea}/mat-expansion-panel/mat-expansion-panel-header";
-        public static string ArchivedBookIcon = $"{ArchivedBookArea}//*[contains(@class,'mat-expansion-indicator')]";
+        public static string ArchivedBookIcon = ArchivedBookArea;
         private static string ArchivedChapterArea(int c) => $"{ArchivedArea}/mat-expansion-panel/div//mat-expansion-panel[{c}]";
-        public static string ArchivedChapterIcon(int c) => $"{ArchivedChapterArea(c)}//*[contains(@class,'mat-expansion-indicator')]";
+        public static string ArchivedChapterIcon(int c) => ArchivedChapterArea(c);
         private static string ArchivedQuestionSelector(int c, int q) => $"{ArchivedChapterArea(c)}//mat-list-item[{q}]";
         public static string ArchivedQuestionText(int c, int q) => $"{ArchivedQuestionSelector(c, q)}//*[@class='overflow-ellipsis']";
         public static string RepublishButton(int row) => $"{ArchivedArea}//mat-list-item[{row}]//button";
@@ -88,6 +89,20 @@ namespace SFTests
             SFTests.Log("    Click on the Save button");
             user.ClicksOn(AddQuestionDialog.SaveButton);
         }
+
+
+        public static void ExpandSelectionTwisty(User user, string iconSelectorString)
+        {
+            string twistState = user.GetsAttributeOf(iconSelectorString, "class");
+            if (false == twistState.Contains("mat-expanded"))
+            {
+                user.ClicksOn(iconSelectorString);
+                user.WaitsFor(() => user.GetsAttributeOf(iconSelectorString, "class").Contains("mat-expanded"));
+                Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            }
+        }
+
+
     }
 
 }

@@ -395,17 +395,6 @@ namespace SFTests
             Assert.That(ConnectProjectPage.VerifyProjectConnected(m_User, projectName), Is.True, "Should successfully connect");
         }
 
-        public void ExpandSelectionTwisty(string iconSelectorString)
-        {
-            string twistState = m_User.GetsAttributeOf(iconSelectorString, "style"); ;
-            if (false == twistState.Contains("rotate(180deg)"))
-            {
-                m_User.ClicksOn(iconSelectorString);
-                m_User.WaitsFor(() => m_User.GetsAttributeOf(iconSelectorString, "style").Contains("rotate(180deg)"));
-                Thread.Sleep(TimeSpan.FromMilliseconds(500));
-            }
-        }
-
         public void SetUpTestCase(bool doDelete, string? sourceProject = null)
         {
             SFTests.Log("In SetupTestCase, where we expect it to be the project page, the URL is: " + m_User.CurrentUrl);
