@@ -7,7 +7,9 @@ namespace SFTests
     {
         public const string UrlSuffix = "/en";
         public static string LoginButton = $"//*[text()='Log in']";
-        public static string NameInput = $"//input[@id='mat-input-0']";
+        // This input the only one on this page.
+        // Its ID seems to change from time to time, so we can't depend on that.
+        public static string NameInput = $"//input";
         public static string JoinButton = $"//button[@type='submit']";
 
     }
