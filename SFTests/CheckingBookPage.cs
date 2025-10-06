@@ -70,7 +70,7 @@ namespace SFTests
         public static string EditCommentButton = "//button[contains(@class,'comment-edit')]";
         public static string DeleteCommentButton = "//button[contains(@class,'comment-delete')]";
         public static string DeleteCommentConfirmTitle = "//*[@mat-dialog-title]";
-        public static string AnswerScope(int answer) => $"//div[contains(@class,'answer ')][{answer}]";
+        public static string AnswerScope(int answer) => $"//div[@class='answers-container']/div[contains(@class,'answer')][{answer}]";
         public static string HighlightedAnswer(int answer) => AnswerScope(answer) + "[contains(@class,'attention')]";
         public static string AnswerText(int answer) => AnswerScope(answer) + "//div[contains(@class,'answer-text')]";
         public static string AnswerLikeButton(int answer) => AnswerScope(answer) + "//button[contains(@class, 'like-answer')]";
