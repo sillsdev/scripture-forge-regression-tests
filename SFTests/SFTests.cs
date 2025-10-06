@@ -100,7 +100,7 @@ namespace SFTests
             Log("Launch browser");
             BrowserOptions = new BrowserTypeLaunchOptions
             {
-                Headless = true,
+                Headless = false,
                 //SlowMo = 1000, 
                 Channel = "chrome",
                 Args = ["--disable-features=DevToolsDebuggingRestrictions"]
@@ -517,7 +517,7 @@ namespace SFTests
             Log("11.Click 'Connect' on the project 'Sample French'.");
             Log("12.Verify that the page is redirected to the 'Connect Paratext Project' page.");
             Log("13.Select the DBL resources or any project from the Source text(optional) dropdown list.");
-            Log("14.Verify that the 'Enable Community Checking' checkbox is checked.");
+            Log("1.Verify that the 'Enable Community Checking' checkbox is checked.");
             Log("15.Click the “Connect” button.");
             Log("16.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);

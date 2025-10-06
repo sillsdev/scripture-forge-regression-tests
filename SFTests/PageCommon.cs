@@ -23,8 +23,8 @@ namespace SFTests
 
         // The Language menu items:
         static public string EnglishUS = "//span[text()='English (US)']/ancestor::button";
-        static public string Spanish = "//span[text()='Español']/ancestor::button";
-        static public string Portuguese = "//span[text()='Português']/ancestor::button";
+        static public string Spanish = "//span[text()='EspaÃ±ol']/ancestor::button";
+        static public string Portuguese = "//span[text()='PortuguÃªs']/ancestor::button";
 
         // The Help menu items:
         static public string VersionText = "//div[@id='version-number']";
@@ -65,7 +65,7 @@ namespace SFTests
         static public string Users = AdminScope + "//*[contains(text(),'Users')]";
         static public string UsersSpanish = AdminScope + "//*[contains(text(),'Usuarios')]";
         static public string Settings = AdminScope + "//*[contains(text(),'Settings')]";
-        static public string SettingsSpanish = AdminScope + "//*[contains(text(),'Configuración')]";
+        static public string SettingsSpanish = AdminScope + "//*[contains(text(),'ConfiguraciÃ³n')]";
 
         // These dialogs might show up:
         static public string ProjectDeletedDialogTitle = "//mat-dialog-title[contains(text(), 'project has been deleted')]";
