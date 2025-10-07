@@ -30,8 +30,8 @@ namespace SFTests
         public static string SelectBook(string book) => $"//span[@class='mdc-list-item__primary-text'][text()='{book}']";
         public static string ChapterSelector = "//mat-select[@panelclass='chapter-select-menu']";
         public static string SelectChapter(int chap) => $"//span[@class='mdc-list-item__primary-text'][text()='{chap}']";
-        public static string PreviousChapter = "//button[@title='Previous chapter']";
-        public static string NextChapter = "//button[@title='Next chapter']";
+        public static string PreviousChapter = "//mat-icon[text()= 'keyboard_arrow_left']/ancestor::button";
+        public static string NextChapter = "//mat-icon[text()= 'keyboard_arrow_right']/ancestor::button";
         public static string TranslatorSettings = "//button[@id='settings-btn']";
         public static string ShareButton = "//button[@id='share-btn']";
 
@@ -55,7 +55,7 @@ namespace SFTests
         public static string SourceVerseNote(int chapter, int verse, int note=1) => SourceVerseText(chapter, verse) + $"//display-note[{note}]";
         public static string TargetVerseNote(int chapter, int verse, int note=1) => TargetVerseText(chapter, verse) + $"//display-note[{note}]";
 
-        public static string AddCommentButton = "//button[@title='Add Comment']";
+        public static string AddCommentButton = "//mat-icon[text()='add_comment']/ancestor::button";
         public static string AddCommentLabel = "//mat-label[text()='Your comment']";
         public static string AddCommentTextArea = "//textarea";
         public static string AddCommentCloseButton = "//button[contains(@class,'close-button')]";

@@ -100,7 +100,7 @@ namespace SFTests
             Log("Launch browser");
             BrowserOptions = new BrowserTypeLaunchOptions
             {
-                Headless = false,
+                Headless = true,
                 //SlowMo = 1000, 
                 Channel = "chrome",
                 Args = ["--disable-features=DevToolsDebuggingRestrictions"]
@@ -3309,6 +3309,7 @@ namespace SFTests
 
             Log("22.Verify that the “Retrain” button appeared on the suggestion engine section");
             m_User.WaitsForVisible(TranslatePage.RetrainButton);
+            m_User.WaitsFor(() => m_User.AsksIsEnabled(TranslatePage.RetrainButton), 10*60);
 
             Log("23.Click the “Retrain” button");
             m_User.QuickClicks(TranslatePage.RetrainButton);
