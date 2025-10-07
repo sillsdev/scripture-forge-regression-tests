@@ -4219,7 +4219,7 @@ namespace SFTests
             Log("15. Click on the “Bulk Import” button");
             m_User.ClicksOn(ManageQuestionsPage.ImportButton);
 
-            Log("26. Verify the dialog box opened for “Import Questions”");
+            Log("16. Verify the dialog box opened for “Import Questions”");
             m_User.WaitsForVisible(ImportDialog.Title);
 
             Log("17. Verify the dialog should have “Import from Transcelerator” and “Import from CSV” file buttons");

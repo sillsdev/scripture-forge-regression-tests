@@ -187,3 +187,10 @@ Therefore, the tests cannot use the bulk import of questions; we need to use the
 
 I tried having two instances a a browser running, each with a different user.
 Either Chrome or Playwright or something got confused, so I went to having users log out and log in when I need to switch users.
+
+When running in Ubuntu, I needed to install some additional software to get the clipboard to work:
+```
+sudo apt-get update
+sudo apt-get install xsel xclip
+```
+

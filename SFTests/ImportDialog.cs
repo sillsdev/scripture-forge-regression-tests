@@ -8,7 +8,7 @@ namespace SFTests
 {
     internal class ImportDialog
     {
-        public static string Title = "//*[@id='mat-mdc-dialog-title-0']";
+        public static string Title = "//*[contains(text(),'Import Questions')]";
 
         public static string ImportFromTransceleratorButton = "//button//*[contains(text(),'Transcelerator')]";
         public static string ImportFromSpreadsheetButton = "//button//*[contains(text(),'spreadsheet')]";
