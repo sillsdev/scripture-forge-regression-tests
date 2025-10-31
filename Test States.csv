@@ -115,7 +115,7 @@ DOK225,TC105,Won't do,Pure subset of TC106
 DOK226,TC106,Done,
 DOK227,TC107,Can't do,Can't open an email app
 DOK228,TC108,Can’t do,Can't open an email app
-DOK229,TC110,Done,
+DOK229,TC110,Broken,Filter feature has been removed
 DOK230,TC111,Broken,Dokimion needs to be updated per changes to product.
 DOK231,TC112,Broken,Dokimion needs to be updated per changes to product.
 DOK232,TC114,Done,

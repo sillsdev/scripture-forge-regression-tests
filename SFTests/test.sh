@@ -4,7 +4,8 @@
 cd /home/michael_pelley/repos/ScriptureForge/SFTests
 
 # Run the selected tests
-dotnet test -s testLinux.runsettings
+# The xvfb is to provide a virtual display so that getting data from the clipboard works.
+ xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" dotnet test -s testLinux.runsettings
 
 # Remove the old file so the rename works
 rm -f TestResult.xml

@@ -100,7 +100,7 @@ namespace SFTests
             Log("Launch browser");
             BrowserOptions = new BrowserTypeLaunchOptions
             {
-                Headless = true,
+                Headless = false,
                 //SlowMo = 1000, 
                 Channel = "chrome",
                 Args = ["--disable-features=DevToolsDebuggingRestrictions"]
@@ -4309,7 +4309,7 @@ namespace SFTests
             m_User.ClicksOn(UsersPage.NewUserCancelInvite);
 
             Log("24.Verify the Invitation has been removed for the checker user from the User’s page");
-            m_User.WaitsFor(() => m_User.GetsCountOf(UsersPage.UserRows) == 1);
+            m_User.WaitsFor(() => m_User.GetsCountOf(UsersPage.GuestUserRows) == 0);
 
             Log("Cleanup steps:");
             Log("     Delete the project.");
@@ -4319,9 +4319,10 @@ namespace SFTests
         }
 
 
+        // BROKEN: It seems that the filtering feature has been removed.
         /// <dokimiondate>12/2/24</dokimiondate>
         [Test]
-        [Category("Daily")]
+        [Category("Broken")]
         public void DOK229_FilterUsers()
         {
             // Was TestLodge TC110
@@ -4366,7 +4367,7 @@ namespace SFTests
             m_User.PressKeysOn(UsersPage.FilterInput, "\r");
 
             Log("18.Verify the username alone displayed under the “Filter users” box.");
-            m_User.WaitsFor(() => m_User.GetsCountOf(UsersPage.UserRows) == 1);
+            m_User.WaitsFor(() => m_User.GetsCountOf(UsersPage.GuestUserRows) == 1);
             m_User.WaitsFor(() => m_User.GetsTextOf(UsersPage.OldUserName).Contains(Settings["AdminName"]));
 
             Log("19.Enter the username in the “Filter users” box which users do not add to the project.");
@@ -4375,14 +4376,14 @@ namespace SFTests
             m_User.PressKeysOn(UsersPage.FilterInput, "\r");
 
             Log("20.Verify the username does not display under the “Filter users” box.");
-            m_User.WaitsFor(() => m_User.GetsCountOf(UsersPage.UserRows) == 0);
+            m_User.WaitsFor(() => m_User.GetsCountOf(UsersPage.GuestUserRows) == 0);
 
             Log("Cleanup steps:");
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
 
             Log("DOK229_FilterUsers has completed!");
-        }
+            }
 
 
         // BROKEN: Dokimion needs to be updated per changes to product.

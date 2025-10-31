@@ -11,11 +11,11 @@ namespace SFTests
         public static string GuestsTab = "//div[@role='tab']//span[contains(text(),'Project Guests')]";
         public static string FilterInput = "//input[@formcontrolname='filter']";
 
-        public static string UserRows = "//tr";
+        public static string GuestUserRows = "//table[@id='guest']//tr";
         public static string OldUserName = "//tr[1]/td[2]/div[1]";
-        public static string NewUserStatus = "//tr[2]/td[2]/div[1]";
-        public static string NewUserRole = "//tr[2]/td[6]";
-        public static string NewUserOptions = "//tr[2]/td[7]/button";
+        public static string NewUserStatus = "//table[@id='guest']//tr[1]/td[2]/div[1]";
+        public static string NewUserRole = "//table[@id='guest']//tr[1]/td[5]/em";
+        public static string NewUserOptions = "//table[@id='guest']//tr[1]/td[6]/button";
         public static string NewUserCancelInvite = "//button/span[contains(text(),'Cancel invite')]";
 
         public static string EmailInput = "//input[@type='email']";
