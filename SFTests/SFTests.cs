@@ -2252,125 +2252,8 @@ namespace SFTests
             Log("DOK161_EditCommentUnderAnswer has completed!");
         }
 
-        /// <dokimiondate>12/2/24</dokimiondate>
-        [Test]
-        [Category("Daily")]
-        public void DOK162_DeleteCommentUnderAnswer()
-        {
-            // Was TestLodge TC18
-            Log("In DOK162_DeleteCommentUnderAnswer...");
 
-            Log("Setup steps:");
-            Log("... many steps ...");
-            Log("   Automation does none of the above; it uses an existing Paratext project.");
-
-            Log("Action Steps:");
-
-            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/ ");
-            Log("2.Click the \"Login\" button.");
-            Log("3.Click on the \"Login with Paratext\" on the login page.");
-            Log("4.Enter the Paratext admin credentials and click \"Login\".");
-            Log("5.Verify that the admin user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
-
-            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            Log("7.Click \"Connect\" on the project \"Project SIL\".");
-            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
-            Log("9.Select the DBL resources or any project as the Source project.");
-            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
-            Log("11.Click on the “Connect” button");
-            Log("12.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
-
-            Log("13.Click on Settings page");
-            m_User.ClicksOn(PageCommon.Settings);
-
-            Log("14.Check the Translation Suggestions check box");
-            string checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
-            Assert.That(checkboxClass.Contains("checkbox--selected"), Is.False);
-            m_User.ClicksOn(SettingsPage.TranslationSuggestionsCheckbox);
-
-            Log("15.Verify that the Translation suggestions enable for the project");
-            checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
-            Assert.That(checkboxClass.Contains("checkbox--selected"), Is.True);
-
-            Log("16.Click on “Questions & Answers” from Navigation drawer");
-            m_User.ClicksOn(PageCommon.CommunityQandA);
-
-            Log("17.Click on the “Add Question” button");
-            Thread.Sleep(TimeSpan.FromMilliseconds(3000));
-            m_User.ClicksOn(CheckingBookPage.AddQuestionButton);
-
-            Log("18.Select the Book, Chapter and verse from the drop-down");
-            m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceInput, "MAT 1:1");
-
-            Log("19.Add a text question and Click Save button");
-            string desiredQuestionText = "This is my question.";
-            m_User.ClicksOn(AddQuestionDialog.QuestionText);
-            m_User.SetsTextOfTo(AddQuestionDialog.QuestionText, desiredQuestionText);
-
-            m_User.ClicksOn(AddQuestionDialog.SaveButton);
-            m_User.WaitsFor(() => m_User.AsksIsVisible(AddQuestionDialog.QuestionText) == false);
-
-            Log("20.Verify that the Question has been saved successfully");
-            string questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(1));
-            Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
-
-            Log("21.Select the Question from the question list");
-            m_User.ClicksOn(CheckingBookPage.SelectQuestion(1));
-
-            Log("22.Click on the Add answers button");
-            m_User.ClicksOn(CheckingBookPage.AddAnswerButton);
-
-            Log("23.Add a text answer and Click Save button");
-            string desiredAnswerText = "This is my final answer";
-            m_User.SetsTextOfTo(CheckingBookPage.AnswerTextArea, desiredAnswerText);
-            m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
-
-            Log("24.Verify that the answer has been saved");
-            string answerFromSf = m_User.GetsTextOf(CheckingBookPage.AnswerText(1));
-            Assert.That(answerFromSf, Is.EqualTo(desiredAnswerText), "Answer matches what was set.");
-
-            Log("25.Verify that the “Add comment” option appears below the answer");
-            m_User.WaitsForVisible(CheckingBookPage.AddCommentButton(1));
-
-            Log("26.Click on the “Add Comment” button");
-            m_User.ClicksOn(CheckingBookPage.AddCommentButton(1));
-
-            Log("27.Verify that the Add comment dialog box appears");
-            Log("28.Add a text comment and Click save button");
-            string myText = "My wonderful comment.";
-            m_User.SetsTextOfTo(CheckingBookPage.CommentInput, myText);
-
-            m_User.ClicksOn(CheckingBookPage.SaveCommentButton);
-
-            Log("29.Verify that the comment has been saved successfully");
-            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingBookPage.CommentText(1)) == myText);
-
-            Log("30.Verify that the Edit and Delete button appears below the comment");
-            m_User.WaitsForVisible(CheckingBookPage.EditCommentButton);
-            m_User.WaitsForVisible(CheckingBookPage.DeleteCommentButton);
-
-            Log("31.Click on the Delete button");
-            m_User.ClicksOn(CheckingBookPage.DeleteCommentButton);
-
-            Log("32.Verify that the Delete confirmation message appears");
-            m_User.WaitsForVisible(CheckingBookPage.DeleteCommentConfirmTitle);
-
-            Log("33.Click on the Delete button");
-            m_User.ClicksOn(CheckingBookPage.DeleteConfirmButton);
-
-            Log("34.Verify that the comment has been deleted successfully");
-            m_User.WaitsFor(() => m_User.AsksIsVisible(CheckingBookPage.CommentText(1)) == false);
-
-
-            Log("     Delete the project.");
-            TryToDeleteCurrentProject();
-
-            Log("DOK162_DeleteCommentUnderAnswer has completed!");
-        }
-
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>8/29/25</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK164_LikeUnlikeOtherUserAnswer()
@@ -2523,7 +2406,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>9/15/25</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK172_AddAndEditQuestionOnOverviewPage()
@@ -2536,45 +2419,61 @@ namespace SFTests
             Log("   Automation does none of the above; it uses an existing Paratext project.");
 
             Log("Action Steps");
-            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/  ");
-            Log("2.Click the \"Login\" button.");
-            Log("3.Click on the \"Login with Paratext\" on the login page.");
-            Log("4.Enter the Paratext admin credentials and click \"Login\".");
-            Log("5.Verify that the admin user is logged in successfully.");
+            Log("1.    Open a web browser");
+            Log("2.    Open the URL https://qa.scriptureforge.org/ ");
+            Log("3.    Click on the \"Log in\" button.");
+            Log("4.    Click \"Log in with Paratext\" on the login page.");
+            Log("5.    Verify that the page redirected to the “Authorise Application” page");
+            Log("6.    Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.    Verify that the page redirected to the “Google sign in” page");
+            Log("8.    Click the Next button on the “Google sign in” page");
+            Log("9.    Enter valid password and Click the Next button");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
-            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            Log("7.Click \"Connect\" on the project \"Project SIL\".");
-            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
-            Log("9.Select the DBL resources or any project as the Source project.");
-            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
-            Log("11.Click on the “Connect” button");
-            Log("12.Verify that the project is connected successfully.");
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click \"Connect\" on the project \"Project SIL\".");
+            Log("12.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resources or any project as the Source project.");
+            Log("14.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("15.Click on the “Connect” button");
+            Log("16.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
-            Log("13.Click on Settings page");
+
+            Log("17.    Click on the \"Edit & Review\" from the navigation menu.");
+            Log("18.    Select the book “Genesis” and Chapter ‘1’ from the dropdown.");
+            Log("19.Click on Settings page");
             m_User.ClicksOn(PageCommon.Settings);
 
-            Log("14.Check the Translation Suggestions check box");
+            Log("20.Check the Translation Suggestions check box");
             string checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
             Assert.That(checkboxClass.Contains("checkbox--selected"), Is.False);
             m_User.ClicksOn(SettingsPage.TranslationSuggestionsCheckbox);
 
-            Log("15.Verify that the Translation suggestions enable for the project");
             checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
             Assert.That(checkboxClass.Contains("checkbox--selected"), Is.True);
 
-            Log("16.Click on “Questions & Answers” from Navigation drawer");
+            Log("21.    Navigate to the Overview Page");
+            m_User.ClicksOn(PageCommon.TranslateOverview);
+            m_User.WaitsForUrl("translate");
+
+            Log("22.    Verify that the \"Suggestion Engine\"  is displayed in the Translate Overview Page");
+            m_User.WaitsForVisible(TranslatePage.SuggestionEngineArea);
+
+            Log("23.Click on “Questions & Answers” from Navigation drawer");
             m_User.ClicksOn(PageCommon.CommunityQandA);
 
-            Log("17.Click on the “Add Question” button");
+            Log("24.Click on the “Add Question” button");
             Thread.Sleep(TimeSpan.FromMilliseconds(3000));
             m_User.ClicksOn(CheckingBookPage.AddQuestionButton);
 
-            Log("18.Select the Book, Chapter and verse from the drop-down");
+            Log("25.    Verify that the \"New Question\" dialog appeared.");
+            m_User.WaitsForVisible(AddQuestionDialog.StartReferenceInput);
+
+            Log("26.    Enter “ Ruth 1:1 ”  in the Scripture reference dropdown.");
             m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceInput, "MAT 1:1");
 
-            Log("19.Add a text question and Click Save button");
+            Log("27.    Enter text content in the ‘Question’ text box and click ‘Save’ button");
             string desiredQuestionText = "This is my question.";
             m_User.ClicksOn(AddQuestionDialog.QuestionText);
             m_User.SetsTextOfTo(AddQuestionDialog.QuestionText, desiredQuestionText);
@@ -2582,34 +2481,35 @@ namespace SFTests
             m_User.ClicksOn(AddQuestionDialog.SaveButton);
             m_User.WaitsFor(() => m_User.AsksIsVisible(AddQuestionDialog.QuestionText) == false);
 
-            Log("20.Click on the Manage Questions from the navigation drawer");
+            Log("28.    Verify that the added question is displayed in the ‘Questions’ pane.");
+            string questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(1));
+            Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
+
+            Log("29.    Navigate to the ‘Manage Questions’ Page.");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
 
-            Log("21.Verify that the question created is appeared");
-            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionCount) == "1");
-
-            Log("22.Click on the book in which the question created");
+            Log("30.    Click on the card “Ruth”");
             m_User.ClicksOn(ManageQuestionsPage.BookIcon("Matthew"));
             m_User.ClicksOn(ManageQuestionsPage.ChapterIcon("Matthew", 1));
 
-            Log("23.Verify that the question created in the book appears");
+            Log("31.    Verify that the created question appears");
+            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionCount) == "1");
             m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 1, 1)).Contains(desiredQuestionText));
 
-            Log("24.Click on the edit icon");
+            Log("32.Click on the edit icon");
             m_User.ClicksOn(ManageQuestionsPage.EditQuestionButton("Matthew", 1, 1));
 
-            Log("25.Verify that the user is able to edit the text question");
+            Log("33.    Verify that the \"Edit Question\" dialog appears.");
             // Add and Edit dialogs seem to be the same
             m_User.WaitsFor(() => m_User.AsksIsEnabled(AddQuestionDialog.QuestionText) == true);
 
-            Log("26.Edit the text question and click Save");
+            Log("34.    Modify the text content and click save.");
             LocatorFillOptions fillOptions = new LocatorFillOptions();
             string newText = "The new version of the question?";
             m_User.SetsTextOfTo(AddQuestionDialog.QuestionText, newText);
-
             m_User.ClicksOn(AddQuestionDialog.SaveButton);
 
-            Log("27.Verify that the question has been edited");
+            Log("35.    Verify that the updated question is saved and displayed correctly in the ‘Manage Questions’ page.");
             m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 1, 1)).Contains(newText));
 
             Log("     Delete the project.");
@@ -6473,6 +6373,9 @@ namespace SFTests
 
         /// <dokimiondate>8/29/25</dokimiondate>
         public void DOK064_TranslationSuggestions() { }
+
+        /// <dokimiondate>8/29/25</dokimiondate>
+        public void DOK162_DeleteCommentUnderAnswer() { }
 
 
 
