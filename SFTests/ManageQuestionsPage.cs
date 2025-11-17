@@ -55,6 +55,7 @@ namespace SFTests
         public static string ArchivedAreaQuestions = $"{ArchivedArea}//mat-list-item";
         public const string ArchivedBookArea = $"{ArchivedArea}/mat-expansion-panel/mat-expansion-panel-header";
         public static string ArchivedBookIcon = ArchivedBookArea;
+        public static string ArchivedBookQuestionCount = ArchivedBookArea + "//mat-panel-title/div[1]/span[2]";
         private static string ArchivedChapterArea(int c) => $"{ArchivedArea}/mat-expansion-panel/div//mat-expansion-panel[{c}]";
         public static string ArchivedChapterIcon(int c) => ArchivedChapterArea(c);
         private static string ArchivedQuestionSelector(int c, int q) => $"{ArchivedChapterArea(c)}//mat-list-item[{q}]";
