@@ -40,6 +40,7 @@ namespace SFTests
         public static string SelectBook(string book) => $"//span[@class='mdc-list-item__primary-text'][text()='{book}']";
         public static string ChapterSelect = "//*[@id='chapter-select']";
         public static string SelectChapter(int chap) => $"//span[@class='mdc-list-item__primary-text'][text()='{chap}']";
+        public static string SelectedChapter = "//*[@id='chapter-select']//span[@class='mat-mdc-select-min-line']";
 
         // Scripture text at top right of page
         public static string ScriptureArea = "//app-checking-text";

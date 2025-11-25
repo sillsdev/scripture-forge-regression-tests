@@ -86,7 +86,7 @@ DOK179,TC35,Done,
 DOK185,TC41,Done,
 DOK187,TC43,Can’t do,"Needs to be able to log in two users, not just use link."
 DOK189,TC45,Can’t do,"Needs to be able to log in two users, not just use link."
-DOK190,TC47,Done,
+DOK190,TC47,BROKEN,Sent email to Santhosh on 11/25/25
 DOK191,TC48,Can't do,Can't verify text sizes
 DOK192,TC49,To be deprecated,
 DOK193,TC50,To be deprecated,

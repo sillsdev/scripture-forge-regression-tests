@@ -2834,7 +2834,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>9/12/25</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK185_CreateQforBook2FromBook1()
@@ -2847,83 +2847,67 @@ namespace SFTests
             Log("   Automation does none of the above; it uses an existing Paratext project.");
 
             Log("Action Steps");
-            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/  ");
-            Log("2.Click the \"Login\" button.");
-            Log("3.Click on the \"Login with Paratext\" on the login page.");
-            Log("4.Enter the Paratext admin credentials and click \"Login\".");
-            Log("5.Verify that the admin user is logged in successfully.");
+            Log("1.    Open a web browser");
+            Log("2.    Open the URL https://qa.scriptureforge.org/ ");
+            Log("3.    Click on the \"Log in\" button.");
+            Log("4.    Click \"Log in with Paratext\" on the login page.");
+            Log("5.    Verify that the page redirected to the “Authorise Application” page");
+            Log("6.    Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.    Verify that the page redirected to the “Google sign in” page");
+            Log("8.    Click the Next button on the “Google sign in” page");
+            Log("9.    Enter valid password and Click the Next button");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
-            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            Log("7.Click \"Connect\" on the project \"Project SIL\".");
-            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
-            Log("9.Select the DBL resources or any project as the Source project.");
-            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
-            Log("11.Click on the “Connect” button");
-            Log("12.Verify that the project is connected successfully.");
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click \"Connect\" on the project \"Project SIL\".");
+            Log("12.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resources or any project as the Source project.");
+            Log("14.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("15.Click on the “Connect” button");
+            Log("16.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
-            Log("13.Navigate to the “Manage Questions” page under Community Checking.");
-            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
-
-            Log("14.Add two questions by clicking on the “Add Question” button.");
-            string questionOneText = "The first question?";
-            string questionTwoText = "The second question?";
-            m_Task.AddQuestion("MAT 2:10", "MAT 2:10", questionOneText);
-            m_Task.AddQuestion("MAT 2:12", "MAT 2:13", questionTwoText);
-
-            Log("15.  Click the “Questions & Answers” in the navigation drawer.");
+            Log("17.    Click on the \"Questions and answers\" from the navigation menu.");
             m_User.ClicksOn(PageCommon.CommunityQandA);
 
-            Log("   Make sure all questions show up");
-            m_User.ClicksOn(CheckingBookPage.FilterButton);
-            m_User.ClicksOn(CheckingBookPage.CurrentBookButton);
-            m_User.ClicksOn(CheckingBookPage.FilterButton);
-            m_User.ClicksOn(CheckingBookPage.ShowAllButton);
+            Log("18.    Select the book “Genesis” and Chapter 1 from the dropdown.");
+            m_User.ClicksOn(CheckingBookPage.BookDropdown);
+            m_User.ClicksOn(CheckingBookPage.SelectBook("Matthew"));
+            m_User.ClicksOn(CheckingBookPage.ChapterSelect);
+            m_User.ClicksOn(CheckingBookPage.SelectChapter(1));
 
-            Log("16.Verify that the questions created in the “Manage Questions” page appeared");
-            m_User.WaitsForVisible(CheckingBookPage.SelectQuestion(1));
-            m_User.WaitsForVisible(CheckingBookPage.SelectQuestion(2));
-            string numberQ = m_User.GetsTextOf(CheckingBookPage.NumberQuestions);
-            Assert.That(numberQ, Contains.Substring("2"), "There should be 2 questions");
-
-            Log("17. Click on the Add Question Button");
-            Thread.Sleep(TimeSpan.FromMilliseconds(3000));
+            Log("19.    Click on the ‘Add Questions’ button");
             m_User.ClicksOn(CheckingBookPage.AddQuestionButton);
 
-            Log("18. Verify the New Question dialog box appeared");
-            Log("19. Enter the book 2 chapter and verse number(e.g 2PE 1:1) in the \"Scripture reference\" box.");
-            m_User.ClicksOn(AddQuestionDialog.StartReferenceControl);
-            m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceInput, "MRK 1:2");
+            Log("20.    Verify that the ‘New Question’ dialog appeared");
+            m_User.WaitsForVisible(AddQuestionDialog.QuestionText);
 
-            Log("20. Verify there is no error appearing in red color under the box.");
-            // Click in question text, wait, check for StartReferenceError is NOT visible
-            m_User.ClicksOn(AddQuestionDialog.QuestionText);
-            Thread.Sleep(TimeSpan.FromSeconds(1));
-            bool visible = m_User.AsksIsVisible(AddQuestionDialog.StartReferenceError);
-            Assert.That(visible, Is.False, "Error should not appear");
+            Log("21.    Enter the scripture reference as ‘RUT 1:1’");
+            m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceInput, "ACT 3:1");
 
-            Log("21. Enter some text in the \"Question\" box.");
-            string desiredQuestionText = "This is a very important question.";
+            Log("22.    Enter the text content in the ‘Question’ text box");
+            string desiredQuestionText = "This is my question.";
             m_User.ClicksOn(AddQuestionDialog.QuestionText);
             m_User.SetsTextOfTo(AddQuestionDialog.QuestionText, desiredQuestionText);
 
-            Log("22. Verify there is no error appearing in red color under the box.");
-            // Click in end ref, wait, check for //mat-error[contains(text(),'Required')] is NOT visible
-            m_User.ClicksOn(AddQuestionDialog.EndReferenceControl);
-            Thread.Sleep(TimeSpan.FromSeconds(1));
-            visible = m_User.AsksIsVisible(AddQuestionDialog.QuestionTextError);
-            Assert.That(visible, Is.False, "Error should not appear");
-
-            Log("23. Click the \"Save\" button on the \"New Question\" dialog.");
+            Log("23.    Click on the Save button");
             m_User.ClicksOn(AddQuestionDialog.SaveButton);
+            m_User.WaitsFor(() => m_User.AsksIsVisible(AddQuestionDialog.QuestionText) == false);
 
-            Log("24. Verify the newly added question for book 2 (e.g 1JN 1:1) appeared in the question pane.");
-            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingBookPage.SelectedBookName) == "Mark");
-            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingBookPage.NumberQuestions) == "(1)");
-            m_User.WaitsForVisible(CheckingBookPage.SelectQuestion(1));
-            visible = m_User.AsksIsVisible(CheckingBookPage.SelectQuestion(2));
-            Assert.That(visible, Is.False, "There should not be a second question");
+            Log("24.    Verify that the question is created successfully");
+            string questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(1));
+            Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
+
+            Log("25.    Verify that the user is redirected to the ‘Ruth 1’ in the ‘Questions and answers’ page");
+            string book = m_User.GetsTextOf(CheckingBookPage.SelectedBookName).Trim();
+            Assert.That(book, Is.EqualTo("Acts"), "Book shown is as expected.");
+            string chapter = m_User.GetsTextOf(CheckingBookPage.SelectedChapter).Trim();
+            Assert.That(chapter, Is.EqualTo("3"), "Chapter shown is as expected.");
+
+            Log("26.    Verify that the question appeared on the ‘Questions’ pane");
+            questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(1));
+            Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
+
 
             Log("#Cleanup");
             Log("     Delete the project.");
@@ -2933,9 +2917,11 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        // BROKEN: At step 35, I think this should be "chapter" instead of "question".
+        // Otherwise we need to change some of the other steps.
+        /// <dokimiondate>9/15/25</dokimiondate>
         [Test]
-        [Category("Daily")]
+        [Category("Broken")]
         public void DOK190_RepublishQuestions()
         {
             // Was TestLodge TC47
@@ -2946,79 +2932,107 @@ namespace SFTests
             Log("   Automation does none of the above; it uses an existing Paratext project.");
 
             Log("Action Steps");
-            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/  ");
-            Log("2.Click the \"Login\" button.");
-            Log("3.Click on the \"Login with Paratext\" on the login page.");
-            Log("4.Enter the Paratext admin credentials and click \"Login\".");
-            Log("5.Verify that the admin user is logged in successfully.");
+            Log("1.    Open a web browser");
+            Log("2.    Open the URL https://qa.scriptureforge.org/ ");
+            Log("3.    Click on the \"Log in\" button.");
+            Log("4.    Click \"Log in with Paratext\" on the login page.");
+            Log("5.    Verify that the page redirected to the “Authorise Application” page");
+            Log("6.    Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.    Verify that the page redirected to the “Google sign in” page");
+            Log("8.    Click the Next button on the “Google sign in” page");
+            Log("9.    Enter valid password and Click the Next button");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
-            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            Log("7.Click \"Connect\" on the project \"Project SIL\".");
-            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
-            Log("9.Select the DBL resources or any project as the Source project.");
-            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
-            Log("11.Click on the “Connect” button");
-            Log("12.Verify that the project is connected successfully.");
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click \"Connect\" on the project \"Project SIL\".");
+            Log("12.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resources or any project as the Source project.");
+            Log("14.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("15.Click on the “Connect” button");
+            Log("16.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
-            Log("13.  Navigate to the “Manage Questions” page under Community Checking.");
+            Log("17.  Navigate to the “Manage Questions” page.");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
 
-            Log("14.Add two questions by clicking on the “Add Question” button.");
-            string questionOneText = "The first question?";
-            string questionTwoText = "The second question?";
-            m_Task.AddQuestion("MAT 2:10", "MAT 2:10", questionOneText);
-            m_Task.AddQuestion("MAT 2:12", "MAT 2:13", questionTwoText);
+            Log("18.    Click on the “Add Question” button.");
+            m_User.WaitsForVisible(ManageQuestionsPage.AddQuestionButton);
+            m_User.ClicksOn(ManageQuestionsPage.AddQuestionButton);
 
-            Log("15.    Verify that the added questions appeared under the “Manage Questions”");
-            string locator = ManageQuestionsPage.BookQuestionsCount("Matthew");
-            m_User.WaitsFor(() => m_User.GetsTextOf(locator).Contains("2 questions"));
+            Log("19.    Verify that the “New Question” dialog appears.");
+            m_User.WaitsForVisible(AddQuestionDialog.StartReferenceInput);
 
-            Log("16.  Navigate to the book and chapter row");
-            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.BookIcon("Matthew"));
-            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.ChapterIcon("Matthew", 2));
+            Log("20.    Enter the scripture reference as ‘GEN 1:1’");
+            m_User.ClicksOn(AddQuestionDialog.StartReferenceControl);
+            m_User.SetsTextOfTo(AddQuestionDialog.StartReferenceInput, $"ACT 1:1");
 
-            Log("      Verify questions appear");
-            m_User.WaitsFor(() => m_User.GetsCountOf(ManageQuestionsPage.QuestionsAreaQuestions("Matthew", 2)) == 2);
+            Log("21.    Enter the question in the “Question” text box.");
+            string desiredQuestionText = "This is a very good question.";
+            m_User.ClicksOn(AddQuestionDialog.QuestionText);
+            m_User.SetsTextOfTo(AddQuestionDialog.QuestionText, desiredQuestionText);
 
-            Log("17.  Verify the archive button appears.");
-            m_User.WaitsForVisible(ManageQuestionsPage.ArchiveBookButton("Matthew"));
-            m_User.WaitsForVisible(ManageQuestionsPage.ArchiveQuestionButton("Matthew", 2, 1));
-            m_User.WaitsForVisible(ManageQuestionsPage.ArchiveQuestionButton("Matthew", 2, 2));
+            Log("22.    Click on the “Save” button.");
+            m_User.ClicksOn(AddQuestionDialog.SaveButton);
 
-            Log("18.  Click the archive button.");
-            m_User.ClicksOn(ManageQuestionsPage.ArchiveBookButton("Matthew"));
+            Log("23.    Verify that the newly created question appears on the ‘Manage Questions’ page.");
+            string locator = ManageQuestionsPage.BookQuestionsCount("Acts");
+            m_User.WaitsFor(() => m_User.GetsTextOf(locator).Contains("1 question"));
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.BookIcon("Acts"));
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.ChapterIcon("Acts", 1));
+            m_User.WaitsFor(() => m_User.GetsCountOf(ManageQuestionsPage.QuestionsAreaQuestions("Acts", 1)) == 1);
 
-            Log("     Click the confirm archive button.");
-            m_User.ClicksOn(ManageQuestionsPage.ConfirmArchiveButton);
+            Log("24.    Click on the “Archive” button in the book card.");
+            m_User.ClicksOn(ManageQuestionsPage.ArchiveBookButton("Acts"));
 
-            Log("19.  Verify the question moved in the \"Archived Questions\" pane.");
-            m_User.WaitsFor(() => m_User.GetsCountOf(ManageQuestionsPage.QuestionsAreaQuestions("Matthew", 2)) == 0);
+            Log("25.    Verify that a confirmation dialog appears with “Archive” and “Cancel” buttons.");
+            m_User.WaitsForVisible(ManageQuestionsPage.ConfirmArchiveButton);
+            m_User.WaitsForVisible(ManageQuestionsPage.CancelButton);
 
+            Log("26.    Click on the “Cancel” button.");
+            m_User.ClicksOn(ManageQuestionsPage.CancelButton);
+
+            Log("27.    Verify that the question still appears on the ‘Manage Questions’ page.");
+            locator = ManageQuestionsPage.BookQuestionsCount("Acts");
+            m_User.WaitsFor(() => m_User.GetsTextOf(locator).Contains("1 question"));
+
+            Log("28.    Click on the card expand button of the book ‘Genesis’");
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.BookIcon("Acts"));
+
+            Log("29.    Verify that the ‘Archive’ button appeared for the question");
+            m_User.WaitsForVisible(ManageQuestionsPage.ArchiveBookButton("Acts"));
+            m_User.WaitsForVisible(ManageQuestionsPage.ArchiveQuestionButton("Acts", 1, 1));
+
+            Log("30.    Click on the “Archive” button in the question row.");
+            m_User.ClicksOn(ManageQuestionsPage.ArchiveQuestionButton("Acts", 1, 1));
+
+            Log("31.    Verify that the question has been moved to the “Archived Questions” section at the bottom of the ‘Manage Questions’ page.");
+            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.ArchivedBookQuestionCount).Contains("1 question"));
+
+            Log("32.    Verify that the Question count appeared as ‘0’  in the “Project stats”");
+            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionCount).Trim() == "0");
+
+            Log("33.    Click on the expand card button of the card ‘Genesis’ in the ‘Archive section’");
             ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.ArchivedBookIcon);
-            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.ArchivedChapterIcon(1));
 
-            m_User.WaitsFor(() => m_User.GetsCountOf(ManageQuestionsPage.ArchivedAreaQuestions) == 2);
-
-            Log("20.  Navigate to the \"Archived Questions\" pane.");
-            // We are there already
-
-            Log("21.  Navigate to the book and chapter row");
-            // We are there already
-
-            Log("22.  Verify the republish button appears.");
-            m_User.WaitsForVisible(ManageQuestionsPage.RepublishButton(2));
-
-            Log("23.  Click the republish button.");
-            m_User.ClicksOn(ManageQuestionsPage.RepublishButton(2));
-
-            Log("24.  Verify the question moved in the \"Manage Questions\" pane.");
-            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.BookIcon("Matthew"));
-            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.ChapterIcon("Matthew", 2));
-
-            m_User.WaitsFor(() => m_User.GetsCountOf(ManageQuestionsPage.QuestionsAreaQuestions("Matthew", 2)) == 1);
+            Log("34.    Verify that the archived question appeared under the ‘Archive section’");
             m_User.WaitsFor(() => m_User.GetsCountOf(ManageQuestionsPage.ArchivedAreaQuestions) == 1);
+
+            Log("35.    Verify that the ‘Unarchive’ button appeared for the question");
+            m_User.WaitsForVisible(ManageQuestionsPage.RepublishButton(1));
+
+            Log("36.    Click on the Unarchive button");
+            m_User.ClicksOn(ManageQuestionsPage.RepublishButton(1));
+
+            Log("37.    Verify that a confirmation dialog appeared with “Republish” and “Cancel” buttons.");
+            m_User.WaitsForVisible(ManageQuestionsPage.ConfirmRepublishButton);
+
+            Log("38.    Click on the “Republish” button");
+            m_User.ClicksOn(ManageQuestionsPage.ConfirmRepublishButton);
+
+            Log("39.    Verify that the question is removed from the “Archived Questions” section and moved to the ‘Manage Questions’ section ");
+            Log("40.    Verify that the Question count appeared as ‘1’");
+            locator = ManageQuestionsPage.BookQuestionsCount("Acts");
+            m_User.WaitsFor(() => m_User.GetsTextOf(locator).Contains("1 question"));
 
 
             Log("#Cleanup");
