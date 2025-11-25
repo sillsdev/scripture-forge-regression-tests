@@ -48,6 +48,7 @@ namespace SFTests
 
 
         // Items on the bottom of the page
+        public static string BottomQuestionText = "//app-checking-question//p";
         public static string EditQuestionButton = "//button[contains(@class,'edit-question-button')]";
         public static string ArchiveQuestionButton = "//button[contains(@class,'archive-question-button')]";
         public static string AddAnswerButton = "//button[@id='add-answer']";

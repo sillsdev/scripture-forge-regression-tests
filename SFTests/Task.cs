@@ -122,6 +122,7 @@ namespace SFTests
                     Thread.Sleep(TimeSpan.FromSeconds(5));
                     if (m_User.AsksIsVisible(LoginPages.ParatextAcceptButton))
                     {
+                        SFTests.Log("Click 'Accept'");
                         m_User.ClicksOn(LoginPages.ParatextAcceptButton, null, options);
                     }
                     m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
