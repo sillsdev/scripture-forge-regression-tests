@@ -3268,7 +3268,7 @@ namespace SFTests
             Log("DOK195_RetrainSegments has completed!");
         }
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>9/15/25</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK196_ProgressOfBookInOverview()
@@ -3281,20 +3281,24 @@ namespace SFTests
             Log("   Automation does none of the above; it uses an existing Paratext project.");
 
             Log("Action Steps:");
-            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/ ");
-            Log("2.Click the \"Login\" button.");
-            Log("3.Click on the \"Login with Paratext\" on the login page.");
-            Log("4.Enter the Paratext admin credentials and click \"Login\".");
-            Log("5.Verify that the admin user is logged in successfully.");
+            Log("1.    Open a web browser");
+            Log("2.    Open the URL https://qa.scriptureforge.org/ ");
+            Log("3.    Click on the \"Log in\" button.");
+            Log("4.    Click \"Log in with Paratext\" on the login page.");
+            Log("5.    Verify that the page redirected to the “Authorise Application” page");
+            Log("6.    Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.    Verify that the page redirected to the “Google sign in” page");
+            Log("8.    Click the Next button on the “Google sign in” page");
+            Log("9.    Enter valid password and Click the Next button");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
-            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            Log("7.Click \"Connect\" on the project \"Project SIL\".");
-            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
-            Log("9.Select the DBL resources or any project as the Source project.");
-            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
-            Log("11.Click on the “Connect” button");
-            Log("12.Verify that the project is connected successfully.");
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click \"Connect\" on the project \"Project SIL\".");
+            Log("12.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resources or any project as the Source project.");
+            Log("14.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("15.Click on the “Connect” button");
+            Log("16.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
 
@@ -3324,11 +3328,11 @@ namespace SFTests
             Log("   Wait for message to go away");
             m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
 
-
-            Log("13.Navigate to the Settings page");
+            // The next few steps are needed to enable the translation suggestions:
+            Log("   Navigate to the Settings page");
             m_User.ClicksOn(PageCommon.Settings);
 
-            Log("14.Check the “Enable Translation Suggestions” option in the Translate section");
+            Log("   Check the “Enable Translation Suggestions” option in the Translate section");
             string checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
             Assert.That(checkboxClass.Contains("checkbox--selected"), Is.False);
             m_User.ClicksOn(SettingsPage.TranslationSuggestionsCheckbox);
@@ -3337,15 +3341,13 @@ namespace SFTests
             checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
             Assert.That(checkboxClass.Contains("checkbox--selected"), Is.True);
 
-            Log("15.Navigate to the “Edit & Review” page ");
+            Log("17.    Click on the \"Edit & Review\" from the navigation menu.");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
             m_User.WaitsForUrl("/translate/");
 
-            Log("16.Select a book by clicking the books list box that has an empty chapter.");
+            Log("18.    Select the book “Genesis” and Chapter 1 from the dropdown.");
             m_User.ClicksOn(TranslatePage.BookSelector);
             m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
-
-            Log("17.Select the empty chapter by clicking the list box. ");
             // Chapter 1 has some content; Chapter 2 is empty
             m_User.ClicksOn(TranslatePage.ChapterSelector);
             m_User.ClicksOn(TranslatePage.SelectChapter(2));
@@ -3353,19 +3355,19 @@ namespace SFTests
             // Give JavaScript for the page time to load...
             Thread.Sleep(TimeSpan.FromSeconds(2));
 
-            Log("18.Enter some text in the empty 1 to 15 verse boxes");
+            Log("19.    Enter a text to the verse boxes 1 to 15 ");
             string[] verses = TranslatePage.EnterVerseText(2, m_User);
 
-            Log("19.Refresh the page by pressing the F5 key");
+            Log("20.Refresh the page by pressing the F5 key");
             m_User.RefreshesPage();
 
-            Log("20.Verify the entered text saved in the verse boxes");
+            Log("21.Verify the entered text saved in the verse boxes");
             TranslatePage.CheckVerses(m_User, 2, verses);
 
-            Log("21.Navigate to the “Overview” page under the translation task");
+            Log("22.Navigate to the “Overview” page under the translation task");
             m_User.ClicksOn(PageCommon.TranslateOverview);
 
-            Log("22.Observe the trained segments count in the “Suggestion Engine”");
+            Log("23.Observe the trained segments count in the “Suggestion Engine”");
             string trainedSegmentsCount = m_User.GetsTextOf(TranslatePage.TrainedSegmentCount);
             Log($"The trained segments count is {trainedSegmentsCount}");
 
@@ -3380,17 +3382,17 @@ namespace SFTests
                 Thread.Sleep(TimeSpan.FromSeconds(1));
             }
 
-            Log("23.Observe the edited book count segment in the “Progress” pane.");
+            Log("24.    Observe the Genesis book segment counts in the “Progress” pane.");
             string countText = m_User.GetsTextOf(TranslatePage.BookStatus(1));
 
-            Log("24.Observe the progress circle range in the book.");
+            Log("25.    Observe the Genesis book progress circle range in the book.");
             // TODO
 
-            Log("25.Click the “Retrain” button.");
+            Log("26.    Click the “Retrain” button in the “Suggestion Engine”.");
             LocatorClickOptions options = new LocatorClickOptions { Timeout = 5 * 60 * 1000 };  // 5 minutes in milliseconds
             m_User.QuickClicks(TranslatePage.RetrainButton, null, options);
 
-            Log("26.Verify the “Progress” appeared in the “Suggestion Engine”.");
+            Log("27.    Verify that the progress bar appeared above “Suggestion Engine” header");
             m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.RetrainButton).Contains("Training..."));
 
             // We may need to go back and forth to get the retraining to complete and show:
@@ -3403,7 +3405,10 @@ namespace SFTests
                 m_User.ClicksOn(PageCommon.TranslateOverview);
             }
 
-            Log("27.Verify the retrained counts increased in the “Suggestion Engine”.");
+            Log("28.    Verify that the “Training Completed” dialog appeared at the bottom right corner");
+            // TODO
+
+            Log("29.    Verify the retrained counts increased in the “Suggestion Engine”.");
             try
             {
                 m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.TrainedSegmentCount) != trainedSegmentsCount, 300);
@@ -3414,10 +3419,10 @@ namespace SFTests
             }
             Log($"The trained segments count is now {trainedSegmentsCount}");
 
-            Log("28.Verify the edited book count segment in the “Progress” pane.");
+            Log("30.    Verify that the Genesis book segment counts increased in the “Progress” pane.");
             Assert.That(m_User.GetsTextOf(TranslatePage.BookStatus(1)), Is.EqualTo(countText), "Progress should match after retraining");
 
-            Log("29.Verify the progress circle range increased in the book.");
+            Log("31.    Verify that the Genesis book progress circle range is increased ");
             // TODO
 
             Log("Additional cleanup: Clear out the chapter so other tests can use it.");
