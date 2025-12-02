@@ -4108,7 +4108,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>9/12/25</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK219_BulkImport()
@@ -4153,6 +4153,7 @@ namespace SFTests
 
             Log("17. Verify the dialog should have “Import from Transcelerator” and “Import from CSV” file buttons");
             m_User.WaitsForVisible(ImportDialog.ImportFromTransceleratorButton);
+            m_User.WaitsForVisible(ImportDialog.ImportFromSpreadsheetButton);
 
             Log("18. Verify the “Learn More” and link button appeared on the dialog");
             m_User.WaitsForVisible(ImportDialog.TransceleratorLearnMore);
@@ -4248,10 +4249,10 @@ namespace SFTests
         }
 
 
-        // BROKEN: It seems that the filtering feature has been removed.
-        /// <dokimiondate>12/2/24</dokimiondate>
+        // DEPRECATED: It seems that the filtering feature has been removed.
+        /// <dokimiondate>11/14/25</dokimiondate>
         [Test]
-        [Category("Broken")]
+        [Category("Deprecated")]
         public void DOK229_FilterUsers()
         {
             // Was TestLodge TC110
@@ -4263,11 +4264,11 @@ namespace SFTests
             Log("   Automation does none of the above; it uses an existing Paratext project.");
 
             Log("Action steps");
-            Log("1. Open the URL https://qa.scriptureforge.org/ in any browser.");
+            Log("1. Open the browser and navigate to https://qa.scriptureforge.org/.");
             Log("2. Click the Login button on the “landing” page.");
             Log("3. Click the “Log In With Paratext” button.");
-            Log("4. Enter the project admin credentials.");
-            Log("5. Verify that the user is logged in successfully.");
+            Log("4. Enter the Paratext admin credentials.");
+            Log("5. Verify that the admin is logged in successfully.");
             Log("6. Verify that the user lands on the \"My Projects\" page upon successful login.");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
@@ -5336,7 +5337,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>9/12/25</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK335_UnsupportedUSFM()
@@ -5349,38 +5350,42 @@ namespace SFTests
             Log("   Automation does none of the above; it uses an existing Paratext project.");
 
             Log("Action Steps:");
-            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/. ");
-            Log("2.Click the \"Login\" button.");
-            Log("3.Click on the \"Login with Paratext\" on the login page.");
-            Log("4.Enter the Paratext admin credentials and click \"Login\".");
-            Log("5.Verify that the admin user is logged in successfully.");
-            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("1.    Open a web browser");
+            Log("2.    Open the URL https://qa.scriptureforge.org/");
+            Log("3.    Click on the \"Log in\" button.");
+            Log("4.    Click \"Log in with Paratext\" on the login page.");
+            Log("5.    Verify that the page redirected to the “Authorise Application” page");
+            Log("6.    Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.    Verify that the page redirected to the “Google sign in” page");
+            Log("8.    Click the Next button on the “Google sign in” page");
+            Log("9.    Enter valid password and Click the Next button");
+            Log("10.    Verify that the user lands on the \"My Projects\" page upon successful login.");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
-            Log("7.Click \"Connect\" on the project “Project Alpha”.");
+            Log("11.Click \"Connect\" on the project “Scriptureforge QA” project.");
             ConnectProjectPage.NavigateToConnectToProject(m_User);
 
-            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
-            Log("9.Select the DBL resources or any project as the Source project.");
-            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
-            Log("11.Click on the “Connect” button.");
-            Log("12.Verify that the project is connected successfully.");
+            Log("12.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("15.Click on the “Connect” button.");
+            Log("16.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
-            Log("13.Click on the “Edit and Review” from the navigation drawer.");
+            Log("17.Click on the “Edit and Review” from the navigation drawer.");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
 
-            Log("14.Select the book “Genesis” from the project drop - down list");
+            Log("18.Select the book “Genesis” from the project drop - down list");
             m_User.ClicksOn(TranslatePage.BookSelector);
             m_User.ClicksOn(TranslatePage.SelectBook("Mark"));
 
             m_User.ClicksOn(TranslatePage.ChapterSelector);
             m_User.ClicksOn(TranslatePage.SelectChapter(2));
 
-            Log("15.Verify that the warning message indicates that “This chapter cannot be edited because the formatting is invalid.Please fix the formatting in Paratext. “");
+            Log("19.Verify that the warning message indicates that \"This chapter cannot be edited because it contains unsupported USFM. To edit, remove these tags in Paratext: \\wr\"");
             m_User.WaitsForVisible(TranslatePage.AppNotice);
             string appNotice = m_User.GetsTextOf(TranslatePage.AppNotice);
-            Assert.That(appNotice.Contains("This chapter cannot be edited"), "Notice should contain proper text");
+            Assert.That(appNotice.Contains("This chapter cannot be edited because it contains unsupported USFM. To edit, remove these tags in Paratext: \\wr"), "Notice should contain proper text");
 
             Log("Clean-up Steps:");
             Log("     Delete the project.");
