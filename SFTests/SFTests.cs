@@ -2131,18 +2131,6 @@ namespace SFTests
             Log("16.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
-            //Log("13.Click on Settings page");
-            //m_User.ClicksOn(PageCommon.Settings);
-
-            //Log("14.Check the Translation Suggestions check box");
-            //string checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
-            //Assert.That(checkboxClass.Contains("checkbox--selected"), Is.False);
-            //m_User.ClicksOn(SettingsPage.TranslationSuggestionsCheckbox);
-
-            //Log("15.Verify that the Translation suggestions enable for the project");
-            //checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
-            //Assert.That(checkboxClass.Contains("checkbox--selected"), Is.True);
-
             Log("17.Click on “Questions & Answers” from Navigation drawer");
             m_User.ClicksOn(PageCommon.CommunityQandA);
 
@@ -2281,18 +2269,6 @@ namespace SFTests
             Log("11.Click on the “Connect” button");
             Log("12.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
-
-            Log("13.Click on Settings page");
-            m_User.ClicksOn(PageCommon.Settings);
-
-            Log("14.Check the Translation Suggestions check box");
-            string checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
-            Assert.That(checkboxClass.Contains("checkbox--selected"), Is.False);
-            m_User.ClicksOn(SettingsPage.TranslationSuggestionsCheckbox);
-
-            Log("15.Verify that the Translation suggestions enable for the project");
-            checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
-            Assert.That(checkboxClass.Contains("checkbox--selected"), Is.True);
 
             Log("16.Click on “Questions & Answers” from Navigation drawer");
             m_User.ClicksOn(PageCommon.CommunityQandA);
@@ -2438,27 +2414,6 @@ namespace SFTests
             Log("15.Click on the “Connect” button");
             Log("16.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
-
-
-            Log("17.    Click on the \"Edit & Review\" from the navigation menu.");
-            Log("18.    Select the book “Genesis” and Chapter ‘1’ from the dropdown.");
-            Log("19.Click on Settings page");
-            m_User.ClicksOn(PageCommon.Settings);
-
-            Log("20.Check the Translation Suggestions check box");
-            string checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
-            Assert.That(checkboxClass.Contains("checkbox--selected"), Is.False);
-            m_User.ClicksOn(SettingsPage.TranslationSuggestionsCheckbox);
-
-            checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
-            Assert.That(checkboxClass.Contains("checkbox--selected"), Is.True);
-
-            Log("21.    Navigate to the Overview Page");
-            m_User.ClicksOn(PageCommon.TranslateOverview);
-            m_User.WaitsForUrl("translate");
-
-            Log("22.    Verify that the \"Suggestion Engine\"  is displayed in the Translate Overview Page");
-            m_User.WaitsForVisible(TranslatePage.SuggestionEngineArea);
 
             Log("23.Click on “Questions & Answers” from Navigation drawer");
             m_User.ClicksOn(PageCommon.CommunityQandA);
@@ -3150,398 +3105,6 @@ namespace SFTests
         /// <dokimiondate>12/2/24</dokimiondate>
         [Test]
         [Category("Daily")]
-        public void DOK195_RetrainSegments()
-        {
-            // Was TestLodge TC52
-            Log("In DOK195_RetrainSegments...");
-
-            Log("Setup steps:");
-            Log("... many steps ...");
-            Log("   Automation does none of the above; it uses an existing Paratext project.");
-
-
-            Log("Action Steps:");
-            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/ ");
-            Log("2.Click the \"Login\" button.");
-            Log("3.Click on the \"Login with Paratext\" on the login page.");
-            Log("4.Enter the Paratext admin credentials and click \"Login\".");
-            Log("5.Verify that the admin user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
-
-            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            Log("7.Click \"Connect\" on the project \"Project SIL\".");
-            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
-            Log("9.Select the DBL resources or any project as the Source project.");
-            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
-            Log("11.Click on the “Connect” button");
-            Log("12.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
-
-            Log("13.Navigate to the Settings page");
-            m_User.ClicksOn(PageCommon.Settings);
-
-            Log("14.Check the “Enable Translation Suggestions” option in the Translate section");
-            string checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
-            Assert.That(checkboxClass.Contains("checkbox--selected"), Is.False);
-            m_User.ClicksOn(SettingsPage.TranslationSuggestionsCheckbox);
-
-            Log("    Verify that the Translation suggestions enable for the project");
-            checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
-            Assert.That(checkboxClass.Contains("checkbox--selected"), Is.True);
-
-            Log("15.Navigate to the “Edit & Review” page ");
-            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-            m_User.WaitsForUrl("/translate/");
-
-            Log("16.Select a book by clicking the books list box that has an empty chapter.");
-            m_User.ClicksOn(TranslatePage.BookSelector);
-            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
-
-            Log("   Select the empty chapter by clicking the list box. ");
-            // Chapter 1 has some content; Chapter 2 is empty
-            m_User.ClicksOn(TranslatePage.ChapterSelector);
-            m_User.ClicksOn(TranslatePage.SelectChapter(2));
-
-            // Give JavaScript for the page time to load...
-            Thread.Sleep(TimeSpan.FromSeconds(2));
-
-            Log("17.Enter some text in the empty 1 to 15 verse boxes");
-            string[] verses = TranslatePage.EnterVerseText(2, m_User);
-
-            Log("18.Refresh the page by pressing the F5 key");
-            m_User.RefreshesPage();
-
-            Log("19.Verify the entered text saved in the verse boxes");
-            TranslatePage.CheckVerses(m_User, 2, verses);
-
-            Log("20.Navigate to the “Overview” page under the translation task");
-            m_User.ClicksOn(PageCommon.TranslateOverview);
-
-            Log("21.Observe the trained segments count in the “Suggestion Engine”");
-            string trainedSegmentsCount = m_User.GetsTextOf(TranslatePage.TrainedSegmentCount);
-
-            // Sometimes gets stuck training and shows zero trained segments:
-            if (trainedSegmentsCount == "0")
-            {
-                Log("Trained count was zero, so going to different page and back again");
-                m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-                Thread.Sleep(TimeSpan.FromSeconds(1));
-
-                m_User.ClicksOn(PageCommon.TranslateOverview);
-                Thread.Sleep(TimeSpan.FromSeconds(1));
-            }
-
-            Log("22.Verify that the “Retrain” button appeared on the suggestion engine section");
-            m_User.WaitsForVisible(TranslatePage.RetrainButton);
-            m_User.WaitsFor(() => m_User.AsksIsEnabled(TranslatePage.RetrainButton), 10*60);
-
-            Log("23.Click the “Retrain” button");
-            m_User.QuickClicks(TranslatePage.RetrainButton);
-
-            Log("24.Verify the “Progress” appears in the “Suggestion Engine”");
-            m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.RetrainButton).Contains("Training..."));
-
-            // We may need to go back and forth to get the retraining to complete and show:
-            Thread.Sleep(TimeSpan.FromSeconds(5));
-            if (m_User.GetsTextOf(TranslatePage.TrainedSegmentCount) == trainedSegmentsCount)
-            {
-                Log("Trained count didn't change, so going to different page and back again");
-                m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-                Thread.Sleep(TimeSpan.FromSeconds(2));
-
-                m_User.ClicksOn(PageCommon.TranslateOverview);
-            }
-
-            Log("25.Verify the retrained counts increased in the “Suggestion Engine”");
-            try
-            {
-                m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.TrainedSegmentCount) != trainedSegmentsCount, 300);
-            }
-            catch
-            {
-                Assert.Fail("The trained counts did not increase when retrained. See SF-2740");
-            }
-
-            Log("     Delete the project.");
-            TryToDeleteCurrentProject();
-
-            Log("DOK195_RetrainSegments has completed!");
-        }
-
-        /// <dokimiondate>9/15/25</dokimiondate>
-        [Test]
-        [Category("Daily")]
-        public void DOK196_ProgressOfBookInOverview()
-        {
-            // Was TestLodge TC53
-            Log("In DOK196_ProgressOfBookInOverview...");
-
-            Log("Setup steps:");
-            Log("... many steps ...");
-            Log("   Automation does none of the above; it uses an existing Paratext project.");
-
-            Log("Action Steps:");
-            Log("1.    Open a web browser");
-            Log("2.    Open the URL https://qa.scriptureforge.org/ ");
-            Log("3.    Click on the \"Log in\" button.");
-            Log("4.    Click \"Log in with Paratext\" on the login page.");
-            Log("5.    Verify that the page redirected to the “Authorise Application” page");
-            Log("6.    Enter valid Paratext email id and hit \"Enter\"");
-            Log("7.    Verify that the page redirected to the “Google sign in” page");
-            Log("8.    Click the Next button on the “Google sign in” page");
-            Log("9.    Enter valid password and Click the Next button");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
-
-            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            Log("11.Click \"Connect\" on the project \"Project SIL\".");
-            Log("12.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
-            Log("13.Select the DBL resources or any project as the Source project.");
-            Log("14.Verify that the \"Community Checking\" checkbox is checked.");
-            Log("15.Click on the “Connect” button");
-            Log("16.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
-
-
-            Log("Additional setup: Clear out the chapter we will be adding text to...");
-            Log("   Navigate to the “Edit & Review” page ");
-            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-            m_User.WaitsForUrl("/translate/");
-            Log("   Select a book by clicking the books list box that has an empty chapter.");
-            m_User.ClicksOn(TranslatePage.BookSelector);
-            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
-            Log("   Select the empty chapter by clicking the list box. ");
-            // Chapter 1 has some content; Chapter 2 is empty
-            m_User.ClicksOn(TranslatePage.ChapterSelector);
-            m_User.ClicksOn(TranslatePage.SelectChapter(2));
-            // Give JavaScript for the page time to load...
-            Thread.Sleep(TimeSpan.FromSeconds(2));
-            Log("   Enter some text in the empty 1 to 15 verse boxes");
-            TranslatePage.EnterVerseText(2, m_User, erase: true);
-            Log("   Navigate to the Sync with Paratext page");
-            m_User.ClicksOn(PageCommon.Synchronize);
-            m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
-            Log("   Click on the Sync with Paratext button");
-            Thread.Sleep(TimeSpan.FromSeconds(1));
-            m_User.ClicksOn(SynchronizePage.SynchronizeButton);
-            Log("   Verify the message appeared as “Successfully synchronized Sample French with Paratext.” after synchronization.");
-            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, waitSeconds:600);
-            Log("   Wait for message to go away");
-            m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
-
-            // The next few steps are needed to enable the translation suggestions:
-            Log("   Navigate to the Settings page");
-            m_User.ClicksOn(PageCommon.Settings);
-
-            Log("   Check the “Enable Translation Suggestions” option in the Translate section");
-            string checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
-            Assert.That(checkboxClass.Contains("checkbox--selected"), Is.False);
-            m_User.ClicksOn(SettingsPage.TranslationSuggestionsCheckbox);
-
-            Log("    Verify that the Translation suggestions enable for the project");
-            checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
-            Assert.That(checkboxClass.Contains("checkbox--selected"), Is.True);
-
-            Log("17.    Click on the \"Edit & Review\" from the navigation menu.");
-            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-            m_User.WaitsForUrl("/translate/");
-
-            Log("18.    Select the book “Genesis” and Chapter 1 from the dropdown.");
-            m_User.ClicksOn(TranslatePage.BookSelector);
-            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
-            // Chapter 1 has some content; Chapter 2 is empty
-            m_User.ClicksOn(TranslatePage.ChapterSelector);
-            m_User.ClicksOn(TranslatePage.SelectChapter(2));
-
-            // Give JavaScript for the page time to load...
-            Thread.Sleep(TimeSpan.FromSeconds(2));
-
-            Log("19.    Enter a text to the verse boxes 1 to 15 ");
-            string[] verses = TranslatePage.EnterVerseText(2, m_User);
-
-            Log("20.Refresh the page by pressing the F5 key");
-            m_User.RefreshesPage();
-
-            Log("21.Verify the entered text saved in the verse boxes");
-            TranslatePage.CheckVerses(m_User, 2, verses);
-
-            Log("22.Navigate to the “Overview” page under the translation task");
-            m_User.ClicksOn(PageCommon.TranslateOverview);
-
-            Log("23.Observe the trained segments count in the “Suggestion Engine”");
-            string trainedSegmentsCount = m_User.GetsTextOf(TranslatePage.TrainedSegmentCount);
-            Log($"The trained segments count is {trainedSegmentsCount}");
-
-            // Sometimes gets stuck training and shows zero trained segments:
-            if (trainedSegmentsCount == "0")
-            {
-                Log("Trained count was zero, so going to different page and back again");
-                m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-                Thread.Sleep(TimeSpan.FromSeconds(1));
-
-                m_User.ClicksOn(PageCommon.TranslateOverview);
-                Thread.Sleep(TimeSpan.FromSeconds(1));
-            }
-
-            Log("24.    Observe the Genesis book segment counts in the “Progress” pane.");
-            string countText = m_User.GetsTextOf(TranslatePage.BookStatus(1));
-
-            Log("25.    Observe the Genesis book progress circle range in the book.");
-            // TODO
-
-            Log("26.    Click the “Retrain” button in the “Suggestion Engine”.");
-            LocatorClickOptions options = new LocatorClickOptions { Timeout = 5 * 60 * 1000 };  // 5 minutes in milliseconds
-            m_User.QuickClicks(TranslatePage.RetrainButton, null, options);
-
-            Log("27.    Verify that the progress bar appeared above “Suggestion Engine” header");
-            m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.RetrainButton).Contains("Training..."));
-
-            // We may need to go back and forth to get the retraining to complete and show:
-            Thread.Sleep(TimeSpan.FromSeconds(5));
-            if (m_User.GetsTextOf(TranslatePage.TrainedSegmentCount) == trainedSegmentsCount)
-            {
-                m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-                Thread.Sleep(TimeSpan.FromSeconds(2));
-
-                m_User.ClicksOn(PageCommon.TranslateOverview);
-            }
-
-            Log("28.    Verify that the “Training Completed” dialog appeared at the bottom right corner");
-            // TODO
-
-            Log("29.    Verify the retrained counts increased in the “Suggestion Engine”.");
-            try
-            {
-                m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.TrainedSegmentCount) != trainedSegmentsCount, 300);
-            }
-            catch
-            {
-                Assert.Fail("The trained counts did not increase when retrained. See SF-2740");
-            }
-            Log($"The trained segments count is now {trainedSegmentsCount}");
-
-            Log("30.    Verify that the Genesis book segment counts increased in the “Progress” pane.");
-            Assert.That(m_User.GetsTextOf(TranslatePage.BookStatus(1)), Is.EqualTo(countText), "Progress should match after retraining");
-
-            Log("31.    Verify that the Genesis book progress circle range is increased ");
-            // TODO
-
-            Log("Additional cleanup: Clear out the chapter so other tests can use it.");
-            Log("   Navigate to the “Edit & Review” page ");
-            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-            m_User.WaitsForUrl("/translate/");
-            Log("   Select a book by clicking the books list box that has an empty chapter.");
-            m_User.ClicksOn(TranslatePage.BookSelector);
-            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
-            Log("   Select the empty chapter by clicking the list box. ");
-            // Chapter 1 has some content; Chapter 2 is empty
-            m_User.ClicksOn(TranslatePage.ChapterSelector);
-            m_User.ClicksOn(TranslatePage.SelectChapter(2));
-            // Give JavaScript for the page time to load...
-            Thread.Sleep(TimeSpan.FromSeconds(2));
-            Log("   Enter some text in the empty 1 to 15 verse boxes");
-            TranslatePage.EnterVerseText(2, m_User, erase: true);
-            Log("   Navigate to the Sync with Paratext page");
-            m_User.ClicksOn(PageCommon.Synchronize);
-            m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
-            Log("   Click on the Sync with Paratext button");
-            Thread.Sleep(TimeSpan.FromSeconds(1));
-            m_User.ClicksOn(SynchronizePage.SynchronizeButton);
-            Log("   Verify the message appeared as “Successfully synchronized Sample French with Paratext.” after synchronization.");
-            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, null, waitSeconds:600);
-            Log("   Wait for message to go away");
-            m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
-
-
-            Log("     Delete the project.");
-            TryToDeleteCurrentProject();
-
-            Log("DOK196_ProgressOfBookInOverview has completed!");
-        }
-
-
-        /// <dokimiondate>12/2/24</dokimiondate>
-        [Test]
-        [Category("Daily")]
-        public void DOK200_RemovingTranslateSuggestion()
-        {
-            // Was TestLodge TC57
-            Log("In DOK200_RemovingTranslateSuggestion...");
-
-            Log("Setup steps:");
-            Log("... many steps ...");
-            Log("   Automation does none of the above; it uses an existing Paratext project.");
-
-            Log("Action Steps:");
-            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/ ");
-            Log("2.Click the \"Login\" button.");
-            Log("3.Click on the \"Login with Paratext\" on the login page.");
-            Log("4.Enter the Paratext admin credentials and click \"Login\".");
-            Log("5.Verify that the admin user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
-
-            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            Log("7.Click \"Connect\" on the project \"Project SIL\".");
-            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
-            Log("9.Select the DBL resources or any project as the Source project.");
-            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
-            Log("11.Click on the “Connect” button");
-            Log("12.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
-
-            Log("13.Navigate to the Settings page");
-            m_User.ClicksOn(PageCommon.Settings);
-
-            Log("14.Check the “Enable Translation Suggestions” option in the Translate section");
-            string checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
-            Assert.That(checkboxClass.Contains("checkbox--selected"), Is.False);
-            m_User.ClicksOn(SettingsPage.TranslationSuggestionsCheckbox);
-
-            Log("15.Verify that the Translation suggestions enable for the project");
-            checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
-            Assert.That(checkboxClass.Contains("checkbox--selected"), Is.True);
-
-            Log("16.Click on the Overview page");
-            m_User.ClicksOn(PageCommon.TranslateOverview);
-
-            Log("17.Verify that the suggestion engine is available");
-            m_User.WaitsForVisible(TranslatePage.TrainedSegmentCount);
-
-            Log("18.Click on the “Edit and Review” from navigation drawer");
-            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-
-            Log("19.verify that the Translation settings icon is available");
-            m_User.WaitsForVisible(TranslatePage.TranslatorSettings);
-
-            Log("20.Click on the Settings");
-            m_User.ClicksOn(PageCommon.Settings);
-
-            Log("21.Uncheck the Translation Suggestions check box");
-            m_User.ClicksOn(SettingsPage.TranslationSuggestionsCheckbox);
-
-            Log("22.Click on the Overview page");
-            m_User.ClicksOn(PageCommon.TranslateOverview);
-
-            Log("23.Verify that the suggestion engine is disappeared");
-            Thread.Sleep(TimeSpan.FromSeconds(2));
-            m_User.WaitsFor(() => m_User.AsksIsVisible(TranslatePage.TrainedSegmentCount) == false);
-
-            Log("24.Click on the “Edit and Review” from navigation drawer");
-            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-
-            Log("25.verify that the Translation settings icon is not available");
-            Thread.Sleep(TimeSpan.FromSeconds(2));
-            m_User.WaitsFor(() => m_User.AsksIsVisible(TranslatePage.TranslatorSettings) == false);
-
-            Log("     Delete the project.");
-            TryToDeleteCurrentProject();
-
-            Log("DOK200_RemovingTranslateSuggestion has completed!");
-        }
-
-
-        /// <dokimiondate>12/2/24</dokimiondate>
-        [Test]
-        [Category("Daily")]
         public void DOK201_VerifyLocalization()
         {
             // Was TestLodge TC58
@@ -3568,18 +3131,6 @@ namespace SFTests
             Log("11.Click on the “Connect” button");
             Log("12.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
-
-            Log("13.Navigate to the Settings page");
-            m_User.ClicksOn(PageCommon.Settings);
-
-            Log("14.Check the “Enable Translation Suggestions” option in the Translate section");
-            string checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
-            Assert.That(checkboxClass.Contains("checkbox--selected"), Is.False);
-            m_User.ClicksOn(SettingsPage.TranslationSuggestionsCheckbox);
-
-            Log("15.Verify that the Translation suggestions enable for the project");
-            checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
-            Assert.That(checkboxClass.Contains("checkbox--selected"), Is.True);
 
             Log("16.Click the “Language” icon on the header pane");
             m_User.ClicksOn(PageCommon.LanguageMenu);
@@ -3752,9 +3303,6 @@ namespace SFTests
             Log("14.    Verify the \"Source text\" textbox appeared with the project selected on step 9 ");
             m_User.WaitsForVisible(SettingsPage.SourceTextInput);
 
-            Log("15.Verify the “Enable Translation suggestions” check box appeared");
-            m_User.WaitsForVisible(SettingsPage.TranslationSuggestionsCheckbox);
-
             Log("16.Verify the “Enable Biblical Terms” check box appeared");
             m_User.WaitsForVisible(SettingsPage.EnableBiblicalTermsCheckbox);
 
@@ -3828,15 +3376,6 @@ namespace SFTests
 
             Log("13.Click on Settings page");
             m_User.ClicksOn(PageCommon.Settings);
-
-            Log("14.Check the Translation Suggestions check box");
-            string checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
-            Assert.That(checkboxClass.Contains("checkbox--selected"), Is.False);
-            m_User.ClicksOn(SettingsPage.TranslationSuggestionsCheckbox);
-
-            Log("15.Verify that the Translation suggestions enable for the project");
-            checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
-            Assert.That(checkboxClass.Contains("checkbox--selected"), Is.True);
 
             Log("16.Click on the Source text field");
             m_User.ClicksOn(SettingsPage.SourceTextInput);
@@ -3919,14 +3458,6 @@ namespace SFTests
             Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
             Thread.Sleep(TimeSpan.FromSeconds(1));
-
-            Log("14.Check the “Translation Suggestion” box.");
-            m_User.SetCheckedState(SettingsPage.TranslationSuggestionsCheckbox, true);
-
-            Log("15.Verify that the Translation suggestions enable for the project");
-            Thread.Sleep(TimeSpan.FromSeconds(0.5));
-            string checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
-            Assert.That(checkboxClass.Contains("checkbox--selected"), Is.True);
 
             Log("16.Verify that the project is synchronized with PT server");
             int tries = 0;
@@ -4249,73 +3780,6 @@ namespace SFTests
         }
 
 
-        // DEPRECATED: It seems that the filtering feature has been removed.
-        /// <dokimiondate>11/14/25</dokimiondate>
-        [Test]
-        [Category("Deprecated")]
-        public void DOK229_FilterUsers()
-        {
-            // Was TestLodge TC110
-            
-            Log("In DOK229_FilterUsers...");
-
-            Log("Setup steps:");
-            Log("... many steps ...");
-            Log("   Automation does none of the above; it uses an existing Paratext project.");
-
-            Log("Action steps");
-            Log("1. Open the browser and navigate to https://qa.scriptureforge.org/.");
-            Log("2. Click the Login button on the “landing” page.");
-            Log("3. Click the “Log In With Paratext” button.");
-            Log("4. Enter the Paratext admin credentials.");
-            Log("5. Verify that the admin is logged in successfully.");
-            Log("6. Verify that the user lands on the \"My Projects\" page upon successful login.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
-
-            Log("   Navigate to the “Connect-Project” page");
-            ConnectProjectPage.NavigateToConnectToProject(m_User);
-
-            Log("7. Click \"Connect\" on the \"Sample French\" project.");
-            Log("8. Verify that the page is redirected to the \"Connect Paratext Project\" page.");
-            Log("9. Select \"DBL resources\" or any project from the \"Source Text (optional)\" dropdown list.");
-            Log("10. Verify that the \"Enable Community Checking\" checkbox is checked.");
-            Log("11. Click the \"Connect\" button.");
-            Log("12. Verify that the project is connected successfully");
-            m_Task.SetUpTestCase(true);
-
-            Log("13.Navigate to the Users page by clicking on the Users menu");
-            m_User.ClicksOn(PageCommon.Users);
-
-            Log("14.Move to the “Users” pane.");
-            Log("15.Click on the “All” tab.");
-            m_User.ClicksOn(UsersPage.AllTab);
-
-            Log("16.Observe the existing users under the “Filter Users” text box.");
-            Log("17.Enter the username in the “Filter users” box which users have already added to the project.");
-            m_User.SetsTextOfTo(UsersPage.FilterInput, "Tester A");
-            // For some reason, SF doesn't process the filter when automation enters it
-            m_User.PressKeysOn(UsersPage.FilterInput, "\r");
-
-            Log("18.Verify the username alone displayed under the “Filter users” box.");
-            m_User.WaitsFor(() => m_User.GetsCountOf(UsersPage.GuestUserRows) == 1);
-            m_User.WaitsFor(() => m_User.GetsTextOf(UsersPage.OldUserName).Contains(Settings["AdminName"]));
-
-            Log("19.Enter the username in the “Filter users” box which users do not add to the project.");
-            m_User.SetsTextOfTo(UsersPage.FilterInput, "Tester B");
-            // For some reason, SF doesn't process the filter when automation enters it
-            m_User.PressKeysOn(UsersPage.FilterInput, "\r");
-
-            Log("20.Verify the username does not display under the “Filter users” box.");
-            m_User.WaitsFor(() => m_User.GetsCountOf(UsersPage.GuestUserRows) == 0);
-
-            Log("Cleanup steps:");
-            Log("     Delete the project.");
-            TryToDeleteCurrentProject();
-
-            Log("DOK229_FilterUsers has completed!");
-            }
-
-
         // BROKEN: Dokimion needs to be updated per changes to product.
         /// <dokimiondate>12/2/24</dokimiondate>
         [Test]
@@ -4551,17 +4015,6 @@ namespace SFTests
             Log("11. Click the \"Connect\" button.");
             Log("12. Verify that the project is connected successfully");
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
-
-            Log("13.Navigate to the Setting page.");
-            m_User.ClicksOn(PageCommon.Settings);
-
-            Log("14.Check the “Enable Translation Suggestion” box.");
-            m_User.SetCheckedState(SettingsPage.TranslationSuggestionsCheckbox, true);
-
-            Log("15.Verify that the Translation suggestions enable for the project");
-            Thread.Sleep(TimeSpan.FromSeconds(0.5));
-            string checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
-            Assert.That(checkboxClass.Contains("checkbox--selected"), Is.True);
 
             Log("16.Click on the “Manage questions” section under the community checking task");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
@@ -5464,14 +4917,6 @@ namespace SFTests
             Log("15.Navigate to the settings page");
             m_User.ClicksOn(PageCommon.Settings);
 
-            Log("16.Verify the translation suggestions checkbox is displayed as unchecked");
-            m_User.WaitsForVisible(SettingsPage.TranslationSuggestionsCheckbox);
-            checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
-            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
-
-            Log("17.Check the Translate Suggestion field checkbox");
-            m_User.ClicksOn(SettingsPage.TranslationSuggestionsCheckbox);
-
             string? servalConfig = "";
             try
             {
@@ -5691,14 +5136,6 @@ namespace SFTests
 
             Log("15.Navigate to the settings page");
             m_User.ClicksOn(PageCommon.Settings);
-
-            //Log("16.Verify the translation suggestions checkbox is displayed as unchecked");
-            //m_User.WaitsForVisible(SettingsPage.TranslationSuggestionsCheckbox);
-            //checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
-            //Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
-
-            //Log("17.Check the Translate Suggestion field checkbox");
-            //m_User.ClicksOn(SettingsPage.TranslationSuggestionsCheckbox);
 
             //Log("18.Scroll down and verify that “Translation draft generation” section appeared");
             //m_User.WaitsForVisible(SettingsPage.AdditionalSourceTrainingCheckbox);
@@ -5997,14 +5434,6 @@ namespace SFTests
 
             Log("15.Navigate to the settings page");
             m_User.ClicksOn(PageCommon.Settings);
-
-            //Log("16.Verify the translation suggestions checkbox is displayed as unchecked");
-            //m_User.WaitsForVisible(SettingsPage.TranslationSuggestionsCheckbox);
-            //checkboxClass = m_User.GetsAttributeOf(SettingsPage.TranslationSuggestionsCheckbox, "class");
-            //Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
-
-            //Log("17.Check the Translate Suggestion field checkbox");
-            //m_User.ClicksOn(SettingsPage.TranslationSuggestionsCheckbox);
 
             //Log("18.Scroll down and verify that “Translation draft generation” section appeared");
             //m_User.WaitsForVisible(SettingsPage.AdditionalSourceTrainingCheckbox);
@@ -6376,8 +5805,77 @@ namespace SFTests
         /// <dokimiondate>8/29/25</dokimiondate>
         public void DOK064_TranslationSuggestions() { }
 
+        /// <dokimiondate>8/3/25</dokimiondate>
+        public void DOK067_NewNotesAreRead() { }
+
         /// <dokimiondate>8/29/25</dokimiondate>
         public void DOK162_DeleteCommentUnderAnswer() { }
+
+        // DEPRECATED: It seems that the Translation Suggestions feature has been removed.
+        /// <dokimiondate>12/2/24</dokimiondate>
+        [Test]
+        [Category("Deprecated")]
+        public void DOK195_RetrainSegments()
+        {
+            // Was TestLodge TC52
+            Log("In DOK195_RetrainSegments...");
+
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK195_RetrainSegments has completed!");
+        }
+
+        // DEPRECATED: It seems that the Translation Suggestions feature has been removed.
+        /// <dokimiondate>9/15/25</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK196_ProgressOfBookInOverview()
+        {
+            // Was TestLodge TC53
+            Log("In DOK196_ProgressOfBookInOverview...");
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK196_ProgressOfBookInOverview has completed!");
+        }
+
+
+        // DEPRECATED: It seems that the Translation Suggestions feature has been removed.
+        /// <dokimiondate>12/2/24</dokimiondate>
+        [Test]
+        [Category("Deprecated")]
+        public void DOK200_RemovingTranslateSuggestion()
+        {
+            // Was TestLodge TC57
+            Log("In DOK200_RemovingTranslateSuggestion...");
+
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK200_RemovingTranslateSuggestion has completed!");
+        }
+
+        // DEPRECATED: It seems that the filtering feature has been removed.
+        /// <dokimiondate>11/14/25</dokimiondate>
+        [Test]
+        [Category("Deprecated")]
+        public void DOK229_FilterUsers()
+        {
+            // Was TestLodge TC110
+
+            Log("In DOK229_FilterUsers...");
+
+            Log("Cleanup steps:");
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK229_FilterUsers has completed!");
+        }
+
 
 
 

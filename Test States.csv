@@ -65,7 +65,7 @@ DOK063,TC196,,Do we need to log in when we have a link?
 DOK064,TC204,Can’t do,I can’t move the slide to change the %.
 DOK065,TC205,Done,
 DOK066,TC206,Done,
-DOK067,TC207,,
+DOK067,TC207,Can’t do,"Needs to be able to log in two users, not just use link."
 DOK068,,,
 DOK069,,,
 ,,,
@@ -91,12 +91,12 @@ DOK191,TC48,Can't do,Can't verify text sizes
 DOK192,TC49,To be deprecated,
 DOK193,TC50,To be deprecated,
 DOK194,TC51,Done,
-DOK195,TC52,Done,
-DOK196,TC53,Done,Can’t verify the “progress circles”.
+DOK195,TC52,Deprecated,“Translation Suggestions” feature has been removed.
+DOK196,TC53,Deprecated,“Translation Suggestions” feature has been removed.
 DOK197,TC54,Can't do,My project doesn’t have multiple chapters of data.
 DOK198,TC55,Can’t do,I can’t move the slide to change the %.
 DOK199,TC56,Can’t do,I can’t move the slide to change the %.
-DOK200,TC57,Done,
+DOK200,TC57,Deprecated,“Translation Suggestions” feature has been removed.
 DOK201,TC58,Done,
 DOK202,TC59,Done,
 DOK213,TC88,Done,
@@ -115,7 +115,7 @@ DOK225,TC105,Won't do,Pure subset of TC106
 DOK226,TC106,Done,
 DOK227,TC107,Can't do,Can't open an email app
 DOK228,TC108,Can’t do,Can't open an email app
-DOK229,TC110,Broken,Filter feature has been removed
+DOK229,TC110,Deprecated,Filter feature has been removed
 DOK230,TC111,Broken,Dokimion needs to be updated per changes to product.
 DOK231,TC112,Broken,Dokimion needs to be updated per changes to product.
 DOK232,TC114,Done,

@@ -16,13 +16,6 @@ namespace SFTests
         public static string BookName(int bookNum) => ProgressArea + $"//mat-list-item[{bookNum}]/span/span[1]";
         public static string BookStatus(int bookNum) => ProgressArea + $"//mat-list-item[{bookNum}]/span/span[2]";
 
-        public static string SuggestionEngineArea = "//mat-card[2]";
-        public static string TrainingProgressBar = "//*[@id='training-progress-bar']";
-        public static string TrainedSegmentCount = "//span[@class='engine-card-segments-count']";
-        public static string RetrainButton = "//button[@id='retrain-button']";
-        public static string RetrainButtonLabel = RetrainButton + "//*[@class='mdc-button__label']";
-        public static string RetrainResults = "//div[contains(@class,'training-content')]";
-
         // Edit and Review
         public static string BookSelector = "//mat-select[@panelclass='book-select-menu']";
         public static string SelectedBookName = BookSelector + "//*[contains(@class,'mat-mdc-select-min-line')]";
