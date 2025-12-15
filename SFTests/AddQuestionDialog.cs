@@ -20,5 +20,14 @@ namespace SFTests
         // This is the verse in 
         public static string Verse(int chapter, int verse) => $"//*[@data-segment='verse_{chapter}_{verse}']";
 
+        public static void AddQuestion(User user, string startRef, string desiredQuestionText)
+        {
+            user.WaitsForVisible(QuestionText);
+            user.SetsTextOfTo(StartReferenceInput, startRef);
+            user.ClicksOn(QuestionText);
+            user.SetsTextOfTo(QuestionText, desiredQuestionText);
+            user.ClicksOn(SaveButton);
+            user.WaitsFor(() => user.AsksIsVisible(AddQuestionDialog.QuestionText) == false);
+        }
     }
 }

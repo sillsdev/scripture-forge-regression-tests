@@ -88,7 +88,7 @@ namespace SFTests
                 // Wait for Scripture Forge to decide where to go.
                 Thread.Sleep(TimeSpan.FromSeconds(5));
                 string url = m_User.CurrentUrl;
-                if (url.ToLower().Contains("/project"))
+                if (url.ToLower().Contains(ProjectsPage.UrlSuffix))
                 {
                     SFTests.Log("Somebody is already logged in");
                 }

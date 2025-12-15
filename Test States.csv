@@ -62,7 +62,7 @@ DOK060,TC191,Done,
 DOK061,TC193,Can’t do,Need two Paratext users: Do we need to log in when we have a link?
 DOK062,TC194,Can’t do,Steps don’t match title.  Firefox vs. Chrome.  No check for project name.  I don’t know Arabic
 DOK063,TC196,,Do we need to log in when we have a link?
-DOK064,TC204,Can’t do,I can’t move the slide to change the %.
+DOK064,TC204,Deprecated,
 DOK065,TC205,Done,
 DOK066,TC206,Done,
 DOK067,TC207,Can’t do,"Needs to be able to log in two users, not just use link."

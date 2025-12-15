@@ -58,6 +58,12 @@ namespace SFTests
         public static string AllowCommentersToInviteCommenters = "//input[@id='checkbox-commenters-share-input']";
         public static string AllowViewersToInviteViewers = "//input[@id='checkbox-viewers-share-input']";
 
+        // Insights area:
+        public static string InsightSectionTitle = "//mat-card-title[contains(text(),'Insights')]";
+        public static string AutoCorrectionsCheckBox = "//input[@id='checkbox-lynx-auto-corrections-input']";
+        public static string AssessmentsCheckBox = "//input[@id='checkbox-lynx-assessments-input']";
+
+
         // The delete button
         public static string DeleteProjectButton = "//button[@id='delete-btn']";
         public static string DeleteProjectButtonLabel = DeleteProjectButton + "//*[contains(@class,'mdc-button__label')]";
