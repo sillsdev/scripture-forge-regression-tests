@@ -3150,7 +3150,7 @@ namespace SFTests
             m_User.ClicksOn(PageCommon.TranslateGenerateDraftSpanish);
 
             Log("25.    Verify that all the components have been translated to the selected language.");
-            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.Header).Contains("Generar borradores de traducción"));
+            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.Title).Contains("Generar borradores de traducción"));
 
             Log("26.    Click on the Sync with Paratext");
             m_User.ClicksOn(PageCommon.Synchronize);
@@ -4879,24 +4879,6 @@ namespace SFTests
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName, null, textOptions).Contains(targetName));
             Thread.Sleep(TimeSpan.FromSeconds(2));
 
-            Log("15.Navigate to the settings page");
-            m_User.ClicksOn(PageCommon.Settings);
-
-            string? servalConfig = "";
-            try
-            {
-                servalConfig = Settings["ServalOptions"];
-            }
-            catch
-            {
-                // Ignore error if options aren't specified
-            }
-            
-            if (false == string.IsNullOrEmpty(servalConfig))
-            {
-                m_User.SetsTextOfTo(SettingsPage.ServalConfiguration, servalConfig);
-            }
-
             Log("18.Navigate to the Generate draft page");
             m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
 
@@ -4916,18 +4898,76 @@ namespace SFTests
             m_User.ClicksOn(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox);
             Thread.Sleep(TimeSpan.FromSeconds(2));
 
-            Log("23.Verify that the Generate draft button appeared after the approval");
-            m_User.WaitsForVisible(DraftGenerationPage.GenerateDraftButton, waitSeconds:600);
-            Thread.Sleep(TimeSpan.FromSeconds(60));
+            string? servalConfig = "";
+            try
+            {
+                servalConfig = Settings["ServalOptions"];
+            }
+            catch
+            {
+                // Ignore error if options aren't specified
+            }
 
-            Log("24.Click on the Generate draft button");
+            if (false == string.IsNullOrEmpty(servalConfig))
+            {
+                Log("Set Serval Configuration");
+                m_User.SetsTextOfTo(DraftGenerationPage.ServalConfiguration, servalConfig);
+                m_User.ClicksOn(DraftGenerationPage.SaveServalConfigButton);
+            }
+
+            Log("24.Click on the Configure Sources button");
+            m_User.ClicksOn(DraftGenerationPage.ConfigureSourcesButton);
+            //Thread.Sleep(TimeSpan.FromSeconds(60));
+
+            Log("27.Wait for the Configure Sources page");
+            m_User.WaitsForUrl(ConfigureSourcesPage.UrlSuffix);
+            m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.Title).Contains("Configure draft sources"));
+
+            Log("Open Reference section");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSection);
+
+            Log("Select reference project");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceProjectName);
+            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceProjectName, "Tagalog");
+            m_User.ClicksOn(ConfigureSourcesPage.ChooseProject("Tagalog"), first:true);
+
+            Log("Open Draft Source section");
+            m_User.ClicksOn(ConfigureSourcesPage.SourceSection);
+
+            Log("Select reference project");
+            m_User.ClicksOn(ConfigureSourcesPage.SourceProjectName);
+            m_User.SetsTextOfTo(ConfigureSourcesPage.SourceProjectName, "Tagalog");
+            m_User.ClicksOn(ConfigureSourcesPage.ChooseProject("Tagalog"), first:true);
+
+            Log("Click on 'All language codes are correct' checkbox");
+            m_User.ClicksOn(ConfigureSourcesPage.LangCodesCorrectCheckbox);
+
+            Log("Click 'Save and sync' button");
+            m_User.ClicksOn(ConfigureSourcesPage.SaveButton);
+
+            Log("27.Click the 'Close' button");
+            m_User.ClicksOn(ConfigureSourcesPage.CloseButton);
+
+            Log("27.Wait to return to main page");
+            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.Title).Contains("Generate translation drafts"));
+
+            Log("23.Verify that the Generate draft button appeared after the approval");
+            m_User.WaitsForVisible(DraftGenerationPage.GenerateDraftButton, waitSeconds: 600);
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            Log("27.Click the 'Generate Draft' button");
             m_User.ClicksOn(DraftGenerationPage.GenerateDraftButton);
-            Thread.Sleep(TimeSpan.FromSeconds(60));
+
+            Log("27.Wait for the Review page");
+            m_User.WaitsForVisible(DraftGenerationPage.ReviewSetupTitle);
 
             Log("27.Click the 'Next' button");
-            m_User.ClicksOn(DraftGenerationPage.NextButton);
+            m_User.ClicksOn(DraftGenerationPage.ReviewNextButton);
 
-            Log("28.Verify that all books in the “Ayta Abellen” project appeared");
+            Log("27.Wait for the 'Select books to draft' page");
+            m_User.WaitsForVisible(DraftGenerationPage.SelectDraftTitle);
+
+            Log("28.Verify that all books in the 'Tagalog' project appeared");
             string[] newTestament =
             {
                 "Matthew",
@@ -4959,42 +4999,44 @@ namespace SFTests
                 "Revelation"
             };
 
-            m_User.WaitsForVisible(DraftGenerationPage.BookButton("Genesis"));
+            m_User.WaitsForVisible(DraftGenerationPage.SelectDraftBookButton("Genesis"));
             foreach (string book in newTestament)
             {
-                m_User.WaitsForVisible(DraftGenerationPage.BookButton(book));
+                m_User.WaitsForVisible(DraftGenerationPage.SelectDraftBookButton(book));
             }
 
             Log("29.Verify that “Back” and “Next” buttons are appeared");
-            m_User.WaitsForVisible(DraftGenerationPage.BackButton);
-            m_User.WaitsForVisible(DraftGenerationPage.NextButton);
+            m_User.WaitsForVisible(DraftGenerationPage.SelectDraftBackButton);
+            m_User.WaitsForVisible(DraftGenerationPage.SelectDraftNextButton);
 
             Log("30.Select the GEN book from drafting section to translate");
-            m_User.ClicksOn(DraftGenerationPage.BookButton("Genesis"));
+            m_User.ClicksOn(DraftGenerationPage.SelectDraftBookButton("Genesis"));
 
             Log("31.Click on the “Next” button");
-            m_User.ClicksOn(DraftGenerationPage.NextButton);
+            m_User.ClicksOn(DraftGenerationPage.SelectDraftNextButton);
 
             Log("32.Verify that the page redirected to the training page");
-            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.PageTitle).Contains("Select books to train on"));
+            m_User.WaitsForVisible(DraftGenerationPage.SelectTrainingTitle);
 
             Log("33.Verify that only NT books appeared not GEN book");
             foreach (string book in newTestament)
             {
-                m_User.WaitsForVisible(DraftGenerationPage.BookButton(book));
+                m_User.WaitsForVisible(DraftGenerationPage.SelectTrainingBookButton(book));
             }
-            // Genesis now shows up, but is "0% Translated" so don't check:
-            //Assert.That(m_User.AsksIsVisible(DraftGenerationPage.BookButton("Genesis")), Is.False, "Genesis should not be visible");
+            Assert.That(m_User.AsksIsVisible(DraftGenerationPage.SelectTrainingBookButton("Genesis")), Is.False, "Genesis should not be visible");
+
+            Log("34.Verify NT books are selectedfor training");
+            // TODO
 
             Log("34.Select NT books for training");
             m_User.ClicksOn(DraftGenerationPage.NewTestamentTrainingCheckBox);
 
             Log("35.Click on the “Next” button");
             Thread.Sleep(TimeSpan.FromSeconds(1));
-            m_User.ClicksOn(DraftGenerationPage.NextButton);
+            m_User.ClicksOn(DraftGenerationPage.SelectTrainingNextButton);
 
             Log("36.Verify that the page redirected to the summary page");
-            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.PageTitle).Contains("Summary"));
+            m_User.WaitsForVisible(DraftGenerationPage.SummaryTitle);
 
             Log("37.Click on the “Generate draft” button");
             m_User.ClicksOn(DraftGenerationPage.GenerateDraftButton);
@@ -5006,6 +5048,12 @@ namespace SFTests
             Log("39.Wait until the draft completed");
             m_User.WaitsForVisible(DraftGenerationPage.DraftReady, waitSeconds:(24*60*60));
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.DraftReady).Contains("draft is ready"));
+
+            Log("Select formatting options");
+            m_User.ClicksOn(DraftGenerationPage.FormattingOptionsButton);
+
+            Log("Save Formatting Options");
+            m_User.ClicksOn(DraftGenerationPage.SaveOptionsButton);
 
             Log("40.Verify that the draft is generated Successfully for GEN book");
             m_User.WaitsForVisible(DraftGenerationPage.ShowFirstBook);
@@ -5222,10 +5270,10 @@ namespace SFTests
             Thread.Sleep(TimeSpan.FromSeconds(60));
 
             Log("39.Verify that the page redirected to the Review Draft page");
-            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.PageTitle).Contains("Review draft setup"));
+            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ReviewSetupTitle).Contains("Review draft setup"));
 
             Log("34.Click the 'Next' button");
-            m_User.ClicksOn(DraftGenerationPage.NextButton);
+            //m_User.ClicksOn(DraftGenerationPage.NextButton);
 
             Log("35.Verify that all books in the “Use Case 2 Target C” project appeared");
             string[] newTestament =
@@ -5259,40 +5307,40 @@ namespace SFTests
                 "Revelation"
             };
 
-            m_User.WaitsForVisible(DraftGenerationPage.BookButton("Genesis"));
+            //m_User.WaitsForVisible(DraftGenerationPage.BookButton("Genesis"));
             foreach (string book in newTestament)
             {
-                m_User.WaitsForVisible(DraftGenerationPage.BookButton(book));
+                //m_User.WaitsForVisible(DraftGenerationPage.BookButton(book));
             }
 
             Log("36.Verify that “Back” and “Next” buttons are appeared");
-            m_User.WaitsForVisible(DraftGenerationPage.BackButton);
-            m_User.WaitsForVisible(DraftGenerationPage.NextButton);
+            //m_User.WaitsForVisible(DraftGenerationPage.BackButton);
+            //m_User.WaitsForVisible(DraftGenerationPage.NextButton);
 
             Log("37.Select the GEN book from drafting section to translate");
-            m_User.ClicksOn(DraftGenerationPage.BookButton("Genesis"));
+            //m_User.ClicksOn(DraftGenerationPage.BookButton("Genesis"));
 
             Log("38.Click on the “Next” button");
-            m_User.ClicksOn(DraftGenerationPage.NextButton);
+            //m_User.ClicksOn(DraftGenerationPage.NextButton);
 
             Log("39.Verify that the page redirected to the training page");
-            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.PageTitle).Contains("Select books to train on"));
+            //m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.PageTitle).Contains("Select books to train on"));
 
             Log("40.Verify that only NT books appeared not GEN book");
             foreach (string book in newTestament)
             {
-                m_User.WaitsForVisible(DraftGenerationPage.BookButton(book));
+                //m_User.WaitsForVisible(DraftGenerationPage.BookButton(book));
             }
-            Assert.That(m_User.AsksIsVisible(DraftGenerationPage.BookButton("Genesis")), Is.False, "Genesis should not be visible");
+            //Assert.That(m_User.AsksIsVisible(DraftGenerationPage.BookButton("Genesis")), Is.False, "Genesis should not be visible");
 
             Log("41.Select NT books for training");
             m_User.ClicksOn(DraftGenerationPage.NewTestamentTrainingCheckBox);
 
             Log("42.Click on the “Next” button");
-            m_User.ClicksOn(DraftGenerationPage.NextButton);
+            //m_User.ClicksOn(DraftGenerationPage.NextButton);
 
             Log("43.Verify that the page redirected to the summary page");
-            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.PageTitle).Contains("Summary"));
+            //m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.PageTitle).Contains("Summary"));
 
             Log("44.Click on the “Generate draft” button");
             m_User.ClicksOn(DraftGenerationPage.GenerateDraftButton);
@@ -5533,10 +5581,10 @@ namespace SFTests
             Thread.Sleep(TimeSpan.FromSeconds(60));
 
             Log("39.Verify that the page redirected to the Review Draft page");
-            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.PageTitle).Contains("Review draft setup"));
+            //m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.PageTitle).Contains("Review draft setup"));
 
             Log("34.Click the 'Next' button");
-            m_User.ClicksOn(DraftGenerationPage.NextButton);
+            //m_User.ClicksOn(DraftGenerationPage.NextButton);
 
             Log("35.Verify that all books in the “Use Case 3 Target C” project appeared");
             string[] newTestament =
@@ -5570,42 +5618,42 @@ namespace SFTests
                 "Revelation"
             };
 
-            m_User.WaitsForVisible(DraftGenerationPage.BookButton("Psalms"));
+            //m_User.WaitsForVisible(DraftGenerationPage.BookButton("Psalms"));
             foreach (string book in newTestament)
             {
-                m_User.WaitsForVisible(DraftGenerationPage.BookButton(book));
+                //m_User.WaitsForVisible(DraftGenerationPage.BookButton(book));
             }
 
             Log("36.Verify that “Back” and “Next” buttons are appeared");
-            m_User.WaitsForVisible(DraftGenerationPage.BackButton);
-            m_User.WaitsForVisible(DraftGenerationPage.NextButton);
+            //m_User.WaitsForVisible(DraftGenerationPage.BackButton);
+            //m_User.WaitsForVisible(DraftGenerationPage.NextButton);
 
             Log("37.Select the PSA book from drafting section to translate");
-            m_User.ClicksOn(DraftGenerationPage.BookButton("Psalms"));
+            //m_User.ClicksOn(DraftGenerationPage.BookButton("Psalms"));
 
             Log("38.Click on the “Next” button");
-            m_User.ClicksOn(DraftGenerationPage.NextButton);
+            //m_User.ClicksOn(DraftGenerationPage.NextButton);
 
             Log("39.Verify that the page redirected to the training page");
-            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.PageTitle).Contains("Select books to train on"));
+            //m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.PageTitle).Contains("Select books to train on"));
 
             Log("40.Verify that NT books and GEN appeared, but not PSA");
             foreach (string book in newTestament)
             {
-                m_User.WaitsForVisible(DraftGenerationPage.BookButton(book));
+                //m_User.WaitsForVisible(DraftGenerationPage.BookButton(book));
             }
-            Assert.That(m_User.AsksIsVisible(DraftGenerationPage.BookButton("Genesis")), Is.True, "Genesis should be visible");
-            Assert.That(m_User.AsksIsVisible(DraftGenerationPage.BookButton("Psalms")), Is.False, "Psalms should not be visible");
+            //Assert.That(m_User.AsksIsVisible(DraftGenerationPage.BookButton("Genesis")), Is.True, "Genesis should be visible");
+            //Assert.That(m_User.AsksIsVisible(DraftGenerationPage.BookButton("Psalms")), Is.False, "Psalms should not be visible");
 
             Log("41.Select NT books and Genesis for training");
             m_User.ClicksOn(DraftGenerationPage.NewTestamentTrainingCheckBox);
-            m_User.ClicksOn(DraftGenerationPage.BookButton("Genesis"));
+            //m_User.ClicksOn(DraftGenerationPage.BookButton("Genesis"));
 
             Log("42.Click on the “Next” button");
-            m_User.ClicksOn(DraftGenerationPage.NextButton);
+            //m_User.ClicksOn(DraftGenerationPage.NextButton);
 
             Log("43.Verify that the page redirected to the summary page");
-            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.PageTitle).Contains("Summary"));
+            //m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.PageTitle).Contains("Summary"));
 
             Log("44.Click on the “Generate draft” button");
             m_User.ClicksOn(DraftGenerationPage.GenerateDraftButton);

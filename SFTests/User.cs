@@ -49,12 +49,16 @@ namespace SFTests
 
         public void ClicksOn(string selector, PageLocatorOptions? locateOptions = null, LocatorClickOptions? clickOptions = null, bool first = false)
         {
+            ILocator? locator = null;
             if (first)
             {
-                m_Page.Locator(selector, locateOptions).First.ClickAsync(clickOptions).Wait();
-
+                locator = m_Page.Locator(selector, locateOptions).First;
             }
-            m_Page.Locator(selector, locateOptions).ClickAsync(clickOptions).Wait();
+            else
+            {
+                locator = m_Page.Locator(selector, locateOptions);
+            }
+            locator.ClickAsync(clickOptions).Wait();
             Thread.Sleep(TimeSpan.FromSeconds(0.5));
         }
 
@@ -203,7 +207,7 @@ namespace SFTests
 
         public void WaitsForVisible(string selector, PageLocatorOptions? locateOptions = null, int waitSeconds = 30)
         {
-            WaitsFor(() => m_Page.Locator(selector, locateOptions).IsVisibleAsync().Result, waitSeconds, "Locator to be visible");
+            WaitsFor(() => m_Page.Locator(selector, locateOptions).First.IsVisibleAsync().Result, waitSeconds, "Locator to be visible");
         }
 
 

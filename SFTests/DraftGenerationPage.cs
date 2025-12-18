@@ -2,17 +2,23 @@
 {
     internal class DraftGenerationPage
     {
-        // First page:
-        public static string Header = "//h1";
+        // Main page:
+        public static string Title = "//h1";
         public static string GenerateDraftButton = "//span[@class='mdc-button__label'][contains(text(), 'Generate draft')]";
         public static string SignUpForDraftingButton = "//span[@class='mdc-button__label'][contains(text(), 'Sign up for drafting')]";
-        public static string ConfigureSourcesButton = "//span[contains(text(),'Configure sources')]";
+        //public static string ConfigureSourcesButton = "//span[contains(text(),'Configure sources')]";
+        public static string ConfigureSourcesButton = "//button[@data-test-id='configure-button']";
         public static string DiagnosticInformationToggle = "//h3[contains(text(), 'Diagnostic Information')]";
         public static string ServalAdministrationToggle = "//*[contains(text(), 'Serval Administration')]";
         public static string PreTranslationDraftingEnabledCheckbox = "//input";
         public static string CancelButton = "//mat-card//button";
+        public static string ServalConfiguration = "//textarea[@id='serval-config']";
+        public static string SaveServalConfigButton = "//button[@id='save-serval-config']";
 
-        // Second page:
+        // Step 1:
+        public static string ReviewSetupTitle = "//h1[contains(text(),'Review draft setup')]";
+        public static string ReviewNextButton = "//div[@role='tabpanel'][1]//button//span[contains(text(),'Next')]";
+
         public static string RefProjectsDropdown = "//span[contains(text(),'Reference projects')]";
         public static string AddRefButton = "//span[contains(text(),'Add another reference')]";
         public static string AddRefInput = "//app-project-select[2]//input";
@@ -22,24 +28,31 @@
         public static string CloseButton = "//span[contains(text(),'Close')]";
         public static string Notice = "//mat-card-title[contains(text(),'Saving draft sources')]";
 
-        // Third page:
+        // Step 2:
+        public static string SelectDraftTitle = "//h1[contains(text(),'Select books to draft')]";
+        public static string SelectDraftBackButton = "//div[@role='tabpanel'][2]//button//span[contains(text(),'Back')]";
+        public static string SelectDraftNextButton = "//div[@role='tabpanel'][2]//button//span[contains(text(),'Next')]";
+        public static string SelectDraftBookButton(string bookName) => $"//div[@role='tabpanel'][2]//span[text()=' {bookName} ']";
+
         public static string OldTestamentTranslateCheckBox = "//app-book-multi-select[contains(@data-test-id,'draft-stepper-translate-books')]//input[contains(@value,'OT')]";
         public static string NewTestamentTranslateCheckBox = "//app-book-multi-select[contains(@data-test-id,'draft-stepper-translate-books')]//input[contains(@value,'NT')]";
-        public static string BookButton(string bookName) => $"//div[@role='tabpanel'][contains(@style,'visibility: inherit')]//span[text()=' {bookName} ']";
+        // Step 3:
+        public static string SelectTrainingTitle = "//h1[contains(text(),'Select books to train on')]";
+        public static string SelectTrainingNextButton = "//div[@role='tabpanel'][3]//button//span[contains(text(),'Next')]";
+        public static string SelectTrainingBookButton(string bookName) => $"//div[@role='tabpanel'][3]//span[text()=' {bookName} ']";
 
-        // Fourth page:
-        public static string PageTitle = "//div[@role='tabpanel'][contains(@style,'visibility: inherit')]//h1";
         public static string OldTestamentTrainingCheckBox = "//app-book-multi-select[contains(@data-test-id,'draft-stepper-training-books')]//input[contains(@value,'OT')]";
         public static string NewTestamentTrainingCheckBox = "//app-book-multi-select[contains(@data-test-id,'draft-stepper-training-books')]//input[contains(@value,'NT')]";
-        // The GenerateDraftButton from the first page also works on the fourth page.
 
-        // Second, Third, Fourth pages:
-        public static string BackButton = "//div[contains(@style,'visibility: inherit')]//button//span[contains(text(),'Back')]";
-        public static string NextButton = "//div[contains(@style,'visibility: inherit')]//button//span[contains(text(),'Next')]";
+        // Step 4:
+        public static string SummaryTitle = "//h1[contains(text(),'Summary')]";
+        // The GenerateDraftButton from the first page also works on the fourth page.
 
         // Completed page:
         public static string ProgressDialog = "//mat-card-title";
         public static string DraftReady = "//app-draft-history-list//h2";
+        public static string FormattingOptionsButton = "//button//span[contains(text(),'Formatting options')]";
+        public static string SaveOptionsButton = "//button//span[contains(text(),'Save')]";
         public static string ShowFirstBook = "//mat-button-toggle[1]/button/span";
     }
 }
