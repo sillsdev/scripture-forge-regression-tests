@@ -28,7 +28,7 @@ namespace SFTests
         public void GoesToUrl(string url, bool shouldSucceed = true)
         {
             SFTests.Log("Going to URL: " + url);
-            PageGotoOptions? options = new PageGotoOptions() { WaitUntil = WaitUntilState.DOMContentLoaded };
+            PageGotoOptions? options = new PageGotoOptions() { WaitUntil = WaitUntilState.DOMContentLoaded, Timeout = 60*1000 };
             IResponse? response= m_Page.GotoAsync(url, options).Result;
             Thread.Sleep(TimeSpan.FromSeconds(0.5));
             if (shouldSucceed)
