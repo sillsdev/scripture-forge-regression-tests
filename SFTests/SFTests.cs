@@ -4815,7 +4815,7 @@ namespace SFTests
 
         /// <dokimiondate>1/1/01</dokimiondate>
         [Test]
-        [Category("Drafting")]
+        [Category("Old")]
         public void UseCase_001()
         {
             Log("In UseCase_001...");
@@ -5072,7 +5072,7 @@ namespace SFTests
 
         /// <dokimiondate>1/1/01</dokimiondate>
         [Test]
-        [Category("Drafting")]
+        [Category("Old")]
         public void UseCase_002()
         {
             Log("In UseCase_002...");
@@ -5352,7 +5352,7 @@ namespace SFTests
 
         /// <dokimiondate>1/1/01</dokimiondate>
         [Test]
-        [Category("Drafting")]
+        [Category("Old")]
         public void UseCase_003()
         {
             Log("In UseCase_003...");
@@ -5689,7 +5689,7 @@ namespace SFTests
                 "Ayta Abellen for SF Testing", "Tagalog", null,                     // Target, source projects
                 sourceAbooks,                                                       // Books in Source A
                 newTestament,                                                       // Books to train on
-                "Genesis"                                                           // Book to draft
+                "Genesis", "GEN"                                                    // Book to draft
                 );
 
             Log("Cleanup Steps:");
@@ -5712,7 +5712,7 @@ namespace SFTests
                 "Use Case 2 Target C", "Use Case 2 Source A", "UC2SB",                                      // Target, source projects
                 sourceAbooks,                                                                               // Books in Source A
                 newTestament,                                                                               // Books to train on
-                "Genesis"                                                                                   // Book to draft
+                "Genesis", "GEN"                                                                            // Book to draft
                 );
 
             Log("Cleanup Steps:");
@@ -5736,7 +5736,7 @@ namespace SFTests
                 "Use Case 3 Target C", "Use Case 3 Source A", "Use Case 3 Source B",                        // Target, source projects
                 sourceAbooks,                                                                               // Books in Source A
                 trainingBooks,                                                                              // Books to train on
-                "Psalms"                                                                                    // Book to draft
+                "Psalms", "PSA"                                                                             // Book to draft
                 );
 
             Log("Cleanup Steps:");
@@ -5758,7 +5758,8 @@ namespace SFTests
             string targetName, string sourceAName, string? sourceBName,
             string[] booksInSourceA,
             string[] booksToTrainOn,
-            string bookToDraft)
+            string bookToDraft,
+            string draftAbbreviation)
         {
             Log("Setup Steps:");
             Log("... many steps ...");
@@ -5973,6 +5974,12 @@ namespace SFTests
             m_User.WaitsForVisible(DraftGenerationPage.DraftReady, waitSeconds: (24 * 60 * 60));
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.DraftReady).Contains("draft is ready"));
 
+            if (m_User.AsksIsVisible(DraftGenerationPage.ErrorNotice))
+            {
+                Log("Clear Error notice");
+                m_User.ClicksOn(DraftGenerationPage.CloseButton);
+            }
+
             Log("Select formatting options");
             m_User.ClicksOn(DraftGenerationPage.FormattingOptionsButton);
 
@@ -5983,7 +5990,7 @@ namespace SFTests
             m_User.WaitsForVisible(DraftGenerationPage.ShowFirstBook);
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ShowFirstBook).Contains(bookToDraft));
             m_User.ClicksOn(DraftGenerationPage.ShowFirstBook);
-            m_User.WaitsForUrl("/translate/PSA/1?draft-active=true");
+            m_User.WaitsForUrl($"/translate/{draftAbbreviation}/1?draft-active=true");
 
             Log("Cleanup Steps:");
             // Don't delete the projects so we can do post analysis.
