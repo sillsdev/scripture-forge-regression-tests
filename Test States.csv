@@ -143,7 +143,7 @@ DOK253,TC182,Done,
 DOK254,TC183,Can’t do,File system interaction
 DOK255,TC187,Can’t do,Mobile only
 DOK256,TC190,Can’t do,Requires interaction with Paratext to verify names show up from SF
-DOK257,TC192,Broken,Dokimion needs to be updated per changes to product.
+DOK257,TC192,Done,
 DOK258,TC195,Can’t do,Can’t access email to extract URL of SF.
 DOK259,TC197,Can’t do,Requires interaction with Paratext to see new note.
 DOK260,TC198,Can’t do,Can’t record audio

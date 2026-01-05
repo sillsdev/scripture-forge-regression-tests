@@ -510,27 +510,37 @@ namespace SFTests
                 m_User.ClicksOn(roleLocator);
             }
 
-            SFTests.Log("  e. Select Language");
+            SFTests.Log("  e. Select expiration");
+            m_User.WaitsForVisible(ShareDialog.ChangeExpiriationButton);
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            m_User.ClicksOn(ShareDialog.ChangeExpiriationButton);
+
+            SFTests.Log("  f. Select 7 days");
+            m_User.WaitsForVisible(ShareDialog.Expiration7daysChoice);
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            m_User.ClicksOn(ShareDialog.Expiration7daysChoice);
+
+            SFTests.Log("  g. Select Language");
             m_User.WaitsForVisible(ShareDialog.ChangeLanguageButton);
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
             m_User.ClicksOn(ShareDialog.ChangeLanguageButton);
 
-            SFTests.Log("  f. Select English");
+            SFTests.Log("  h. Select English");
             m_User.WaitsForVisible(ShareDialog.EnglishUSChoice);
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
             m_User.ClicksOn(ShareDialog.EnglishUSChoice);
 
-            SFTests.Log("  g. Click on Copy Link button");
+            SFTests.Log("  i. Click on Copy Link button");
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
             m_User.ClicksOn(ShareDialog.CopyLinkButton);
 
-            SFTests.Log("  h. Verify that the snackbar message appears: \"Link copied to clipboard\"");
+            SFTests.Log("  j. Verify that the snackbar message appears: \"Link copied to clipboard\"");
             m_User.WaitsForVisible(ShareDialog.SnackBar);
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
             string text = m_User.GetsTextOf(ShareDialog.SnackBar);
             Assert.That(text.Contains("Link copied to clipboard"));
 
-            SFTests.Log("  i. Get link from clipboard");
+            SFTests.Log("  k. Get link from clipboard");
             string? link = ClipboardService.GetText();
             if (string.IsNullOrEmpty(link))
             {
@@ -538,10 +548,10 @@ namespace SFTests
             }
             SFTests.Log("     Link retrieved from clipboard: " + link);
 
-            SFTests.Log("  j. Click the Share dialog close button");
+            SFTests.Log("  l. Click the Share dialog close button");
             m_User.ClicksOn(ShareDialog.CloseButton);
 
-            SFTests.Log("  k. Wait for dialog to close");
+            SFTests.Log("  m. Wait for dialog to close");
             m_User.WaitsFor(() => false == m_User.AsksIsVisible(ShareDialog.DialogTitle));
             return link;
         }

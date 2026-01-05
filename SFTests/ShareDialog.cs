@@ -15,6 +15,13 @@
         public static string OnlyRecipientChoice = "//span[contains(text(),'recipient')]";
         public static string AnyoneChoice = "//span[contains(text(),'Anyone')]";
 
+        public static string ChangeExpiriationButton = "//transloco[contains(text(),'Link expires in')]//following-sibling::a";
+        public static string Expiration7daysChoice = "//span[contains(text(),'7 days')]";
+        public static string Expiration14daysChoice = "//span[contains(text(),'14 days')]";
+        public static string Expiration30daysChoice = "//span[contains(text(),'30 days')]";
+        public static string Expiration90daysChoice = "//span[contains(text(),'90 days')]";
+        public static string Expiration1YearChoice = "//span[contains(text(),'1 year')]";
+
         public static string ChangeLanguageButton = "//div[contains(text(),'Invitation will be shared in')]/a";
         public static string EnglishUSChoice = "//span[contains(text(),'English (US)')]";
 

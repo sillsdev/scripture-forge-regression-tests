@@ -52,11 +52,17 @@ namespace SFTests
         public static string NoAnswersRadioButton = "//input[@id='radio-checkingExport-exportable-input']";
 
         // The items under "Sharing Settings"
+        //This input is disabled?:
         public static string AllowAdminsToInviteAnyGuestRole = "//input[@id='mat-mdc-checkbox-4-input']";
         public static string AllowTranslatorsToInviteAnyGuestRole = "//input[@id='checkbox-translators-share-input']";
         public static string AllowCheckersToInviteCheckers = "//input[@id='checkbox-community-checkers-share-input']";
         public static string AllowCommentersToInviteCommenters = "//input[@id='checkbox-commenters-share-input']";
         public static string AllowViewersToInviteViewers = "//input[@id='checkbox-viewers-share-input']";
+
+        public static string AllowTranslatorsTickMark = "//input[@id='checkbox-translators-share-input']//ancestor::div[contains(@class,'tool-setting-field')]//mat-icon";
+        public static string AllowCheckersTickMark = "//input[@id='checkbox-community-checkers-share-input']//ancestor::div[contains(@class,'tool-setting-field')]//mat-icon";
+        public static string AllowCommentersTickMark = "//input[@id='checkbox-commenters-share-input']//ancestor::div[contains(@class,'tool-setting-field')]//mat-icon";
+        public static string AllowViewersTickMark = "//input[@id='checkbox-viewers-share-input']//ancestor::div[contains(@class,'tool-setting-field')]//mat-icon";
 
         // Insights area:
         public static string InsightSectionTitle = "//mat-card-title[contains(text(),'Insights')]";
