@@ -641,7 +641,7 @@ namespace SFTests
 
         /// <dokimiondate>8/15/25</dokimiondate>
         [Test]
-        [Category("New")]
+        [Category("Daily")]
         public void DOK005_LocalLanguageForLogin()
         {
             // Was TestLodge TC067
@@ -1196,79 +1196,6 @@ namespace SFTests
 
 
             Log("DOK038_InformWhenLackingPermission has completed!");
-        }
-
-
-        // Incomplete: There are no books at Action step 14.
-        /// <dokimiondate>7/25/25</dokimiondate>
-        [Test]
-        [Category("Incomplete")]
-        public void DOK044_BooksShowWhenChangeLanguage()
-        {
-            // Was TestLodge TC167
-            Log("In DOK044_BooksShowWhenChanceLanguage...");
-
-            Log("Setup steps");
-            Log("... many steps ...");
-            Log("   Automation does none of the above; it uses an existing Paratext project.");
-
-            Log("Action Steps:");
-            Log("1.Open the URL https://qa.scriptureforge.org/ in any browser.");
-            Log("2.Click the \"Login\" button.");
-            Log("3.Click \"Login with Paratext\" on the login page.");
-            Log("4.Enter your Paratext credentials and click \"Login.\"");
-            Log("5.Verify that the user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
-
-            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            Log("7.Click \"Connect\" on the \"Sample French\" project.");
-            Log("8.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
-            Log("9.Select \"DBL resources\" or any project from the \"Source Text (optional)\" dropdown list.");
-            Log("10.Verify that the \"Enable Community Checking\" checkbox is checked.");
-            Log("11.Click the \"Connect\" button.");
-            Log("12.Wait for a few minutes");
-            Log("13.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
-
-            Log("14.Verify the “Translate and community checking” task should have some book in the Navigation drawer.");
-            ;
-
-            Log("15.Click the language icon.");
-            m_User.ClicksOn(PageCommon.LanguageMenu);
-
-            Log("16.Verify the \"Language\" list should appear.");
-            m_User.WaitsForVisible(PageCommon.Spanish);
-
-            Log("17.Select any language(e.g Spanish) from the list box.");
-            m_User.ClicksOn(PageCommon.Spanish);
-
-            Log("18.Verify delay should not appear to show navigation drawer items after selecting a language.");
-            ;
-
-            Log("19.Verify the language switchover should happen within seconds.");
-            Thread.Sleep(TimeSpan.FromSeconds(2));
-            Assert.That(m_User.AsksIsVisible(PageCommon.TranslateOverviewSpanish), Is.True);
-            Assert.That(m_User.AsksIsVisible(PageCommon.TranslateEditAndReviewSpanish), Is.True);
-            Assert.That(m_User.AsksIsVisible(PageCommon.TranslateGenerateDraftSpanish), Is.True);
-            Assert.That(m_User.AsksIsVisible(PageCommon.CommunityCheckingManageQuestionsSpanish), Is.True);
-            Assert.That(m_User.AsksIsVisible(PageCommon.CommunityQandASpanish), Is.True);
-
-            Log("20.Logout from the Project administrator.");
-            Log("We don't log out so the Admin can delete the project.");
-
-            Log("Cleanup steps:");
-            Log("     Restore English UI");
-            m_User.ClicksOn(PageCommon.LanguageMenu);
-            m_User.WaitsForVisible(PageCommon.EnglishUS);
-            m_User.ClicksOn(PageCommon.EnglishUS);
-            Thread.Sleep(TimeSpan.FromSeconds(2));
-
-            Log("     Delete the project.");
-            TryToDeleteCurrentProject();
-
-            Assert.Fail("This test is incomplete");
-
-            Log("DOK044_BooksShowWhenChanceLanguage has completed!");
         }
 
 
@@ -1957,7 +1884,7 @@ namespace SFTests
 
         /// <dokimiondate>8/3/25</dokimiondate>
         [Test]
-        [Category("New")]
+        [Category("Daily")]
         public void DOK066_NoteThreadVisibility()
         {
             // Was TestLodge TC206
@@ -2841,11 +2768,9 @@ namespace SFTests
         }
 
 
-        // BROKEN: At step 35, I think this should be "chapter" instead of "question".
-        // Otherwise we need to change some of the other steps.
         /// <dokimiondate>9/15/25</dokimiondate>
         [Test]
-        [Category("Broken")]
+        [Category("Daily")]
         public void DOK190_RepublishQuestions()
         {
             // Was TestLodge TC47
@@ -2938,14 +2863,18 @@ namespace SFTests
             Log("33.    Click on the expand card button of the card ‘Genesis’ in the ‘Archive section’");
             ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.ArchivedBookIcon);
 
+            Log("       Click on the expand card button of the card 'Chapter 1'.");
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.ArchivedChapterIcon(1));
+
             Log("34.    Verify that the archived question appeared under the ‘Archive section’");
             m_User.WaitsFor(() => m_User.GetsCountOf(ManageQuestionsPage.ArchivedAreaQuestions) == 1);
 
-            Log("35.    Verify that the ‘Unarchive’ button appeared for the question");
-            m_User.WaitsForVisible(ManageQuestionsPage.RepublishButton(1));
+            // I changed this per email from Santhosh.  Waiting for Dokimion to be updated.
+            Log("35.    Verify that the ‘Unarchive’ button appeared for the CHAPTER");
+            m_User.WaitsForVisible(ManageQuestionsPage.RepublishChapterButton(1));
 
             Log("36.    Click on the Unarchive button");
-            m_User.ClicksOn(ManageQuestionsPage.RepublishButton(1));
+            m_User.ClicksOn(ManageQuestionsPage.RepublishChapterButton(1));
 
             Log("37.    Verify that a confirmation dialog appeared with “Republish” and “Cancel” buttons.");
             m_User.WaitsForVisible(ManageQuestionsPage.ConfirmRepublishButton);
@@ -2954,6 +2883,8 @@ namespace SFTests
             m_User.ClicksOn(ManageQuestionsPage.ConfirmRepublishButton);
 
             Log("39.    Verify that the question is removed from the “Archived Questions” section and moved to the ‘Manage Questions’ section ");
+            m_User.WaitsForVisible(ManageQuestionsPage.NoArchivedQuestionsNotice);
+
             Log("40.    Verify that the Question count appeared as ‘1’");
             locator = ManageQuestionsPage.BookQuestionsCount("Acts");
             m_User.WaitsFor(() => m_User.GetsTextOf(locator).Contains("1 question"));
@@ -5381,6 +5312,10 @@ namespace SFTests
         /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK043_DummyTestcase() { }
 
+        // This has been deprecated.
+        /// <dokimiondate>7/25/25</dokimiondate>
+        public void DOK044_BooksShowWhenChangeLanguage() { }
+        
         /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK046_DummyTestcase() { }
 
@@ -5414,73 +5349,21 @@ namespace SFTests
         /// <dokimiondate>8/29/25</dokimiondate>
         public void DOK162_DeleteCommentUnderAnswer() { }
 
-        // DEPRECATED: It seems that the Translation Suggestions feature has been removed.
+        // This has been deprecated.
         /// <dokimiondate>12/12/25</dokimiondate>
-        [Test]
-        [Category("Deprecated")]
-        public void DOK195_RetrainSegments()
-        {
-            // Was TestLodge TC52
-            Log("In DOK195_RetrainSegments...");
+        public void DOK195_RetrainSegments() { }
 
-
-            Log("     Delete the project.");
-            TryToDeleteCurrentProject();
-
-            Log("DOK195_RetrainSegments has completed!");
-        }
-
-        // DEPRECATED: It seems that the Translation Suggestions feature has been removed.
+        // This has been deprecated.
         /// <dokimiondate>12/12/25</dokimiondate>
-        [Test]
-        [Category("Deprecated")]
-        public void DOK196_ProgressOfBookInOverview()
-        {
-            // Was TestLodge TC53
-            Log("In DOK196_ProgressOfBookInOverview...");
+        public void DOK196_ProgressOfBookInOverview() {}
 
-            Log("     Delete the project.");
-            TryToDeleteCurrentProject();
-
-            Log("DOK196_ProgressOfBookInOverview has completed!");
-        }
-
-
-        // DEPRECATED: It seems that the Translation Suggestions feature has been removed.
+        // This has been deprecated.
         /// <dokimiondate>12/12/25</dokimiondate>
-        [Test]
-        [Category("Deprecated")]
-        public void DOK200_RemovingTranslateSuggestion()
-        {
-            // Was TestLodge TC57
-            Log("In DOK200_RemovingTranslateSuggestion...");
+        public void DOK200_RemovingTranslateSuggestion() { }
 
-
-            Log("     Delete the project.");
-            TryToDeleteCurrentProject();
-
-            Log("DOK200_RemovingTranslateSuggestion has completed!");
-        }
-
-        // DEPRECATED: It seems that the filtering feature has been removed.
+        // This has been deprecated.
         /// <dokimiondate>11/14/25</dokimiondate>
-        [Test]
-        [Category("Deprecated")]
-        public void DOK229_FilterUsers()
-        {
-            // Was TestLodge TC110
-
-            Log("In DOK229_FilterUsers...");
-
-            Log("Cleanup steps:");
-            Log("     Delete the project.");
-            TryToDeleteCurrentProject();
-
-            Log("DOK229_FilterUsers has completed!");
-        }
-
-
-
+        public void DOK229_FilterUsers() { }
 
 
 

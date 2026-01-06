@@ -58,10 +58,12 @@ namespace SFTests
         public static string ArchivedBookQuestionCount = ArchivedBookArea + "//mat-panel-title/div[1]/span[2]";
         private static string ArchivedChapterArea(int c) => $"{ArchivedArea}/mat-expansion-panel/div//mat-expansion-panel[{c}]";
         public static string ArchivedChapterIcon(int c) => ArchivedChapterArea(c);
+        public static string RepublishChapterButton(int c) => $"{ArchivedChapterArea(c)}/mat-expansion-panel-header//button";
         private static string ArchivedQuestionSelector(int c, int q) => $"{ArchivedChapterArea(c)}//mat-list-item[{q}]";
         public static string ArchivedQuestionText(int c, int q) => $"{ArchivedQuestionSelector(c, q)}//*[@class='overflow-ellipsis']";
-        public static string RepublishButton(int row) => $"{ArchivedArea}//mat-list-item[{row}]//button";
+        public static string RepublishQuestionButton(int row) => $"{ArchivedArea}//mat-list-item[{row}]//button";
         public static string ConfirmRepublishButton = "//span[contains(text(),'Republish')]";
+        public static string NoArchivedQuestionsNotice = "//*[@id='no-archived-questions-label']";
 
         public static void AddQuestion(User user, string book, int chapter, int verse, string question)
         {

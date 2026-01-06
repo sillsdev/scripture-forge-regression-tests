@@ -42,7 +42,7 @@ DOK040,TC163,Can’t do,Need two Paratext users
 DOK041,TC164,Won’t do,Subset of DOK030
 DOK042,TC165,Can’t do,I don’t know Arabic to know if RTL is correct.
 DOK043,TC166,Can’t do,Can’t tell if mouse cursor appears in browser or not.
-DOK044,TC167,Done,
+DOK044,TC167,BROKEN,No books appear at action step 14.
 DOK045,TC168,Done,
 DOK046,TC169,Can’t do,Need two Paratext users
 DOK047,TC170,Can’t do,I don’t know Arabic to know if RTL is correct.
@@ -61,32 +61,68 @@ DOK059,TC189,Can’t do,I don’t know Arabic to know if RTL is correct.
 DOK060,TC191,Done,
 DOK061,TC193,Can’t do,Need two Paratext users: Do we need to log in when we have a link?
 DOK062,TC194,Can’t do,Steps don’t match title.  Firefox vs. Chrome.  No check for project name.  I don’t know Arabic
-DOK063,TC196,,Do we need to log in when we have a link?
+DOK063,TC196,Can’t do,Can’t send/receive email.
 DOK064,TC204,Deprecated,
 DOK065,TC205,Done,
 DOK066,TC206,Done,
 DOK067,TC207,Can’t do,"Needs to be able to log in two users, not just use link."
-DOK068,,,
-DOK069,,,
-,,,
-,,,
-,,,
-,,,
-,,,
-,,,
+DOK068,TC208,Won’t do,Subset of DOK161
+DOK069,TC209,Can’t do,Need to interact with Paratext during test case execution
+DOK070,TC210,Deprecated,
+DOK071,TC211,,
+DOK072,TC212,,
+DOK073,TC213,,
+DOK074,TC214,,
+DOK075,TC215,,
+DOK076,TC216,,
+DOK077,TC246,,
+DOK078,TC267,,
+DOK079,TC268,,
+DOK146,TC01,Won’t do,Subset of TC06
+DOK147,TC02,Can’t do,Can't retrieve email invite.
+DOK148,TC03,Can’t do,The read/unread indicators are hidden in CSS so I can’t tell if they are correct.
+DOK149,TC04,Can’t do,I can’t tell that part of a circle is colored correctly.
+DOK150,TC05,Can’t do,I can’t tell that part of a circle is colored correctly.
 DOK151,TC06,Can’t do,Can’t automate recording my voice
+DOK152,TC07,Can’t do,I can’t tell that part of a circle is colored correctly.
+DOK153,TC08,Can’t do,Can’t automate recording my voice
+DOK154,TC09,Can’t do,Can’t automate recording my voice
+DOK155,TC10,Can’t do,I can’t tell that part of a circle is colored correctly.
 DOK156,TC11,Can’t do,Can’t automate recording my voice
+DOK157,TC12,Can’t do,I can’t tell that part of a circle is colored correctly.
+DOK158,TC13,Can’t do,I can’t tell that part of a circle is colored correctly.
+DOK159,TC14,Can’t do,I can’t tell that part of a circle is colored correctly.
+DOK160,TC15,Can’t do,I can’t tell that part of a circle is colored correctly.
 DOK161,TC17,Done,
 DOK162,TC18,Won’t do,Now redundant with DOK161
+DOK163,TC19,Won't do,Subset of TC20
 DOK164,TC20,Done,
+DOK165,TC21,Can’t do,There are no 'Additional Settings'
+DOK166,TC22,Can’t do,Can’t automate recording my voice
+DOK167,TC23,Can’t do,There are no 'Additional Settings'
+DOK168,TC24,Won’t do,The indicators are hidden in CSS so I can't tell if they are correct.
+DOK169,TC25,Won't do,Subset of TC28.
+DOK170,TC26,Can't do,Can’t automate recording my voice.
+DOK171,TC27,Can't do,Can't tell if playback is correct.
 DOK172,TC28,Done,
+DOK173,TC29,Can't do,Don't have Transcelerator.
 DOK174,TC30,Done,
+DOK175,TC31,Won't do,Subset of TC34.
+DOK176,TC32,Can't do,Can’t automate recording my voice.
+DOK177,TC33,Can't do,Can't tell if playback is correct.
 DOK178,TC34,Done,
 DOK179,TC35,Done,
+DOK180,TC36,Can’t do,"Needs to be able to log in two users, not just use link."
+DOK181,TC37,Can’t do,"Needs to be able to log in two users, not just use link."
+DOK182,TC38,,
+DOK183,TC39,,
+DOK184,TC40,,
 DOK185,TC41,Done,
+DOK186,TC42,Can’t do,"Needs to be able to log in two users, not just use link."
 DOK187,TC43,Can’t do,"Needs to be able to log in two users, not just use link."
+DOK188,TC44,Won't do,I don't want to synch with Paratext
 DOK189,TC45,Can’t do,"Needs to be able to log in two users, not just use link."
-DOK190,TC47,BROKEN,Sent email to Santhosh on 11/25/25
+DOK190,TC47,Done,Sent email to Santhosh on 11/25/25
 DOK191,TC48,Can't do,Can't verify text sizes
 DOK192,TC49,To be deprecated,
 DOK193,TC50,To be deprecated,
@@ -99,9 +135,19 @@ DOK199,TC56,Can’t do,I can’t move the slide to change the %.
 DOK200,TC57,Deprecated,“Translation Suggestions” feature has been removed.
 DOK201,TC58,Done,
 DOK202,TC59,Done,
+DOK203,TC60,Can’t do,Can’t verify that Paratext sees the changes
+DOK204,TC64,Deprecated,
+DOK205,TC66,,
+DOK206,TC68,,
+DOK207,TC71,,
+DOK208,TC73,,
+DOK209,TC74,,
+DOK210,TC75,,
+DOK211,TC76,,
+DOK212,TC86,,
 DOK213,TC88,Done,
 DOK214,TC89,Done,
-DOK215,TC90,In Progress,
+DOK215,TC90,Done,
 DOK216,TC93,Done,
 DOK217,TC94,Won't do,We delete projects every test case
 DOK218,TC95,Can't do,I can't turn off the internet
@@ -201,7 +247,7 @@ DOK311,TC263,Can’t do,Requires interaction with Paratext to verify term added
 DOK312,TC264,Can’t do,Requires interaction with Paratext to verify term resolved
 DOK313,TC265,Can’t do,Can’t log in as different Paratext user
 DOK314,TC266,Can’t do,Can’t log in as different Paratext user
-DOK315,TC70,Can’t do,Requires interaction with Paratext to delete a book
+DOK315,TC70,Deprecated,
 DOK316,TC77,Can’t do,Automation can’t disconnect internet
 DOK317,TC144,Won’t do,Subset of DOK195
 DOK318,TC16,Won’t do,Subset of DOK161
@@ -214,64 +260,13 @@ DOK324,TC184,Deprecated,
 DOK325,TC113,Deprecated,
 DOK325,TC113,Deprecated,
 DOK326,TC158,Deprecated,
-DOK327,TC79,In “Do Not Execute” section of TestLodge,
-DOK328,TC80,In “Do Not Execute” section of TestLodge,
-DOK329,TC81,In “Do Not Execute” section of TestLodge,
-DOK330,TC82,In “Do Not Execute” section of TestLodge,
-DOK331,TC83,In “Do Not Execute” section of TestLodge,
-DOK332,TC84,In “Do Not Execute” section of TestLodge,
-DOK333,TC85,In “Do Not Execute” section of TestLodge,
+DOK327,TC79,Deprecated,
+DOK328,TC80,Deprecated,
+DOK329,TC81,Deprecated,
+DOK330,TC82,Deprecated,
+DOK331,TC83,Deprecated,
+DOK332,TC84,Deprecated,
+DOK333,TC85,Deprecated,
 DOK334,TC130,Can’t do,I don’t think I can drag and drop precisely enough
 DOK335,n/a,Done,
-,TC01,Won’t do,Subset of TC06
-,TC02,Can’t do,Can't retrieve email invite.
-,TC03,Can’t do,The read/unread indicators are hidden in CSS so I can’t tell if they are correct.
-,TC04,Can’t do,I can’t tell that part of a circle is colored correctly.
-,TC05,Can’t do,I can’t tell that part of a circle is colored correctly.
-,TC07,Can’t do,I can’t tell that part of a circle is colored correctly.
-,TC08,Can’t do,Can’t automate recording my voice
-,TC09,Can’t do,Can’t automate recording my voice
-,TC10,Can’t do,I can’t tell that part of a circle is colored correctly.
-,TC12,Can’t do,I can’t tell that part of a circle is colored correctly.
-,TC13,Can’t do,I can’t tell that part of a circle is colored correctly.
-,TC14,Can’t do,I can’t tell that part of a circle is colored correctly.
-,TC15,Can’t do,I can’t tell that part of a circle is colored correctly.
-,TC19,Won't do,Subset of TC20
-,TC21,Can’t do,There are no 'Additional Settings'
-,TC22,Can’t do,Can’t automate recording my voice
-,TC23,Can’t do,There are no 'Additional Settings'
-,TC24,Won’t do,The indicators are hidden in CSS so I can't tell if they are correct.
-,TC25,Won't do,Subset of TC28.
-,TC26,Can't do,Can’t automate recording my voice.
-,TC27,Can't do,Can't tell if playback is correct.
-,TC29,Can't do,Don't have Transcelerator.
-,TC31,Won't do,Subset of TC34.
-,TC32,Can't do,Can’t automate recording my voice.
-,TC33,Can't do,Can't tell if playback is correct.
-,TC36,Can’t do,"Needs to be able to log in two users, not just use link."
-,TC37,Can’t do,"Needs to be able to log in two users, not just use link."
-,TC38,Done,
-,TC39,Done,
-,TC40,Done,
-,TC42,Can’t do,"Needs to be able to log in two users, not just use link."
-,TC44,Won't do,I don't want to synch with Paratext
-,TC60,Can’t do,Can’t verify that Paratext sees the changes
-,TC64,Can’t do,Can’t automate actions in Paratext with Playwright
-,TC66,Can’t do,Can’t automate actions in Paratext with Playwright
-,TC68,Can’t do,Can’t automate actions in Paratext with Playwright and can’t have two different users in browser
-,TC70,In “Open Issues” section of TestLodge,
-,TC71,Can’t do,Can’t automate interacting with Paratext.
-,TC73,Can’t do,Can’t automate interacting with Paratext.
-,TC74,Can’t do,Can’t automate interacting with Paratext.
-,TC75,Can’t do,Can’t automate interacting with Paratext.
-,TC76,Can’t do,Can’t automate interacting with Paratext.
 ,TC77,In “Open Issues” section of TestLodge,
-,TC78,Can’t do,I don’t know Arabic to know if RTL is correct.
-,TC79,In “Do Not Execute” section of TestLodge,
-,TC80,In “Do Not Execute” section of TestLodge,
-,TC81,In “Do Not Execute” section of TestLodge,
-,TC82,In “Do Not Execute” section of TestLodge,
-,TC83,In “Do Not Execute” section of TestLodge,
-,TC84,In “Do Not Execute” section of TestLodge,
-,TC85,In “Do Not Execute” section of TestLodge,
-,TC86,Can’t do,Can’t automate interacting with Paratext.
