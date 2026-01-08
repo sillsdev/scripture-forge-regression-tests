@@ -20,7 +20,9 @@ namespace SFTests
 
         public static string EmailInput = "//input[@type='email']";
         public static string RoleSelector = "//mat-form-field[@id='invitation-role']";
-        public static string ChooseCommChecker = "//mat-option//div[contains(text(),'Community Checker')]";
+        public static string ChooseCommenter = "//div[contains(text(),'Commenter')]";
+        public static string ChooseCommChecker = "//div[contains(text(),'Community Checker')]";
+        public static string ChooseViewer = "//div[contains(text(),'Viewer')]";
 
         // Role selector options:
         public static string RoleOptionName(int row) => $"//mat-option[{row}]//div[contains(@class,'role-name')]";

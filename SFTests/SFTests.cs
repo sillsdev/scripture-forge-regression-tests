@@ -2193,6 +2193,96 @@ namespace SFTests
         }
 
 
+
+        /// <dokimiondate>8/15/25</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK086_NavigatingDuringSync()
+        {
+            // Was TestLodge TC275
+            Log("In DOK086_NavigatingDuringSync...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click the 'Login' button.");
+            Log("4.Click on the 'Login with Paratext' on the login page.");
+            Log("4.Enter the Paratext credentials and click 'Login'.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the 'My projects' page upon successful login.");
+            Log("11.Click 'Connect' on the project 'Sample French'.");
+            Log("12.Verify that the page is redirected to the 'Connect Paratext Project' page.");
+            Log("13.Select the DBL resources or any project from the Source text(optional) dropdown list.");
+            Log("1.Verify that the 'Enable Community Checking' checkbox is checked.");
+            Log("15.Click the “Connect” button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("17.    Click on the \"Sync with Paratext\" from the navigation menu.");
+            m_User.ClicksOn(PageCommon.Synchronize);
+
+            Log("18.    Verify that the user is navigated to ‘Sync with Paratext’ page");
+            m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
+
+            Log("19.    Click on the \"Sync with Paratext\" button");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+            m_User.QuickClicks(SynchronizePage.SynchronizeButton);
+
+            Log("20.    Verify that the synchronization starts");
+            // We need to wait for the actual project synching, not just the initial steps
+            m_User.WaitsFor(() =>
+            {
+                string headerText = m_User.GetsTextOf(SynchronizePage.ProgressDialogHeader);
+                return headerText.Contains("Scripture Forge Test Project1");
+            }, 300, "Wait for project name to show in progress");
+
+            Log("21.    Click on the Generate draft from the navigation drawer once the synchronization is started");
+            m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
+
+            Log("22.    Verify that the no error appeared");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+
+            Log("23.    Click on the ‘Edit and Review’ from the navigation drawer");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+
+            Log("24.    Verify that the no error appeared");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+
+            Log("25.    Click on the other pages from the navigation drawer");
+            m_User.ClicksOn(PageCommon.TranslateOverview);
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+            m_User.ClicksOn(PageCommon.CommunityQandA);
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+
+            Log("26.    Verify that the no error appeared");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+
+            Log("27.    Click on the \"Sync with Paratext\" from the navigation menu.");
+            m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
+
+            Log("28.    Verify that the Synchronization is successfully completed without any error");
+            m_User.ClicksOn(PageCommon.Synchronize);
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeButton, waitSeconds: 600);
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK086_NavigatingDuringSync has completed!");
+        }
+
+
         /// <dokimiondate>8/29/25</dokimiondate>
         [Test]
         [Category("Daily")]
@@ -5548,6 +5638,40 @@ namespace SFTests
 
         /// <dokimiondate>8/3/25</dokimiondate>
         public void DOK073_SFNotes() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>8/3/25</dokimiondate>
+        public void DOK076_DummyTestcase() { }
+
+        /// <dokimiondate>8/3/25</dokimiondate>
+        public void DOK077_DummyTestcase() { }
+
+        /// <dokimiondate>8/3/25</dokimiondate>
+        public void DOK078_DummyTestcase() { }
+
+        /// <dokimiondate>8/3/25</dokimiondate>
+        public void DOK079_DummyTestcase() { }
+
+        /// <dokimiondate>8/3/25</dokimiondate>
+        public void DOK080_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>12/1/24</dokimiondate>
+        public void DOK081_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>8/15/25</dokimiondate>
+        public void DOK082_DummyTestcase() { }
+
+        /// <dokimiondate>8/15/25</dokimiondate>
+        public void DOK083_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>12/2/24</dokimiondate>
+        public void DOK084_DummyTestcase() { }
+
+        /// <dokimiondate>8/15/25</dokimiondate>
+        public void DOK085_DummyTestcase() { }
 
         /// <dokimiondate>8/29/25</dokimiondate>
         public void DOK146_DummyTestcase() { }

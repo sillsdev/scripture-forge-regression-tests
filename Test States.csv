@@ -74,10 +74,21 @@ DOK072,TC212,Can’t do,Need second user configured in Paratext
 DOK073,TC213,Can’t do,Need to interact with Paratext during test case execution
 DOK074,TC214,Can’t do,Need to interact with Paratext during test case execution
 DOK075,TC215,Done,
-DOK076,TC216,,
-DOK077,TC246,,
-DOK078,TC267,,
-DOK079,TC268,,
+DOK076,TC216,Deprecated,
+DOK077,TC246,Can’t do,Can’t control two different browsers simultaneously.
+DOK078,TC267,Can’t do,Can't select file in file system
+DOK079,TC268,Can’t do,Can't retrieve email invite.
+DOK080,TC269,Can’t do,Can't select file in file system
+DOK081,TC270,Deprecated,
+DOK082,TC271,Deprecated,
+DOK083,TC272,Can’t do,Need to interact with Paratext during test case execution
+DOK084,TC273,Deprecated,
+DOK085,TC274,Can’t do,Need to interact with Paratext during test case execution
+DOK086,TC275,Done,
+DOK087,TC276,,
+DOK088,TC277,,
+DOK089,TC278,,
+,,,
 DOK146,TC01,Won’t do,Subset of TC06
 DOK147,TC02,Can’t do,Can't retrieve email invite.
 DOK148,TC03,Can’t do,The read/unread indicators are hidden in CSS so I can’t tell if they are correct.
@@ -124,8 +135,8 @@ DOK188,TC44,Won't do,"Needs to be able to log in two users, not just use link.  
 DOK189,TC45,Can’t do,"Needs to be able to log in two users, not just use link."
 DOK190,TC47,Done,Sent email to Santhosh on 11/25/25
 DOK191,TC48,Can't do,Can't verify text sizes
-DOK192,TC49,To be deprecated,
-DOK193,TC50,To be deprecated,
+DOK192,TC49,Deprecated,
+DOK193,TC50,Deprecated,
 DOK194,TC51,Done,
 DOK195,TC52,Deprecated,“Translation Suggestions” feature has been removed.
 DOK196,TC53,Deprecated,“Translation Suggestions” feature has been removed.
