@@ -245,6 +245,7 @@ namespace SFTests
                 {
                     theActiveProjectName = m_User.GetsTextOf(ProjectsPage.ActiveProjectName);
                 }
+
                 if (active && theActiveProjectName.Contains(projectName))
                 {
                     SFTests.Log("Open the active project so we can delete it");
@@ -361,6 +362,20 @@ namespace SFTests
         public void ConnectToProject(string projectName, string? sourceProject)
         {
             // Assumes we are on "My Projects" page
+
+            // Determine if the project is already connected:
+            int projectNumber = ProjectsPage.GetConnectedProjectNumber(m_User, projectName);
+            if (projectNumber != 0)
+            {
+                SFTests.Log($"Project \"{projectName}\" is already connected, so just open it");
+                m_User.ClicksOn(ProjectsPage.OpenProjectButton(projectNumber));
+                SFTests.Log("Wait for the project to show");
+                m_User.WaitsForVisible(PageCommon.ProjectName, waitSeconds: 600);
+                Thread.Sleep(TimeSpan.FromSeconds(1));
+                return;
+            }
+
+            SFTests.Log($"Project \"{projectName}\" is not connected, so connect to it.");
             SFTests.Log("   a. Wait for \"Connect\" button to show");
             LocatorWaitForOptions options = new();
             m_User.WaitsForVisible(ProjectsPage.ConnectProjectButton, waitSeconds: 120);

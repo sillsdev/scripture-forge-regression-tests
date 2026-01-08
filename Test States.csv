@@ -72,8 +72,8 @@ DOK070,TC210,Deprecated,
 DOK071,TC211,Can’t do,Need second user configured in Paratext
 DOK072,TC212,Can’t do,Need second user configured in Paratext
 DOK073,TC213,Can’t do,Need to interact with Paratext during test case execution
-DOK074,TC214,,
-DOK075,TC215,,
+DOK074,TC214,Can’t do,Need to interact with Paratext during test case execution
+DOK075,TC215,Done,
 DOK076,TC216,,
 DOK077,TC246,,
 DOK078,TC267,,

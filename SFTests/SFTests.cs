@@ -8,7 +8,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using System.Threading;
 using TextCopy;     // For ClipboardService
 
@@ -2022,6 +2021,175 @@ namespace SFTests
             TryToDeleteCurrentProject();
 
             Log("DOK066_NoteThreadVisibility has completed!");
+        }
+
+
+        /// <dokimiondate>8/3/25</dokimiondate>
+        [Test]
+        [Category("New")]
+        public void DOK075_AllowAdminsToAnswerQuestions()
+        {
+            // Was TestLodge TCxxx
+            // Was not in TestLodge
+            Log("In DOK075_AllowAdminsToAnswerQuestions...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action Steps:");
+            Log("Admin");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("17.Click on the \"Questions and Answers\" from the navigation menu.");
+            m_User.ClicksOn(PageCommon.CommunityQandA);
+
+            Log("18.Select the book “Genesis” and Chapter 1 from the dropdown.");
+            m_User.ClicksOn(CheckingBookPage.BookDropdown);
+            m_User.ClicksOn(CheckingBookPage.SelectBook("Matthew"));
+            m_User.ClicksOn(CheckingBookPage.ChapterSelect);
+            m_User.ClicksOn(CheckingBookPage.SelectChapter(1));
+
+            Log("19.Click on the “Add Questions button”");
+            Thread.Sleep(TimeSpan.FromMilliseconds(3000));
+            m_User.ClicksOn(CheckingBookPage.AddQuestionButton);
+
+            Log("20.Verify that the “New Question” dialog appeared");
+            Log("21.Enter the reference GEN 1:1 in the Scripture reference field");
+            Log("22.Enter the text question in the ‘Question’ text box");
+            Log("23.Click on the Save button");
+            string desiredQuestionText = "This is my question.";
+            AddQuestionDialog.AddQuestion(m_User, "MAT 1:1", desiredQuestionText);
+
+            Log("24.Verify that the Questions is created successfully for the reference ‘GEN 1:1’");
+            string questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(1));
+            Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
+
+            Log("25.Click on the “Share” button");
+            Log("26.Verify that the Share dialog appeared");
+            Log("27.Select the invite language as English (UK)");
+            Log("28.Click on the Copy button");
+            Log("29.Verify that the Snack bar appeared with the message “Link copied to clipboard”");
+            Log("30.Close the Share dialog");
+            string link = m_Task.GetLink();
+
+            Log("    Since we share one browser instance, logout from Project administrator");
+            m_Task.LogsOut();
+
+            Log("Community checker");
+            Log("31.Open a web browser");
+            Log("   (We reuse the same browser instance)");
+            Log("32.Open the invite URL copied by the Admin");
+            Log("33.Verify that the user lands on the Join project page");
+            Log("34.Enter the user name as ‘Community checker’ in the Name input field");
+            Log("35.Click on the Join button");
+            m_Task.LogsInWithLink(Settings["CheckerName"], link);
+
+            Log("36.Verify that the user joined the project successfully");
+            m_User.WaitsForVisible(PageCommon.ProjectName);
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == Settings["ProjectName"]);
+
+            Log("37.Click on the “Questions and Answers” from the navigation drawer");
+            m_User.ClicksOn(PageCommon.CommunityQandA);
+
+            Log("38.Select the book “Genesis” and Chapter 1 from the dropdown");
+            m_User.ClicksOn(CheckingBookPage.BookDropdown);
+            m_User.ClicksOn(CheckingBookPage.SelectBook("Matthew"));
+            m_User.ClicksOn(CheckingBookPage.ChapterSelect);
+            m_User.ClicksOn(CheckingBookPage.SelectChapter(1));
+
+            Log("39.Verify that the question created by the admin appeared in the Questions pane");
+            m_User.WaitsForVisible(CheckingBookPage.SelectQuestion(1));
+
+            Log("40.Click on the ‘Add answer’ button");
+            m_User.ClicksOn(CheckingBookPage.SelectQuestion(1));
+            m_User.ClicksOn(CheckingBookPage.AddAnswerButton);
+
+            Log("41.Verify that the ‘Your answer’ text box appeared");
+            Log("42.Enter the text answer in the ‘Your answer’ text box");
+            string checkerAnswerText = "This is the checker's answer";
+            m_User.SetsTextOfTo(CheckingBookPage.AnswerTextArea, checkerAnswerText);
+
+            Log("43.Click on the Save button");
+            m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
+
+            Log("44.Verify that the answer is saved successfully");
+            string answerFromSf = m_User.GetsTextOf(CheckingBookPage.AnswerText(1));
+            Assert.That(answerFromSf, Is.EqualTo(checkerAnswerText), "Answer matches what was set.");
+
+            Log("    Since we share one browser instance, logout the checker");
+            m_Task.LogsOut();
+
+            Log("Admin");
+            Log("    Log in the admin");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("    Open our project");
+            m_Task.SetUpTestCase(false, Settings["SourceProjectName"]);
+
+            Log("45.Verify that the answer added by the ‘Community checker’ user appeared");
+            Log("   Click on the “Questions and Answers” from the navigation drawer");
+            m_User.ClicksOn(PageCommon.CommunityQandA);
+
+            Log("   Select the book “Genesis” and Chapter 1 from the dropdown");
+            m_User.ClicksOn(CheckingBookPage.BookDropdown);
+            m_User.ClicksOn(CheckingBookPage.SelectBook("Matthew"));
+            m_User.ClicksOn(CheckingBookPage.ChapterSelect);
+            m_User.ClicksOn(CheckingBookPage.SelectChapter(1));
+
+            Log("   Verify that the answer text matches");
+            answerFromSf = m_User.GetsTextOf(CheckingBookPage.AnswerText(1));
+            Assert.That(answerFromSf, Is.EqualTo(checkerAnswerText), "Answer matches what was set.");
+
+            Log("46.Verify that the ‘Add answer’ button appeared");
+            m_User.ClicksOn(CheckingBookPage.SelectQuestion(1));
+            m_User.WaitsForVisible(CheckingBookPage.AddAnswerButton);
+
+            Log("47.Click on the ‘Add answer’ button");
+            m_User.ClicksOn(CheckingBookPage.AddAnswerButton);
+
+            Log("48.Verify that the ‘Your answer’ text box appears");
+            Log("49.Enter the text answer in the ‘Your answer’ text box");
+            string adminAnswerText = "This is the admin's answer";
+            m_User.SetsTextOfTo(CheckingBookPage.AnswerTextArea, adminAnswerText);
+
+            Log("50.Click on the Save button");
+            m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
+
+            Log("51.Verify that the answer is saved successfully");
+            answerFromSf = m_User.GetsTextOf(CheckingBookPage.AnswerText(1));
+            Assert.That(answerFromSf, Is.EqualTo(adminAnswerText), "Answer matches what was set.");
+
+            Log("52.Click on the Manage questions from the navigation drawer");
+            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+
+            Log("53.Verify that the Answers count is updated to “2” in the Project stats section");
+            m_User.WaitsForVisible(ManageQuestionsPage.AnswerCount);
+            string answerCount = m_User.GetsTextOf(ManageQuestionsPage.AnswerCount);
+            Assert.That(answerCount, Is.EqualTo("2"), $"Count of answers should be 2, not \"{answerCount}\".");
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK075_AllowAdminsToAnswerQuestions has completed!");
         }
 
 
