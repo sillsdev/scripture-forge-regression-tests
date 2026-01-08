@@ -2026,7 +2026,7 @@ namespace SFTests
 
         /// <dokimiondate>8/3/25</dokimiondate>
         [Test]
-        [Category("New")]
+        [Category("Daily")]
         public void DOK075_AllowAdminsToAnswerQuestions()
         {
             // Was TestLodge TCxxx
