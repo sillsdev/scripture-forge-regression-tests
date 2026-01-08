@@ -1,14 +1,17 @@
 // #define PLAYWRIGHT_TRACING
 
 using Microsoft.Playwright;
+using Microsoft.VisualStudio.TestPlatform.CommunicationUtilities.Resources;
 using Newtonsoft.Json;
 using NUnit.Framework;
 using NUnit.Framework.Internal;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Threading;
+using System.Timers;
 using TextCopy;     // For ClipboardService
 
 namespace SFTests
@@ -2280,6 +2283,187 @@ namespace SFTests
             TryToDeleteCurrentProject();
 
             Log("DOK086_NavigatingDuringSync has completed!");
+        }
+
+
+        /// <dokimiondate>8/15/25</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK087_CountOfAnswers()
+        {
+            // Was TestLodge TC276
+            Log("In DOK087_CountOfAnswers...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/ ");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click on the \"Login with Paratext\" on the login page.");
+            Log("4.Enter the Paratext admin credentials and click \"Login\".");
+            Log("5.Verify that the admin user is logged in successfully.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("7.Click \"Connect\" on the project \"Project Alpha\".");
+            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Select the DBL resources or any project as the Source project.");
+            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("11.Click on the “Connect” button");
+            Log("12.Verify that the project is connected successfully");
+            m_Task.SetUpTestCase(true);
+
+            Log("13.Click on the Questions & Answers from Navigation bar");
+            m_User.ClicksOn(PageCommon.CommunityQandA);
+
+            Log("14.Click on Add question button");
+            Thread.Sleep(TimeSpan.FromMilliseconds(3000));
+            m_User.ClicksOn(CheckingBookPage.AddQuestionButton);
+
+            Log("15.Add question and click save");
+            string desiredQuestionText = "This is my question.";
+            AddQuestionDialog.AddQuestion(m_User, "MAT 1:1", desiredQuestionText);
+
+            Log("16.Click on the Questions & Answers in Community checking section");
+            m_User.ClicksOn(PageCommon.CommunityQandA);
+
+            Log("17.Verify that the Questions created in the above steps are listed in Questions & Answers");
+            string questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(1));
+            Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
+
+            Log("18.Click on the Users from Navigation bar");
+            m_User.ClicksOn(PageCommon.Users);
+
+            Log("19.Click on the share button");
+            Log("20.Select the invitation language");
+            Log("21.Click on the Copy button");
+            string link = m_Task.GetLink();
+
+            Log("    Since we share one browser instance, logout from Project administrator");
+            m_Task.LogsOut();
+
+            Log("As a Community checker 1");
+            Log("22.Open the Browser(Firefox) and paste URL from clipboard");
+            Log("23.Verify that the user redirected to the Join page");
+            Log("24.Enter the name(Checker 1) and Click on the Join button");
+            Log("25.Verify that the Checker user joined the project successfully");
+            m_Task.LogsInWithLink(Settings["CheckerName"], link);
+
+            Log("26.Click on the Questions and answers");
+            m_User.ClicksOn(PageCommon.CommunityQandA);
+
+            Log("27.Navigate to the book in which the question is created by the admin");
+            m_User.WaitsForVisible(CheckingBookPage.SelectQuestion(1));
+
+            Log("28.Click on the Question and Click “Add answer” button");
+            m_User.ClicksOn(CheckingBookPage.SelectQuestion(1));
+            m_User.ClicksOn(CheckingBookPage.AddAnswerButton);
+
+            Log("29.Enter the text answer and click on the save button");
+            m_User.SetsTextOfTo(CheckingBookPage.AnswerTextArea, "This is Checker 1's answer");
+            m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
+
+            Log("   Determine if the  “Confirm your name” dialog box appeared");
+            Thread.Sleep(TimeSpan.FromSeconds(5));
+            bool isVisible = m_User.AsksIsVisible(CheckingBookPage.ConfirmNameTitle);
+
+            if (isVisible)
+            {
+                Log("30.Verify the “Confirm your name” dialog box appeared. (This dialog appeared if the user is adding an answer for the first time)");
+                m_User.WaitsForVisible(CheckingBookPage.ConfirmNameTitle);
+
+                Log("31.Click the “Confirm” button.");
+                m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
+
+                Log("32.Verify the “Confirm your name” dialog box closed.");
+                m_User.WaitsFor(() => m_User.AsksIsVisible(CheckingBookPage.ConfirmNameTitle) == false);
+            }
+            else
+            {
+                Log("   “Confirm your name” dialog box did not appear");
+            }
+
+            Log("33.Verify that the added answer appeared under the question");
+            string answerCount = m_User.GetsTextOf(CheckingBookPage.NumAnswersText);
+            Assert.That(answerCount, Contains.Substring("1 Answer"), "There should be 1 answer");
+
+            Log("    Since we share one browser instance, logout");
+            m_Task.LogsOut();
+
+            Log("As a Community checker 2");
+            Log("34.Open the Browser(Brave) and paste URL from clipboard");
+            Log("35.Verify that the user redirected to the Join page");
+            Log("36.Enter the name(Checker 2) and Click on the Join button");
+            Log("37.Verify that the Checker user joined the project successfully");
+            m_Task.LogsInWithLink(Settings["NonuserName"], link);
+
+            Log("38.Click on the Questions and answers");
+            m_User.ClicksOn(PageCommon.CommunityQandA);
+
+            Log("39.Navigate to the book in which the question is created by the admin");
+            m_User.WaitsForVisible(CheckingBookPage.SelectQuestion(1));
+
+            Log("40.Click on the Question and Click “Add answer” button");
+            m_User.ClicksOn(CheckingBookPage.SelectQuestion(1));
+            m_User.ClicksOn(CheckingBookPage.AddAnswerButton);
+
+            Log("41.Enter the text answer and click on the save button");
+            m_User.SetsTextOfTo(CheckingBookPage.AnswerTextArea, "This is Checker 2's answer");
+            m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
+
+            Log("   Determine if the  “Confirm your name” dialog box appeared");
+            Thread.Sleep(TimeSpan.FromSeconds(5));
+            isVisible = m_User.AsksIsVisible(CheckingBookPage.ConfirmNameTitle);
+
+            if (isVisible)
+            {
+                Log("42.Verify the “Confirm your name” dialog box appeared. (This dialog appeared if the user is adding an answer for the first time)");
+                m_User.WaitsForVisible(CheckingBookPage.ConfirmNameTitle);
+
+                Log("43.Click the “Confirm” button.");
+                m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
+
+                Log("44.Verify the “Confirm your name” dialog box closed.");
+                m_User.WaitsFor(() => m_User.AsksIsVisible(CheckingBookPage.ConfirmNameTitle) == false);
+            }
+            else
+            {
+                Log("   “Confirm your name” dialog box did not appear");
+            }
+
+            Log("45.Verify that the added answer appeared under the question");
+            answerCount = m_User.GetsTextOf(CheckingBookPage.NumAnswersText);
+            Assert.That(answerCount, Contains.Substring("2 Answers"), "There should be 2 answers");
+
+            Log("    Since we share one browser instance, logout");
+            m_Task.LogsOut();
+
+
+            Log("As Admin");
+            Log("   Re-login");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("   Re-open project");
+            m_Task.SetUpTestCase(false);
+
+            Log("46.Navigate to the Manage Questions from Navigation bar");
+            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+
+            Log("47.Verify that the created question appears under manage questions");
+            string questionCount = m_User.GetsTextOf(ManageQuestionsPage.BookQuestionsCount("Matthew"));
+            Assert.That(questionCount, Contains.Substring("1 question"), "There should be 1 question");
+
+            Log("48.Verify that the answers count is shown a “2 answers”");
+            answerCount = m_User.GetsTextOf(ManageQuestionsPage.BookAnswersCount("Matthew"));
+            Assert.That(answerCount, Contains.Substring("2 answers"), "There should be 2 answers");
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK087_CountOfAnswers has completed!");
         }
 
 

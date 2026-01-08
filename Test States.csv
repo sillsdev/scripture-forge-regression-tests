@@ -85,7 +85,7 @@ DOK083,TC272,Can’t do,Need to interact with Paratext during test case executio
 DOK084,TC273,Deprecated,
 DOK085,TC274,Can’t do,Need to interact with Paratext during test case execution
 DOK086,TC275,Done,
-DOK087,TC276,,
+DOK087,TC276,Done,
 DOK088,TC277,,
 DOK089,TC278,,
 ,,,
@@ -280,4 +280,3 @@ DOK332,TC84,Deprecated,
 DOK333,TC85,Deprecated,
 DOK334,TC130,Deprecated,I don’t think I can drag and drop precisely enough
 DOK335,n/a,Done,
-,TC77,In “Open Issues” section of TestLodge,
