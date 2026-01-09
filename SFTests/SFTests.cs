@@ -25,6 +25,7 @@ namespace SFTests
 
         private BrowserTypeLaunchOptions BrowserOptions;
         private BrowserNewContextOptions ContextOptions;
+        private IBrowser m_Browser;
         private IBrowserContext m_Context;
 
         // Our "user"
@@ -109,14 +110,14 @@ namespace SFTests
                 Args = ["--disable-features=DevToolsDebuggingRestrictions"]
             };
 
-            var browser = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Browser = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
 
             ContextOptions = new BrowserNewContextOptions();
             ContextOptions.Permissions = new[] { "clipboard-write", "clipboard-read" };
             ContextOptions.ViewportSize = new ViewportSize();
             ContextOptions.ViewportSize.Width = 1500;
             ContextOptions.ViewportSize.Height = 700;
-            m_Context = browser.NewContextAsync(ContextOptions).Result;
+            m_Context = m_Browser.NewContextAsync(ContextOptions).Result;
 
 #if PLAYWRIGHT_TRACING
             // Start the tracing capability
@@ -231,6 +232,7 @@ namespace SFTests
             // Close the browser pages we've been using
             m_Page.CloseAsync().Wait();
             m_Context.CloseAsync().Wait();
+            m_Browser.CloseAsync().Wait();
             Log("Exiting OneTimeTearDown()");
         }
 
@@ -245,13 +247,14 @@ namespace SFTests
             Log("Closing browser");
             m_Page.CloseAsync().Wait();
             m_Context.CloseAsync().Wait();
+            m_Browser.CloseAsync().Wait();
 
             Log("Start up Playwright");
             IPlaywright playwright = Playwright.CreateAsync().Result;
 
             Log("Launch browser");
-            var browser = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
-            m_Context = browser.NewContextAsync(ContextOptions).Result;
+            m_Browser = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Context = m_Browser.NewContextAsync(ContextOptions).Result;
 
             // Set up our user
             Log("Open Page");
