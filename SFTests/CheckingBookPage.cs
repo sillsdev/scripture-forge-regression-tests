@@ -42,11 +42,15 @@ namespace SFTests
         public static string SelectChapter(int chap) => $"//span[@class='mdc-list-item__primary-text'][text()='{chap}']";
         public static string SelectedChapter = "//*[@id='chapter-select']//span[@class='mat-mdc-select-min-line']";
 
+        // Buttons at top right of page, above scripture text:
+        public static string ManageAudioButton = "//mat-icon[text()='audio_file']";
+        public static string TextSizeButton = "//mat-icon[text()='format_size']";
+        public static string ShareButton = "//mat-icon[text()='person_add']";
+
         // Scripture text at top right of page
         public static string ScriptureArea = "//app-checking-text";
         public static string QuestionIcon = "//usx-segment[contains(@class,'question-segment')]";
         public static string Verse(int chapter, int verse) => ScriptureArea + $"//usx-segment[@data-segment='verse_{chapter}_{verse}']";
-
 
         // Items on the bottom of the page
         public static string BottomQuestionText = "//app-checking-question//p";

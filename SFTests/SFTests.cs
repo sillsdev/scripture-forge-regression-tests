@@ -6,12 +6,16 @@ using Newtonsoft.Json;
 using NUnit.Framework;
 using NUnit.Framework.Internal;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Diagnostics.Metrics;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Threading;
 using System.Timers;
+using System.Xml.Linq;
 using TextCopy;     // For ClipboardService
 
 namespace SFTests
@@ -2738,7 +2742,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>9/15/25</dokimiondate>
+        /// <dokimiondate>1/9/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK172_AddAndEditQuestionOnOverviewPage()
@@ -2771,49 +2775,50 @@ namespace SFTests
             Log("16.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
-            Log("23.Click on “Questions & Answers” from Navigation drawer");
-            m_User.ClicksOn(PageCommon.CommunityQandA);
+            Log("17.Navigate to the “ Manage questions ” page under Community Checking");
+            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
 
-            Log("24.Click on the “Add Question” button");
-            Thread.Sleep(TimeSpan.FromMilliseconds(3000));
-            m_User.ClicksOn(CheckingBookPage.AddQuestionButton);
+            Log("18.Click on the “Add question” button");
+            m_User.ClicksOn(ManageQuestionsPage.AddQuestionButton);
 
-            Log("25.    Verify that the \"New Question\" dialog appeared.");
-            Log("26.    Enter “ Ruth 1:1 ”  in the Scripture reference dropdown.");
-            Log("27.    Enter text content in the ‘Question’ text box and click ‘Save’ button");
+            Log("19.Verify that the ‘New Question’ dialog is displayed");
+            Log("20.Enter 'GEN 1:5' in the 'Scripture reference' dropdown");
+            Log("21.Enter a text question in the 'Question' text box");
+            Log("22.Click on the Save button");
             string desiredQuestionText = "This is my question.";
             AddQuestionDialog.AddQuestion(m_User, "MAT 1:1", desiredQuestionText);
 
-            Log("28.    Verify that the added question is displayed in the ‘Questions’ pane.");
-            string questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(1));
-            Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
+            Log("23.Verify that the Genesis book card is displayed in the  “ Manage questions ” page");
+            m_User.WaitsForVisible(ManageQuestionsPage.BookIcon("Matthew"));
 
-            Log("29.    Navigate to the ‘Manage Questions’ Page.");
-            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
-
-            Log("30.    Click on the card “Ruth”");
+            Log("24.Click on the book name card");
             m_User.ClicksOn(ManageQuestionsPage.BookIcon("Matthew"));
+
+            Log("25.Verify that the book name with chapter number(Genesis 1) card is displayed");
+            m_User.WaitsForVisible(ManageQuestionsPage.ChapterIcon("Matthew", 1));
+
+            Log("26.Click on the book name with chapter card");
             m_User.ClicksOn(ManageQuestionsPage.ChapterIcon("Matthew", 1));
 
-            Log("31.    Verify that the created question appears");
+            Log("27.Verify that the created question appeared with ‘Edit’ icon");
             m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionCount) == "1");
             m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 1, 1)).Contains(desiredQuestionText));
 
-            Log("32.Click on the edit icon");
+            Log("28.Verify that the ‘Edit Question’ dialog appeared");
             m_User.ClicksOn(ManageQuestionsPage.EditQuestionButton("Matthew", 1, 1));
-
-            Log("33.    Verify that the \"Edit Question\" dialog appears.");
             // Add and Edit dialogs seem to be the same
             m_User.WaitsFor(() => m_User.AsksIsEnabled(AddQuestionDialog.QuestionText) == true);
 
-            Log("34.    Modify the text content and click save.");
-            LocatorFillOptions fillOptions = new LocatorFillOptions();
+            Log("29.Modify the text question in the ‘Question’ textbox");
             string newText = "The new version of the question?";
             m_User.SetsTextOfTo(AddQuestionDialog.QuestionText, newText);
+
+            Log("30.Click Save button");
             m_User.ClicksOn(AddQuestionDialog.SaveButton);
 
-            Log("35.    Verify that the updated question is saved and displayed correctly in the ‘Manage Questions’ page.");
+            Log("31.Verify that the updated question is saved and displayed correctly in the ‘Manage Questions’ page.");
             m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 1, 1)).Contains(newText));
+
 
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
@@ -4200,11 +4205,9 @@ namespace SFTests
             Log("DOK230_ShareFeatureTranslator has completed!");
         }
 
-        // BROKEN: Invitations have changed
-        // OLD: BROKEN: Action step #34: The change button is enabled.  #35: What is "Public"?  #36: What "group"?
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>1/9/26</dokimiondate>
         [Test]
-        [Category("Broken")]
+        [Category("Daily")]
         public void DOK231_ShareFeatureCommunity()
         {
             // Was TestLodge TC112
@@ -4228,89 +4231,102 @@ namespace SFTests
 
             Log("7. Click \"Connect\" on the \"Sample French\" project.");
             Log("8. Verify that the page is redirected to the \"Connect Paratext Project\" page.");
-            Log("9. Select \"DBL resources\" or any project from the \"Source Text (optional)\" dropdown list.");
+            Log("9. Select the DBL resources “DHH94” in the Source Text (optional)\" dropdown list.");
             Log("10. Verify that the \"Enable Community Checking\" checkbox is checked.");
             Log("11. Click the \"Connect\" button.");
             Log("12. Verify that the project is connected successfully");
             m_Task.SetUpTestCase(true);
 
-            Log("13.Navigate to the Setting page.");
+            Log("13.Navigate to the “Settings” page.");
             m_User.ClicksOn(PageCommon.Settings);
 
-            Log("19.Check the “Allow users of Community Checking to invite others” box under “User Invites” section");
-//            m_User.ClicksOn(SettingsPage.CommunityShareCheckbox);
+            Log("14.Enable the “Allow Community Checkers to invite community checkers” check box under the \"Sharing Settings --> Scripture forge guests\" pane.");
+            m_User.ClicksOn(SettingsPage.AllowCheckersToInviteCheckers);
 
-            Log("20.Verify the green tick mark is displayed.");
-//            m_User.WaitsForVisible(SettingsPage.CommunityShareCheckboxTickMark);
+            Log("15.Verify the green tick mark is displayed.");
+            m_User.WaitsForVisible(SettingsPage.AllowCheckersTickMark);
 
-            Log("21.Navigate to the Users page by clicking on the Users menu.");
+            Log("16.Navigate to the Users page by clicking on the Users menu.");
             m_User.ClicksOn(PageCommon.Users);
 
-            Log("22.Open the Share dialog by clicking the \"Share\" button.");
+            Log("17.Open the Share dialog by clicking the \"Share\" button.");
             m_User.ClicksOn(UsersPage.ShareLinkButton);
             m_User.WaitsForVisible(ShareDialog.DialogTitle);
             // If I fly through these steps, sometimes the link can't be used by multiple people
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
 
-            Log("23.Click the \"Change\" button and then select \"Community checker\" in the Public.");
+            Log("18.Click the \"Change\" button and then select \"Community checker\" in the Public.");
             m_User.ClicksOn(ShareDialog.ChangeRoleButton);
             m_User.WaitsForVisible(ShareDialog.CheckerChoice);
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
             m_User.ClicksOn(ShareDialog.CheckerChoice);
 
-            Log("24.Click the \"Change\" button and then select \"Anyone with the link\" in the Group.");
+            Log("19.Click the \"Change\" button and then select \"Anyone with the link\" in the Group.");
             m_User.ClicksOn(ShareDialog.ChangeNumLinkUsersButton);
             m_User.WaitsForVisible(ShareDialog.AnyoneChoice);
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
             m_User.ClicksOn(ShareDialog.AnyoneChoice);
 
-            Log("25.Verify the “App notice” message should not appear about the URL information");
+            Log("20.Verify the “App notice” message should not appear about the URL information");
             m_User.WaitsFor(() => m_User.AsksIsVisible(ShareDialog.AppNotice) == false);
 
-            Log("26.Click the \"Change\" button and then select \"only the recipient\" in the Group.");
+            Log("21.Click the \"Change\" button and then select \"only the recipient\" in the Group.");
             m_User.ClicksOn(ShareDialog.ChangeNumLinkUsersButton);
             m_User.WaitsForVisible(ShareDialog.OnlyRecipientChoice);
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
             m_User.ClicksOn(ShareDialog.OnlyRecipientChoice);
 
-            Log("27.Verify the “App notice” message should appear about the URL information");
+            Log("22.Verify the “App notice” message should appear about the URL information");
             m_User.WaitsForVisible(ShareDialog.AppNotice);
 
-            Log("28.Close the share dialog by clicking the \"X\" button.");
-            m_User.ClicksOn(ShareDialog.CloseButton);
 
-            Log("29.Navigate to the Setting page.");
-            m_User.ClicksOn(PageCommon.Settings);
 
-            Log("30.Uncheck the “Allow users of Community Checking to invite others” box under “User Invites” section");
-//            m_User.ClicksOn(SettingsPage.CommunityShareCheckbox);
-
-            Log("31.Verify the green tick mark is displayed");
-//            m_User.WaitsForVisible(SettingsPage.CommunityShareCheckboxTickMark);
-
-            Log("32.Navigate to the Users page by clicking on the Users menu.");
-            m_User.ClicksOn(PageCommon.Users);
-
-            Log("33.Open the Share dialog by clicking the \"Share\" button");
-            m_User.ClicksOn(UsersPage.ShareLinkButton);
-            m_User.WaitsForVisible(ShareDialog.DialogTitle);
-            // If I fly through these steps, sometimes the link can't be used by multiple people
+            Log("23.Click the \"Change\" button and then select the expire day “7 days” in the Link expires");
+            m_User.WaitsForVisible(ShareDialog.ChangeExpiriationButton);
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            m_User.ClicksOn(ShareDialog.ChangeExpiriationButton);
 
-            Log("34.Verify the “(Change)” button should not appear after the “Link can be used by only the recipient”");
-            m_User.WaitsFor(() => m_User.AsksIsVisible(ShareDialog.ChangeNumLinkUsersButton) == false);
+            m_User.WaitsForVisible(ShareDialog.Expiration7daysChoice);
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            m_User.ClicksOn(ShareDialog.Expiration7daysChoice);
 
-            Log("35.Click the \"Change\" button and then select  \"Community Checker\" in the Public");
-            ;
+            Log("24.Click the \"Change\" button and then select “English(US)” in the Language");
+            m_User.WaitsForVisible(ShareDialog.ChangeLanguageButton);
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            m_User.ClicksOn(ShareDialog.ChangeLanguageButton);
 
-            Log("36.Verify the “only the recipient can” appeared in the group");
-            ;
+            m_User.WaitsForVisible(ShareDialog.EnglishUSChoice);
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            m_User.ClicksOn(ShareDialog.EnglishUSChoice);
 
-            Log("37.Verify the “App notice” message should appear about the URL information");
-            m_User.WaitsForVisible(ShareDialog.AppNotice);
+            Log("25.Copy the share URL by clicking the “Copy Link” button.");
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            m_User.ClicksOn(ShareDialog.CopyLinkButton);
 
-            Log("38.Close the share dialog by clicking the \"X\" button.");
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            string? link = ClipboardService.GetText();
+            Assert.That(link, Is.Not.Null, "Link from clipboard should not be null");
+
+            Log("26.Close the share dialog by clicking the \"X\" button.");
             m_User.ClicksOn(ShareDialog.CloseButton);
+
+            Log("As a Community checker User.");
+            Log("1.Open a web browser");
+            Log("2.Paste the invitation URL copied by the Admin.");
+            Log("3.Verify that the user lands on the Join project page.");
+            Log("4.Enter the user name in the Name input field.");
+            Log("5.Click on the Join button.");
+            m_Task.LogsInWithLink(Settings["CheckerName"], link);
+
+            Log("6.Verify that the user joined the project successfully.");
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName).Contains(Settings["ProjectName"]));
+
+            Log("7.Click on the \"Questions and answers\" from the navigation menu.");
+            m_User.ClicksOn(PageCommon.CommunityQandA);
+
+            Log("8.Verify that the share icon appears above the quill box at the right corner.");
+            m_User.WaitsForVisible(CheckingBookPage.ShareButton);
+
 
             Log("Cleanup steps");
             Log(" Done in TearDown");
@@ -4916,7 +4932,7 @@ namespace SFTests
             Log("DOK253_RoleDescription has completed!");
         }
 
-        /// <dokimiondate>1/2/26</dokimiondate>
+        /// <dokimiondate>1/9/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK257_ConfirmBeforeDeleteAnswer()
@@ -4956,104 +4972,108 @@ namespace SFTests
             Log("17.Click on the “Manage questions” section under the community checking task");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
 
-            Log("18.Add two questions by clicking on the “Add Question” button.");
+
+            Log("18.Click the Add Question button.");
+            Log("19.Verify that the New Question dialog appears.");
+            Log("20.Select the book, chapter, and verse(e.g., GEN 1:1) from the Scripture Reference dropdown.");
+            Log("21.Enter \"Question 1\" in the Question field.");
+            Log("22.Click the Save button.");
             string questionOneText = "The first question?";
-            string questionTwoText = "The second question?";
             m_Task.AddQuestion("MAT 2:10", "MAT 2:10", questionOneText);
-            m_Task.AddQuestion("MAT 2:12", "MAT 2:13", questionTwoText);
 
-            Log("19.Navigate to the Settings page");
-            m_User.ClicksOn(PageCommon.Settings);
+            Log("23.Verify that the added question book name(Genesis ) appeared in the Manage Questions section.");
+            string count = m_User.GetsTextOf(ManageQuestionsPage.BookQuestionsCount("Matthew"));
+            Assert.That(count, Contains.Substring("1 question"));
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.BookIcon("Matthew"));
+            count = m_User.GetsTextOf(ManageQuestionsPage.ChapterQuestionsCount("Matthew", 2));
+            Assert.That(count, Contains.Substring("1 question"));
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.ChapterIcon("Matthew", 2));
+            string text = m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Matthew", 2, 1));
+            Assert.That(text, Contains.Substring(questionOneText));
 
-            Log("20.Check the “ Allow users of Community Checking to invite others” box under the User Invites section");
-            m_User.ClicksOn(SettingsPage.AllowCheckersToInviteCheckers);
-            
-            Log("21.    Verify the green tick mark is displayed");
-            m_User.WaitsForVisible(SettingsPage.AllowCheckersTickMark);
-
-            Log("22.    Navigate to the Users page by clicking on the Users menu");
+            Log("24.Navigate to the Users page.");
             m_User.ClicksOn(PageCommon.Users);
 
-            Log("23.    Open the Share dialog by clicking the \"Share\" button.");
-            Log("24.    Click the \"Change\" button and then select \"Community checker\" in the Public.");
-            Log("25.    Click the \"Change\" button and then select \"Anyone with the link\" in the Group.");
-            Log("26.    Click the \"Change\" button and then select any date in the Link Expire.");
-            Log("27.    Click the \"Change\" button and then select any one language in the language.");
-            Log("28.    Click the \"Copy link\" button.");
-            Log("29.    Share the URL invitation link with other checker users via skype/slack.");
+            Log("25.Click the Share button.");
+            Log("26.Verify that the Share dialog opens.");
+            Log("27.Click the “Change” button and select “Community checker “under Public.");
+            Log("28.Click the “Change” button and select “Anyone with the link” under Group.");
+            Log("29.Click the “Change” button and select “7 days” under Link Expires.");
+            Log("30.Click the “Change” button and select “English(US)” under Language.");
+            Log("31.Click the \"Copy link” button.");
+            Log("32.Share the copied URL invitation link with other checker users via Skype / Slack.");
             string link = m_Task.GetLink();
 
-            Log("30.    Logout from the Project Administrator");
+            Log("       Logout from the Project Administrator");
             m_Task.LogsOut();
 
             Log("As Community checker user:");
             Log("1.    Launch the Firefox browser.");
-            Log("2.    Paste the project invitation URL that is shared by the SF admin");
-            Log("3.    Verify the page directed to the Join a Project page");
-            Log("4.    Click on the login button on the Join a Project page");
-            Log("5.    Verify that the page is redirected to the login page");
-            Log("6.    Enter the checker user credentials");
-            Log("7.    Click the login button.");
+            Log("2.    Paste the project invitation URL shared by the SF Admin.");
+            Log("3.    Verify that the page is directed to “You've been invited to join”.");
+            Log("4.    Enter \"CCuser1\" in the Name field.");
+            Log("5.    Click the Join button.");
             m_Task.LogsInWithLink(Settings["CheckerEmail"], link);
 
-            Log("8.    Verify the URL changes to the project URL.");
-            Log("9.    Verify the project added to the checker user.");
-            m_User.WaitsForVisible(PageCommon.ProjectName);
+            Log("6.    Verify that the user joins the project successfully ");
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == Settings["ProjectName"]);
 
-            Log("10.    Navigate to the “ Questions & answers ” page under the community checking task.");
+            Log("7.    Verify that the menus My Progress and Questions & Answers are displayed under Community Checking");
+            m_User.WaitsForVisible(PageCommon.CommunityCheckingMyProgress);
+            m_User.WaitsForVisible(PageCommon.CommunityQandA);
+
+            Log("8.    Navigate to the Questions & Answers page.");
             m_User.ClicksOn(PageCommon.CommunityQandA);
+
+            Log("9.    Select the book and chapter (Genesis 1).");
             
-            Log("11.    Verify the question appeared in the \"Questions\" pane.");
+            Log("10.    Verify that the question added by the SF Admin appeared in the Questions pane.");
             string questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(1));
             Assert.That(questionFromSf, Is.EqualTo(questionOneText));
 
-            Log("12.    Select a question from the questions pane.");
+            Log("11.    Select the question from the questions pane.");
             m_User.ClicksOn(CheckingBookPage.SelectQuestion(1));
 
-            Log("13.    Click the “Add answer” button.");
+            Log("12.    Click the “Add answer” button.");
             m_User.ClicksOn(CheckingBookPage.AddAnswerButton);
 
-            Log("14.    Verify the focus moves to the “Answer” tab.");
+            Log("13.    Verify the focus moves to the “Answer” tab.");
             m_User.WaitsForVisible(CheckingBookPage.AnswerTextArea);
 
-            Log("15.    Verify the “Your answer” text box appeared");
+            Log("14.    Verify the “Your answer” text box appeared");
             m_User.WaitsForVisible(CheckingBookPage.AnswerTextArea);
 
-            Log("16.    Enter some text in the “Your answer” text box.");
+            Log("15.    Enter some text in the “Your answer” text box.");
             string myText = "My wonderful comment.";
             m_User.SetsTextOfTo(CheckingBookPage.AnswerTextArea, myText);
 
-            Log("17.    Verify there is no error appearing after entering the text.");
+            Log("16.    Verify that no error appears after entering the text.");
             // Can't do: How do I generate an error so I know what an error looks like
 
-            Log("18.    Click the “Save ” button.");
+            Log("17.    Click the “Save ” button.");
             m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
 
-            Log("19.    Verify the highlighter appeared in green color for the answer background");
-            // Can't do: It disappears quickly
+            Log("18.    Verify that the answer background is highlighted in green and then disappears.");
+            // Can't do: It disappears too quickly for me to get its XPath.
 
-            Log("20.    Verify the green color appeared on the progress circle");
-            // Can't do: I need to parse SVG?
-
-            Log("21.    Verify the Delete button is displayed for Answer after adding the answer");
+            Log("19.    Verify the Delete button is displayed for Answer after adding the answer");
             m_User.WaitsForVisible(CheckingBookPage.DeleteAnswerButton);
 
-            Log("22.    Click on the Delete button");
+            Log("20.    Click on the Delete button");
             m_User.ClicksOn(CheckingBookPage.DeleteAnswerButton);
 
-            Log("23.    Verify the warning message dialog appeared as Are you sure you want to delete this answer?");
+            Log("21.    Verify the warning message dialog appeared as Are you sure you want to delete this answer?");
             m_User.WaitsForVisible(CheckingBookPage.DeleteConfirmTitle);
             string confirmText = m_User.GetsTextOf(CheckingBookPage.DeleteConfirmTitle);
             Assert.That(confirmText, Contains.Substring("Are you sure you want to delete this answer?"), "Confirm text appears.");
 
-            Log("24.    Click on the \"Delete\" button.");
+            Log("22.    Click on the \"Delete\" button.");
             m_User.ClicksOn(CheckingBookPage.DeleteConfirmButton);
 
-            Log("25.    Verify the Answer is deleted successfully under the question.");
+            Log("23.    Verify the Answer is deleted successfully under the question.");
             m_User.WaitsFor(() => m_User.AsksIsVisible(CheckingBookPage.NumAnswersText) == false);
 
-            Log("26.    Log out from the Checker user.");
+            Log("       Log out from the Checker user.");
             m_Task.LogsOut();
 
             Log("Clean-up Steps:");
@@ -5899,12 +5919,6 @@ namespace SFTests
         /// <dokimiondate>8/29/25</dokimiondate>
         public void DOK158_DummyTestcase() { }
 
-        /// <dokimiondate>1/2/26</dokimiondate>
-        public void DOK159_DummyTestcase() { }
-
-        /// <dokimiondate>1/2/26</dokimiondate>
-        public void DOK160_DummyTestcase() { }
-
         /// <dokimiondate>8/29/25</dokimiondate>
         public void DOK162_DeleteCommentUnderAnswer() { }
 
@@ -6076,19 +6090,19 @@ namespace SFTests
         /// <dokimiondate>12/2/24</dokimiondate>
         public void DOK258_DummyTestcase() { }
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>1/9/26</dokimiondate>
         public void DOK259_DummyTestcase() { }
 
         /// <dokimiondate>12/2/24</dokimiondate>
         public void DOK260_DummyTestcase() { }
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>1/9/26</dokimiondate>
         public void DOK261_DummyTestcase() { }
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>1/9/26</dokimiondate>
         public void DOK262_DummyTestcase() { }
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>1/9/26</dokimiondate>
         public void DOK263_DummyTestcase() { }
 
         /// <dokimiondate>2/7/25</dokimiondate>
@@ -6199,13 +6213,13 @@ namespace SFTests
         /// <dokimiondate>12/2/24</dokimiondate>
         public void DOK305_DummyTestcase() { }
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>1/9/26</dokimiondate>
         public void DOK306_DummyTestcase() { }
 
         /// <dokimiondate>12/2/24</dokimiondate>
         public void DOK307_DummyTestcase() { }
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>1/9/26</dokimiondate>
         public void DOK308_DummyTestcase() { }
 
         /// <dokimiondate>12/2/24</dokimiondate>

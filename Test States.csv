@@ -102,8 +102,8 @@ DOK155,TC10,Can’t do,I can’t tell that part of a circle is colored correctly
 DOK156,TC11,Can’t do,Can’t automate recording my voice
 DOK157,TC12,Can’t do,I can’t tell that part of a circle is colored correctly.
 DOK158,TC13,Can’t do,I can’t tell that part of a circle is colored correctly.
-DOK159,TC14,Can’t do,I can’t tell that part of a circle is colored correctly.
-DOK160,TC15,Can’t do,I can’t tell that part of a circle is colored correctly.
+DOK159,TC14,,(Can we see the green highlighting?)
+DOK160,TC15,,(Can we see the green highlighting?)
 DOK161,TC17,Done,
 DOK162,TC18,Won’t do,Now redundant with DOK161
 DOK163,TC19,Won't do,Subset of TC20
@@ -174,7 +174,7 @@ DOK227,TC107,Can't do,Can't open an email app
 DOK228,TC108,Can’t do,Need multiple Paratext users.
 DOK229,TC110,Deprecated,Filter feature has been removed
 DOK230,TC111,Broken,Dokimion needs to be updated per changes to product.
-DOK231,TC112,Broken,Dokimion needs to be updated per changes to product.
+DOK231,TC112,Done,
 DOK232,TC114,Done,
 DOK233,TC115,Broken,Dokimion needs to be updated per changes to product.
 DOK234,TC116,Done,
