@@ -58,6 +58,7 @@ namespace SFTests
         public static string ArchiveQuestionButton = "//button[contains(@class,'archive-question-button')]";
         public static string AddAnswerButton = "//button[@id='add-answer']";
         public static string AnswerTextArea = "//textarea[@formcontrolname='text']";
+        public static string ShowUnreadAnswersButton = "//button[@id='show-unread-answers-button']";
         public static string NumAnswersText = "//h3[@id='totalAnswersMessage']";
         public static string CancelAnswerButton = "//button[@id='cancel-response']";
         public static string SaveAnswerButton = "//button[@id='save-response']";
