@@ -1,21 +1,14 @@
 // #define PLAYWRIGHT_TRACING
 
 using Microsoft.Playwright;
-using Microsoft.VisualStudio.TestPlatform.CommunicationUtilities.Resources;
 using Newtonsoft.Json;
 using NUnit.Framework;
 using NUnit.Framework.Internal;
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics;
-using System.Diagnostics.Metrics;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using System.Threading;
-using System.Timers;
-using System.Xml.Linq;
 using TextCopy;     // For ClipboardService
 
 namespace SFTests
@@ -3142,6 +3135,242 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>9/15/25</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK180_DeleteAnswer()
+        {
+            // Was TestLodge TC36
+            Log("In DOK180_DeleteAnswer...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button on the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true);
+
+            Log("17.Navigate to the “Manage Questions” page under Community Checking.");
+            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+
+            Log("18.Click on the Add Question Button");
+            // We need to wait some time or else the dialog doesn't know what books are in the project.
+            Thread.Sleep(TimeSpan.FromMilliseconds(3000));
+            m_User.ClicksOn(ManageQuestionsPage.AddQuestionButton);
+
+            Log("19.Verify the New Question dialog box appeared");
+            Log("20.Select the book, chapter, and verse from the Scripture reference drop-down(e.g., ‘GEN 1:1’).");
+            Log("21.Enter the  “Question One? “ in the “Question ” text box field.");
+            Log("22.Click on the “Save” button.");
+            string questionOneText = "This is my first question.";
+            AddQuestionDialog.AddQuestion(m_User, "MAT 5:1", questionOneText);
+
+            Log("23.Verify that the newly created question appears on the ‘Manage Questions’ page.");
+            string locator = ManageQuestionsPage.BookQuestionsCount("Matthew");
+            m_User.WaitsFor(() => m_User.GetsTextOf(locator).Contains("1 question"));
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.BookIcon("Matthew"));
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.ChapterIcon("Matthew", 5));
+            m_User.WaitsFor(() => m_User.GetsCountOf(ManageQuestionsPage.QuestionsAreaQuestions("Matthew", 5)) == 1);
+
+            Log("24.Click on the Add Question Button again.");
+            // We need to wait some time or else the dialog doesn't know what books are in the project.
+            Thread.Sleep(TimeSpan.FromMilliseconds(3000));
+            m_User.ClicksOn(ManageQuestionsPage.AddQuestionButton);
+
+            Log("25.Verify the New Question dialog box appeared");
+            Log("26.Select the book, chapter, and verse from the Scripture reference drop-down(e.g., ‘GEN 1:2’).");
+            Log("27.Enter the  “Question Two? “ in the “Question ” text box field.");
+            Log("28.Click on the “Save” button.");
+            string questionTwoText = "This is my second question.";
+            AddQuestionDialog.AddQuestion(m_User, "MAT 5:2", questionTwoText);
+
+            Log("29.Verify that the newly created question appears on the ‘Manage Questions’ page.");
+            locator = ManageQuestionsPage.BookQuestionsCount("Matthew");
+            m_User.WaitsFor(() => m_User.GetsTextOf(locator).Contains("2 questions"));
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.BookIcon("Matthew"));
+            ManageQuestionsPage.ExpandSelectionTwisty(m_User, ManageQuestionsPage.ChapterIcon("Matthew", 5));
+            m_User.WaitsFor(() => m_User.GetsCountOf(ManageQuestionsPage.QuestionsAreaQuestions("Matthew", 5)) == 2);
+
+            Log("30.Navigate to the “Settings” page.");
+            m_User.ClicksOn(PageCommon.Settings);
+
+            Log("31.Enable the “ Allow community checkers to invite community checkers” check box Under Sharing Settings");
+            m_User.ClicksOn(SettingsPage.AllowCheckersToInviteCheckers);
+
+            Log("32.Navigate to the users page.");
+            m_User.ClicksOn(PageCommon.Users);
+
+            Log("33.Click the \"Share\" button from Share a link");
+            Log("34.Click the \"Change\" button and then select \"Community checker or viewer\" in the Public.");
+            Log("35.Click the \"Change\" button and then select \"Anyone with the link\" in the Group.");
+            Log("36.Click the \"Change\" button and then select any one language(eg.English(US))  in the Language");
+            Log("37.Click the \"Change\" button and then select the expire day(eg. 7 days)  in the Link expires");
+            Log("38.Copy the share URL by clicking the “Copy Link” button.");
+            Log("39.Close the share dialog by clicking the \"X\" button.");
+            Log("40.Share the \"Copy Link\" URL to the checker user");
+            string link = m_Task.GetLink();
+
+            Log("    Since we share one browser instance, logout from Project administrator");
+            m_Task.LogsOut();
+
+            Log("Community Checker:");
+            Log("1.Paste the project URL received shared by the admin user and press Enter.");
+            Log("2.Verify that the navigation leads to the “You've been invited to join” page.");
+            Log("3.Enter the username \"James\" in the Name field.");
+            Log("4.Click the \"Join\" button.");
+            m_Task.LogsInWithLink(Settings["CheckerName"], link);
+
+            Log("5.Verify that the project \"ScriptureForge QA\" is joined successfully.");
+            m_User.WaitsForVisible(PageCommon.ProjectName);
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == Settings["ProjectName"]);
+
+            Log("6.Verify  that “My Progress” appears in the navigation drawer under Community Checking.");
+            m_User.WaitsForVisible(PageCommon.CommunityCheckingMyProgress);
+
+            Log("7.Verify that “Questions & Answers” appears in the navigation drawer under Community Checking.");
+            m_User.WaitsForVisible(PageCommon.CommunityQandA);
+
+            Log("8.Click on “Questions & Answers” in the navigation drawer.");
+            m_User.ClicksOn(PageCommon.CommunityQandA);
+
+            Log("9.Verify that the added books in PT are displayed in the dropdown list.");
+            m_User.ClicksOn(CheckingBookPage.BookDropdown);
+            string bookName = m_User.GetsTextOf(CheckingBookPage.BookInDropDown(1));
+            Assert.That(bookName, Contains.Substring("Matthew"), "First item in dropdown should be 'Matthew'.");
+            bookName = m_User.GetsTextOf(CheckingBookPage.BookInDropDown(2));
+            Assert.That(bookName, Contains.Substring("Mark"), "Second item in dropdown should be 'Mark'.");
+            bookName = m_User.GetsTextOf(CheckingBookPage.BookInDropDown(3));
+            Assert.That(bookName, Contains.Substring("Acts"), "Third item in dropdown should be 'Acts'.");
+
+            Log("10.Select the book \"Genesis\" and Chapter 1 from the dropdown list.");
+            m_User.ClicksOn(CheckingBookPage.BookInDropDown(1));
+            m_User.ClicksOn(CheckingBookPage.ChapterSelect);
+            m_User.ClicksOn(CheckingBookPage.SelectChapter(5));
+
+            Log("11.Verify that the admin added two questions—\"Question One?\" and \"Question Two?\"—appeared in the questions pane.");
+            string questionFromSF = m_User.GetsTextOf(CheckingBookPage.QuestionText(1));
+            Assert.That(questionFromSF, Contains.Substring(questionOneText), "Question 1 matches.");
+            questionFromSF = m_User.GetsTextOf(CheckingBookPage.QuestionText(2));
+            Assert.That(questionFromSF, Contains.Substring(questionTwoText), "Question 2 matches.");
+
+            Log("12.Select \"Question Two?\" in the questions pane.");
+            m_User.ClicksOn(CheckingBookPage.SelectQuestion(2));
+
+            Log("13.Verify that the selected question is highlighted in purple.");
+            questionFromSF = m_User.GetsTextOf(CheckingBookPage.QuestionIsSelected(2));
+            Assert.That(questionFromSF, Contains.Substring(questionTwoText), "Question 2 is selected.");
+
+            Log("14.Click the “Add Answer” button located at the bottom of the right-side pane.");
+            m_User.ClicksOn(CheckingBookPage.AddAnswerButton);
+
+            Log("15.Verify that the “Your Answer” text box appears.");
+            Log("16.Enter the text \"Answer two\" in the “Your Answer” text box.");
+            string checkerAnswerText = "This is the checker's answer";
+            m_User.SetsTextOfTo(CheckingBookPage.AnswerTextArea, checkerAnswerText);
+
+            Log("17.Click the “Save” button.");
+            m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
+
+            Log("18.Verify that the answer background is highlighted in green, then disappears.");
+            // Can't: It goes away before I can get the XPath.
+
+            Log("19.Verify that the text \"Answer two\" appears under the question \"Question Two?\".");
+            string answerFromSf = m_User.GetsTextOf(CheckingBookPage.AnswerText(1));
+            Assert.That(answerFromSf, Is.EqualTo(checkerAnswerText), "Answer matches what was set.");
+
+            Log("    Since we share one browser instance, logout from checker");
+            m_Task.LogsOut();
+
+            Log("Admin :");
+            Log("Log the Admin back in...");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("Open up our project");
+            m_Task.SetUpTestCase(false);
+
+            Log("1.Navigate to the “Questions & Answers” page.");
+            m_User.ClicksOn(PageCommon.CommunityQandA);
+
+            Log("2.Select the book \"Genesis\" and Chapter 1 from the dropdown list.");
+            m_User.ClicksOn(CheckingBookPage.BookDropdown);
+            m_User.ClicksOn(CheckingBookPage.SelectBook("Matthew"));
+            m_User.ClicksOn(CheckingBookPage.ChapterSelect);
+            m_User.ClicksOn(CheckingBookPage.SelectChapter(5));
+
+            Log("3.Select the question \"Question Two?\" from the Questions Pane.");
+            m_User.ClicksOn(CheckingBookPage.SelectQuestion(2));
+
+            Log("4.Verify that the Community Checker answer \"Answer two\" appeared under the question.");
+            answerFromSf = m_User.GetsTextOf(CheckingBookPage.AnswerText(1));
+            Assert.That(answerFromSf, Is.EqualTo(checkerAnswerText), "Answer matches what was set.");
+
+            Log("5.Click the Delete icon in the Answer section.");
+            m_User.ClicksOn(CheckingBookPage.DeleteAnswerButton);
+
+            Log("6.Verify that a confirmation message appears with Cancel and Delete buttons.");
+            m_User.WaitsForVisible(CheckingBookPage.DeleteConfirmTitle);
+            m_User.WaitsForVisible(CheckingBookPage.DeleteConfirmButton);
+            m_User.WaitsForVisible(CheckingBookPage.DeleteCancelButton);
+
+            Log("7.Click the Delete button.");
+            m_User.ClicksOn(CheckingBookPage.DeleteConfirmButton);
+
+            Log("8.Verify that the answer is removed successfully.");
+            m_User.WaitsFor(() => m_User.AsksIsVisible(CheckingBookPage.AnswerText(1)) == false);
+
+            Log("    Since we share one browser instance, logout from Project administrator");
+            m_Task.LogsOut();
+
+
+            Log("Community Checker :");
+            Log("Log the checker back in...");
+            m_Task.LogsInWithLink(Settings["CheckerName"], link);
+
+            Log("1.Navigate to the “Questions & Answers” page.");
+            m_User.ClicksOn(PageCommon.CommunityQandA);
+
+            Log("2.Select the book \"Genesis\" and Chapter 1 from the dropdown list.");
+            m_User.ClicksOn(CheckingBookPage.BookDropdown);
+            m_User.ClicksOn(CheckingBookPage.SelectBook("Matthew"));
+            m_User.ClicksOn(CheckingBookPage.ChapterSelect);
+            m_User.ClicksOn(CheckingBookPage.SelectChapter(5));
+
+            Log("3.Select the question \"Question Two?\" from the Questions Pane.");
+            m_User.ClicksOn(CheckingBookPage.SelectQuestion(2));
+
+            Log("4.Verify that the answer \"Answer two\" has been removed from the question \"Question Two?\".");
+            Thread.Sleep(TimeSpan.FromSeconds(5));
+            Assert.That(m_User.AsksIsVisible(CheckingBookPage.AnswerText(1)), Is.False, "Answer is not there.");
+
+            Log("    Log out the checker so Admin can clean up");
+            m_Task.LogsOut();
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK180_DeleteAnswer has completed!");
+        }
+
+
         /// <dokimiondate>9/12/25</dokimiondate>
         [Test]
         [Category("Daily")]
@@ -5880,6 +6109,46 @@ namespace SFTests
         /// <dokimiondate>8/15/25</dokimiondate>
         public void DOK085_DummyTestcase() { }
 
+        /// <dokimiondate>8/15/25</dokimiondate>
+        public void DOK088_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>12/2/24</dokimiondate>
+        public void DOK089_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>8/15/25</dokimiondate>
+        public void DOK090_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>4/25/25</dokimiondate>
+        public void DOK091_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>8/15/25</dokimiondate>
+        public void DOK092_DummyTestcase() { }
+
+        /// <dokimiondate>8/15/25</dokimiondate>
+        public void DOK093_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>8/22/25</dokimiondate>
+        public void DOK094_DummyTestcase() { }
+
+        /// <dokimiondate>8/15/25</dokimiondate>
+        public void DOK095_DummyTestcase() { }
+
+        /// <dokimiondate>8/15/25</dokimiondate>
+        public void DOK096_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>12/2/24</dokimiondate>
+        public void DOK098_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>8/15/25</dokimiondate>
+        public void DOK099_DummyTestcase() { }
+
         /// <dokimiondate>8/29/25</dokimiondate>
         public void DOK146_DummyTestcase() { }
 
@@ -5919,14 +6188,29 @@ namespace SFTests
         /// <dokimiondate>8/29/25</dokimiondate>
         public void DOK158_DummyTestcase() { }
 
+        /// <dokimiondate>1/9/26</dokimiondate>
+        public void DOK159_DummyTestcase() { }
+
+        /// <dokimiondate>1/9/26</dokimiondate>
+        public void DOK160_DummyTestcase() { }
+
         /// <dokimiondate>8/29/25</dokimiondate>
         public void DOK162_DeleteCommentUnderAnswer() { }
 
         /// <dokimiondate>8/29/25</dokimiondate>
         public void DOK163_DummyTestcase() { }
 
+        // This has been deprecated.
+        /// <dokimiondate>8/29/25</dokimiondate>
+        public void DOK165_DummyTestcase() { }
+
+        // This has been deprecated.
         /// <dokimiondate>8/29/25</dokimiondate>
         public void DOK166_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>8/29/25</dokimiondate>
+        public void DOK167_DummyTestcase() { }
 
         /// <dokimiondate>8/29/25</dokimiondate>
         public void DOK168_DummyTestcase() { }

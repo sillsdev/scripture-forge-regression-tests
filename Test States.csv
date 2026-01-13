@@ -86,8 +86,30 @@ DOK084,TC273,Deprecated,
 DOK085,TC274,Can’t do,Need to interact with Paratext during test case execution
 DOK086,TC275,Done,
 DOK087,TC276,Done,
-DOK088,TC277,,
-DOK089,TC278,,
+DOK088,TC277,Can't do,I can't turn off the internet
+DOK089,TC278,Deprecated,
+DOK090,TC279,Deprecated,
+DOK091,TC280,Deprecated,
+DOK092,TC281,Deprecated,
+DOK093,TC282,Can’t do,Can’t send/receive email.
+DOK094,TC283,Deprecated,
+DOK095,TC284,Can’t do,I don’t know Arabic to know if RTL is correct.
+DOK096,TC285,Won’t do,We do Send/Receives in other test cases.
+DOK097,TC286,,
+DOK098,TC287,Deprecated,
+DOK099,TC288,Deprecated,
+DOK100,,,
+DOK101,,,
+DOK102,,,
+DOK103,,,
+DOK104,,,
+DOK105,,,
+DOK106,,,
+DOK107,,,
+DOK108,,,
+DOK109,,,
+,,,
+,,,
 ,,,
 DOK146,TC01,Won’t do,Subset of TC06
 DOK147,TC02,Can’t do,Can't retrieve email invite.
@@ -102,15 +124,15 @@ DOK155,TC10,Can’t do,I can’t tell that part of a circle is colored correctly
 DOK156,TC11,Can’t do,Can’t automate recording my voice
 DOK157,TC12,Can’t do,I can’t tell that part of a circle is colored correctly.
 DOK158,TC13,Can’t do,I can’t tell that part of a circle is colored correctly.
-DOK159,TC14,,(Can we see the green highlighting?)
-DOK160,TC15,,(Can we see the green highlighting?)
+DOK159,TC14,Can’t do,"Needs to be able to log in two users, not just use link."
+DOK160,TC15,Can’t do,"Needs to be able to log in two users, not just use link."
 DOK161,TC17,Done,
 DOK162,TC18,Won’t do,Now redundant with DOK161
 DOK163,TC19,Won't do,Subset of TC20
 DOK164,TC20,Done,
-DOK165,TC21,,
-DOK166,TC22,Can’t do,Can’t automate recording my voice
-DOK167,TC23,,
+DOK165,TC21,Deprecated,
+DOK166,TC22,Deprecated,
+DOK167,TC23,Deprecated,
 DOK168,TC24,Won’t do,The indicators are hidden in CSS so I can't tell if they are correct.
 DOK169,TC25,Won't do,Subset of DOK172.
 DOK170,TC26,Can't do,Can’t automate recording my voice.
@@ -123,7 +145,7 @@ DOK176,TC32,Can't do,Can’t automate recording my voice.
 DOK177,TC33,Can't do,Can't tell if playback is correct.
 DOK178,TC34,Done,
 DOK179,TC35,Done,
-DOK180,TC36,,
+DOK180,TC36,Done,
 DOK181,TC37,Can’t do,Can’t verify that highlight appears and then fades out.
 DOK182,TC38,,
 DOK183,TC39,,
