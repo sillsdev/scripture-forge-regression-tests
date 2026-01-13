@@ -1,6 +1,8 @@
 // #define PLAYWRIGHT_TRACING
 
 using Microsoft.Playwright;
+using Microsoft.VisualStudio.TestPlatform.CommunicationUtilities;
+using Microsoft.VisualStudio.TestPlatform.CommunicationUtilities.Resources;
 using Newtonsoft.Json;
 using NUnit.Framework;
 using NUnit.Framework.Internal;
@@ -8,7 +10,10 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection.Metadata;
 using System.Threading;
+using System.Xml;
+using System.Xml.Linq;
 using TextCopy;     // For ClipboardService
 
 namespace SFTests
@@ -29,6 +34,7 @@ namespace SFTests
         private IPage m_Page;
         private User m_User;
         private Task m_Task;
+
 
 #if PLAYWRIGHT_TRACING
         private bool m_TracingActive;
@@ -2467,6 +2473,71 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>8/11/25</dokimiondate>
+        [Test]
+        [Category("Incomplete")]
+        public void DOK097_UnformattedChapter()
+        {
+            // Was TestLodge TC286
+            Log("In DOK097_UnformattedChapter...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+            // Setup step 29 is unique to this test case:
+            // Change the chapter into unformatted one by adding “(1)nviar” in the verse 1
+            // I added that text, but it didn't make any difference.
+
+            Log("Open a web browser");
+            Log("Open the URL https://qa.scriptureforge.org/ ");
+            Log("Click on the \"Log in\" button.");
+            Log("Click \"Log in with Paratext\" on the login page.");
+            Log("Verify that the page redirected to the “Authorise Application” page");
+            Log("Enter valid Paratext email id and hit \"Enter\"");
+            Log("Verify that the page redirected to the “Google sign in” page");
+            Log("Click the Next button on the “Google sign in” page");
+            Log("Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("Click on the \"Connect\" button.");
+            Log("Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("Navigate to the \"Edit & Review\" page");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+
+            Log("Select the book of Genesis and chapter 1 from the dropdown.");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
+            m_User.ClicksOn(TranslatePage.ChapterSelector);
+            m_User.ClicksOn(TranslatePage.SelectChapter(7));
+
+            Log("Verify that the warning message ‘This chapter cannot be edited because the formatting is invalid.Please fix the formatting in Paratext.’ appeared above the quill box");
+            // I don't see this warning.  I must not have set up the chapter in Paratext correctly.
+
+            Log("Click on the verse box that has an unformatted line");
+            Log("Verify that the “Add Comment” button appeared");
+            Log("Click on the ‘Add comment’ button");
+            Log("Verify that the SF note dialog appeared");
+            Log("Enter the text content in the ‘Your comment’ text box");
+            Log("Click on the Save button.");
+            Log("Verify that the SF note is added to the verse.");
+            Log("Verify that the text content is displayed when hovering over the ‘SF note’ icon");
+
+            Assert.Fail("This test is incomplete");
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK097_UnformattedChapter has completed!");
+        }
+
+
         /// <dokimiondate>8/29/25</dokimiondate>
         [Test]
         [Category("Daily")]
@@ -3229,84 +3300,81 @@ namespace SFTests
             Log("40.Share the \"Copy Link\" URL to the checker user");
             string link = m_Task.GetLink();
 
-            Log("    Since we share one browser instance, logout from Project administrator");
-            m_Task.LogsOut();
-
             Log("Community Checker:");
+            Log("Open a second browser window.");
+            IPlaywright playwright = Playwright.CreateAsync().Result;
+            IBrowser browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            IBrowserContext context2 = browser2.NewContextAsync(ContextOptions).Result;
+
+            IPage page2 = context2.NewPageAsync().Result;
+            User user2 = new User(page2);
+            Task task2 = new Task(user2);
+
             Log("1.Paste the project URL received shared by the admin user and press Enter.");
             Log("2.Verify that the navigation leads to the “You've been invited to join” page.");
             Log("3.Enter the username \"James\" in the Name field.");
             Log("4.Click the \"Join\" button.");
-            m_Task.LogsInWithLink(Settings["CheckerName"], link);
+            task2.LogsInWithLink(Settings["CheckerName"], link);
 
             Log("5.Verify that the project \"ScriptureForge QA\" is joined successfully.");
-            m_User.WaitsForVisible(PageCommon.ProjectName);
-            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName) == Settings["ProjectName"]);
+            user2.WaitsForVisible(PageCommon.ProjectName);
+            user2.WaitsFor(() => user2.GetsTextOf(PageCommon.ProjectName) == Settings["ProjectName"]);
 
             Log("6.Verify  that “My Progress” appears in the navigation drawer under Community Checking.");
-            m_User.WaitsForVisible(PageCommon.CommunityCheckingMyProgress);
+            user2.WaitsForVisible(PageCommon.CommunityCheckingMyProgress);
 
             Log("7.Verify that “Questions & Answers” appears in the navigation drawer under Community Checking.");
-            m_User.WaitsForVisible(PageCommon.CommunityQandA);
+            user2.WaitsForVisible(PageCommon.CommunityQandA);
 
             Log("8.Click on “Questions & Answers” in the navigation drawer.");
-            m_User.ClicksOn(PageCommon.CommunityQandA);
+            user2.ClicksOn(PageCommon.CommunityQandA);
 
             Log("9.Verify that the added books in PT are displayed in the dropdown list.");
-            m_User.ClicksOn(CheckingBookPage.BookDropdown);
-            string bookName = m_User.GetsTextOf(CheckingBookPage.BookInDropDown(1));
+            user2.ClicksOn(CheckingBookPage.BookDropdown);
+            string bookName = user2.GetsTextOf(CheckingBookPage.BookInDropDown(1));
             Assert.That(bookName, Contains.Substring("Matthew"), "First item in dropdown should be 'Matthew'.");
-            bookName = m_User.GetsTextOf(CheckingBookPage.BookInDropDown(2));
+            bookName = user2.GetsTextOf(CheckingBookPage.BookInDropDown(2));
             Assert.That(bookName, Contains.Substring("Mark"), "Second item in dropdown should be 'Mark'.");
-            bookName = m_User.GetsTextOf(CheckingBookPage.BookInDropDown(3));
+            bookName = user2.GetsTextOf(CheckingBookPage.BookInDropDown(3));
             Assert.That(bookName, Contains.Substring("Acts"), "Third item in dropdown should be 'Acts'.");
 
             Log("10.Select the book \"Genesis\" and Chapter 1 from the dropdown list.");
-            m_User.ClicksOn(CheckingBookPage.BookInDropDown(1));
-            m_User.ClicksOn(CheckingBookPage.ChapterSelect);
-            m_User.ClicksOn(CheckingBookPage.SelectChapter(5));
+            user2.ClicksOn(CheckingBookPage.BookInDropDown(1));
+            user2.ClicksOn(CheckingBookPage.ChapterSelect);
+            user2.ClicksOn(CheckingBookPage.SelectChapter(5));
 
             Log("11.Verify that the admin added two questions—\"Question One?\" and \"Question Two?\"—appeared in the questions pane.");
-            string questionFromSF = m_User.GetsTextOf(CheckingBookPage.QuestionText(1));
+            string questionFromSF = user2.GetsTextOf(CheckingBookPage.QuestionText(1));
             Assert.That(questionFromSF, Contains.Substring(questionOneText), "Question 1 matches.");
-            questionFromSF = m_User.GetsTextOf(CheckingBookPage.QuestionText(2));
+            questionFromSF = user2.GetsTextOf(CheckingBookPage.QuestionText(2));
             Assert.That(questionFromSF, Contains.Substring(questionTwoText), "Question 2 matches.");
 
             Log("12.Select \"Question Two?\" in the questions pane.");
-            m_User.ClicksOn(CheckingBookPage.SelectQuestion(2));
+            user2.ClicksOn(CheckingBookPage.SelectQuestion(2));
 
             Log("13.Verify that the selected question is highlighted in purple.");
-            questionFromSF = m_User.GetsTextOf(CheckingBookPage.QuestionIsSelected(2));
+            questionFromSF = user2.GetsTextOf(CheckingBookPage.QuestionIsSelected(2));
             Assert.That(questionFromSF, Contains.Substring(questionTwoText), "Question 2 is selected.");
 
             Log("14.Click the “Add Answer” button located at the bottom of the right-side pane.");
-            m_User.ClicksOn(CheckingBookPage.AddAnswerButton);
+            user2.ClicksOn(CheckingBookPage.AddAnswerButton);
 
             Log("15.Verify that the “Your Answer” text box appears.");
             Log("16.Enter the text \"Answer two\" in the “Your Answer” text box.");
             string checkerAnswerText = "This is the checker's answer";
-            m_User.SetsTextOfTo(CheckingBookPage.AnswerTextArea, checkerAnswerText);
+            user2.SetsTextOfTo(CheckingBookPage.AnswerTextArea, checkerAnswerText);
 
             Log("17.Click the “Save” button.");
-            m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
+            user2.ClicksOn(CheckingBookPage.SaveAnswerButton);
 
             Log("18.Verify that the answer background is highlighted in green, then disappears.");
             // Can't: It goes away before I can get the XPath.
 
             Log("19.Verify that the text \"Answer two\" appears under the question \"Question Two?\".");
-            string answerFromSf = m_User.GetsTextOf(CheckingBookPage.AnswerText(1));
+            string answerFromSf = user2.GetsTextOf(CheckingBookPage.AnswerText(1));
             Assert.That(answerFromSf, Is.EqualTo(checkerAnswerText), "Answer matches what was set.");
 
-            Log("    Since we share one browser instance, logout from checker");
-            m_Task.LogsOut();
-
             Log("Admin :");
-            Log("Log the Admin back in...");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
-
-            Log("Open up our project");
-            m_Task.SetUpTestCase(false);
-
             Log("1.Navigate to the “Questions & Answers” page.");
             m_User.ClicksOn(PageCommon.CommunityQandA);
 
@@ -3337,32 +3405,28 @@ namespace SFTests
             Log("8.Verify that the answer is removed successfully.");
             m_User.WaitsFor(() => m_User.AsksIsVisible(CheckingBookPage.AnswerText(1)) == false);
 
-            Log("    Since we share one browser instance, logout from Project administrator");
-            m_Task.LogsOut();
-
-
             Log("Community Checker :");
-            Log("Log the checker back in...");
-            m_Task.LogsInWithLink(Settings["CheckerName"], link);
 
             Log("1.Navigate to the “Questions & Answers” page.");
-            m_User.ClicksOn(PageCommon.CommunityQandA);
+            user2.ClicksOn(PageCommon.CommunityQandA);
 
             Log("2.Select the book \"Genesis\" and Chapter 1 from the dropdown list.");
-            m_User.ClicksOn(CheckingBookPage.BookDropdown);
-            m_User.ClicksOn(CheckingBookPage.SelectBook("Matthew"));
-            m_User.ClicksOn(CheckingBookPage.ChapterSelect);
-            m_User.ClicksOn(CheckingBookPage.SelectChapter(5));
+            user2.ClicksOn(CheckingBookPage.BookDropdown);
+            user2.ClicksOn(CheckingBookPage.SelectBook("Matthew"));
+            user2.ClicksOn(CheckingBookPage.ChapterSelect);
+            user2.ClicksOn(CheckingBookPage.SelectChapter(5));
 
             Log("3.Select the question \"Question Two?\" from the Questions Pane.");
-            m_User.ClicksOn(CheckingBookPage.SelectQuestion(2));
+            user2.ClicksOn(CheckingBookPage.SelectQuestion(2));
 
             Log("4.Verify that the answer \"Answer two\" has been removed from the question \"Question Two?\".");
             Thread.Sleep(TimeSpan.FromSeconds(5));
-            Assert.That(m_User.AsksIsVisible(CheckingBookPage.AnswerText(1)), Is.False, "Answer is not there.");
+            Assert.That(user2.AsksIsVisible(CheckingBookPage.AnswerText(1)), Is.False, "Answer is not there.");
 
-            Log("    Log out the checker so Admin can clean up");
-            m_Task.LogsOut();
+            Log("Shut down second browser.");
+            page2.CloseAsync().Wait();
+            context2.CloseAsync().Wait();
+            browser2.CloseAsync().Wait();
 
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
@@ -6238,6 +6302,18 @@ namespace SFTests
 
         /// <dokimiondate>9/12/25</dokimiondate>
         public void DOK181_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>9/12/25</dokimiondate>
+        public void DOK182_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>9/12/25</dokimiondate>
+        public void DOK183_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>9/12/25</dokimiondate>
+        public void DOK184_DummyTestcase() { }
 
         /// <dokimiondate>12/2/24</dokimiondate>
         public void DOK186_DummyTestcase() { }
