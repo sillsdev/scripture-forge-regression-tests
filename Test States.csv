@@ -95,7 +95,7 @@ DOK093,TC282,Can’t do,Can’t send/receive email.
 DOK094,TC283,Deprecated,
 DOK095,TC284,Can’t do,I don’t know Arabic to know if RTL is correct.
 DOK096,TC285,Won’t do,We do Send/Receives in other test cases.
-DOK097,TC286,,I sent email to Santhosh on 1/13/26 requesting help setting up the project.
+DOK097,TC286,Done,
 DOK098,TC287,Deprecated,
 DOK099,TC288,Deprecated,
 DOK100,,,

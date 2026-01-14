@@ -43,8 +43,8 @@ namespace SFTests
         public static string AppNotice = "//app-notice";
         public static string WarningNotice = "//*[@class='notice-content']";
 
-        public static string SourceVerseText(int chapter, int verse) => SourcePane + $"//usx-segment[@data-segment='verse_{chapter}_{verse}']";
-        public static string TargetVerseText(int chapter, int verse) => TargetPane + $"//usx-segment[@data-segment='verse_{chapter}_{verse}']";
+        public static string SourceVerseText(int chapter, int verse) => SourcePane + $"//usx-segment[contains(@data-segment, 'verse_{chapter}_{verse}')]";
+        public static string TargetVerseText(int chapter, int verse) => TargetPane + $"//usx-segment[contains(@data-segment, 'verse_{chapter}_{verse}')]";
         public static string SourceVerseNote(int chapter, int verse, int note=1) => SourceVerseText(chapter, verse) + $"//display-note[{note}]";
         public static string TargetVerseNote(int chapter, int verse, int note=1) => TargetVerseText(chapter, verse) + $"//display-note[{note}]";
 

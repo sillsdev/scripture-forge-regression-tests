@@ -2506,7 +2506,7 @@ namespace SFTests
 
         /// <dokimiondate>8/11/25</dokimiondate>
         [Test]
-        [Category("Incomplete")]
+        [Category("Daily")]
         public void DOK097_UnformattedChapter()
         {
             // Was TestLodge TC286
@@ -2549,18 +2549,35 @@ namespace SFTests
             m_User.ClicksOn(TranslatePage.SelectChapter(7));
 
             Log("Verify that the warning message ‘This chapter cannot be edited because the formatting is invalid.Please fix the formatting in Paratext.’ appeared above the quill box");
-            // I don't see this warning.  I must not have set up the chapter in Paratext correctly.
+            m_User.WaitsForVisible(TranslatePage.AppNotice);
+            string notice = m_User.GetsTextOf(TranslatePage.AppNotice);
+            Assert.That(notice, Contains.Substring("This chapter cannot be edited because the formatting is invalid"), "Notice should indicate formatting issue");
 
             Log("Click on the verse box that has an unformatted line");
-            Log("Verify that the “Add Comment” button appeared");
-            Log("Click on the ‘Add comment’ button");
-            Log("Verify that the SF note dialog appeared");
-            Log("Enter the text content in the ‘Your comment’ text box");
-            Log("Click on the Save button.");
-            Log("Verify that the SF note is added to the verse.");
-            Log("Verify that the text content is displayed when hovering over the ‘SF note’ icon");
+            m_User.ClicksOn(TranslatePage.TargetVerseText(7, 1), first: true);
 
-            Assert.Fail("This test is incomplete");
+            Log("Verify that the “Add Comment” button appeared");
+            m_User.WaitsForVisible(TranslatePage.AddCommentButton);
+
+            Log("Click on the ‘Add comment’ button");
+            m_User.ClicksOn(TranslatePage.AddCommentButton);
+
+            Log("Verify that the SF note dialog appeared");
+            m_User.WaitsForVisible(TranslatePage.AddCommentLabel);
+
+            Log("Enter the text content in the ‘Your comment’ text box");
+            string myComment = "This verse has issues!";
+            m_User.SetsTextOfTo(TranslatePage.AddCommentTextArea, myComment);
+
+            Log("Click on the Save button.");
+            m_User.ClicksOn(TranslatePage.AddCommentSaveButton);
+
+            Log("Verify that the SF note is added to the verse.");
+            m_User.WaitsForVisible(TranslatePage.TargetVerseNote(7, 1));
+
+            Log("Verify that the text content is displayed when hovering over the ‘SF note’ icon");
+            string title = m_User.GetsAttributeOf(TranslatePage.TargetVerseNote(7, 1), "title");
+            Assert.That(title, Is.EqualTo(myComment), "Comment should show when hover over note.");
 
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
