@@ -152,10 +152,10 @@ DOK183,TC39,Deprecated,
 DOK184,TC40,Deprecated,
 DOK185,TC41,Done,
 DOK186,TC42,Can’t do,"Needs to be able to log in two users, not just use link."
-DOK187,TC43,,
+DOK187,TC43,Done,
 DOK188,TC44,Won't do,"Needs to be able to log in two users, not just use link.  I don't want to synch with Paratext"
 DOK189,TC45,Can’t do,"Needs to be able to log in two users, not just use link."
-DOK190,TC47,Done,Sent email to Santhosh on 11/25/25
+DOK190,TC47,Done,
 DOK191,TC48,Can't do,Can't verify text sizes
 DOK192,TC49,Deprecated,
 DOK193,TC50,Deprecated,

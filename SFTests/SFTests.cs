@@ -3702,6 +3702,178 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>9/12/25</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK187_AnswerAndCommentCounts()
+        {
+            // Was TestLodge TC43
+            Log("In DOK187_AnswerAndCommentCounts...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button on the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("17.Click on the \"Questions and answers\" from the navigation menu.");
+            m_User.ClicksOn(PageCommon.CommunityQandA);
+
+            Log("18.Click on the ‘Add Questions’ button");
+            m_User.ClicksOn(CheckingBookPage.AddQuestionButton);
+
+            Log("19.Verify that the ‘New Question’ dialog appears");
+            Log("20.Select the ‘Scripture reference’ as ‘GEN 1:1’");
+            Log("21.Enter the text question in the ‘Question’ textbox");
+            Log("22.Click on the Save button");
+            string desiredQuestionText = "This is my question.";
+            AddQuestionDialog.AddQuestion(m_User, "ACT 3:1", desiredQuestionText);
+
+            Log("23.Verify that the question is saved and appeared on the ‘Questions’ pane");
+            string questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(1));
+            Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
+
+            Log("24.Click on the ‘Share’ button above the quill");
+            Log("25.Verify that the ‘Share Scriptureforge QA’ dialog appeared.");
+            Log("26.Click on the change button on the ‘Invitation will be shared in __’ and select ‘English(US)’.");
+            Log("27.Click on the ‘Copy Link’ button.");
+            Log("28.Verify that the ‘Link copied to clipboard’ snackbar message appeared.");
+            string link = m_Task.GetLink(CheckingBookPage.ShareButton);
+
+            Log("Community checker");
+            Log("29.Open a web browser");
+            IPlaywright playwright = Playwright.CreateAsync().Result;
+            IBrowser browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            IBrowserContext context2 = browser2.NewContextAsync(ContextOptions).Result;
+
+            IPage page2 = context2.NewPageAsync().Result;
+            User user2 = new User(page2);
+            Task task2 = new Task(user2);
+
+            Log("30.Open the invite URL copied by the Admin");
+            Log("31.Verify that the user lands on the Join project page");
+            Log("32.Enter the user name in the Name input field");
+            Log("33.Click on the Join button");
+            task2.LogsInWithLink(Settings["CheckerName"], link);
+
+            Log("34.Verify that the user joined the project successfully");
+            // Checking user should see these:
+            user2.WaitsForVisible(PageCommon.CommunityCheckingSection);
+            user2.WaitsForVisible(PageCommon.CommunityCheckingMyProgress);
+            user2.WaitsForVisible(PageCommon.CommunityQandA);
+
+            Log("35.Click on the \"Questions and answers\" from the navigation menu");
+            user2.ClicksOn(PageCommon.CommunityQandA);
+
+            Log("36.Verify that the question created by the admin appeared on the ‘Questions’ pane");
+            Log("   Select the book “Acts” and Chapter 3 from the dropdown");
+            user2.ClicksOn(CheckingBookPage.BookDropdown);
+            user2.ClicksOn(CheckingBookPage.SelectBook("Acts"));
+            user2.ClicksOn(CheckingBookPage.ChapterSelect);
+            user2.ClicksOn(CheckingBookPage.SelectChapter(3));
+            user2.WaitsForVisible(CheckingBookPage.SelectQuestion(1));
+
+            Log("37.Click on the ‘Add answer’ button");
+            user2.ClicksOn(CheckingBookPage.SelectQuestion(1));
+            user2.ClicksOn(CheckingBookPage.AddAnswerButton);
+
+            Log("38.Add text in the ‘Your answer’ text box");
+            string checkerAnswerText = "This is the checker's answer";
+            user2.SetsTextOfTo(CheckingBookPage.AnswerTextArea, checkerAnswerText);
+
+            Log("39.Click on the Save button");
+            user2.ClicksOn(CheckingBookPage.SaveAnswerButton);
+
+            Log("40.Verify that the answer is saved below the question");
+            string answerFromSf = user2.GetsTextOf(CheckingBookPage.AnswerText(1));
+            Assert.That(answerFromSf, Is.EqualTo(checkerAnswerText), "Answer matches what was set.");
+
+            Log("Admin");
+            Log("41.Click on the Manage questions from the navigation drawer");
+            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+
+            Log("42.Verify that the ‘Question’ count is appeared as 1");
+            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionCount).Trim() == "1");
+
+            Log("43.Verify that the ‘Answer’ count is appeared as 1");
+            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.AnswerCount).Trim() == "1");
+
+            Log("Community checker");
+            Log("44.Click on the ‘Add comment’ button below the answer");
+            user2.ClicksOn(CheckingBookPage.AddCommentButton(1));
+
+            Log("45.Enter the text in the ‘Your comment’ text box");
+            string myText = "My wonderful comment.";
+            user2.SetsTextOfTo(CheckingBookPage.CommentInput, myText);
+
+            Log("46.Click on the Save button");
+            user2.ClicksOn(CheckingBookPage.SaveCommentButton);
+
+            Log("47.Verify that the comment is saved");
+            user2.WaitsFor(() => user2.GetsTextOf(CheckingBookPage.CommentText(1)) == myText);
+
+            Log("Admin");
+            Log("48.Click on the Manage questions from the navigation drawer");
+            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+
+            Log("49.Verify that the ‘Comments’ count is appeared as ‘1’");
+            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.CommentCount).Trim() == "1");
+
+            Log("50.Click on the ‘Questions and Answers’ from the navigation menu");
+            m_User.ClicksOn(PageCommon.CommunityQandA);
+
+            Log("51.Verify that the answer added by the community checker user appeared");
+            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingBookPage.NumAnswersText).Contains("1 Answer"));
+
+            Log("52.Click on the ‘Like’ button of the checker user’s answer");
+            m_User.ClicksOn(CheckingBookPage.AnswerLikeButton(1));
+
+            Log("53.Click on the Manage questions from the navigation drawer");
+            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+
+            Log("54.Verify that the ‘Like’ count is appeared as ‘1’");
+            m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.LikeCount).Trim() == "1");
+
+            Log("55.Click on the ‘Questions and answers’ from the navigation drawer");
+            m_User.ClicksOn(PageCommon.CommunityQandA);
+
+            Log("56.Click on the ‘Archive’ button of the question");
+            m_User.ClicksOn(CheckingBookPage.ArchiveQuestionButton);
+
+            Log("57.Verify that the question is archived and cleared from the ‘Questions’ pane");
+            m_User.WaitsFor(() => m_User.GetsTextOf(CheckingBookPage.NumberQuestions).Contains("(0)"));
+
+            Log("    Shut down second browser.");
+            page2.CloseAsync().Wait();
+            context2.CloseAsync().Wait();
+            browser2.CloseAsync().Wait();
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK187_AnswerAndCommentCounts has completed!");
+        }
+
+
         /// <dokimiondate>9/15/25</dokimiondate>
         [Test]
         [Category("Daily")]
@@ -6193,7 +6365,7 @@ namespace SFTests
         /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK009_DummyTestcase() { }
 
-        /// <dokimiondate>12/12/25</dokimiondate>
+        /// <dokimiondate>1/16/26</dokimiondate>
         public void DOK010_DummyTestcase() { }
 
         /// <dokimiondate>7/25/25</dokimiondate>
@@ -6330,10 +6502,10 @@ namespace SFTests
         /// <dokimiondate>8/3/25</dokimiondate>
         public void DOK067_DummyTestcase() { }
 
-        /// <dokimiondate>8/3/25</dokimiondate>
+        /// <dokimiondate>1/16/26</dokimiondate>
         public void DOK068_DummyTestcase() { }
 
-        /// <dokimiondate>8/3/25</dokimiondate>
+        /// <dokimiondate>1/16/26</dokimiondate>
         public void DOK069_DummyTestcase() { }
 
         // This has been deprecated.
