@@ -33,7 +33,7 @@ DOK031,TC153,Done,Need to update per changes in Dokimion
 DOK032,TC154,Can’t do,Need two Paratext users
 DOK033,TC155,Can’t do,Can’t look up OTP on phone 
 DOK034,TC156,Can’t do,Need two Paratext users
-DOK035,TC157,Can’t do,Need to drive two browsers
+DOK035,TC157,Can’t do,Need two Paratext users
 DOK036,TC158,Done,
 DOK037,TC160,Can’t do,Need two Paratext users
 DOK038,TC161,Done,
@@ -75,7 +75,7 @@ DOK073,TC213,Can’t do,Need to interact with Paratext during test case executio
 DOK074,TC214,Can’t do,Need to interact with Paratext during test case execution
 DOK075,TC215,Done,
 DOK076,TC216,Deprecated,
-DOK077,TC246,Can’t do,Can’t control two different browsers simultaneously.
+DOK077,TC246,Done,
 DOK078,TC267,Can’t do,Can't select file in file system
 DOK079,TC268,Can’t do,Can't retrieve email invite.
 DOK080,TC269,Can’t do,Can't select file in file system

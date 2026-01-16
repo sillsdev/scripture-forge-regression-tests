@@ -7,10 +7,12 @@ using Newtonsoft.Json;
 using NUnit.Framework;
 using NUnit.Framework.Internal;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection.Metadata;
+using System.Reflection.PortableExecutable;
 using System.Threading;
 using System.Xml;
 using System.Xml.Linq;
@@ -2230,6 +2232,138 @@ namespace SFTests
             Log("DOK075_AllowAdminsToAnswerQuestions has completed!");
         }
 
+
+        /// <dokimiondate>8/3/25</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK077_TwoBrowsers()
+        {
+            // Was TestLodge TC246
+            Log("In DOK077_TwoBrowsers...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("Browser 1");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button for the \"Scripture Forge A\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("17.Click on the \"Edit & Review\" from the navigation menu.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl("/translate/");
+
+            Log("Browser 2");
+            Log("18.Open a web browser");
+            IPlaywright playwright = Playwright.CreateAsync().Result;
+            IBrowser browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            IBrowserContext context2 = browser2.NewContextAsync(ContextOptions).Result;
+
+            IPage page2 = context2.NewPageAsync().Result;
+            User user2 = new User(page2);
+            Task task2 = new Task(user2);
+
+            Log("19.Open the URL https://qa.scriptureforge.org/");
+            Log("20.Click on the \"Log in\" button.");
+            Log("21.Click \"Log in with Paratext\" on the login page.");
+            Log("22.Verify that the page redirected to the “Authorise Application” page");
+            Log("23.Enter the same Paratext email id used in Browser 1 and hit \"Enter\"");
+            Log("24.Verify that the page redirected to the “Google sign in” page");
+            Log("25.Click the Next button on the “Google sign in” page");
+            Log("26.Enter valid password and Click the Next button");
+            task2.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("27.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("28.Click the \"Connect\" button for the \"Scriptureforge QA B\" project.");
+            Log("29.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("30.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("31.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("32.Click on the \"Connect\" button.");
+            Log("33.Verify that the project is connected successfully.");
+            task2.ConnectToProject(Settings["DraftingProjectName"], null);
+
+            Log("34.Click on the \"Edit & Review\" from the navigation menu.");
+            user2.ClicksOn(PageCommon.TranslateEditAndReview);
+            user2.WaitsForUrl("/translate/");
+
+            Log("35.Click on the Profile icon in the header");
+            Log("36.Click on the Logout");
+            task2.LogsOut();
+
+            Log("37.Verify that the user is logged out and redirected to https://qa.scriptureforge.org/");
+            user2.WaitsForUrl(UrlBase, true);
+
+            Log("38.Click on the \"Log in\" button.");
+            Log("39.Click \"Log in with Paratext\" on the login page.");
+            Log("40.Verify that the page redirected to the “Authorise Application” page");
+            Log("41.Enter the same Paratext email id and hit \"Enter\"");
+            Log("42.Verify that the page redirected to the “Google sign in” page");
+            Log("43.Click the Next button on the “Google sign in” page");
+            Log("44.Enter valid password and Click the Next button");
+            Log("45.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            task2.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("46.Verify that the project “Scriptureforge QA B\" is focused and highlighted");
+            user2.WaitsFor(() => user2.GetsTextOf(ProjectsPage.ActiveProjectName).Contains(Settings["DraftingProjectName"]));
+
+            Log("Browser 1:");
+            Log("47.Reload the page");
+            m_User.RefreshesPage();
+
+            Log("48.Verify that the user stays on the “Scripture Forge A”");
+            Thread.Sleep(TimeSpan.FromSeconds(5));
+            Assert.That(m_User.GetsTextOf(PageCommon.ProjectName), Contains.Substring(ProjectName), "Correct project after refresh");
+
+            Log("Browser 2:");
+            Log("49.Click on the Profile icon in the header");
+            Log("50.Click on the Logout");
+            task2.LogsOut();
+
+            Log("51.Verify that the user is logged out and redirected to https://qa.scriptureforge.org/");
+            user2.WaitsForUrl(UrlBase, true);
+
+            Log("52.Click on the \"Log in\" button.");
+            Log("53.Click \"Log in with Paratext\" on the login page.");
+            Log("54.Verify that the page redirected to the “Authorise Application” page");
+            Log("55.Enter the same valid Paratext email id and hit \"Enter\"");
+            Log("56.Verify that the page redirected to the “Google sign in” page");
+            Log("57.Click the Next button on the “Google sign in” page");
+            Log("58.Enter valid password and Click the Next button");
+            Log("59.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            task2.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("60.Verify that the project “Scriptureforge QA A\" is now focused and highlighted");
+            user2.WaitsFor(() => user2.GetsTextOf(ProjectsPage.ActiveProjectName).Contains(ProjectName));
+
+            Log("Shut down second browser.");
+            page2.CloseAsync().Wait();
+            context2.CloseAsync().Wait();
+            browser2.CloseAsync().Wait();
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK077_TwoBrowsers has completed!");
+        }
 
 
         /// <dokimiondate>8/15/25</dokimiondate>
@@ -6218,9 +6352,6 @@ namespace SFTests
         // This has been deprecated.
         /// <dokimiondate>8/3/25</dokimiondate>
         public void DOK076_DummyTestcase() { }
-
-        /// <dokimiondate>8/3/25</dokimiondate>
-        public void DOK077_DummyTestcase() { }
 
         /// <dokimiondate>8/3/25</dokimiondate>
         public void DOK078_DummyTestcase() { }
