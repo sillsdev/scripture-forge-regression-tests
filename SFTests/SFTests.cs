@@ -5391,7 +5391,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>1/23/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK236_VerifyNoteComment()
@@ -5404,53 +5404,46 @@ namespace SFTests
             Log("   Automation does none of the above; it uses an existing Paratext project.");
 
             Log("Action steps");
-            Log("1. Open the URL https://qa.scriptureforge.org/ in any browser.");
-            Log("2. Click the Login button on the “landing” page.");
-            Log("3. Click the “Log In With Paratext” button.");
-            Log("4. Enter the project admin credentials.");
-            Log("5. Verify that the user is logged in successfully.");
-            Log("6. Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
-            Log("   Navigate to the “Connect-Project” page");
-            ConnectProjectPage.NavigateToConnectToProject(m_User);
-
-            Log("7. Click \"Connect\" on the \"Sample French\" project.");
-            Log("8. Verify that the page is redirected to the \"Connect Paratext Project\" page.");
-            Log("9. Select \"DBL resources\" or any project from the \"Source Text (optional)\" dropdown list.");
-            Log("10. Verify that the \"Enable Community Checking\" checkbox is checked.");
-            Log("11. Click the \"Connect\" button.");
-            Log("12. Wait a few minutes");
-            Log("13. Verify that the project is connected successfully");
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button on the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully");
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
-            Log("14.    Click on “Edit and Review” in the navigation bar");
+            Log("17.    Click on “Edit and Review” in the navigation bar");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
 
-            Log("15.    Select the book and chapter from the dropdown in the header that has a note icon");
+            Log("18.    Select the book “Genesis” and Chapter 1 from the dropdown.");
             m_User.ClicksOn(TranslatePage.BookSelector);
             m_User.ClicksOn(TranslatePage.SelectBook("Mark"));
 
-            Log("16.    Verify the note icon appeared on the word");
+            Log("19.    Verify that the note created in the Paratext appeared");
             m_User.WaitsForVisible(TranslatePage.TargetVerseNote(1, 1));
 
-            Log("17.    Verify the note icon type that is selected in the PT");
-            ;       // TODO
+            Log("20.    Verify the same note symbol that selected in PT appeared");
+            m_User.WaitsFor(() => m_User.GetsAttributeOf(TranslatePage.TargetVerseNote(1, 1),"style").Contains("01flag1.png"));
 
-            Log("18.    Verify the note icon appeared in an unread state");
-            m_User.WaitsFor(() =>
-            {
-                string noteClass = m_User.GetsAttributeOf(TranslatePage.TargetVerseNote(1, 1), "class");
-                return noteClass.Contains("note-thread-highlight");
-            });
-
-            Log("19.    Click on the note icon");
+            Log("21.    Click on the note icon");
             m_User.ClicksOn(TranslatePage.TargetVerseNote(1, 1));
 
-            Log("20.    Verify the note dialog appeared");
+            Log("       Verify the note dialog appeared");
             m_User.WaitsForVisible(TranslatePage.NotesDialog);
 
-            Log("21.    Verify the comment appeared along with the username and timestamp");
+            Log("22.    Verify that the comment added in PT appeared in the dialog boxp");
             m_User.WaitsForVisible(TranslatePage.NoteCommentText);
             string text = m_User.GetsTextOf(TranslatePage.NoteCommentText);
             Assert.That(text, Contains.Substring("A comment on the note."), "Note should have correct comment.");
@@ -5459,18 +5452,11 @@ namespace SFTests
             text = m_User.GetsTextOf(TranslatePage.NoteCommentDate);
             Assert.That(text, Contains.Substring("Jan 6, 2025"), "Note should have correct date.");
 
-            Log("22.    Close the note dialog by clicking the \"Close\" button");
+            Log("       Close the note dialog by clicking the \"Close\" button");
             m_User.ClicksOn(PageCommon.CloseButton);
 
-            Log("23.    Verify the note icon appeared in a read state");
-            m_User.WaitsFor(() =>
-            {
-                string noteClass = m_User.GetsAttributeOf(TranslatePage.TargetVerseNote(1, 1), "class");
-                return false == noteClass.Contains("note-thread-highlight");
-            });
-
-            Log("24.    Logout from the Project Administrator");
-            Log("We don't log out so the Admin can delete the project.");
+            Log("       Wait for note dialog to close");
+            m_User.WaitsFor(() => m_User.AsksIsVisible(TranslatePage.NoteCommentText) == false);
 
             Log("Cleanup Steps:");
             Log("     Delete the project.");
