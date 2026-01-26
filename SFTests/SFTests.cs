@@ -4517,7 +4517,7 @@ namespace SFTests
             Log("11.Click 'Connect' on the project 'Sample French'.");
             Log("12.Verify that the page is redirected to the 'Connect Paratext Project' page.");
             Log("13.Select the DBL resources or any project from the Source text(optional) dropdown list.");
-            Log("1.Verify that the 'Enable Community Checking' checkbox is checked.");
+            Log("14.Verify that the 'Enable Community Checking' checkbox is checked.");
             Log("15.Click the “Connect” button.");
             Log("16.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
@@ -4785,10 +4785,9 @@ namespace SFTests
         }
 
 
-        // BROKEN: Dokimion needs to be updated per changes to product.
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>1/23/26</dokimiondate>
         [Test]
-        [Category("Broken")]
+        [Category("Daily")]
         public void DOK230_ShareFeatureTranslator()
         {
             // Was TestLodge TC111
@@ -4799,69 +4798,130 @@ namespace SFTests
             Log("   Automation does none of the above; it uses an existing Paratext project.");
 
             Log("Action steps");
-            Log("1. Open the URL https://qa.scriptureforge.org/ in any browser.");
-            Log("2. Click the Login button on the “landing” page.");
-            Log("3. Click the “Log In With Paratext” button.");
-            Log("4. Enter the project admin credentials.");
-            Log("5. Verify that the user is logged in successfully.");
-            Log("6. Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click the 'Login' button.");
+            Log("4.Click on the 'Login with Paratext' on the login page.");
+            Log("4.Enter the Paratext credentials and click 'Login'.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
-            Log("   Navigate to the “Connect-Project” page");
-            ConnectProjectPage.NavigateToConnectToProject(m_User);
-
-            Log("7. Click \"Connect\" on the \"Sample French\" project.");
-            Log("8. Verify that the page is redirected to the \"Connect Paratext Project\" page.");
-            Log("9. Select \"DBL resources\" or any project from the \"Source Text (optional)\" dropdown list.");
-            Log("10. Verify that the \"Enable Community Checking\" checkbox is checked.");
-            Log("11. Click the \"Connect\" button.");
-            Log("12. Verify that the project is connected successfully");
+            Log("10.Verify that the user lands on the 'My projects' page upon successful login.");
+            Log("11.Click 'Connect' on the project 'Sample French'.");
+            Log("12.Verify that the page is redirected to the 'Connect Paratext Project' page.");
+            Log("13.Select the DBL resources or any project from the Source text(optional) dropdown list.");
+            Log("14.Verify that the 'Enable Community Checking' checkbox is checked.");
+            Log("15.Click the “Connect” button.");
+            Log("16.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true);
 
-            Log("13.Navigate to the Setting page.");
+            Log("17.Navigate to the Setting page.");
             m_User.ClicksOn(PageCommon.Settings);
 
-            Log("14.Check the “Allow users of Translate to invite others” box under “User Invites” section");
-//            m_User.ClicksOn(SettingsPage.UserTranslateInviteCheckbox);
+            Log("18.Check the “Allow viewers to invite viewers” checkbox under the ‘Scripture Forge guests’ section");
+            m_User.ClicksOn(SettingsPage.AllowViewersToInviteViewers);
 
-            Log("15.Verify the green tick mark is displayed.");
-//            m_User.WaitsForVisible(SettingsPage.UserTranslateInviteCheckboxTickMark);
+            Log("19.Verify the green tick mark is displayed.");
+            m_User.WaitsForVisible(SettingsPage.AllowViewersTickMark);
 
-            Log("16.Navigate to the Users page by clicking on the Users menu.");
+            Log("20.Navigate to the Users page by clicking on the Users menu.");
             m_User.ClicksOn(PageCommon.Users);
 
-            Log("17.Open the Share dialog by clicking the \"Share\" button.");
+            Log("21.Open the Share dialog by clicking the \"Share\" button.");
             m_User.ClicksOn(UsersPage.ShareLinkButton);
             m_User.WaitsForVisible(ShareDialog.DialogTitle);
             // If I fly through these steps, sometimes the link can't be used by multiple people
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
 
-            Log("18.Click the \"Change\" button and then select \"Viewer\" in the Public.");
+            Log("22.Click the \"Change\" button and then select \"Viewer\" in the Public.");
             m_User.ClicksOn(ShareDialog.ChangeRoleButton);
             m_User.WaitsForVisible(ShareDialog.ViewerChoice);
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
             m_User.ClicksOn(ShareDialog.ViewerChoice);
 
-            Log("19.Click the \"Change\" button and then select \"Anyone with the link\" in the Group.");
+            Log("23.Click the \"Change\" button and then select \"Anyone with the link\" in the Group.");
             m_User.ClicksOn(ShareDialog.ChangeNumLinkUsersButton);
             m_User.WaitsForVisible(ShareDialog.AnyoneChoice);
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
             m_User.ClicksOn(ShareDialog.AnyoneChoice);
 
-            Log("20.Verify the “App notice” message should not appear about the URL information");
+            Log("24.Verify the “App notice” message should not appear about the URL information");
             m_User.WaitsFor(() => m_User.AsksIsVisible(ShareDialog.AppNotice) == false);
 
-            Log("21.Click the \"Change\" button and then select \"only the recipient\" in the Group.");
+            Log("25.Click the \"Change\" button and then select \"only the recipient\" in the Group.");
             m_User.ClicksOn(ShareDialog.ChangeNumLinkUsersButton);
             m_User.WaitsForVisible(ShareDialog.OnlyRecipientChoice);
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
             m_User.ClicksOn(ShareDialog.OnlyRecipientChoice);
 
-            Log("22.Verify the “App notice” message should appear about the URL information");
+            Log("26.Verify the “App notice” message should appear about the URL information");
             m_User.WaitsForVisible(ShareDialog.AppNotice);
 
-            Log("23.Close the share dialog by clicking the \"X\" button.");
+            Log("27.Click “Change” button in the invitation and select “English (US)”");
+            m_User.WaitsForVisible(ShareDialog.ChangeLanguageButton);
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            m_User.ClicksOn(ShareDialog.ChangeLanguageButton);
+
+            m_User.WaitsForVisible(ShareDialog.EnglishUSChoice);
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            m_User.ClicksOn(ShareDialog.EnglishUSChoice);
+
+            Log("28.Copy the link by clicking on the ‘Copy Link’ button");
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            m_User.ClicksOn(ShareDialog.CopyLinkButton);
+
+            Log("29.Verify that ‘Link copied to clipboard’ snackbar message appeared");
+            m_User.WaitsForVisible(ShareDialog.SnackBar);
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            string text = m_User.GetsTextOf(ShareDialog.SnackBar);
+            Assert.That(text.Contains("Link copied to clipboard"));
+
+            Log("     Get link from clipboard");
+            string? link = ClipboardService.GetText();
+            Assert.That(string.IsNullOrEmpty(link), Is.False, "We should get a link from clipboard");
+
+            Log("30.Close the share dialog by clicking the \"X\" button.");
             m_User.ClicksOn(ShareDialog.CloseButton);
+
+
+            Log("As a viewer user.");
+            Log("31.    Open a web browser");
+            IPlaywright playwright = Playwright.CreateAsync().Result;
+            IBrowser browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            IBrowserContext context2 = browser2.NewContextAsync(ContextOptions).Result;
+
+            IPage page2 = context2.NewPageAsync().Result;
+            User user2 = new User(page2);
+            Task task2 = new Task(user2);
+
+            Log("32.    Paste the invitation URL copied by the Admin.");
+            Log("33.    Verify that the user lands on the Join project page.");
+            Log("34.    Enter the user name in the Name input field.");
+            Log("35.    Click on the Join button.");
+#pragma warning disable CS8604  // We check for null above
+            task2.LogsInWithLink(Settings["CheckerName"], link, urlSuffix: TranslatePage.UrlSuffix);
+#pragma warning restore CS8604
+            Log("36.    Verify that the user joined the project successfully.");
+            user2.WaitsForVisible(PageCommon.TranslateEditAndReview);
+
+            Log("37.    Click on the \"Edit & review\" from the navigation menu.");
+            user2.ClicksOn(PageCommon.TranslateEditAndReview);
+
+            Log("38.    Verify that the share icon appears above the quill box ");
+            user2.WaitsForVisible(TranslatePage.ShareButton);
+
+            Log("       Log out from the Viewer user.");
+            task2.LogsOut();
+
+            Log("Shut down second browser.");
+            page2.CloseAsync().Wait();
+            context2.CloseAsync().Wait();
+            browser2.CloseAsync().Wait();
+
 
             Log("Cleanup steps:");
             Log("     Delete the project.");
@@ -4981,7 +5041,9 @@ namespace SFTests
             Log("3.Verify that the user lands on the Join project page.");
             Log("4.Enter the user name in the Name input field.");
             Log("5.Click on the Join button.");
+#pragma warning disable CS8604  // We check for null above
             m_Task.LogsInWithLink(Settings["CheckerName"], link);
+#pragma warning restore CS8604
 
             Log("6.Verify that the user joined the project successfully.");
             m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName).Contains(Settings["ProjectName"]));
@@ -6753,7 +6815,7 @@ namespace SFTests
         /// <dokimiondate>9/12/25</dokimiondate>
         public void DOK221_DummyTestcase() { }
 
-        /// <dokimiondate>9/12/25</dokimiondate>
+        /// <dokimiondate>1/23/26</dokimiondate>
         public void DOK222_DummyTestcase() { }
 
         /// <dokimiondate>9/12/25</dokimiondate>
@@ -6775,16 +6837,16 @@ namespace SFTests
         /// <dokimiondate>11/14/25</dokimiondate>
         public void DOK229_FilterUsers() { }
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>1/23/26</dokimiondate>
         public void DOK235_DummyTestcase() { }
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>1/23/26</dokimiondate>
         public void DOK237_DummyTestcase() { }
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>1/23/26</dokimiondate>
         public void DOK238_DummyTestcase() { }
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>1/23/26</dokimiondate>
         public void DOK239_DummyTestcase() { }
 
         /// <dokimiondate>12/2/24</dokimiondate>
