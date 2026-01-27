@@ -174,8 +174,8 @@ DOK205,TC66,Can’t do,Requires interaction with Paratext to verify sync with tw
 DOK206,TC68,,Sent email to Santhosh 1/27/26.
 DOK207,TC71,Won't do,I don’t want to create another project.
 DOK208,TC73,Done,
-DOK209,TC74,,
-DOK210,TC75,,
+DOK209,TC74,Won't do,We select related source on almost every test.
+DOK210,TC75,Done,
 DOK211,TC76,,
 DOK212,TC86,,
 DOK213,TC88,Done,

@@ -4334,6 +4334,82 @@ namespace SFTests
         /// <dokimiondate>12/12/25</dokimiondate>
         [Test]
         [Category("Daily")]
+        public void DOK210_ChangeSourceProject()
+        {
+            // Was TestLodge TC075
+            Log("In DOK210_ChangeSourceProject...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button on the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("17.Click on Edit &Review from the navigation menu.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl("/translate/");
+
+            Log("18.Verify that the selected DBL resource “FRC97” appears in the left pane(Source Project)");
+            m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.SourceProjectTab).Contains(Settings["SourceProjectName"]));
+
+            Log("19.Click on Settings from the navigation menu");
+            m_User.ClicksOn(PageCommon.Settings);
+            m_User.WaitsForUrl(SettingsPage.UrlSuffix);
+
+            Log("20.Verify that the DBL resource “FRC97 – Français courant 97 final version” appears in the Source Text(optional) dropdown below Translate.");
+            m_User.WaitsFor(() => m_User.GetsInputValueOf(SettingsPage.SourceTextInput).Contains(Settings["SourceProjectName"]));
+
+            Log("21.Remove “FRC97 – Français courant 97 final version” from the Source Text(optional) dropdown.");
+            m_User.SetsTextOfTo(SettingsPage.SourceTextInput, "");
+
+            Log("22.Verify that the resource is removed from the Source Text(optional) dropdown.");
+            string x = m_User.GetsInputValueOf(SettingsPage.SourceTextInput);
+            m_User.WaitsFor(() => m_User.GetsInputValueOf(SettingsPage.SourceTextInput) == "");
+
+            Log("23.Select  “DHH94 - Spanish: Dios Habla Hoy DC Edición Estándar” DBL resource from the Source Text(optional) dropdown.");
+            m_User.SetsTextOfTo(SettingsPage.SourceTextInput, Settings["DraftingProjectShortName"]);
+            m_User.PressKey((char)ConsoleKey.Enter);
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+            m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+
+            Log("24.Click on Edit &Review from the navigation menu.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl("/translate/");
+
+            Log("25.Verify that the selected DBL resource “DHH94” appears in the left pane(Source Project)");
+            m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.SourceProjectTab).Contains(Settings["DraftingProjectShortName"]));
+
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK210_ChangeSourceProject has completed!");
+        }
+
+
+        /// <dokimiondate>12/12/25</dokimiondate>
+        [Test]
+        [Category("Daily")]
         public void DOK213_CheckSettingsAfterNavigation()
         {
             // Was TestLodge TC88

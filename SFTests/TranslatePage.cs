@@ -32,6 +32,8 @@ namespace SFTests
         public static string SourcePane = "//*[@id='source-text-area']";
         public static string TargetPane = "//*[@id='target-text-area']";
 
+        public static string SourceProjectTab = SourcePane + "//app-tab-header[1]";
+        public static string TargetProjectTab = TargetPane + "//app-tab-header[1]";
         public static string TargetAddTab = TargetPane + "//app-tab-header[2]";
         public static string BiblicalTermsChoice = "//*[text() = 'Biblical Terms']//ancestor::button";
         public static string HistoryChoice = "//*[text() = 'History']//ancestor::button";
