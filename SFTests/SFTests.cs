@@ -1,23 +1,14 @@
 // #define PLAYWRIGHT_TRACING
 
 using Microsoft.Playwright;
-using Microsoft.VisualStudio.TestPlatform.CommunicationUtilities;
-using Microsoft.VisualStudio.TestPlatform.CommunicationUtilities.Resources;
 using Newtonsoft.Json;
 using NUnit.Framework;
 using NUnit.Framework.Internal;
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Numerics;
-using System.Reflection.Metadata;
-using System.Reflection.PortableExecutable;
 using System.Threading;
-using System.Xml;
-using System.Xml.Linq;
 using TextCopy;     // For ClipboardService
 
 namespace SFTests
@@ -360,26 +351,13 @@ namespace SFTests
                 m_User.ClicksOn(PageCommon.EnglishUS);
                 m_User.WaitsFor(() => false == m_User.AsksIsVisible(PageCommon.EnglishUS));
             }
-            //if (m_User.AsksIsVisible(PageCommon.TranslateSection))
-            //{
-            //    string currentLanguage = m_User.GetsTextOf(PageCommon.TranslateSection);
-            //    if (false == currentLanguage.Contains("Translate"))
-            //    {
-            //        // if not, set it to English
-            //        Log($"Changing UI language from {currentLanguage} to US English");
-            //        m_User.ClicksOn(PageCommon.LanguageMenu);
-            //        m_User.WaitsForVisible(PageCommon.EnglishUS);
-            //        Thread.Sleep(TimeSpan.FromSeconds(1));
-            //        m_User.ClicksOn(PageCommon.EnglishUS);
-            //        m_User.WaitsFor(() => false == m_User.AsksIsVisible(PageCommon.EnglishUS));
-            //    }
-            //}
         }
 
         [TearDown]
         public void TeardownAfterEachTest()
         {
             Log("In TeardownAfterEachTest()");
+            Log("URL at end of test case: " + m_User.CurrentUrl);
 
             // A failure might be caused by an unexpected error showing up
             if (m_User.AsksIsVisible(PageCommon.ProjectErrorDialogTitle))
@@ -4286,6 +4264,70 @@ namespace SFTests
             TryToDeleteCurrentProject();
 
             Log("DOK202_PageNotFound has completed!");
+        }
+
+
+        /// <dokimiondate>12/2/24</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK208_ShowNotes()
+        {
+            // Was TestLodge TC073
+            Log("In DOK208_ShowNotes...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action Steps:");
+            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/. ");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click on the \"Login with Paratext\" on the login page.");
+            Log("4.Enter the Paratext admin credentials and click \"Login\".");
+            Log("5.Verify that the admin user is logged in successfully.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("7.Click \"Connect\" on the project \"French target\".");
+            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Select the DBL resources or any project as the Source project.");
+            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("11.Click on the “Connect” button");
+            Log("12.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("13.Navigate to the “Edit & review” page");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl("/translate/");
+
+            Log("14.Select the book and chapter from the dropdown in the header that has note icons");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
+
+            m_User.ClicksOn(TranslatePage.ChapterSelector);
+            m_User.ClicksOn(TranslatePage.SelectChapter(2));
+
+            Log("15.Verify that the notes added in the PT should appear without any issues.");
+            m_User.WaitsFor(() => m_User.GetsAttributeOf(TranslatePage.TargetVerseNote(2, 1, 1), "style").Contains("flag1.png"));
+            m_User.WaitsFor(() => m_User.GetsAttributeOf(TranslatePage.TargetVerseNote(2, 2, 1), "style").Contains("tag1.png"));
+
+            m_User.ClicksOn(TranslatePage.TargetVerseNote(2, 1, 1));
+            m_User.WaitsForVisible(TranslatePage.NotesDialog);
+            m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.NoteTextText).Contains("Note 1 with flag."));
+            m_User.ClicksOn(TranslatePage.CloseButton);
+            m_User.WaitsFor(() => m_User.AsksIsVisible(TranslatePage.NotesDialog) == false);
+
+            m_User.ClicksOn(TranslatePage.TargetVerseNote(2, 2, 1));
+            m_User.WaitsForVisible(TranslatePage.NotesDialog);
+            m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.NoteTextText).Contains("Note 2 with label icon."));
+            m_User.ClicksOn(TranslatePage.CloseButton);
+            m_User.WaitsFor(() => m_User.AsksIsVisible(TranslatePage.NotesDialog) == false);
+
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK208_ShowNotes has completed!");
         }
 
 

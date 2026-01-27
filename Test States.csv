@@ -168,12 +168,12 @@ DOK199,TC56,Deprecated,I can’t move the slide to change the %.
 DOK200,TC57,Deprecated,“Translation Suggestions” feature has been removed.
 DOK201,TC58,Done,
 DOK202,TC59,Done,
-DOK203,TC60,,
+DOK203,TC60,Can’t do,Requires interaction with Paratext to delete a book
 DOK204,TC64,Deprecated,
-DOK205,TC66,,
-DOK206,TC68,,
-DOK207,TC71,,
-DOK208,TC73,,
+DOK205,TC66,Can’t do,Requires interaction with Paratext to verify sync with two users
+DOK206,TC68,,Sent email to Santhosh 1/27/26.
+DOK207,TC71,Won't do,I don’t want to create another project.
+DOK208,TC73,Done,
 DOK209,TC74,,
 DOK210,TC75,,
 DOK211,TC76,,
