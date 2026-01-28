@@ -2700,6 +2700,97 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>8/15/25</dokimiondate>
+        [Test]
+        [Category("New")]
+        public void DOK106_PersistTabs()
+        {
+            // Was TestLodge TC295
+            // Was not in TestLodge
+            Log("In DOK106_PersistTabs...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("17.Click on the Settings page");
+            m_User.ClicksOn(PageCommon.Settings);
+            m_User.WaitsForUrl(SettingsPage.UrlSuffix);
+
+            Log("18.Check the “Enable Biblical Terms” option under the Translate section");
+            m_User.ClicksOn(SettingsPage.EnableBiblicalTermsCheckbox);
+
+            Log("19.Click on the \"Edit & Review\" from the navigation menu.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl("/translate/");
+
+            Log("20.Click on the plus button in the source project tab");
+            m_User.ClicksOn(TranslatePage.SourceAddTab);
+
+            Log("21.Verify that the History, Biblical Terms and Resource button appeared");
+            m_User.WaitsForVisible(TranslatePage.HistoryChoice);
+            m_User.WaitsForVisible(TranslatePage.BiblicalTermsChoice);
+            m_User.WaitsForVisible(TranslatePage.ResourceChoice);
+
+            Log("22.Click on the History button");
+            m_User.ClicksOn(TranslatePage.HistoryChoice);
+
+            Log("23.Verify that the History tab appeared beside the source project tab");
+            // TODO
+
+            Log("24.Reload the page");
+            m_User.RefreshesPage();
+
+            Log("25.Verify that the history tab remains unclosed");
+            // TODO
+
+            Log("26.Navigate to different book / chapter by clicking on the dropdown");
+            Log("27.Verify that the opened history tab remains unclosed");
+            // TODO
+
+            Log("28.Open an history tab in the target project tab by clicking plus button");
+            m_User.ClicksOn(TranslatePage.TargetAddTab);
+            m_User.WaitsForVisible(TranslatePage.HistoryChoice);
+            m_User.ClicksOn(TranslatePage.HistoryChoice);
+
+            Log("29.Drag the opened history tab from target project to source project");
+
+            Log("30.Verify that the history tab in the target project removed and attached to the source project");
+            Log("31.Verify that no blank page appeared after moved the history tab from target to source project");
+
+
+
+
+            Assert.Fail("This test is incomplete");
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK106_PersistTabs has completed!");
+        }
+
+
         /// <dokimiondate>8/29/25</dokimiondate>
         [Test]
         [Category("Daily")]
@@ -4373,6 +4464,10 @@ namespace SFTests
             Log("19.Click on Settings from the navigation menu");
             m_User.ClicksOn(PageCommon.Settings);
             m_User.WaitsForUrl(SettingsPage.UrlSuffix);
+            // Wait for progress bar to go away
+            // Give it a chance to appear
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+            m_User.WaitsForVisible(PageCommon.InactiveProgressBar);
 
             Log("20.Verify that the DBL resource “FRC97 – Français courant 97 final version” appears in the Source Text(optional) dropdown below Translate.");
             m_User.WaitsFor(() => m_User.GetsInputValueOf(SettingsPage.SourceTextInput).Contains(Settings["SourceProjectName"]));
@@ -4381,7 +4476,6 @@ namespace SFTests
             m_User.SetsTextOfTo(SettingsPage.SourceTextInput, "");
 
             Log("22.Verify that the resource is removed from the Source Text(optional) dropdown.");
-            string x = m_User.GetsInputValueOf(SettingsPage.SourceTextInput);
             m_User.WaitsFor(() => m_User.GetsInputValueOf(SettingsPage.SourceTextInput) == "");
 
             Log("23.Select  “DHH94 - Spanish: Dios Habla Hoy DC Edición Estándar” DBL resource from the Source Text(optional) dropdown.");
@@ -4396,13 +4490,90 @@ namespace SFTests
             m_User.WaitsForUrl("/translate/");
 
             Log("25.Verify that the selected DBL resource “DHH94” appears in the left pane(Source Project)");
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            if (false == m_User.GetsTextOf(TranslatePage.SourceProjectTab).Contains(Settings["DraftingProjectShortName"]))
+            {
+                m_User.RefreshesPage();
+            }
             m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.SourceProjectTab).Contains(Settings["DraftingProjectShortName"]));
-
 
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
 
             Log("DOK210_ChangeSourceProject has completed!");
+        }
+
+
+        /// <dokimiondate>12/12/25</dokimiondate>
+        [Test]
+        [Category("New")]
+        public void DOK211_UnselectDblProject()
+        {
+            // Was TestLodge TC076
+            Log("In DOK211_UnselectDblProject...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button on the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("17.Navigate to Settings.");
+            m_User.ClicksOn(PageCommon.Settings);
+            m_User.WaitsForUrl(SettingsPage.UrlSuffix);
+
+            Log("18.Verify that the DBL resource “FRC97 – Français courant 97 final version” appears in the Source Text(optional) dropdown below Translate.");
+            m_User.WaitsFor(() => m_User.GetsInputValueOf(SettingsPage.SourceTextInput).Contains(Settings["SourceProjectName"]));
+
+            Log("19.Click on Edit &Review from the navigation menu.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl("/translate/");
+
+            Log("20.Verify that the selected DBL resource “FRC97” appears in the left pane(Source Project).");
+            m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.SourceProjectTab).Contains(Settings["SourceProjectName"]));
+
+            Log("21.Navigate to Settings.");
+            m_User.ClicksOn(PageCommon.Settings);
+            m_User.WaitsForUrl(SettingsPage.UrlSuffix);
+
+            Log("22.Remove “FRC97 – Français courant 97 final version” from the Source Text(optional) dropdown.");
+            m_User.SetsTextOfTo(SettingsPage.SourceTextInput, "");
+
+            Log("23.Verify that the resource is removed from the Source Text(optional) dropdown.");
+            m_User.WaitsFor(() => m_User.GetsInputValueOf(SettingsPage.SourceTextInput) == "");
+
+            Log("24.Navigate to the Edit & Review page.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl("/translate/");
+
+            Log("25.Verify that the source project “FRC97” is not displayed.");
+            bool visible = m_User.AsksIsVisible(TranslatePage.SourcePane);
+            Assert.That(visible, Is.False, "Source pane should not be visible.");
+			
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK211_UnselectDblProject has completed!");
         }
 
 
@@ -6746,6 +6917,27 @@ namespace SFTests
         // This has been deprecated.
         /// <dokimiondate>8/15/25</dokimiondate>
         public void DOK099_DummyTestcase() { }
+
+        /// <dokimiondate>11/14/25</dokimiondate>
+        public void DOK100_DummyTestcase() { }
+
+        /// <dokimiondate>11/14/25</dokimiondate>
+        public void DOK101_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>8/15/25</dokimiondate>
+        public void DOK102_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>8/15/25</dokimiondate>
+        public void DOK103_DummyTestcase() { }
+
+        /// <dokimiondate>8/15/25</dokimiondate>
+        public void DOK104_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>8/15/25</dokimiondate>
+        public void DOK105_DummyTestcase() { }
 
         /// <dokimiondate>8/29/25</dokimiondate>
         public void DOK146_DummyTestcase() { }

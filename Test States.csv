@@ -98,16 +98,16 @@ DOK096,TC285,Won’t do,We do Send/Receives in other test cases.
 DOK097,TC286,Done,
 DOK098,TC287,Deprecated,
 DOK099,TC288,Deprecated,
-DOK100,,,
-DOK101,,,
-DOK102,,,
-DOK103,,,
-DOK104,,,
-DOK105,,,
-DOK106,,,
-DOK107,,,
-DOK108,,,
-DOK109,,,
+DOK100,TC289,Can’t do,I can’t verify “generated draft” is correct.
+DOK101,TC290,Won’t do,I don’t want to wait for drafts to be generated.
+DOK102,TC291,Deprecated,
+DOK103,TC292,Deprecated,
+DOK104,TC293,Won’t do,I don’t want to wait for drafts to be generated.
+DOK105,TC294,Deprecated,
+DOK106,TC295,,
+DOK107,TC296,,
+DOK108,TC297,,
+DOK109,TC298,,
 ,,,
 ,,,
 ,,,
@@ -177,7 +177,7 @@ DOK208,TC73,Done,
 DOK209,TC74,Won't do,We select related source on almost every test.
 DOK210,TC75,Done,
 DOK211,TC76,,
-DOK212,TC86,,
+DOK212,TC86,Can’t do,Requires interaction with Paratext to verify text added in SF shows in Paratext
 DOK213,TC88,Done,
 DOK214,TC89,Done,
 DOK215,TC90,Done,
@@ -213,8 +213,8 @@ DOK244,TC126,Can’t do,Requires interaction with Paratext to un-resolve a note
 DOK245,TC127,Can’t do,Requires interaction with Paratext to see a note conflict
 DOK246,TC128,Done,Has some TODO’s.
 DOK247,TC129,Can’t do,Requires interaction with Paratext to delete a note
-DOK248,TC131,,
-DOK249,TC132,,
+DOK248,TC131,,Can we see “unread” state of a note in SF?
+DOK249,TC132,,Can we see “unread” state of a note in SF?
 DOK250,TC133,Can’t do,Requires interaction with Paratext to delete text for a note
 DOK251,TC173,Can’t do,Requires interaction with Paratext to resolve a note
 DOK252,TC175,Can’t do,Requires interaction with Paratext to change note icon type
