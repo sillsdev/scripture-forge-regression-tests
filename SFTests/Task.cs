@@ -123,6 +123,12 @@ namespace SFTests
                     if (m_User.AsksIsVisible(LoginPages.ParatextAcceptButton))
                     {
                         SFTests.Log("Click 'Accept'");
+                        // Just do actionability checks (attempt to fix clicking not taking effect)
+                        options.Trial = true;
+                        m_User.ClicksOn(LoginPages.ParatextAcceptButton, null, options);
+                        Thread.Sleep(TimeSpan.FromSeconds(2));
+                        // Now, do the actual click
+                        options.Trial = false;
                         m_User.ClicksOn(LoginPages.ParatextAcceptButton, null, options);
                     }
                     m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);

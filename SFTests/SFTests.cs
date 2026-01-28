@@ -4305,24 +4305,23 @@ namespace SFTests
             m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
 
             m_User.ClicksOn(TranslatePage.ChapterSelector);
-            m_User.ClicksOn(TranslatePage.SelectChapter(2));
+            m_User.ClicksOn(TranslatePage.SelectChapter(5));
 
             Log("15.Verify that the notes added in the PT should appear without any issues.");
-            m_User.WaitsFor(() => m_User.GetsAttributeOf(TranslatePage.TargetVerseNote(2, 1, 1), "style").Contains("flag1.png"));
-            m_User.WaitsFor(() => m_User.GetsAttributeOf(TranslatePage.TargetVerseNote(2, 2, 1), "style").Contains("tag1.png"));
+            m_User.WaitsFor(() => m_User.GetsAttributeOf(TranslatePage.TargetVerseNote(5, 1, 1), "style").Contains("flag1.png"));
+            m_User.WaitsFor(() => m_User.GetsAttributeOf(TranslatePage.TargetVerseNote(5, 2, 1), "style").Contains("tag1.png"));
 
-            m_User.ClicksOn(TranslatePage.TargetVerseNote(2, 1, 1));
+            m_User.ClicksOn(TranslatePage.TargetVerseNote(5, 1, 1));
             m_User.WaitsForVisible(TranslatePage.NotesDialog);
             m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.NoteTextText).Contains("Note 1 with flag."));
             m_User.ClicksOn(TranslatePage.CloseButton);
             m_User.WaitsFor(() => m_User.AsksIsVisible(TranslatePage.NotesDialog) == false);
 
-            m_User.ClicksOn(TranslatePage.TargetVerseNote(2, 2, 1));
+            m_User.ClicksOn(TranslatePage.TargetVerseNote(5, 2, 1));
             m_User.WaitsForVisible(TranslatePage.NotesDialog);
             m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.NoteTextText).Contains("Note 2 with label icon."));
             m_User.ClicksOn(TranslatePage.CloseButton);
             m_User.WaitsFor(() => m_User.AsksIsVisible(TranslatePage.NotesDialog) == false);
-
 
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
