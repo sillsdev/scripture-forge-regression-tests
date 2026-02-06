@@ -2757,17 +2757,24 @@ namespace SFTests
             m_User.ClicksOn(TranslatePage.HistoryChoice);
 
             Log("23.Verify that the History tab appeared beside the source project tab");
-            // TODO
+            m_User.WaitsForVisible(TranslatePage.HistoryTab);
 
             Log("24.Reload the page");
             m_User.RefreshesPage();
 
             Log("25.Verify that the history tab remains unclosed");
-            // TODO
+            // Give it a chance to go away
+            Thread.Sleep(TimeSpan.FromSeconds(5));
+            m_User.WaitsForVisible(TranslatePage.HistoryTab);
 
             Log("26.Navigate to different book / chapter by clicking on the dropdown");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Mark"));
+
             Log("27.Verify that the opened history tab remains unclosed");
-            // TODO
+            // Give it a chance to go away
+            Thread.Sleep(TimeSpan.FromSeconds(5));
+            m_User.WaitsForVisible(TranslatePage.HistoryTab);
 
             Log("28.Open an history tab in the target project tab by clicking plus button");
             m_User.ClicksOn(TranslatePage.TargetAddTab);
@@ -2775,11 +2782,9 @@ namespace SFTests
             m_User.ClicksOn(TranslatePage.HistoryChoice);
 
             Log("29.Drag the opened history tab from target project to source project");
-
             Log("30.Verify that the history tab in the target project removed and attached to the source project");
             Log("31.Verify that no blank page appeared after moved the history tab from target to source project");
-
-
+            // TODO
 
 
             Assert.Fail("This test is incomplete");

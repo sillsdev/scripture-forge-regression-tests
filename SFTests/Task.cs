@@ -103,6 +103,7 @@ namespace SFTests
                     Thread.Sleep(TimeSpan.FromMilliseconds(500));
                     if (m_User.AsksIsChecked(LoginPages.ParatextRememberMeCheckbox))
                     {
+                        SFTests.Log("Deselecting \"Remember Me\"");
                         m_User.ClicksOn(LoginPages.ParatextRememberMeCheckbox);
                     }
                     SFTests.Log("Enter User email");
@@ -119,8 +120,11 @@ namespace SFTests
                         SFTests.Log("Click Submit again");
                         m_User.ClicksOn(LoginPages.ParatextSubmitButton, null, options);
                     }
-                    Thread.Sleep(TimeSpan.FromSeconds(5));
-                    if (m_User.AsksIsVisible(LoginPages.ParatextAcceptButton))
+                    SFTests.Log($"Wait Paratext 'Accept' button to show.");
+                    m_User.WaitsForVisible(LoginPages.ParatextAcceptButton);
+                    //Thread.Sleep(TimeSpan.FromSeconds(5));
+                    //SFTests.Log("Determine if the Paratext 'Accept' button is visible");
+                    //if (m_User.AsksIsVisible(LoginPages.ParatextAcceptButton))
                     {
                         SFTests.Log("Click 'Accept'");
                         // Just do actionability checks (attempt to fix clicking not taking effect)
@@ -131,6 +135,7 @@ namespace SFTests
                         options.Trial = false;
                         m_User.ClicksOn(LoginPages.ParatextAcceptButton, null, options);
                     }
+                    SFTests.Log($"Wait for url to contain {ProjectsPage.UrlSuffix}");
                     m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
                     Thread.Sleep(TimeSpan.FromSeconds(5));
                 }

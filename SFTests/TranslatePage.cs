@@ -40,6 +40,7 @@ namespace SFTests
         public static string HistoryChoice = "//*[text() = 'History']//ancestor::button";
         public static string ResourceChoice = "//*[text() = 'Resource...']//ancestor::button";
         public static string BiblicalTermsTab = "//*[@data-mat-icon-name='biblical_terms']//ancestor::app-tab-header";
+        public static string HistoryTab = "//mat-icon[text()='history']";
         public static string TargetChapterNumber = TargetPane + "//usx-chapter/span"; 
 
         // This may show up for different reasons:
