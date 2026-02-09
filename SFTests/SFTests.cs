@@ -5759,7 +5759,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>2/1/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK246_VerifyShowNoteChanges()
@@ -5772,81 +5772,88 @@ namespace SFTests
             Log("   Automation does none of the above; it uses an existing Paratext project.");
 
             Log("Action steps");
-            Log("1. Open the URL https://qa.scriptureforge.org/ in any browser.");
-            Log("2. Click the Login button on the “landing” page.");
-            Log("3. Click the “Log In With Paratext” button.");
-            Log("4. Enter the project admin credentials.");
-            Log("5. Verify that the user is logged in successfully.");
-            Log("6. Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
-            Log("   Navigate to the “Connect-Project” page");
-            ConnectProjectPage.NavigateToConnectToProject(m_User);
-
-            Log("7. Click \"Connect\" on the \"Sample French\" project.");
-            Log("8. Verify that the page is redirected to the \"Connect Paratext Project\" page.");
-            Log("9. Select \"DBL resources\" or any project from the \"Source Text (optional)\" dropdown list.");
-            Log("10. Verify that the \"Enable Community Checking\" checkbox is checked.");
-            Log("11. Click the \"Connect\" button.");
-            Log("12. Verify that the project is connected successfully");
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button on the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully");
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
-            Log("13.    Click on “Edit and Review” in the navigation bar");
+            Log("17.    Click on “Edit and Review” in the navigation bar");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
 
-            Log("14.    Select the book from the dropdown that has a created PT note icon");
+            Log("18.    Select the book “Genesis” and Chapter 1 from the dropdown.");
             m_User.ClicksOn(TranslatePage.BookSelector);
             m_User.ClicksOn(TranslatePage.SelectBook("Mark"));
 
-            Log("       Verify that the note created in the Paratext appears");
+            Log("19.    Verify that the note created in the Paratext appeared");
             m_User.WaitsForVisible(TranslatePage.TargetVerseNote(1, 1));
 
-            Log("15.    Verify that the PT note icon appears in the unread state");
+            Log("20.    Verify the same note symbol that selected in PT appeared");
+            m_User.WaitsFor(() => m_User.GetsAttributeOf(TranslatePage.TargetVerseNote(1, 1, 1), "style").Contains("flag1.png"));
+
+            Log("       Verify that the PT note icon appears in the unread state");
             m_User.WaitsFor(() =>
             {
                 string noteClass = m_User.GetsAttributeOf(TranslatePage.TargetVerseNote(1, 1), "class");
                 return noteClass.Contains("note-thread-highlight");
             });
 
-            Log("16.    Verify the note icon type that is selected in the PT");
-            ;       // TODO
-
-            Log("17.    Click on the note icon");
+            Log("21.    Click on the note icon");
             m_User.ClicksOn(TranslatePage.TargetVerseNote(1, 1));
 
-            Log("18.    Verify the note dialog appeared.");
+            Log("       Verify the note dialog appeared.");
             m_User.WaitsForVisible(TranslatePage.NotesDialog);
 
-            Log("19.    Click on the three-dot button below \"Unassigned\"(top of right corner)");
+            Log("22.    Verify that the text added in PT appeared in the dialog box");
+            m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.NoteTextText).Contains("This is a note on Mark 1:1"));
+
+            Log("23.    Verify that the verse sentence added in the PT appeared partially in the note dialog");
+            m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.NotesVerseParts).Contains("The beginning of the gospel"));
+
+            Log("24.    Click on the three-dot button below \"Unassigned\"(top of right corner)");
             m_User.ClicksOn(TranslatePage.NotesMenu);
 
-            Log("20.    Verify the \"Show changes\" appeared.");
+            Log("25.    Verify the \"Show changes\" appeared.");
             m_User.WaitsForVisible(TranslatePage.NotesShowChangesMenuItem);
 
-            Log("21.    Click the \"Show changes\".");
+            Log("26.    Click the \"Show changes\".");
             m_User.ClicksOn(TranslatePage.NotesShowChangesMenuItem);
 
-            Log("22.    Verify the original sentence that appeared below to underline.");
+            Log("27.    Verify the original sentence that appeared below to underline.");
             int parts = m_User.GetsCountOf(TranslatePage.NotesVerseParts);
             Assert.That(parts, Is.EqualTo(2), "There should be two parts, current and original.");
 
-            Log("23.    Click on the three-dot button below \"Unassigned\"(top of right corner)");
+            Log("28.    Click on the three-dot button below \"Unassigned\"(top of right corner)");
             m_User.ClicksOn(TranslatePage.NotesMenu);
 
-            Log("24.    Verify the \"Hide changes\" appeared.");
+            Log("29.    Verify the \"Hide changes\" appeared.");
             m_User.WaitsForVisible(TranslatePage.NotesHideChangesMenuItem);
 
-            Log("25.    Click the \"Hide changes\".");
+            Log("30.    Click the \"Hide changes\".");
             m_User.ClicksOn(TranslatePage.NotesHideChangesMenuItem);
 
-            Log("26.    Verify the original sentence disappeared below to underline.");
+            Log("31.    Verify the original sentence disappeared below to underline.");
             parts = m_User.GetsCountOf(TranslatePage.NotesVerseParts);
             Assert.That(parts, Is.EqualTo(1), "There should be one part, current.");
 
-            Log("27.    Close the note dialog by clicking the \"Close\" button.");
+            Log("       Close the note dialog by clicking the \"Close\" button.");
             m_User.ClicksOn(PageCommon.CloseButton);
 
-            Log("28.    Verify the note icon appeared in a read state.");
+            Log("       Verify the note icon appeared in a read state.");
             m_User.WaitsFor(() =>
             {
                 string noteClass = m_User.GetsAttributeOf(TranslatePage.TargetVerseNote(1, 1), "class");
@@ -6937,7 +6944,7 @@ namespace SFTests
         /// <dokimiondate>8/15/25</dokimiondate>
         public void DOK103_DummyTestcase() { }
 
-        /// <dokimiondate>8/15/25</dokimiondate>
+        /// <dokimiondate>11/21/25</dokimiondate>
         public void DOK104_DummyTestcase() { }
 
         // This has been deprecated.
@@ -7139,31 +7146,32 @@ namespace SFTests
         /// <dokimiondate>1/23/26</dokimiondate>
         public void DOK239_DummyTestcase() { }
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>2/1/26</dokimiondate>
         public void DOK240_DummyTestcase() { }
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>2/1/26</dokimiondate>
         public void DOK241_DummyTestcase() { }
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>2/1/26</dokimiondate>
         public void DOK242_DummyTestcase() { }
 
+        // This has been deprecated.
         /// <dokimiondate>8/22/25</dokimiondate>
         public void DOK243_DummyTestcase() { }
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>2/1/26</dokimiondate>
         public void DOK244_DummyTestcase() { }
 
         /// <dokimiondate>1/2/26</dokimiondate>
         public void DOK245_DummyTestcase() { }
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>2/1/26</dokimiondate>
         public void DOK247_DummyTestcase() { }
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>2/1/26</dokimiondate>
         public void DOK250_DummyTestcase() { }
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>2/1/26</dokimiondate>
         public void DOK251_DummyTestcase() { }
 
         /// <dokimiondate>12/2/24</dokimiondate>
