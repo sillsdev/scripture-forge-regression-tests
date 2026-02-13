@@ -2702,11 +2702,10 @@ namespace SFTests
 
         /// <dokimiondate>8/15/25</dokimiondate>
         [Test]
-        [Category("New")]
+        [Category("Can't Do")]
         public void DOK106_PersistTabs()
         {
             // Was TestLodge TC295
-            // Was not in TestLodge
             Log("In DOK106_PersistTabs...");
 
             Log("Setup steps");
@@ -2757,7 +2756,7 @@ namespace SFTests
             m_User.ClicksOn(TranslatePage.HistoryChoice);
 
             Log("23.Verify that the History tab appeared beside the source project tab");
-            m_User.WaitsForVisible(TranslatePage.HistoryTab);
+            m_User.WaitsForVisible(TranslatePage.SourcePane + TranslatePage.HistoryTab);
 
             Log("24.Reload the page");
             m_User.RefreshesPage();
@@ -2765,7 +2764,7 @@ namespace SFTests
             Log("25.Verify that the history tab remains unclosed");
             // Give it a chance to go away
             Thread.Sleep(TimeSpan.FromSeconds(5));
-            m_User.WaitsForVisible(TranslatePage.HistoryTab);
+            m_User.WaitsForVisible(TranslatePage.SourcePane + TranslatePage.HistoryTab);
 
             Log("26.Navigate to different book / chapter by clicking on the dropdown");
             m_User.ClicksOn(TranslatePage.BookSelector);
@@ -2774,14 +2773,18 @@ namespace SFTests
             Log("27.Verify that the opened history tab remains unclosed");
             // Give it a chance to go away
             Thread.Sleep(TimeSpan.FromSeconds(5));
-            m_User.WaitsForVisible(TranslatePage.HistoryTab);
+            m_User.WaitsForVisible(TranslatePage.SourcePane + TranslatePage.HistoryTab);
 
             Log("28.Open an history tab in the target project tab by clicking plus button");
             m_User.ClicksOn(TranslatePage.TargetAddTab);
             m_User.WaitsForVisible(TranslatePage.HistoryChoice);
             m_User.ClicksOn(TranslatePage.HistoryChoice);
+            m_User.WaitsForVisible(TranslatePage.TargetPane + TranslatePage.HistoryTab);
 
             Log("29.Drag the opened history tab from target project to source project");
+            // TODO: This doesn't work!!!
+            m_User.DragFromTo(TranslatePage.TargetPane + TranslatePage.HistoryTab, TranslatePage.SourceAddTab);
+
             Log("30.Verify that the history tab in the target project removed and attached to the source project");
             Log("31.Verify that no blank page appeared after moved the history tab from target to source project");
             // TODO

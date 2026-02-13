@@ -82,6 +82,13 @@ namespace SFTests
             m_Page.Locator(selector, locateOptions).ClickAsync(clickOptions).Wait();
         }
 
+        public void DragFromTo(string from, string to, PageLocatorOptions? locateOptions = null, LocatorDragToOptions? dragOptions = null)
+        {
+            ILocator target = m_Page.Locator(to, locateOptions);
+            m_Page.Locator(from, locateOptions).ClickAsync().Wait();
+            m_Page.Locator(from, locateOptions).DragToAsync(target, dragOptions).Wait();
+        }
+
         public void ScrollTo(string selector, PageLocatorOptions? locateOptions=null, LocatorScrollIntoViewIfNeededOptions? scrollOptions=null) =>
             m_Page.Locator(selector, locateOptions).ScrollIntoViewIfNeededAsync(scrollOptions).Wait();
 
