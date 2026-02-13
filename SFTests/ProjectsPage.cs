@@ -17,6 +17,7 @@ namespace SFTests
         public static string ConnectedProjects = "//mat-card[contains(@class,'user-connected-project')]";
 
         public static string ProjectName(string name) => $"//span[contains(text(), '{name}')]";
+        public static string ProjectShortName(string name) => $"//b[contains(text(), '{name}')]";
 
         public static int GetConnectedProjectNumber(User user, string projectName)
         {

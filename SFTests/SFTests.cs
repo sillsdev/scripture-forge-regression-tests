@@ -38,6 +38,81 @@ namespace SFTests
         private bool m_SavedVersion;
         private string m_RootFolder;
 
+        public string[] m_OldTestament =
+        {
+            "Genesis",
+            "Exodus",
+            "Leviticus",
+            "Numbers",
+            "Deuteronomy",
+            "Joshua",
+            "Judges",
+            "Ruth",
+            "1 Samuel",
+            "2 Samuel",
+            "1 Kings",
+            "2 Kings",
+            "1 Chronicles",
+            "2 Chronicles",
+            "Ezra",
+            "Nehemiah",
+            "Esther",
+            "Job",
+            "Psalms",
+            "Proverbs",
+            "Ecclesiastes",
+            "Song of Songs",
+            "Isaiah",
+            "Jeremiah",
+            "Lamentations",
+            "Ezekiel",
+            "Daniel",
+            "Hosea",
+            "Joel",
+            "Amos",
+            "Obadiah",
+            "Jonah",
+            "Micah",
+            "Nahum",
+            "Habakkuk",
+            "Zephaniah",
+            "Haggai",
+            "Zechariah",
+            "Malachi"
+        };
+
+        public string[] m_NewTestament =
+        {
+            "Matthew",
+            "Mark",
+            "Luke",
+            "John",
+            "Acts",
+            "Romans",
+            "1 Corinthians",
+            "2 Corinthians",
+            "Galatians",
+            "Ephesians",
+            "Philippians",
+            "Colossians",
+            "1 Thessalonians",
+            "2 Thessalonians",
+            "1 Timothy",
+            "2 Timothy",
+            "Titus",
+            "Philemon",
+            "Hebrews",
+            "James",
+            "1 Peter",
+            "2 Peter",
+            "1 John",
+            "2 John",
+            "3 John",
+            "Jude",
+            "Revelation"
+        };
+
+
         public SFTests()
         {
             // Get the name of the setup file based on which server we are testing
@@ -2799,9 +2874,9 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>1/1/01</dokimiondate>
+        /// <dokimiondate>8/22/25</dokimiondate>
         [Test]
-        [Category("New")]
+        [Category("Daily")]
         public void DOK107_NoteWithSymbols()
         {
             // Was TestLodge TC296
@@ -2902,6 +2977,94 @@ namespace SFTests
             TryToDeleteCurrentProject();
 
             Log("DOK107_NoteWithSymbols has completed!");
+        }
+
+
+        /// <dokimiondate>8/15/25</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK109_LegacyStudyBibleSupport()
+        {
+            // Was TestLodge TC298
+            Log("In DOK109_LegacyStudyBibleSupport...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+			
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘GMEngSB’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, "GMEngSB");
+
+            Log("17.Click on the \"Edit & Review\" from the navigation menu.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl("/translate/");
+
+            Log("18.Click on the SF logo icon in the header");
+            m_User.ClicksOn(PageCommon.SFLogo);
+
+            Log("19.Verify that the user is redirected to the ‘My Projects’ page");
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
+
+            Log("20.Verify that the DBL source ‘GMEngSB’ appeared in the ‘Digital Bible Library resources’ list");
+            m_User.WaitsForVisible(ProjectsPage.ProjectShortName("GMEngSB"));
+
+            Log("21.Click on the DBL source ‘GMEngSB’");
+            m_User.ClicksOn(ProjectsPage.ProjectShortName("GMEngSB"));
+
+            Log("22.Verify that the user is able to open the DBL source ‘GMEngSB’");
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectShortName).Contains("GMEngSB"));
+
+            Log("23.Click on the ‘Overview’ from the navigation menu");
+            m_User.ClicksOn(PageCommon.TranslateOverview);
+
+            Log("24.Verify that all the books in the ‘GMEngSB’ DBL source are listed");
+            m_OldTestament[16] = "Esther (Hebrew)";
+            m_OldTestament[26] = "Daniel (Hebrew)";
+            for (int i = 1; i <= 66; i++)
+            {
+                string bookName = m_User.GetsTextOf(TranslatePage.BookName(i));
+                bool inOT = m_OldTestament.Contains(bookName);
+                bool inNT = m_NewTestament.Contains(bookName);
+                Assert.That(inOT || inNT, Is.True, $"{bookName} is in one of the testaments.");
+            }
+            m_OldTestament[16] = "Esther";
+            m_OldTestament[26] = "Daniel";
+
+            Log("   Re-open the standard project.");
+            Log("   Click on the SF logo icon in the header");
+            m_User.ClicksOn(PageCommon.SFLogo);
+
+            Log("   Verify that the user is redirected to the ‘My Projects’ page");
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
+
+            Log("   Click on the standard project");
+            m_User.ClicksOn(ProjectsPage.ProjectShortName(Settings["ProjectShortName"]));
+
+            Log("   Verify that the user is able to open the standard project");
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectShortName).Contains(Settings["ProjectShortName"]));
+
+            Log("   Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK109_LegacyStudyBibleSupport has completed!");
         }
 
 
@@ -4620,7 +4783,7 @@ namespace SFTests
 
         /// <dokimiondate>12/12/25</dokimiondate>
         [Test]
-        [Category("New")]
+        [Category("Daily")]
         public void DOK211_UnselectDblProject()
         {
             // Was TestLodge TC076
@@ -6436,37 +6599,6 @@ namespace SFTests
         }
 
 
-        public string[] newTestament =
-        {
-                "Matthew",
-                "Mark",
-                "Luke",
-                "John",
-                "Acts",
-                "Romans",
-                "1 Corinthians",
-                "2 Corinthians",
-                "Galatians",
-                "Ephesians",
-                "Philippians",
-                "Colossians",
-                "1 Thessalonians",
-                "2 Thessalonians",
-                "1 Timothy",
-                "2 Timothy",
-                "Titus",
-                "Philemon",
-                "Hebrews",
-                "James",
-                "1 Peter",
-                "2 Peter",
-                "1 John",
-                "2 John",
-                "3 John",
-                "Jude",
-                "Revelation"
-            };
-
         /// <dokimiondate>1/1/01</dokimiondate>
         [Test]
         [Category("Drafting")]
@@ -6474,12 +6606,12 @@ namespace SFTests
         {
             Log("In UseCase_001...");
 
-            string[] sourceAbooks = newTestament.Concat(new string[] { "Genesis" }).ToArray();
+            string[] sourceAbooks = m_NewTestament.Concat(new string[] { "Genesis" }).ToArray();
 
             UseCase_nnn(new string[] { "Ayta Abellen for SF Testing", "Tagalog" },  // Projects to delete
                 "Ayta Abellen for SF Testing", "Tagalog", null,                     // Target, source projects
                 sourceAbooks,                                                       // Books in Source A
-                newTestament,                                                       // Books to train on
+                m_NewTestament,                                                       // Books to train on
                 "Genesis", "GEN"                                                    // Book to draft
                 );
 
@@ -6497,12 +6629,12 @@ namespace SFTests
         {
             Log("In UseCase_002...");
 
-            string[] sourceAbooks = newTestament.Concat(new string[] { "Genesis" }).ToArray();
+            string[] sourceAbooks = m_NewTestament.Concat(new string[] { "Genesis" }).ToArray();
 
             UseCase_nnn(new string[] { "Use Case 2 Target C", "Use Case 2 Source A", "Use Case 2 Source B" },// Projects to delete
                 "Use Case 2 Target C", "Use Case 2 Source A", "UC2SB",                                      // Target, source projects
                 sourceAbooks,                                                                               // Books in Source A
-                newTestament,                                                                               // Books to train on
+                m_NewTestament,                                                                               // Books to train on
                 "Genesis", "GEN"                                                                            // Book to draft
                 );
 
@@ -6520,8 +6652,8 @@ namespace SFTests
         {
             Log("In UseCase_003...");
 
-            string[] sourceAbooks = newTestament.Concat(new string[] { "Genesis", "Psalms" }).ToArray();
-            string[] trainingBooks = newTestament.Concat(new string[] { "Genesis" }).ToArray();
+            string[] sourceAbooks = m_NewTestament.Concat(new string[] { "Genesis", "Psalms" }).ToArray();
+            string[] trainingBooks = m_NewTestament.Concat(new string[] { "Genesis" }).ToArray();
 
             UseCase_nnn(new string[] { "Use Case 3 Target C", "Use Case 3 Source A", "Use Case 3 Source B" },// Projects to delete
                 "Use Case 3 Target C", "Use Case 3 Source A", "Use Case 3 Source B",                        // Target, source projects
@@ -7059,6 +7191,18 @@ namespace SFTests
         // This has been deprecated.
         /// <dokimiondate>8/15/25</dokimiondate>
         public void DOK105_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>8/15/25</dokimiondate>
+        public void DOK108_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>8/15/25</dokimiondate>
+        public void DOK110_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>12/12/25</dokimiondate>
+        public void DOK113_DummyTestcase() { }
 
         /// <dokimiondate>8/29/25</dokimiondate>
         public void DOK146_DummyTestcase() { }

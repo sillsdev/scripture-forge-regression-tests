@@ -42,7 +42,7 @@ DOK040,TC163,Can’t do,Need two Paratext users
 DOK041,TC164,Won’t do,Subset of DOK030
 DOK042,TC165,Can’t do,I don’t know Arabic to know if RTL is correct.
 DOK043,TC166,Can’t do,Can’t tell if mouse cursor appears in browser or not.
-DOK044,TC167,Deprecated,No books appear at action step 14.
+DOK044,TC167,Deprecated,
 DOK045,TC168,Done,
 DOK046,TC169,Can’t do,Need two Paratext users
 DOK047,TC170,Can’t do,I don’t know Arabic to know if RTL is correct.
@@ -106,8 +106,18 @@ DOK104,TC293,Won’t do,I don’t want to wait for drafts to be generated.
 DOK105,TC294,Deprecated,
 DOK106,TC295,Can’t do,Playwright won’t drag a tab to another area.
 DOK107,TC296,Done,
-DOK108,TC297,,
-DOK109,TC298,,
+DOK108,TC297,Deprecated,
+DOK109,TC298,Done,
+DOK110,TC299,Deprecated,
+DOK111,TC300,,
+DOK112,TC301,,
+DOK113,TC302,Deprecated,
+DOK114,TC303,,
+DOK115,TC304,,
+DOK116,TC305,,
+DOK117,TC306,,
+DOK118,TC307,,
+DOK119,TC308,,
 ,,,
 ,,,
 ,,,
@@ -160,12 +170,12 @@ DOK191,TC48,Can't do,Can't verify text sizes
 DOK192,TC49,Deprecated,
 DOK193,TC50,Deprecated,
 DOK194,TC51,Done,
-DOK195,TC52,Deprecated,“Translation Suggestions” feature has been removed.
-DOK196,TC53,Deprecated,“Translation Suggestions” feature has been removed.
+DOK195,TC52,Deprecated,
+DOK196,TC53,Deprecated,
 DOK197,TC54,Can't do,Don’t have mobile UI.
 DOK198,TC55,Deprecated,
-DOK199,TC56,Deprecated,I can’t move the slide to change the %.
-DOK200,TC57,Deprecated,“Translation Suggestions” feature has been removed.
+DOK199,TC56,Deprecated,
+DOK200,TC57,Deprecated,
 DOK201,TC58,Done,
 DOK202,TC59,Done,
 DOK203,TC60,Can’t do,Requires interaction with Paratext to delete a book
@@ -176,7 +186,7 @@ DOK207,TC71,Won't do,I don’t want to create another project.
 DOK208,TC73,Done,
 DOK209,TC74,Won't do,We select related source on almost every test.
 DOK210,TC75,Done,
-DOK211,TC76,,
+DOK211,TC76,Done,
 DOK212,TC86,Can’t do,Requires interaction with Paratext to verify text added in SF shows in Paratext
 DOK213,TC88,Done,
 DOK214,TC89,Done,
@@ -194,7 +204,7 @@ DOK225,TC105,Won't do,Pure subset of DOK226
 DOK226,TC106,Done,
 DOK227,TC107,Can't do,Can't open an email app
 DOK228,TC108,Can’t do,Need multiple Paratext users.
-DOK229,TC110,Deprecated,Filter feature has been removed
+DOK229,TC110,Deprecated,
 DOK230,TC111,Done,
 DOK231,TC112,Done,
 DOK232,TC114,Done,
