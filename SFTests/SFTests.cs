@@ -2973,6 +2973,10 @@ namespace SFTests
             Log("39.Verify that the SF note(star) icon appeared without any error");
             user2.WaitsForVisible(TranslatePage.TargetVerseNote(3, 1));
 
+            page2.CloseAsync().Wait();
+            context2.CloseAsync().Wait();
+            browser2.CloseAsync().Wait();
+
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
 
@@ -3065,6 +3069,184 @@ namespace SFTests
             TryToDeleteCurrentProject();
 
             Log("DOK109_LegacyStudyBibleSupport has completed!");
+        }
+
+
+        /// <dokimiondate>8/22/25</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK115_BadLinkMessage()
+        {
+            // Was TestLodge TC304
+            Log("In DOK115_BadLinkMessage...");
+
+            Log("   Log out so we can do step 4.");
+            m_Task.LogsOut();
+
+            Log("1. Open the URL https://qa.scriptureforge.org/join/0000/");
+            m_User.GoesToUrl("https://qa.scriptureforge.org/join/0000/");
+
+            Log("2. Verify that the warning dialog appears with message “The project link is invalid. Please contact the person who sent you the link and ask for a new one.”");
+            m_User.WaitsForVisible(PageCommon.InvalidLinkMessage);
+            Assert.That(m_User.GetsTextOf(PageCommon.InvalidLinkMessage), Contains.Substring("The project link is invalid. Please contact the person who sent you the link and ask for a new one."));
+
+            Log("3. Click on the Close button");
+            m_User.ClicksOn(PageCommon.CloseButton);
+
+            Log("4. Verify that the user is redirected to the Scriptureforge home page");
+            m_User.WaitsForUrl(SFTests.UrlBase, true);
+
+            Log("DOK115_BadLinkMessage has completed!");
+        }
+
+
+        /// <dokimiondate>8/22/25</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK116_UsedLinkMessage()
+        {
+            // Was TestLodge TC305
+            Log("In DOK116_UsedLinkMessage...");
+
+            Log("Setup steps:");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Admin(Browser 1)");
+            Log("Open a web browser");
+            Log("Open the URL https://qa.scriptureforge.org/");
+            Log("Click on the \"Log in\" button.");
+            Log("Click \"Log in with Paratext\" on the login page.");
+            Log("Verify that the page redirected to the “Authorise Application” page");
+            Log("Enter valid Paratext email id and hit \"Enter\"");
+            Log("Verify that the page redirected to the “Google sign in” page");
+            Log("Click the Next button on the “Google sign in” page");
+            Log("Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("Click on the \"Connect\" button.");
+            Log("Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("Click on the \"Edit & Review\" from the navigation menu.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl("/translate/");
+
+            Log("Select the book “Genesis” and Chapter 1 from the dropdown.");
+            m_User.ClicksOn(CheckingBookPage.BookDropdown);
+            m_User.ClicksOn(CheckingBookPage.SelectBook("Matthew"));
+            m_User.ClicksOn(CheckingBookPage.ChapterSelect);
+            m_User.ClicksOn(CheckingBookPage.SelectChapter(1));
+
+            Log("Click on the ‘Share’ button above editor pane");
+            m_User.ClicksOn(CheckingBookPage.ShareButton);
+
+            Log("Verify that the Share project dialog box appeared");
+            m_User.WaitsForVisible(ShareDialog.DialogTitle);
+
+            Log("Select the ‘Link can be used by’ as “One recipient”");
+            m_User.ClicksOn(ShareDialog.ChangeNumLinkUsersButton);
+            m_User.WaitsForVisible(ShareDialog.OnlyRecipientChoice);
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            m_User.ClicksOn(ShareDialog.OnlyRecipientChoice);
+
+            Log("Select the invitation language as “English - UK”");
+            m_User.WaitsForVisible(ShareDialog.ChangeLanguageButton);
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            m_User.ClicksOn(ShareDialog.ChangeLanguageButton);
+
+            m_User.WaitsForVisible(ShareDialog.EnglishUSChoice);
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            m_User.ClicksOn(ShareDialog.EnglishUSChoice);
+
+            Log("Click on the Copy button");
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            m_User.ClicksOn(ShareDialog.CopyLinkButton);
+
+            Log("Verify that the ‘Link Copied to the clipboard’ message appeared in the snackbar");
+            m_User.WaitsForVisible(ShareDialog.SnackBar);
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            string text = m_User.GetsTextOf(ShareDialog.SnackBar);
+            Assert.That(text.Contains("Link copied to clipboard"));
+
+            SFTests.Log("   Get link from clipboard");
+            string? link = ClipboardService.GetText();
+            if (link == null)
+            {
+                Assert.Fail("We should have a non-null link.");
+            }
+            Assert.That(link, Is.Not.Empty, "We have a valid link.");
+
+            SFTests.Log("     Link retrieved from clipboard: " + link);
+
+            SFTests.Log("   Click the Share dialog close button");
+            m_User.ClicksOn(ShareDialog.CloseButton);
+
+            SFTests.Log("   Wait for dialog to close");
+            m_User.WaitsFor(() => false == m_User.AsksIsVisible(ShareDialog.DialogTitle));
+
+            Log("Viewer 1(Browser 2)");
+            Log("Open a web browser");
+            IPlaywright playwright = Playwright.CreateAsync().Result;
+            IBrowser browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            IBrowserContext context2 = browser2.NewContextAsync(ContextOptions).Result;
+
+            IPage page2 = context2.NewPageAsync().Result;
+            User user2 = new User(page2);
+            Task task2 = new Task(user2);
+
+            Log("Open the invite URL copied by the Admin");
+            Log("Verify that the user lands on the Join project page");
+            Log("Enter the user name in the Name input field");
+            Log("Click on the Join button");
+            Log("Verify that the user joined the project successfully");
+            task2.LogsInWithLink(Settings["CheckerName"], link, TranslatePage.UrlSuffix);
+
+            Log("Shut down second browser.");
+            page2.CloseAsync().Wait();
+            context2.CloseAsync().Wait();
+            browser2.CloseAsync().Wait();
+
+            Log("Viewer 2(Browser 3)");
+            Log("Open a web browser");
+            IPlaywright playwright3 = Playwright.CreateAsync().Result;
+            IBrowser browser3 = playwright3.Chromium.LaunchAsync(BrowserOptions).Result;
+            IBrowserContext context3 = browser3.NewContextAsync(ContextOptions).Result;
+
+            IPage page3 = context3.NewPageAsync().Result;
+            User user3 = new User(page3);
+            Task task3 = new Task(user3);
+
+            Log("Open the invite URL copied by the Admin");
+            user3.GoesToUrl(link);
+
+            Log("Verify that the warning dialog appears with message “The project link has already been used by another user.Please contact the person who sent you the link and ask for a new one.”");
+            user3.WaitsForVisible(PageCommon.InvalidLinkMessage);
+            Assert.That(user3.GetsTextOf(PageCommon.InvalidLinkMessage), Contains.Substring("The project link has already been used by another user. Please contact the person who sent you the link and ask for a new one."));
+
+            Log("Click on the Close button");
+            user3.ClicksOn(PageCommon.CloseButton);
+
+            Log("Verify that the user is redirected to the Scriptureforge home page");
+            user3.WaitsForUrl(SFTests.UrlBase, true);
+
+            Log("Shut down third browser.");
+            page3.CloseAsync().Wait();
+            context3.CloseAsync().Wait();
+            browser3.CloseAsync().Wait();
+
+
+            Log("Cleanup steps:");
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+
+            Log("DOK116_UsedLinkMessage has completed!");
         }
 
 
@@ -7200,9 +7382,18 @@ namespace SFTests
         /// <dokimiondate>8/15/25</dokimiondate>
         public void DOK110_DummyTestcase() { }
 
+        /// <dokimiondate>1/16/26</dokimiondate>
+        public void DOK111_DummyTestcase() { }
+
+        /// <dokimiondate>11/14/25</dokimiondate>
+        public void DOK112_DummyTestcase() { }
+
         // This has been deprecated.
         /// <dokimiondate>12/12/25</dokimiondate>
         public void DOK113_DummyTestcase() { }
+
+        /// <dokimiondate>8/22/25</dokimiondate>
+        public void DOK114_DummyTestcase() { }
 
         /// <dokimiondate>8/29/25</dokimiondate>
         public void DOK146_DummyTestcase() { }

@@ -72,6 +72,7 @@ namespace SFTests
         static public string ProjectErrorDialogTitle = "//*[contains(text(), 'error has occurred')]";
         static public string ProgressBar = "//mat-progress-bar";
         static public string InactiveProgressBar = "//mat-progress-bar[contains(@class, 'closed')]";
+        static public string InvalidLinkMessage = "//app-generic-dialog//h2";
 
         // These appear in various places:
         public static string OkButton = "id=ok-button";
