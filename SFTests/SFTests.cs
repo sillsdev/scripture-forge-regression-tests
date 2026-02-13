@@ -2799,6 +2799,112 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>1/1/01</dokimiondate>
+        [Test]
+        [Category("New")]
+        public void DOK107_NoteWithSymbols()
+        {
+            // Was TestLodge TC296
+            Log("In DOK107_NoteWithSymbols...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("17.Click on the \"Edit & Review\" from the navigation menu.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl("/translate/");
+
+            Log("18.Click on the Share button above source pane");
+            Log("19.Verify that the ‘Share Scriptureforge QA’ dialog appears");
+            Log("20.Click on the change button on the “Anyone with the link can” ");
+            Log("21.Select the ‘Commenter’ role");
+            Log("22.Click on the change button on the “Invitation will be shared in ____”");
+            Log("23.Select the language “English(US)”");
+            Log("24.Click on the “Copy Link” button");
+            Log("25.Verify that the snack bar message “Link copied to clipboard” appears");
+            string link = m_Task.GetLink(TranslatePage.ShareButton, ShareDialog.CommenterChoice);
+
+            Log("Commenter");
+            Log("26.Open a web browser");
+            IPlaywright playwright = Playwright.CreateAsync().Result;
+            IBrowser browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            IBrowserContext context2 = browser2.NewContextAsync(ContextOptions).Result;
+
+            IPage page2 = context2.NewPageAsync().Result;
+            User user2 = new User(page2);
+            Task task2 = new Task(user2);
+
+            Log("27.Open the invite URL copied by the Admin");
+            Log("28.Verify that the user lands on the Join project page");
+            Log("29.Enter the user name in the Name input field");
+            Log("30.Click on the Join button");
+            task2.LogsInWithLink(Settings["CheckerName"], link, TranslatePage.UrlSuffix);
+
+            Log("31.Verify that the user joined the project successfully");
+            user2.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName).Contains(Settings["ProjectName"]));
+
+            Log("32.Click on the ‘Edit and Review’ from the navigation menu");
+            user2.ClicksOn(PageCommon.TranslateEditAndReview);
+
+            Log("33.Select the book “Genesis” and chapter “1” from the dropdown menu");
+            user2.ClicksOn(TranslatePage.BookSelector);
+            user2.ClicksOn(TranslatePage.SelectBook("Matthew"));
+
+            user2.ClicksOn(TranslatePage.ChapterSelector);
+            user2.ClicksOn(TranslatePage.SelectChapter(3));
+
+            // Give JavaScript for the page time to load...
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            Log("34.Click on the verse 1");
+            user2.ClicksOn(TranslatePage.TargetVerseText(3, 1));
+
+            Log("35.Verify that the Add comment(fab) button appears");
+            user2.WaitsForVisible(TranslatePage.AddCommentButton);
+
+            Log("36.Click on the Add comment(fab) button");
+            user2.WaitsForVisible(TranslatePage.AddCommentButton);
+            user2.ClicksOn(TranslatePage.AddCommentButton);
+
+            Log("37.Enter the text comment as “I have a query in < SF project >” in the ‘Your comment’ text box");
+            user2.WaitsForVisible(TranslatePage.AddCommentLabel);
+            user2.SetsTextOfTo(TranslatePage.AddCommentTextArea, "I have a query in < SF project >");
+
+            Log("38.Click on the ‘Save’ button");
+            user2.ClicksOn(TranslatePage.AddCommentSaveButton);
+
+            Log("39.Verify that the SF note(star) icon appeared without any error");
+            user2.WaitsForVisible(TranslatePage.TargetVerseNote(3, 1));
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK107_NoteWithSymbols has completed!");
+        }
+
+
         /// <dokimiondate>8/29/25</dokimiondate>
         [Test]
         [Category("Daily")]
