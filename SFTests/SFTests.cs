@@ -677,7 +677,7 @@ namespace SFTests
             Log("Clean-up Steps:");
             Log("Delete our text and re-sync");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-            m_User.WaitsForUrl("/translate/");
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
             m_User.ClicksOn(TranslatePage.TargetVerseText(1, 1));
             Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.ClearTextOf(TranslatePage.TargetVerseText(1, 1));
@@ -878,7 +878,7 @@ namespace SFTests
 
             Log("13.Navigate to the “Edit & Review” page under the translation task");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-            m_User.WaitsForUrl("/translate/");
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("14.Select a book by clicking the book's list box that has a note icon.");
             m_User.ClicksOn(TranslatePage.BookSelector);
@@ -1221,7 +1221,7 @@ namespace SFTests
 
             Log("17.Navigate to the “Edit & Review” section from the navigation menu.");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-            m_User.WaitsForUrl("/translate/");
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("18.Select the book “Genesis” from the dropdown.");
             m_User.ClicksOn(TranslatePage.BookSelector);
@@ -1300,6 +1300,7 @@ namespace SFTests
 
             Log("17.Navigate to the “Manage Questions” page under Community Checking");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+            m_User.WaitsForUrl(ManageQuestionsPage.UrlSuffix);
 
             Log("18.Click the \"Add question\" button");
             m_User.WaitsForVisible(ManageQuestionsPage.AddQuestionButton);
@@ -1685,7 +1686,7 @@ namespace SFTests
             Log("   Remove entered text.");
             Log("   Click on Edit and Review");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-            m_User.WaitsForUrl("/translate/");
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
             Log("   Select a book by clicking the books list box that has an empty chapter.");
             m_User.ClicksOn(TranslatePage.BookSelector);
             m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
@@ -2275,6 +2276,7 @@ namespace SFTests
 
             Log("52.Click on the Manage questions from the navigation drawer");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+            m_User.WaitsForUrl(ManageQuestionsPage.UrlSuffix);
 
             Log("53.Verify that the Answers count is updated to “2” in the Project stats section");
             m_User.WaitsForVisible(ManageQuestionsPage.AnswerCount);
@@ -2325,7 +2327,7 @@ namespace SFTests
 
             Log("17.Click on the \"Edit & Review\" from the navigation menu.");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-            m_User.WaitsForUrl("/translate/");
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("Browser 2");
             Log("18.Open a web browser");
@@ -2677,6 +2679,7 @@ namespace SFTests
             Log("As Admin");
             Log("46.Navigate to the Manage Questions from Navigation bar");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+            m_User.WaitsForUrl(ManageQuestionsPage.UrlSuffix);
 
             Log("47.Verify that the created question appears under manage questions");
             string questionCount = m_User.GetsTextOf(ManageQuestionsPage.BookQuestionsCount("Matthew"));
@@ -2817,7 +2820,7 @@ namespace SFTests
 
             Log("19.Click on the \"Edit & Review\" from the navigation menu.");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-            m_User.WaitsForUrl("/translate/");
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("20.Click on the plus button in the source project tab");
             m_User.ClicksOn(TranslatePage.SourceAddTab);
@@ -3019,7 +3022,7 @@ namespace SFTests
 
             Log("17.Click on the \"Edit & Review\" from the navigation menu.");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-            m_User.WaitsForUrl("/translate/");
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("18.Click on the SF logo icon in the header");
             m_User.ClicksOn(PageCommon.SFLogo);
@@ -3286,7 +3289,7 @@ namespace SFTests
 
             Log("Click on the \"Edit & Review\" from the navigation menu.");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-            m_User.WaitsForUrl("/translate/");
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("Select the book “Genesis” and Chapter 1 from the dropdown.");
             m_User.ClicksOn(TranslatePage.BookSelector);
@@ -3380,6 +3383,72 @@ namespace SFTests
             TryToDeleteCurrentProject();
 
             Log("DOK117_RevertHistory has completed!");
+        }
+
+
+        /// <dokimiondate>8/22/25</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK125_ErrorShown()
+        {
+            // Was TestLodge TC314
+            Log("In DOK125_ErrorShown...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+			
+            Log("Action Steps:");
+            Log("Open a web browser");
+            Log("Open the URL https://qa.scriptureforge.org/");
+            Log("Click on the \"Log in\" button.");
+            Log("Click \"Log in with Paratext\" on the login page.");
+            Log("Verify that the page redirected to the “Authorise Application” page");
+            Log("Enter valid Paratext email id and hit \"Enter\"");
+            Log("Verify that the page redirected to the “Google sign in” page");
+            Log("Click the Next button on the “Google sign in” page");
+            Log("Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("Click the \"Connect\" button on the \"Scriptureforge QA\" project.");
+            Log("Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("Click on the \"Connect\" button.");
+            Log("Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("Navigate to the “Manage questions” page");
+            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+            m_User.WaitsForUrl(ManageQuestionsPage.UrlSuffix);
+
+            Log("Click on the Add Question button");
+            // We need to wait some time or else the dialog doesn't know what books are in the project.
+            Thread.Sleep(TimeSpan.FromMilliseconds(3000));
+            m_User.ClicksOn(ManageQuestionsPage.AddQuestionButton);
+
+            Log("Verify that the “New Question” dialog appeared");
+            m_User.WaitsForVisible(AddQuestionDialog.StartReferenceInput);
+
+            // Verify errors don't appear before we click save:
+            Assert.That(m_User.AsksIsVisible(AddQuestionDialog.StartReferenceError), Is.False, "Error should not appear before we click 'Save'.");
+            Assert.That(m_User.AsksIsVisible(AddQuestionDialog.QuestionTextError), Is.False, "Error should not appear before we click 'Save'.");
+
+            Log("Click on the Save button");
+            m_User.ClicksOn(AddQuestionDialog.SaveButton);
+
+            Log("Verify that a warning message appeared on the required fields \"Question\" input field and the \"Scripture reference\" dropdown field");
+            m_User.WaitsForVisible(AddQuestionDialog.StartReferenceError);
+            m_User.WaitsForVisible(AddQuestionDialog.QuestionTextError);
+
+            // Close the dialog:
+            m_User.ClicksOn(AddQuestionDialog.CancelButton);
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK125_ErrorShown has completed!");
         }
 
 
@@ -4981,7 +5050,7 @@ namespace SFTests
 
             Log("13.Navigate to the “Edit & review” page");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-            m_User.WaitsForUrl("/translate/");
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("14.Select the book and chapter from the dropdown in the header that has note icons");
             m_User.ClicksOn(TranslatePage.BookSelector);
@@ -5079,7 +5148,7 @@ namespace SFTests
 
             Log("24.Click on Edit &Review from the navigation menu.");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-            m_User.WaitsForUrl("/translate/");
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("25.Verify that the selected DBL resource “DHH94” appears in the left pane(Source Project)");
             Thread.Sleep(TimeSpan.FromSeconds(2));
@@ -5155,7 +5224,7 @@ namespace SFTests
 
             Log("24.Navigate to the Edit & Review page.");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-            m_User.WaitsForUrl("/translate/");
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("25.Verify that the source project “FRC97” is not displayed.");
             bool visible = m_User.AsksIsVisible(TranslatePage.SourcePane);
@@ -7528,6 +7597,30 @@ namespace SFTests
         /// <dokimiondate>8/22/25</dokimiondate>
         public void DOK114_DummyTestcase() { }
 
+        /// <dokimiondate>1/2/26</dokimiondate>
+        public void DOK118_DummyTestcase() { }
+
+        /// <dokimiondate>8/22/25</dokimiondate>
+        public void DOK119_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>8/22/25</dokimiondate>
+        public void DOK120_DummyTestcase() { }
+
+        /// <dokimiondate>8/22/25</dokimiondate>
+        public void DOK121_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>8/3/25</dokimiondate>
+        public void DOK122_DummyTestcase() { }
+
+        /// <dokimiondate>8/22/25</dokimiondate>
+        public void DOK123_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>12/2/24</dokimiondate>
+        public void DOK124_DummyTestcase() { }
+
         /// <dokimiondate>8/29/25</dokimiondate>
         public void DOK146_DummyTestcase() { }
 
@@ -8016,7 +8109,6 @@ namespace SFTests
             Log("... many steps ...");
             Log("   Automation does none of the above; it uses an existing Paratext project.");
 
-            Assert.Fail("This test is designed to fail to make sure failures are properly reported");
             Assert.Fail("This test is incomplete");
 
             Log("     Delete the project.");
