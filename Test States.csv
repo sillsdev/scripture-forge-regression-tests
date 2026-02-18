@@ -124,26 +124,26 @@ DOK122,TC311,Deprecated,
 DOK123,TC312,Can’t do,Need to interact with Paratext during test case execution
 DOK124,TC313,Deprecated,
 DOK125,TC314,Done,
-DOK126,TC315,,
-DOK127,TC316,,
-DOK128,TC317,,
-DOK129,TC318,,
-DOK130,,,
-DOK131,,,
-DOK132,,,
-DOK133,,,
-DOK134,,,
-DOK135,,,
-DOK136,,,
-DOK137,,,
-DOK138,,,
-DOK139,,,
-DOK140,,,
-DOK141,,,
-DOK142,,,
-DOK143,,,
-DOK144,,,
-DOK145,,,
+DOK126,TC315,Can’t do,"Since I don’t know what the “black background” looks like, I don’t know how to test for it."
+DOK127,TC316,Deprecated,
+DOK128,TC317,Can’t do,Can’t turn off internet
+DOK129,TC318,Can’t do,I don’t know how to “switch to mobile view”
+DOK130,TC319,Can’t do,I don’t know how to test for tooltips
+DOK131,TC320,Can’t do,I don’t know how to test for tooltips
+DOK132,TC321,Can’t do,Need to interact with Paratext during test case execution
+DOK133,TC322,Won’t do,Won’t wait for AI to generate a draft
+DOK134,TC323,Won’t do,Won’t wait for AI to generate a draft
+DOK135,TC324,Deprecated,
+DOK136,TC325,Deprecated,
+DOK137,TC326,Can’t do,Need to interact with Paratext during test case execution
+DOK138,TC327,Done,
+DOK139,TC328,,
+DOK140,TC329,,
+DOK141,TC330,,
+DOK142,TC331,,
+DOK143,TC332,,
+DOK144,TC333,,
+DOK145,TC334,,
 DOK146,TC01,Won’t do,Subset of TC06
 DOK147,TC02,Can’t do,Can't retrieve email invite.
 DOK148,TC03,Can’t do,The read/unread indicators are hidden in CSS so I can’t tell if they are correct.

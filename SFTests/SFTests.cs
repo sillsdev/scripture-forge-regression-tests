@@ -3452,6 +3452,74 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>8/22/25</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK138_QuestionIconHandling()
+        {
+            // Was TestLodge TC327
+            Log("In DOK138_QuestionIconHandling...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action Steps:");
+            Log("Open a web browser");
+            Log("Open the URL https://qa.scriptureforge.org/");
+            Log("Click on the \"Log in\" button.");
+            Log("Click \"Log in with Paratext\" on the login page.");
+            Log("Verify that the page redirected to the “Authorise Application” page");
+            Log("Enter valid Paratext email id and hit \"Enter\"");
+            Log("Verify that the page redirected to the “Google sign in” page");
+            Log("Click the Next button on the “Google sign in” page");
+            Log("Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("Click the \"Connect\" button on the \"Scriptureforge QA\" project.");
+            Log("Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("Click on the \"Connect\" button.");
+            Log("Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("Navigate to the Questions &Answers page.");
+            m_User.ClicksOn(PageCommon.CommunityQandA);
+
+            Log("Click on the ‘Add Question’ button located at the bottom.");
+            m_User.ClicksOn(CheckingBookPage.AddQuestionButton);
+
+            Log("Verify that the ‘New Question’ dialog opened.");
+            Log("Select the scripture reference as GEN 1:1");
+            Log("Enter the text question in the ‘Question’ input field");
+            Log("Click on the Save button.");
+            string desiredQuestionText = "This is my question.";
+            AddQuestionDialog.AddQuestion(m_User, "MAT 1:1", desiredQuestionText);
+
+            Log("Verify that the added question appears on the Questions pane");
+            string questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(1));
+            Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
+
+            Log("Verify that the question(?) icon appears next to Genesis 1:1 in the quill box.");
+            string attribute = m_User.GetsAttributeOf(CheckingBookPage.Verse(1, 1), "class");
+            Assert.That(attribute, Contains.Substring("question-segment"), "The question icon should appear.");
+
+            Log("Click on the Archive icon on the question.");
+            m_User.ClicksOn(CheckingBookPage.ArchiveQuestionButton);
+
+            Log("Verify that the question icon disappears from the quill box.");
+            attribute = m_User.GetsAttributeOf(CheckingBookPage.Verse(1, 1), "class");
+            Assert.That(attribute.Contains("question-segment"), Is.False, "The question icon should not appear.");
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK138_QuestionIconHandling has completed!");
+        }
+
+
         /// <dokimiondate>8/29/25</dokimiondate>
         [Test]
         [Category("Daily")]
@@ -7620,6 +7688,45 @@ namespace SFTests
         // This has been deprecated.
         /// <dokimiondate>12/2/24</dokimiondate>
         public void DOK124_DummyTestcase() { }
+
+        /// <dokimiondate>8/22/25</dokimiondate>
+        public void DOK126_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>8/22/25</dokimiondate>
+        public void DOK127_DummyTestcase() { }
+
+        /// <dokimiondate>8/22/25</dokimiondate>
+        public void DOK128_DummyTestcase() { }
+
+        /// <dokimiondate>8/22/25</dokimiondate>
+        public void DOK129_DummyTestcase() { }
+
+        /// <dokimiondate>8/22/25</dokimiondate>
+        public void DOK130_DummyTestcase() { }
+
+        /// <dokimiondate>8/22/25</dokimiondate>
+        public void DOK131_DummyTestcase() { }
+
+        /// <dokimiondate>8/22/25</dokimiondate>
+        public void DOK132_DummyTestcase() { }
+
+        /// <dokimiondate>11/14/25</dokimiondate>
+        public void DOK133_DummyTestcase() { }
+
+        /// <dokimiondate>11/14/25</dokimiondate>
+        public void DOK134_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>8/3/25</dokimiondate>
+        public void DOK135_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>8/22/25</dokimiondate>
+        public void DOK136_DummyTestcase() { }
+
+        /// <dokimiondate>11/14/25</dokimiondate>
+        public void DOK137_DummyTestcase() { }
 
         /// <dokimiondate>8/29/25</dokimiondate>
         public void DOK146_DummyTestcase() { }
