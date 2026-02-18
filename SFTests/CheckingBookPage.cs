@@ -5,6 +5,7 @@ namespace SFTests
     /// </summary>
     public static class CheckingBookPage
     {
+        public static string UrlSuffix = "/checking/";
         public static string Header = "//app-checking/div/div[1]/header";
 
         public static string AddQuestionButton = $"//button[contains(@class,'add-question-button')][2]";

@@ -589,7 +589,7 @@ namespace SFTests
 
             Log("17.Click on the “Edit & review” section from the navigation menu");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-            m_User.WaitsForUrl("/translate/");
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("18.Select the book “Genesis” and Chapter 1 from the dropdown.");
             m_User.ClicksOn(TranslatePage.BookSelector);
@@ -814,7 +814,7 @@ namespace SFTests
 
             Log("17.Click on the “Edit & review” section from the navigation menu");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-            m_User.WaitsForUrl("/translate/");
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("18.Verify the book drop-down menu in the header should have the added books");
             m_User.ClicksOn(TranslatePage.BookSelector);
@@ -827,6 +827,7 @@ namespace SFTests
 
             Log("19.Navigate to the “Questions & answers” page");
             m_User.ClicksOn(PageCommon.CommunityQandA);
+            m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
 
             Log("20.Click on the dropdown above the quill box");
             m_User.ClicksOn(CheckingBookPage.BookDropdown);
@@ -933,6 +934,7 @@ namespace SFTests
 
             Log("26.Navigate to the “Edit & review” page after successful synchronization");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("27.Verify that the note position should appeared in the same position before deleting its content");
 
@@ -1038,6 +1040,7 @@ namespace SFTests
 
             Log("24.Click on the “Questions & Answers” in the navigation drawer.");
             m_User.ClicksOn(PageCommon.CommunityQandA);
+            m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
 
             Log("25.Select the book “Genesis” by clicking the books dropdown list box");
             m_User.ClicksOn(CheckingBookPage.BookDropdown);
@@ -1115,7 +1118,7 @@ namespace SFTests
 
             Log("14.Click on the “ Edit & review” section from the navigation menu");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-            m_User.WaitsForUrl("/translate/");
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("15.Verify the dropdown menu in the header should have a book");
             string book = m_User.GetsTextOf(TranslatePage.BookSelector);
@@ -1478,6 +1481,7 @@ namespace SFTests
 
             Log("17.Navigate to the Questions & Answers page.");
             m_User.ClicksOn(PageCommon.CommunityQandA);
+            m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
 
             Log("18.Click the language icon in the header");
             m_User.ClicksOn(PageCommon.LanguageMenu);
@@ -1633,7 +1637,7 @@ namespace SFTests
 
             Log("13.Click on Edit and Review");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-            m_User.WaitsForUrl("/translate/");
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("14.Enter text content in the verses");
             Log("   Select a book by clicking the books list box that has an empty chapter.");
@@ -1687,6 +1691,7 @@ namespace SFTests
             Log("   Click on Edit and Review");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
             m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
             Log("   Select a book by clicking the books list box that has an empty chapter.");
             m_User.ClicksOn(TranslatePage.BookSelector);
             m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
@@ -1854,6 +1859,7 @@ namespace SFTests
             Log("54.    Click on the \"Edit & Review\" section from the navigation menu.");
             Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("55.    Select the book “Genesis” and Chapter 1 from the dropdown.");
             m_User.ClicksOn(TranslatePage.BookSelector);
@@ -1995,7 +2001,7 @@ namespace SFTests
 
             Log("17.    Click on the \"Edit & Review\" section from the navigation menu.");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-            m_User.WaitsForUrl("/translate/");
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("18.    Select the book “Genesis” and Chapter 1 from the dropdown.");
             m_User.ClicksOn(CheckingBookPage.BookDropdown);
@@ -2149,6 +2155,7 @@ namespace SFTests
 
             Log("17.Click on the \"Questions and Answers\" from the navigation menu.");
             m_User.ClicksOn(PageCommon.CommunityQandA);
+            m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
 
             Log("18.Select the book “Genesis” and Chapter 1 from the dropdown.");
             m_User.ClicksOn(CheckingBookPage.BookDropdown);
@@ -2237,6 +2244,7 @@ namespace SFTests
             Log("45.Verify that the answer added by the ‘Community checker’ user appeared");
             Log("   Click on the “Questions and Answers” from the navigation drawer");
             m_User.ClicksOn(PageCommon.CommunityQandA);
+            m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
 
             Log("   Select the book “Genesis” and Chapter 1 from the dropdown");
             m_User.ClicksOn(CheckingBookPage.BookDropdown);
@@ -2360,7 +2368,7 @@ namespace SFTests
 
             Log("34.Click on the \"Edit & Review\" from the navigation menu.");
             user2.ClicksOn(PageCommon.TranslateEditAndReview);
-            user2.WaitsForUrl("/translate/");
+            user2.WaitsForUrl("TranslatePage.UrlSuffix");
 
             Log("35.Click on the Profile icon in the header");
             Log("36.Click on the Logout");
@@ -2483,6 +2491,7 @@ namespace SFTests
 
             Log("23.    Click on the ‘Edit and Review’ from the navigation drawer");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("24.    Verify that the no error appeared");
             Thread.Sleep(TimeSpan.FromSeconds(1));
@@ -2544,6 +2553,7 @@ namespace SFTests
 
             Log("13.Click on the Questions & Answers from Navigation bar");
             m_User.ClicksOn(PageCommon.CommunityQandA);
+            m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
 
             Log("14.Click on Add question button");
             Thread.Sleep(TimeSpan.FromMilliseconds(3000));
@@ -2555,6 +2565,7 @@ namespace SFTests
 
             Log("16.Click on the Questions & Answers in Community checking section");
             m_User.ClicksOn(PageCommon.CommunityQandA);
+            m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
 
             Log("17.Verify that the Questions created in the above steps are listed in Questions & Answers");
             string questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(1));
@@ -2733,6 +2744,7 @@ namespace SFTests
 
             Log("Navigate to the \"Edit & Review\" page");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("Select the book of Genesis and chapter 1 from the dropdown.");
             m_User.ClicksOn(TranslatePage.BookSelector);
@@ -2912,7 +2924,7 @@ namespace SFTests
 
             Log("17.Click on the \"Edit & Review\" from the navigation menu.");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-            m_User.WaitsForUrl("/translate/");
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("18.Click on the Share button above source pane");
             Log("19.Verify that the ‘Share Scriptureforge QA’ dialog appears");
@@ -3138,7 +3150,7 @@ namespace SFTests
 
             Log("Click on the \"Edit & Review\" from the navigation menu.");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-            m_User.WaitsForUrl("/translate/");
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("Select the book “Genesis” and Chapter 1 from the dropdown.");
             m_User.ClicksOn(CheckingBookPage.BookDropdown);
@@ -3487,6 +3499,7 @@ namespace SFTests
 
             Log("Navigate to the Questions &Answers page.");
             m_User.ClicksOn(PageCommon.CommunityQandA);
+            m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
 
             Log("Click on the ‘Add Question’ button located at the bottom.");
             m_User.ClicksOn(CheckingBookPage.AddQuestionButton);
@@ -3517,6 +3530,168 @@ namespace SFTests
             TryToDeleteCurrentProject();
 
             Log("DOK138_QuestionIconHandling has completed!");
+        }
+
+
+        /// <dokimiondate>8/29/25</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK142_DeletingProject()
+        {
+            // Was TestLodge TC331
+            Log("In DOK142_DeletingProject...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button on the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("17.Click on the “Edit & review” page from the navigation menu");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("18.Select the Genesis book and chapter 1 from the book dropdown");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
+
+            m_User.ClicksOn(TranslatePage.ChapterSelector);
+            m_User.ClicksOn(TranslatePage.SelectChapter(2));
+
+            // Give JavaScript for the page time to load...
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            Log("19.Enter text for the verses from 1 to 5");
+            string[] verses = TranslatePage.EnterVerseText(2, m_User);
+
+            Log("20.Click on the “Questions & answers” page from the navigation menu");
+            m_User.ClicksOn(PageCommon.CommunityQandA);
+            m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
+
+            Log("21.Click on the “Add Question” button");
+            m_User.ClicksOn(CheckingBookPage.AddQuestionButton);
+
+            Log("22.Verify that the “New Question” dialog appeared");
+            Log("23.Enter the reference GEN 1:1 in the Scripture reference field");
+            Log("24.Enter the text question in the ‘Question’ text box");
+            Log("25.Click on the Save button");
+            string desiredQuestionText = "This is my question.";
+            AddQuestionDialog.AddQuestion(m_User, "MAT 2:1", desiredQuestionText);
+
+            Log("26.Verify that the Questions is created successfully for the reference ‘GEN 1:1’");
+            string questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(1));
+            Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
+
+            Log("27.Select the question from the ‘Questions’ pane");
+            m_User.ClicksOn(CheckingBookPage.SelectQuestion(1));
+
+            Log("28.Click on the ‘Add answer’ button");
+            m_User.ClicksOn(CheckingBookPage.AddAnswerButton);
+
+            Log("29.Verify that the “Your answer” text box appeared.");
+            m_User.WaitsForVisible(CheckingBookPage.AnswerTextArea);
+
+            Log("30.Enter a text answer in the “Your answer” text box");
+            string desiredAnswerText = "This is my final answer";
+            m_User.SetsTextOfTo(CheckingBookPage.AnswerTextArea, desiredAnswerText);
+
+            Log("31.Click the save button");
+            m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
+
+            Log("32.Click on the Settings from the navigation drawer");
+            m_User.ClicksOn(PageCommon.Settings);
+
+            Log("33.Verify that the user is redirected to the Settings page");
+            m_User.WaitsForUrl(SettingsPage.UrlSuffix);
+
+            Log("34.Scroll down to the ‘Danger zone’ section");
+            m_User.ScrollTo(SettingsPage.DeleteProjectButton);
+
+            Log("35.Click on the ‘Delete this project’ button");
+            m_User.ClicksOn(SettingsPage.DeleteProjectButton);
+
+            Log("36.Verify that the ‘Are you sure you want to delete this project ?’ dialog box appeared");
+            m_User.WaitsForVisible(SettingsPage.DeleteProjectNameInput);
+
+            Log("37.Verify that the button ‘I understand the consequences, delete this project’ is disabled");
+            bool enabled = m_User.AsksIsEnabled(SettingsPage.ReallyDeleteButton);
+            Assert.That(enabled, Is.False, "Delete button should be disabled until we enter project name.");
+
+            Log("38.Enter the project name ‘Scriptureforge QA’ in the ‘Project Name’ input field");
+            m_User.SetsTextOfTo(SettingsPage.DeleteProjectNameInput, SFTests.ProjectName);
+
+            Log("39.Verify that the button ‘I understand the consequences, delete this project’ is enabled");
+            enabled = m_User.AsksIsEnabled(SettingsPage.ReallyDeleteButton);
+            Assert.That(enabled, Is.True, "Delete button should be enabled after we enter project name.");
+
+            Log("40.Click on the button ‘I understand the consequences, delete this project’");
+            m_User.ClicksOn(SettingsPage.ReallyDeleteButton);
+
+            Log("41.Verify that the project is deleted and the user is redirected to the ‘My Projects’ page");
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix);
+
+            Log("42.Click the \"Connect\" button on the \"Scriptureforge QA\" project.");
+            Log("43.Verify that no error message appeared");
+            Log("44.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("45.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("46.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("47.Click on the \"Connect\" button.");
+            Log("48.Verify that no error message appeared");
+            m_Task.SetUpTestCase(false, Settings["SourceProjectName"]);
+
+            Log("49.Navigate to the “Edit & review” page");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("50.Select the Genesis book and chapter 1 from dropdown");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
+
+            m_User.ClicksOn(TranslatePage.ChapterSelector);
+            m_User.ClicksOn(TranslatePage.SelectChapter(2));
+
+            // Give JavaScript for the page time to load...
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            Log("51.Verify that the added texts has been removed from the verses");
+            string blankVerseText = "﻿        ﻿";
+            for (int verse=1;  verse<=verses.Length; verse++)
+            {
+                string verseText = m_User.GetsTextOf(TranslatePage.TargetVerseText(2,verse));
+                Assert.That(verseText, Is.EqualTo(blankVerseText));
+            }
+
+            Log("52.Navigate to the “Questions & answers” page");
+            m_User.ClicksOn(PageCommon.CommunityQandA);
+            m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
+
+            Log("53.Verify that the added Question and answer has been removed");
+            bool isVisible = m_User.AsksIsVisible(CheckingBookPage.QuestionText(1));
+            Assert.That(isVisible, Is.False, "The old question should not appear");
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK142_DeletingProject has completed!");
         }
 
 
@@ -3554,6 +3729,7 @@ namespace SFTests
 
             Log("17.Click on “Questions & Answers” from Navigation drawer");
             m_User.ClicksOn(PageCommon.CommunityQandA);
+            m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
 
             Log("18.Click on the “Add Question” button");
             Thread.Sleep(TimeSpan.FromMilliseconds(3000));
@@ -3685,6 +3861,7 @@ namespace SFTests
 
             Log("16.Click on “Questions & Answers” from Navigation drawer");
             m_User.ClicksOn(PageCommon.CommunityQandA);
+            m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
 
             Log("17.Click on the “Add Question” button");
             Thread.Sleep(TimeSpan.FromMilliseconds(3000));
@@ -4161,6 +4338,7 @@ namespace SFTests
 
             Log("24.    Navigate to the “Questions & Answers” page.");
             m_User.ClicksOn(PageCommon.CommunityQandA);
+            m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
 
             Log("25.    Verify the Question added in the ‘Manage Questions’ page appears under the Question pane");
             questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(1).Trim());
@@ -4368,6 +4546,7 @@ namespace SFTests
             Log("Admin :");
             Log("1.Navigate to the “Questions & Answers” page.");
             m_User.ClicksOn(PageCommon.CommunityQandA);
+            m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
 
             Log("2.Select the book \"Genesis\" and Chapter 1 from the dropdown list.");
             m_User.ClicksOn(CheckingBookPage.BookDropdown);
@@ -4461,6 +4640,7 @@ namespace SFTests
 
             Log("17.    Click on the \"Questions and answers\" from the navigation menu.");
             m_User.ClicksOn(PageCommon.CommunityQandA);
+            m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
 
             Log("18.    Select the book “Genesis” and Chapter 1 from the dropdown.");
             m_User.ClicksOn(CheckingBookPage.BookDropdown);
@@ -4537,6 +4717,7 @@ namespace SFTests
 
             Log("17.Click on the \"Questions and answers\" from the navigation menu.");
             m_User.ClicksOn(PageCommon.CommunityQandA);
+            m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
 
             Log("18.Click on the ‘Add Questions’ button");
             m_User.ClicksOn(CheckingBookPage.AddQuestionButton);
@@ -4640,6 +4821,7 @@ namespace SFTests
 
             Log("50.Click on the ‘Questions and Answers’ from the navigation menu");
             m_User.ClicksOn(PageCommon.CommunityQandA);
+            m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
 
             Log("51.Verify that the answer added by the community checker user appeared");
             m_User.WaitsFor(() => m_User.GetsTextOf(CheckingBookPage.NumAnswersText).Contains("1 Answer"));
@@ -4655,6 +4837,7 @@ namespace SFTests
 
             Log("55.Click on the ‘Questions and answers’ from the navigation drawer");
             m_User.ClicksOn(PageCommon.CommunityQandA);
+            m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
 
             Log("56.Click on the ‘Archive’ button of the question");
             m_User.ClicksOn(CheckingBookPage.ArchiveQuestionButton);
@@ -4841,6 +5024,7 @@ namespace SFTests
             Log("17.Navigate to the “Edit & Review” page");
             Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("18.Select the book “Genesis” and Chapter 1 from the dropdown.");
             m_User.ClicksOn(TranslatePage.BookSelector);
@@ -4882,7 +5066,7 @@ namespace SFTests
 
             Log("25. Navigate to the “Edit & Review” page ");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-            m_User.WaitsForUrl("/translate/");
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("26. Verify the entered text saved in the verse boxes after sync");
             TranslatePage.CheckVerses(m_User, 2, verses);
@@ -5185,7 +5369,7 @@ namespace SFTests
 
             Log("17.Click on Edit &Review from the navigation menu.");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-            m_User.WaitsForUrl("/translate/");
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("18.Verify that the selected DBL resource “FRC97” appears in the left pane(Source Project)");
             m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.SourceProjectTab).Contains(Settings["SourceProjectName"]));
@@ -5275,7 +5459,7 @@ namespace SFTests
 
             Log("19.Click on Edit &Review from the navigation menu.");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-            m_User.WaitsForUrl("/translate/");
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("20.Verify that the selected DBL resource “FRC97” appears in the left pane(Source Project).");
             m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.SourceProjectTab).Contains(Settings["SourceProjectName"]));
@@ -5494,6 +5678,7 @@ namespace SFTests
 
             Log("18.Click on the Edit and Review from the navigation drawer");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("19.Verify that the source project appears on the left pane");
             m_User.WaitsForVisible(TranslatePage.SourcePane);
@@ -5543,6 +5728,7 @@ namespace SFTests
 
             Log("17.Click on “Questions & Answers” from Navigation drawer");
             m_User.ClicksOn(PageCommon.CommunityQandA);
+            m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
 
             Log("18.Select the Book, Chapter and verse from the drop-down");
 
@@ -6069,6 +6255,7 @@ namespace SFTests
 
             Log("7.Click on the \"Questions and answers\" from the navigation menu.");
             m_User.ClicksOn(PageCommon.CommunityQandA);
+            m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
 
             Log("8.Verify that the share icon appears above the quill box at the right corner.");
             m_User.WaitsForVisible(CheckingBookPage.ShareButton);
@@ -6117,6 +6304,7 @@ namespace SFTests
 
             Log("15. Click on the Questions & Answers");
             m_User.ClicksOn(PageCommon.CommunityQandA);
+            m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
 
             Log("16.    Click on “Add Questions” button");
             m_User.ClicksOn(CheckingBookPage.AddQuestionButton);
@@ -6215,6 +6403,7 @@ namespace SFTests
 
             Log("17.Click on the Questions & answers from Navigation bar");
             m_User.ClicksOn(PageCommon.CommunityQandA);
+            m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
 
             Log("18.Click on the “Add Question” button");
             Log("19.Verify that the “New Question” dialog appeared");
@@ -6378,6 +6567,7 @@ namespace SFTests
 
             Log("13.    Click on “Edit and Review” in the navigation bar");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("14.    Select the book “Ruth” from the drop-down menu");
             m_User.ClicksOn(TranslatePage.BookSelector);
@@ -6443,6 +6633,7 @@ namespace SFTests
 
             Log("17.    Click on “Edit and Review” in the navigation bar");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("18.    Select the book “Genesis” and Chapter 1 from the dropdown.");
             m_User.ClicksOn(TranslatePage.BookSelector);
@@ -6518,6 +6709,7 @@ namespace SFTests
 
             Log("17.    Click on “Edit and Review” in the navigation bar");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("18.    Select the book “Genesis” and Chapter 1 from the dropdown.");
             m_User.ClicksOn(TranslatePage.BookSelector);
@@ -6856,6 +7048,7 @@ namespace SFTests
 
             Log("13.    Navigate to “Question & Answers” task under the community checking section");
             m_User.ClicksOn(PageCommon.CommunityQandA);
+            m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
 
             Log("14.    Verify that the quill box appeared with the verse contents");
             m_User.WaitsForVisible(CheckingBookPage.ScriptureArea);
@@ -6878,6 +7071,7 @@ namespace SFTests
 
             Log("19.    Navigate to “Question & Answers” task under the community checking section");
             m_User.ClicksOn(PageCommon.CommunityQandA);
+            m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
 
             Log("20.    Verify that the quill box has disappeared");
             hidden = m_User.GetsAttributeOf(CheckingBookPage.ScriptureArea, "class");
@@ -6934,6 +7128,7 @@ namespace SFTests
 
             Log("16.Click on Edit and Review");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("19.Click in the verse box that has \"biblical terms\" and notes. (e.g.verse number 5).");
             m_User.ClicksOn(TranslatePage.TargetVerseText(1, 23));
@@ -7030,6 +7225,7 @@ namespace SFTests
 
             Log("17.Click on the “Edit and Review” from the navigation drawer.");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("18.Select the book “Genesis” from the project drop - down list");
             m_User.ClicksOn(TranslatePage.BookSelector);
@@ -7367,7 +7563,7 @@ namespace SFTests
             m_User.WaitsForVisible(DraftGenerationPage.ShowFirstBook);
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ShowFirstBook).Contains(bookToDraft));
             m_User.ClicksOn(DraftGenerationPage.ShowFirstBook);
-            m_User.WaitsForUrl($"/translate/{draftAbbreviation}/1?draft-active=true");
+            m_User.WaitsForUrl($"TranslatePage.UrlSuffix{draftAbbreviation}/1?draft-active=true");
 
         }
 
@@ -7727,6 +7923,17 @@ namespace SFTests
 
         /// <dokimiondate>11/14/25</dokimiondate>
         public void DOK137_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>8/22/25</dokimiondate>
+        public void DOK139_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>12/2/24</dokimiondate>
+        public void DOK140_DummyTestcase() { }
+
+        /// <dokimiondate>8/29/25</dokimiondate>
+        public void DOK141_DummyTestcase() { }
 
         /// <dokimiondate>8/29/25</dokimiondate>
         public void DOK146_DummyTestcase() { }
