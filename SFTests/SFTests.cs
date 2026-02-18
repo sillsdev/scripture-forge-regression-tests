@@ -3250,6 +3250,139 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>8/22/25</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK117_RevertHistory()
+        {
+            // Was TestLodge TC306
+            Log("In DOK117_RevertHistory...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("Open a web browser");
+            Log("Open the URL https://qa.scriptureforge.org/");
+            Log("Click on the \"Log in\" button.");
+            Log("Click \"Log in with Paratext\" on the login page.");
+            Log("Verify that the page redirected to the “Authorise Application” page");
+            Log("Enter valid Paratext email id and hit \"Enter\"");
+            Log("Verify that the page redirected to the “Google sign in” page");
+            Log("Click the Next button on the “Google sign in” page");
+            Log("Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("Click on the \"Connect\" button.");
+            Log("Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("Click on the \"Edit & Review\" from the navigation menu.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl("/translate/");
+
+            Log("Select the book “Genesis” and Chapter 1 from the dropdown.");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
+
+            m_User.ClicksOn(TranslatePage.ChapterSelector);
+            m_User.ClicksOn(TranslatePage.SelectChapter(1));
+
+            Log("Verify that all the verses are empty");
+            // "Empty" verses have some strange content.
+            // I get whatever &nbsp; translates to in Unicode?
+            // So, just make sure they don't have what we will insert.
+            string newText1 = "This is my text for verse 1.";
+            string newText2 = "This is more text for verse two.";
+            string newText3 = "This is my final text for verse three.";
+
+            string originalText1 = m_User.GetsTextOf(TranslatePage.TargetVerseText(1, 1)).Trim();
+            Assert.That(originalText1.Contains(newText1), Is.False, $"{originalText1} should not contain {newText1}");
+
+            string originalText2 = m_User.GetsTextOf(TranslatePage.TargetVerseText(1, 2)).Trim();
+            Assert.That(originalText2.Contains(newText2), Is.False, $"{originalText2} should not contain {newText2}");
+
+            string originalText3 = m_User.GetsTextOf(TranslatePage.TargetVerseText(1, 3)).Trim();
+            Assert.That(originalText3.Contains(newText3), Is.False, $"{originalText3} should not contain {newText3}");
+
+            Log("Enter the text content in verse 1, verse 2, and verse 3.");
+            m_User.PressKeysOn(TranslatePage.TargetVerseText(1, 1), newText1);
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            m_User.PressKeysOn(TranslatePage.TargetVerseText(1, 2), newText2);
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            m_User.PressKeysOn(TranslatePage.TargetVerseText(1, 3), newText3);
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            Log("Click on the Add tab(‘+’) button on the source pane");
+            m_User.ClicksOn(TranslatePage.TargetAddTab);
+
+            Log("Verify that the History option is listed in the tab list");
+            m_User.WaitsForVisible(TranslatePage.HistoryChoice);
+
+            Log("Click on the ‘History’");
+            m_User.ClicksOn(TranslatePage.HistoryChoice);
+
+            Log("Verify that the History tab is opened in the source pane");
+            m_User.WaitsForVisible(TranslatePage.HistoryTab);
+
+            Log("Verify that the ‘Version history’ dropdown is displayed");
+            m_User.WaitsForVisible(TranslatePage.HistoryChooser);
+
+            Log("Click on the ‘Version history’ dropdown");
+            m_User.ClicksOn(TranslatePage.HistoryChooser);
+
+            Log("Verify that all the previous history versions are listed");
+            Assert.That(m_User.GetsCountOf(TranslatePage.HistoryEntryForCounting), Is.GreaterThan(4),
+                "There should be many history entries");
+
+            Log("Click on the previous history version");
+            m_User.ClicksOn(TranslatePage.HistoryEntry(2));
+
+            Log("Verify that the ‘Restore this version’ button is displayed and enabled");
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            // It's aways visible and enabled?
+
+            Log("Click on the ‘Restore this version’");
+            m_User.ClicksOn(TranslatePage.HistoryRestoreButton);
+
+            Log("Verify that the confirmation dialog appears with the message ‘Are you sure you want to restore this chapter to the selected revision ?’");
+            m_User.WaitsForVisible(TranslatePage.HistoryConfirmRestoreDialogTitle);
+            string title = m_User.GetsTextOf(TranslatePage.HistoryConfirmRestoreDialogTitle);
+            Assert.That(title, Contains.Substring("Are you sure you want to restore this chapter to the selected revision?"), "Title should be correct");
+
+            Log("Click on the ‘Restore’ button to confirm restoration");
+            m_User.ClicksOn(TranslatePage.HistoryConfirmRestoreButton);
+
+            Log("Verify that the snackbar appeared with the message ‘Successfully restored previous version’");
+            m_User.WaitsForVisible(TranslatePage.HistoryMessage);
+            m_User.WaitsFor(() => m_User.AsksIsVisible(TranslatePage.HistoryMessage) == false);
+
+            Log("Verify that the text content added in verse 1, verse 2, and verse 3 is removed");
+            string currentText1 = m_User.GetsTextOf(TranslatePage.TargetVerseText(1, 1)).Trim();
+            Assert.That(currentText1, Is.EqualTo(originalText1), $"Original text should be restored");
+
+            string currentText2 = m_User.GetsTextOf(TranslatePage.TargetVerseText(1, 2)).Trim();
+            Assert.That(currentText2, Is.EqualTo(originalText2), $"Original text should be restored");
+
+            string currentText3 = m_User.GetsTextOf(TranslatePage.TargetVerseText(1, 3)).Trim();
+            Assert.That(currentText3, Is.EqualTo(originalText3), $"Original text should be restored");
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK117_RevertHistory has completed!");
+        }
+
+
         /// <dokimiondate>8/29/25</dokimiondate>
         [Test]
         [Category("Daily")]

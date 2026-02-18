@@ -47,9 +47,9 @@ namespace SFTests
         public static string AppNotice = "//app-notice";
         public static string WarningNotice = "//*[@class='notice-content']";
 
-        public static string SourceVerseText(int chapter, int verse) => SourcePane + $"//usx-segment[@data-segment = 'verse_{chapter}_{verse}']";
-        public static string TargetVerseText(int chapter, int verse) => TargetPane + $"//usx-segment[@data-segment = 'verse_{chapter}_{verse}']";
-        public static string TargetVerseText(int chapter, string verse) => TargetPane + $"//usx-segment[contains(@data-segment, 'verse_{chapter}_{verse}')]";
+        public static string SourceVerseText(int chapter, int verse) => SourcePane + $"//app-tab-body[@class='active']//usx-segment[@data-segment = 'verse_{chapter}_{verse}']";
+        public static string TargetVerseText(int chapter, int verse) => TargetPane + $"//app-tab-body[@class='active']//usx-segment[@data-segment = 'verse_{chapter}_{verse}']";
+        public static string TargetVerseText(int chapter, string verse) => TargetPane + $"//app-tab-body[@class='active']//usx-segment[contains(@data-segment, 'verse_{chapter}_{verse}')]";
         public static string SourceVerseNote(int chapter, int verse, int note=1) => SourceVerseText(chapter, verse) + $"//display-note[{note}]";
         public static string TargetVerseNote(int chapter, int verse, int note=1) => TargetVerseText(chapter, verse) + $"//display-note[{note}]";
         public static string TargetVerseNote(int chapter, string verse, int note = 1) => TargetVerseText(chapter, verse) + $"//display-note[{note}]";
@@ -97,6 +97,17 @@ namespace SFTests
         public static string DialogTitle = "//h1";
         public static string NoteText = "//div[contains(@class,'note-content-and-actions')]/div";
         public static string CloseButton = "//mat-dialog-actions//button[contains(@class,'close-button')]";
+
+        // History tab
+        public static string HistoryChooser = "//app-history-chooser//mat-select";
+        public static string HistoryHideButton = "//app-history-chooser//button//span[contains(text(),'Hide')]";
+        public static string HistoryRestoreButton = "//app-history-chooser//button//span[contains(text(),'Restore')]";
+        public static string HistoryEntryForCounting = $"//mat-option";
+        public static string HistoryEntry(int n) => $"//mat-option[{n}]";
+        public static string HistoryConfirmRestoreDialogTitle = "//app-generic-dialog//h2";
+        public static string HistoryConfirmRestoreButton = "//app-generic-dialog//button//span[contains(text(),'Restore')]";
+        public static string HistoryMessage = "//*[contains(text(),'Successfully restored previous version')]";
+
 
         public static string[] EnterVerseText(int chapter, User user, bool erase=false)
         {

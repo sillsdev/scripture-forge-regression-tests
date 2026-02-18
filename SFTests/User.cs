@@ -157,6 +157,7 @@ namespace SFTests
         // so this approach is being used.
         public void PressKeysOn(string selector, string text, PageLocatorOptions? locateOptions = null, LocatorPressOptions? textOptions = null)
         {
+            m_Page.Locator(selector, locateOptions).ClickAsync().Wait();
             foreach (char c in text)
             {
                 m_Page.Keyboard.DownAsync(c.ToString()).Wait();
