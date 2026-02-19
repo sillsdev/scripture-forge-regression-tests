@@ -2368,7 +2368,7 @@ namespace SFTests
 
             Log("34.Click on the \"Edit & Review\" from the navigation menu.");
             user2.ClicksOn(PageCommon.TranslateEditAndReview);
-            user2.WaitsForUrl("TranslatePage.UrlSuffix");
+            user2.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("35.Click on the Profile icon in the header");
             Log("36.Click on the Logout");
