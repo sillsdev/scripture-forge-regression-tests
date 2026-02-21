@@ -4,14 +4,14 @@ DOK002,TC62,Can’t do,Requires interaction with Paratext to delete a book.
 DOK003,TC63,Done,
 DOK004,TC65,Can’t do,"Needs to be able to log in two users, not just use link."
 DOK005,TC67,Done,
-DOK006,TC69,Can’t do,Can’t disconnect and reconnect internet
+DOK006,TC69,Done,
 DOK007,TC72,Can’t do,I don’t know Arabic
 DOK008,TC78,Can’t do,I don’t know Arabic
 DOK009,TC87,Won’t do,We do Send/Receives in other test cases.
 DOK010,TC102,Can't do,I don't have Transcelerator (See 'Full Regression')
 DOK011,TC103,Can't do,Need to do something special in Paratext (See 'Full Regression')
-DOK012,TC104,Can't do,I can't turn off the internet (See 'Full Regression')
-DOK013,TC134,Can't do,I can't turn off the internet (See 'Full Regression')
+DOK012,TC104,,I can't turn off the internet (See 'Full Regression')
+DOK013,TC134,,I can't turn off the internet (See 'Full Regression')
 DOK014,TC135,Can’t do,Requires interaction with Paratext
 DOK015,TC136,Can’t do,Can’t log in as different Paratext user
 DOK016,TC137,Can’t do,Don't have a “back translation” project.
@@ -46,7 +46,7 @@ DOK044,TC167,Deprecated,
 DOK045,TC168,Done,
 DOK046,TC169,Can’t do,Need two Paratext users
 DOK047,TC170,Can’t do,I don’t know Arabic to know if RTL is correct.
-DOK048,TC171,Can't do,I can't turn off the internet
+DOK048,TC171,,I can't turn off the internet
 DOK049,TC172,Done,
 DOK050,TC174,Can’t do,Need to interact with Paratext during test case execution
 DOK051,TC176,Can’t do,I don’t know Arabic to know if RTL is correct.
@@ -56,7 +56,7 @@ DOK054,TC179,Can’t do,I don’t know Arabic to know if RTL is correct.
 DOK055,TC180,Done,
 DOK056,TC185,Can’t do,Need to access local file system.
 DOK057,TC186,Done,
-DOK058,TC188,Can't do,I can't turn off the internet
+DOK058,TC188,,I can't turn off the internet
 DOK059,TC189,Can’t do,I don’t know Arabic to know if RTL is correct.
 DOK060,TC191,Done,
 DOK061,TC193,Can’t do,Need two Paratext users: Do we need to log in when we have a link?
@@ -86,7 +86,7 @@ DOK084,TC273,Deprecated,
 DOK085,TC274,Can’t do,Need to interact with Paratext during test case execution
 DOK086,TC275,Done,
 DOK087,TC276,Done,
-DOK088,TC277,Can't do,I can't turn off the internet
+DOK088,TC277,,I can't turn off the internet
 DOK089,TC278,Deprecated,
 DOK090,TC279,Deprecated,
 DOK091,TC280,Deprecated,
@@ -117,16 +117,16 @@ DOK115,TC304,Done,
 DOK116,TC305,Done,
 DOK117,TC306,Done,
 DOK118,TC307,Can’t do,Can’t interact with email program.
-DOK119,TC308,Can’t do,Can’t turn off internet
+DOK119,TC308,,Can’t turn off internet
 DOK120,TC309,Deprecated,
-DOK121,TC310,Can’t do,Can’t turn off internet
+DOK121,TC310,,Can’t turn off internet
 DOK122,TC311,Deprecated,
 DOK123,TC312,Can’t do,Need to interact with Paratext during test case execution
 DOK124,TC313,Deprecated,
 DOK125,TC314,Done,
 DOK126,TC315,Can’t do,"Since I don’t know what the “black background” looks like, I don’t know how to test for it."
 DOK127,TC316,Deprecated,
-DOK128,TC317,Can’t do,Can’t turn off internet
+DOK128,TC317,,Can’t turn off internet
 DOK129,TC318,Can’t do,I don’t know how to “switch to mobile view”
 DOK130,TC319,Can’t do,I don’t know how to test for tooltips
 DOK131,TC320,Can’t do,I don’t know how to test for tooltips
@@ -141,9 +141,9 @@ DOK139,TC328,Deprecated,
 DOK140,TC329,Deprecated,
 DOK141,TC330,Can’t do,"I can’t tell what part of a verse is selected, if any."
 DOK142,TC331,Done,
-DOK143,TC332,,
-DOK144,TC333,,
-DOK145,TC334,,
+DOK143,TC332,Deprecated,
+DOK144,TC333,Deprecated,
+DOK145,TC334,Can’t do,Can’t emulate mobile UI.
 DOK146,TC01,Won’t do,Subset of TC06
 DOK147,TC02,Can’t do,Can't retrieve email invite.
 DOK148,TC03,Can’t do,The read/unread indicators are hidden in CSS so I can’t tell if they are correct.
@@ -216,7 +216,7 @@ DOK214,TC89,Done,
 DOK215,TC90,Done,
 DOK216,TC93,Done,
 DOK217,TC94,Won't do,We delete projects every test case
-DOK218,TC95,Can't do,I can't turn off the internet
+DOK218,TC95,,I can't turn off the internet
 DOK219,TC96,Done,
 DOK220,TC97,Can't do,I don't have Transcelerator
 DOK221,TC98,Can't do,I don't have Transcelerator
@@ -302,7 +302,7 @@ DOK300,TC252,Can’t do,Need to access local file system.
 DOK301,TC253,Can’t do,Need to access local file system.
 DOK302,TC254,Can’t do,Need to access local file system.
 DOK303,TC255,Can’t do,Need to access local file system.
-DOK304,TC256,Can’t do,Automation can’t disconnect internet
+DOK304,TC256,,Automation can’t disconnect internet
 DOK305,TC257,Can’t do,Can’t log in as different Paratext user
 DOK306,TC258,Can’t do,Can’t log in as different Paratext user
 DOK307,TC259,Can’t do,Requires interaction with Paratext to change a user role

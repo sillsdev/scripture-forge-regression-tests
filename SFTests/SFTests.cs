@@ -629,7 +629,6 @@ namespace SFTests
             m_User.ClicksOn(TranslatePage.TargetVerseText(1, 4));
 
             Log("20.Reload the webpage");
-
             m_User.RefreshesPage();
 
             // Give a chance for the old page to go away and a new one appear:
@@ -774,6 +773,135 @@ namespace SFTests
             m_User.WaitsFor(() => m_User.GetsTextOf(LoginPages.BigText).Contains("An online app for team-based translation"));
 
             Log("DOK005_LocalLanguageForLogin has completed!");
+        }
+
+
+        /// <dokimiondate>7/25/25</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK006_SyncWithConnectionFailure()
+        {
+            // Was TestLodge TC069
+            Log("In DOK006_SyncWithConnectionFailure...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action Steps");
+            Log("1.    Open a web browser");
+            Log("2.    Open the URL https://qa.scriptureforge.org/ ");
+            Log("3.    Click on the \"Log in\" button.");
+            Log("4.    Click \"Log in with Paratext\" on the login page.");
+            Log("5.    Verify that the page redirected to the “Authorise Application” page");
+            Log("6.    Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.    Verify that the page redirected to the “Google sign in” page");
+            Log("8.    Click the Next button on the “Google sign in” page");
+            Log("9.    Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click \"Connect\" on the project \"Project SIL\".");
+            Log("12.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resources or any project as the Source project.");
+            Log("14.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("15.Click on the “Connect” button");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("17.Click on the \"Edit & Review\" section from the navigation menu.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("18.Select the book “Genesis” and Chapter 1 from the dropdown.");
+            m_User.ClicksOn(CheckingBookPage.BookDropdown);
+            m_User.ClicksOn(CheckingBookPage.SelectBook("Matthew"));
+
+            m_User.ClicksOn(CheckingBookPage.ChapterSelect);
+            m_User.ClicksOn(CheckingBookPage.SelectChapter(1));
+
+            Log("19.Enter a text on verse1 to verse 5");
+            // At least some of these Sleeps are necessary for the text to be
+            // correct when we read it back after the refresh.  I didn't take the 
+            // time to figure out which ones and for how long.  But these were 
+            // enough for the test to pass fairly consistently.
+            m_User.ClicksOn(TranslatePage.TargetVerseText(1, 1));
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+
+            // There might be existing text left over from a previous test, so clear it:
+            m_User.ClearTextOf(TranslatePage.TargetVerseText(1, 1));
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            m_User.PressKeysOn(TranslatePage.TargetVerseText(1, 1), "This is my text.");
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            m_User.ClearTextOf(TranslatePage.TargetVerseText(1, 2));
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            m_User.PressKeysOn(TranslatePage.TargetVerseText(1, 2), "This is more text for verse two.");
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            m_User.ClearTextOf(TranslatePage.TargetVerseText(1, 3));
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            m_User.PressKeysOn(TranslatePage.TargetVerseText(1, 3), "This is my final text for verse three.");
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            // Click somewhere else to indicate we are done with verse 3:
+            m_User.ClicksOn(TranslatePage.TargetVerseText(1, 4));
+
+            Log("20.Reload the webpage");
+            m_User.RefreshesPage();
+
+            // Give a chance for the old page to go away and a new one appear:
+            Thread.Sleep(TimeSpan.FromSeconds(10));
+
+            Log("21.Verify that the text content entered in the previous step is retained");
+            string text = m_User.GetsTextOf(TranslatePage.TargetVerseText(1, 1));
+            Assert.That(text, Is.EqualTo("This is my text."));
+            text = m_User.GetsTextOf(TranslatePage.TargetVerseText(1, 2));
+            Assert.That(text, Is.EqualTo("This is more text for verse two."));
+            text = m_User.GetsTextOf(TranslatePage.TargetVerseText(1, 3));
+            Assert.That(text, Is.EqualTo("This is my final text for verse three."));
+
+            Log("22.Navigate to the \"Sync with Paratext\" page.");
+            m_User.ClicksOn(PageCommon.Synchronize);
+            m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
+
+            Log("23.Click the \"Sync with Paratext\" button.");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+            m_User.QuickClicks(SynchronizePage.SynchronizeButton);
+
+            Log("24.Verify that the progress bar is loading");
+            // We need to wait for the actual project synching, not just the initial steps
+            m_User.WaitsFor(() =>
+            {
+                string headerText = m_User.GetsTextOf(SynchronizePage.ProgressDialogHeader);
+                return headerText.Contains("Scripture Forge Test Project1");
+            }, 300, "Wait for project name to show in progress");
+
+            Log("25.Turn off the Internet connection when the progress bar is loading");
+            m_Context.SetOfflineAsync(true).Wait();
+
+            Log("26.Verify that the message \"Please connect to the internet to synchronize this project\" appeared.");
+            m_User.WaitsForVisible(SynchronizePage.OfflineWarning);
+            text = m_User.GetsTextOf(SynchronizePage.OfflineWarning);
+            Assert.That(text, Contains.Substring("Please connect to the internet to synchronize this project"), "Warning message has correct text.");
+
+            Log("27.Reconnect the internet connection.");
+            m_Context.SetOfflineAsync(false).Wait();
+
+            Log("28.Verify that the synchronization has completed successfully without any errors.");
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, waitSeconds: 600);
+
+            Log("   Wait for message to go away");
+            m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
+
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK006_SyncWithConnectionFailure has completed!");
         }
 
 
@@ -7563,7 +7691,7 @@ namespace SFTests
             m_User.WaitsForVisible(DraftGenerationPage.ShowFirstBook);
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ShowFirstBook).Contains(bookToDraft));
             m_User.ClicksOn(DraftGenerationPage.ShowFirstBook);
-            m_User.WaitsForUrl($"TranslatePage.UrlSuffix{draftAbbreviation}/1?draft-active=true");
+            m_User.WaitsForUrl($"/translate/{draftAbbreviation}/1?draft-active=true");
 
         }
 
@@ -7579,9 +7707,6 @@ namespace SFTests
 
         /// <dokimiondate>8/15/25</dokimiondate>
         public void DOK004_DummyTestcase() { }
-
-        /// <dokimiondate>7/25/25</dokimiondate>
-        public void DOK006_DummyTestcase() { }
 
         /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK007_DummyTestcase() { }
@@ -7934,6 +8059,17 @@ namespace SFTests
 
         /// <dokimiondate>8/29/25</dokimiondate>
         public void DOK141_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>8/29/25</dokimiondate>
+        public void DOK143_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>12/2/24</dokimiondate>
+        public void DOK144_DummyTestcase() { }
+
+        /// <dokimiondate>8/29/25</dokimiondate>
+        public void DOK145_DummyTestcase() { }
 
         /// <dokimiondate>8/29/25</dokimiondate>
         public void DOK146_DummyTestcase() { }

@@ -20,6 +20,6 @@ namespace SFTests
         public static string SynchronizeSuccessMessage = "//div[contains(text(),'Successfully synchronized')]";
         public static string SynchronizeFailureMessage = "//*[@id='sync-failure-support-message']";
         public static string LastSyncTimeStamp = "//*[@id='date-last-sync']";
-
+        public static string OfflineWarning = "//*[@class='offline-text']";
     }
 }
