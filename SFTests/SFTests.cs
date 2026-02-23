@@ -30,6 +30,13 @@ namespace SFTests
         private User m_User;
         private Task m_Task;
 
+        // Second browser and user:
+        private IBrowser? m_Browser2 = null;
+        private IBrowserContext? m_Context2 = null;
+        private IPage? m_Page2 = null;
+        private User? m_User2 = null;
+        private Task? m_Task2 = null;
+
 
 #if PLAYWRIGHT_TRACING
         private bool m_TracingActive;
@@ -451,16 +458,47 @@ namespace SFTests
             if (TestContext.CurrentContext.Result.Outcome.Status == NUnit.Framework.Interfaces.TestStatus.Failed)
             {
                 Log($"{TestContext.CurrentContext.Test.Name} failed so we will save a screenshot.");
-                string path = Path.GetRandomFileName();
-                path = Path.GetFileNameWithoutExtension(path) + "_" + TestContext.CurrentContext.Test.Name + ".png";
-                path = Path.Combine(@"..","..","..","Screenshots", path);
+                string filename = Path.GetRandomFileName();
+                string folder = Path.Combine(@"..", "..", "..", "Screenshots");
+                string path = Path.GetFileNameWithoutExtension(filename) + "_" + TestContext.CurrentContext.Test.Name + "_a.png";
+                path = Path.Combine(folder, path);
                 Log("Saving screenshot at " + path);
                 var _ = m_Page.ScreenshotAsync(new()
                 {
                     Path = path,
                     FullPage = true
                 }).Result;
+                if (m_Page2 != null)
+                {
+                    path = Path.GetFileNameWithoutExtension(filename) + "_" + TestContext.CurrentContext.Test.Name + "_b.png";
+                    path = Path.Combine(folder, path);
+                    Log("Saving second browser screenshot at " + path);
+                    _ = m_Page2.ScreenshotAsync(new()
+                    {
+                        Path = path,
+                        FullPage = true
+                    }).Result;
+                }
             }
+
+            // If second browser wasn't closed, close it now
+            if (m_Page2 != null)
+            {
+                m_Page2.CloseAsync().Wait();
+                m_Page2 = null;
+            }
+            if (m_Context2 != null)
+            {
+                m_Context2.CloseAsync().Wait();
+                m_Context2 = null;
+            }
+            if (m_Browser2 != null)
+            {
+                m_Browser2.CloseAsync().Wait();
+                m_Browser2 = null;
+            }
+            m_User2 = null;
+            m_Task2 = null;
 
             // If there is an error dialog showing, close it
             CloseErrorDialog();
@@ -2468,12 +2506,12 @@ namespace SFTests
             Log("Browser 2");
             Log("18.Open a web browser");
             IPlaywright playwright = Playwright.CreateAsync().Result;
-            IBrowser browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
-            IBrowserContext context2 = browser2.NewContextAsync(ContextOptions).Result;
+            m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Context2 = m_Browser2.NewContextAsync(ContextOptions).Result;
 
-            IPage page2 = context2.NewPageAsync().Result;
-            User user2 = new User(page2);
-            Task task2 = new Task(user2);
+            m_Page2 = m_Context2.NewPageAsync().Result;
+            m_User2 = new User(m_Page2);
+            m_Task2 = new Task(m_User2);
 
             Log("19.Open the URL https://qa.scriptureforge.org/");
             Log("20.Click on the \"Log in\" button.");
@@ -2483,7 +2521,7 @@ namespace SFTests
             Log("24.Verify that the page redirected to the “Google sign in” page");
             Log("25.Click the Next button on the “Google sign in” page");
             Log("26.Enter valid password and Click the Next button");
-            task2.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+            m_Task2.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("27.Verify that the user lands on the \"My Projects\" page upon successful login.");
             Log("28.Click the \"Connect\" button for the \"Scriptureforge QA B\" project.");
@@ -2492,18 +2530,18 @@ namespace SFTests
             Log("31.Verify that the \"Enable Community Checking\" checkbox is checked.");
             Log("32.Click on the \"Connect\" button.");
             Log("33.Verify that the project is connected successfully.");
-            task2.ConnectToProject(Settings["DraftingProjectName"], null);
+            m_Task2.ConnectToProject(Settings["DraftingProjectName"], null);
 
             Log("34.Click on the \"Edit & Review\" from the navigation menu.");
-            user2.ClicksOn(PageCommon.TranslateEditAndReview);
-            user2.WaitsForUrl(TranslatePage.UrlSuffix);
+            m_User2.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User2.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("35.Click on the Profile icon in the header");
             Log("36.Click on the Logout");
-            task2.LogsOut();
+            m_Task2.LogsOut();
 
             Log("37.Verify that the user is logged out and redirected to https://qa.scriptureforge.org/");
-            user2.WaitsForUrl(UrlBase, true);
+            m_User2.WaitsForUrl(UrlBase, true);
 
             Log("38.Click on the \"Log in\" button.");
             Log("39.Click \"Log in with Paratext\" on the login page.");
@@ -2513,10 +2551,10 @@ namespace SFTests
             Log("43.Click the Next button on the “Google sign in” page");
             Log("44.Enter valid password and Click the Next button");
             Log("45.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            task2.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+            m_Task2.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("46.Verify that the project “Scriptureforge QA B\" is focused and highlighted");
-            user2.WaitsFor(() => user2.GetsTextOf(ProjectsPage.ActiveProjectName).Contains(Settings["DraftingProjectName"]));
+            m_User2.WaitsFor(() => m_User2.GetsTextOf(ProjectsPage.ActiveProjectName).Contains(Settings["DraftingProjectName"]));
 
             Log("Browser 1:");
             Log("47.Reload the page");
@@ -2529,10 +2567,10 @@ namespace SFTests
             Log("Browser 2:");
             Log("49.Click on the Profile icon in the header");
             Log("50.Click on the Logout");
-            task2.LogsOut();
+            m_Task2.LogsOut();
 
             Log("51.Verify that the user is logged out and redirected to https://qa.scriptureforge.org/");
-            user2.WaitsForUrl(UrlBase, true);
+            m_User2.WaitsForUrl(UrlBase, true);
 
             Log("52.Click on the \"Log in\" button.");
             Log("53.Click \"Log in with Paratext\" on the login page.");
@@ -2542,15 +2580,18 @@ namespace SFTests
             Log("57.Click the Next button on the “Google sign in” page");
             Log("58.Enter valid password and Click the Next button");
             Log("59.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            task2.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+            m_Task2.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
             Log("60.Verify that the project “Scriptureforge QA A\" is now focused and highlighted");
-            user2.WaitsFor(() => user2.GetsTextOf(ProjectsPage.ActiveProjectName).Contains(ProjectName));
+            m_User2.WaitsFor(() => m_User2.GetsTextOf(ProjectsPage.ActiveProjectName).Contains(ProjectName));
 
             Log("Shut down second browser.");
-            page2.CloseAsync().Wait();
-            context2.CloseAsync().Wait();
-            browser2.CloseAsync().Wait();
+            m_Page2.CloseAsync().Wait();
+            m_Page2 = null;
+            m_Context2.CloseAsync().Wait();
+            m_Context2 = null;
+            m_Browser2.CloseAsync().Wait();
+            m_Browser2 = null;
 
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
@@ -2710,46 +2751,46 @@ namespace SFTests
             Log("As a Community checker 1");
             Log("22.Open the Browser(Firefox) and paste URL from clipboard");
             IPlaywright playwright = Playwright.CreateAsync().Result;
-            IBrowser browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
-            IBrowserContext context2 = browser2.NewContextAsync(ContextOptions).Result;
+            m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Context2 = m_Browser2.NewContextAsync(ContextOptions).Result;
 
-            IPage page2 = context2.NewPageAsync().Result;
-            User user2 = new User(page2);
-            Task task2 = new Task(user2);
+            m_Page2 = m_Context2.NewPageAsync().Result;
+            m_User2 = new User(m_Page2);
+            m_Task2 = new Task(m_User2);
 
             Log("23.Verify that the user redirected to the Join page");
             Log("24.Enter the name(Checker 1) and Click on the Join button");
             Log("25.Verify that the Checker user joined the project successfully");
-            task2.LogsInWithLink(Settings["CheckerName"], link);
+            m_Task2.LogsInWithLink(Settings["CheckerName"], link);
 
             Log("26.Click on the Questions and answers");
-            user2.ClicksOn(PageCommon.CommunityQandA);
+            m_User2.ClicksOn(PageCommon.CommunityQandA);
 
             Log("27.Navigate to the book in which the question is created by the admin");
-            user2.WaitsForVisible(CheckingBookPage.SelectQuestion(1));
+            m_User2.WaitsForVisible(CheckingBookPage.SelectQuestion(1));
 
             Log("28.Click on the Question and Click “Add answer” button");
-            user2.ClicksOn(CheckingBookPage.SelectQuestion(1));
-            user2.ClicksOn(CheckingBookPage.AddAnswerButton);
+            m_User2.ClicksOn(CheckingBookPage.SelectQuestion(1));
+            m_User2.ClicksOn(CheckingBookPage.AddAnswerButton);
 
             Log("29.Enter the text answer and click on the save button");
-            user2.SetsTextOfTo(CheckingBookPage.AnswerTextArea, "This is Checker 1's answer");
-            user2.ClicksOn(CheckingBookPage.SaveAnswerButton);
+            m_User2.SetsTextOfTo(CheckingBookPage.AnswerTextArea, "This is Checker 1's answer");
+            m_User2.ClicksOn(CheckingBookPage.SaveAnswerButton);
 
             Log("   Determine if the  “Confirm your name” dialog box appeared");
             Thread.Sleep(TimeSpan.FromSeconds(5));
-            bool isVisible = user2.AsksIsVisible(CheckingBookPage.ConfirmNameTitle);
+            bool isVisible = m_User2.AsksIsVisible(CheckingBookPage.ConfirmNameTitle);
 
             if (isVisible)
             {
                 Log("30.Verify the “Confirm your name” dialog box appeared. (This dialog appeared if the user is adding an answer for the first time)");
-                user2.WaitsForVisible(CheckingBookPage.ConfirmNameTitle);
+                m_User2.WaitsForVisible(CheckingBookPage.ConfirmNameTitle);
 
                 Log("31.Click the “Confirm” button.");
-                user2.ClicksOn(CheckingBookPage.SaveAnswerButton);
+                m_User2.ClicksOn(CheckingBookPage.SaveAnswerButton);
 
                 Log("32.Verify the “Confirm your name” dialog box closed.");
-                user2.WaitsFor(() => user2.AsksIsVisible(CheckingBookPage.ConfirmNameTitle) == false);
+                m_User2.WaitsFor(() => m_User2.AsksIsVisible(CheckingBookPage.ConfirmNameTitle) == false);
             }
             else
             {
@@ -2757,11 +2798,11 @@ namespace SFTests
             }
 
             Log("33.Verify that the added answer appeared under the question");
-            string answerCount = user2.GetsTextOf(CheckingBookPage.NumAnswersText);
+            string answerCount = m_User2.GetsTextOf(CheckingBookPage.NumAnswersText);
             Assert.That(answerCount, Contains.Substring("1 Answer"), "There should be 1 answer");
 
             Log("    Log out so the second checker can log in.");
-            task2.LogsOut();
+            m_Task2.LogsOut();
 
             Log("As a Community checker 2");
             Log("34.Open the Browser(Brave) and paste URL from clipboard");
@@ -2769,36 +2810,36 @@ namespace SFTests
             Log("35.Verify that the user redirected to the Join page");
             Log("36.Enter the name(Checker 2) and Click on the Join button");
             Log("37.Verify that the Checker user joined the project successfully");
-            task2.LogsInWithLink(Settings["NonuserName"], link);
+            m_Task2.LogsInWithLink(Settings["NonuserName"], link);
 
             Log("38.Click on the Questions and answers");
-            user2.ClicksOn(PageCommon.CommunityQandA);
+            m_User2.ClicksOn(PageCommon.CommunityQandA);
 
             Log("39.Navigate to the book in which the question is created by the admin");
-            user2.WaitsForVisible(CheckingBookPage.SelectQuestion(1));
+            m_User2.WaitsForVisible(CheckingBookPage.SelectQuestion(1));
 
             Log("40.Click on the Question and Click “Add answer” button");
-            user2.ClicksOn(CheckingBookPage.SelectQuestion(1));
-            user2.ClicksOn(CheckingBookPage.AddAnswerButton);
+            m_User2.ClicksOn(CheckingBookPage.SelectQuestion(1));
+            m_User2.ClicksOn(CheckingBookPage.AddAnswerButton);
 
             Log("41.Enter the text answer and click on the save button");
-            user2.SetsTextOfTo(CheckingBookPage.AnswerTextArea, "This is Checker 2's answer");
-            user2.ClicksOn(CheckingBookPage.SaveAnswerButton);
+            m_User2.SetsTextOfTo(CheckingBookPage.AnswerTextArea, "This is Checker 2's answer");
+            m_User2.ClicksOn(CheckingBookPage.SaveAnswerButton);
 
             Log("   Determine if the  “Confirm your name” dialog box appeared");
             Thread.Sleep(TimeSpan.FromSeconds(5));
-            isVisible = user2.AsksIsVisible(CheckingBookPage.ConfirmNameTitle);
+            isVisible = m_User2.AsksIsVisible(CheckingBookPage.ConfirmNameTitle);
 
             if (isVisible)
             {
                 Log("42.Verify the “Confirm your name” dialog box appeared. (This dialog appeared if the user is adding an answer for the first time)");
-                user2.WaitsForVisible(CheckingBookPage.ConfirmNameTitle);
+                m_User2.WaitsForVisible(CheckingBookPage.ConfirmNameTitle);
 
                 Log("43.Click the “Confirm” button.");
-                user2.ClicksOn(CheckingBookPage.SaveAnswerButton);
+                m_User2.ClicksOn(CheckingBookPage.SaveAnswerButton);
 
                 Log("44.Verify the “Confirm your name” dialog box closed.");
-                user2.WaitsFor(() => user2.AsksIsVisible(CheckingBookPage.ConfirmNameTitle) == false);
+                m_User2.WaitsFor(() => m_User2.AsksIsVisible(CheckingBookPage.ConfirmNameTitle) == false);
             }
             else
             {
@@ -2806,13 +2847,16 @@ namespace SFTests
             }
 
             Log("45.Verify that the added answer appeared under the question");
-            answerCount = user2.GetsTextOf(CheckingBookPage.NumAnswersText);
+            answerCount = m_User2.GetsTextOf(CheckingBookPage.NumAnswersText);
             Assert.That(answerCount, Contains.Substring("2 Answers"), "There should be 2 answers");
 
             Log("Shut down second browser.");
-            page2.CloseAsync().Wait();
-            context2.CloseAsync().Wait();
-            browser2.CloseAsync().Wait();
+            m_Page2.CloseAsync().Wait();
+            m_Page2 = null;
+            m_Context2.CloseAsync().Wait();
+            m_Context2 = null;
+            m_Browser2.CloseAsync().Wait();
+            m_Browser2 = null;
 
 
             Log("As Admin");
@@ -3067,58 +3111,61 @@ namespace SFTests
             Log("Commenter");
             Log("26.Open a web browser");
             IPlaywright playwright = Playwright.CreateAsync().Result;
-            IBrowser browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
-            IBrowserContext context2 = browser2.NewContextAsync(ContextOptions).Result;
+            m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Context2 = m_Browser2.NewContextAsync(ContextOptions).Result;
 
-            IPage page2 = context2.NewPageAsync().Result;
-            User user2 = new User(page2);
-            Task task2 = new Task(user2);
+            m_Page2 = m_Context2.NewPageAsync().Result;
+            m_User2 = new User(m_Page2);
+            m_Task2 = new Task(m_User2);
 
             Log("27.Open the invite URL copied by the Admin");
             Log("28.Verify that the user lands on the Join project page");
             Log("29.Enter the user name in the Name input field");
             Log("30.Click on the Join button");
-            task2.LogsInWithLink(Settings["CheckerName"], link, TranslatePage.UrlSuffix);
+            m_Task2.LogsInWithLink(Settings["CheckerName"], link, TranslatePage.UrlSuffix);
 
             Log("31.Verify that the user joined the project successfully");
-            user2.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName).Contains(Settings["ProjectName"]));
+            m_User2.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectName).Contains(Settings["ProjectName"]));
 
             Log("32.Click on the ‘Edit and Review’ from the navigation menu");
-            user2.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User2.ClicksOn(PageCommon.TranslateEditAndReview);
 
             Log("33.Select the book “Genesis” and chapter “1” from the dropdown menu");
-            user2.ClicksOn(TranslatePage.BookSelector);
-            user2.ClicksOn(TranslatePage.SelectBook("Matthew"));
+            m_User2.ClicksOn(TranslatePage.BookSelector);
+            m_User2.ClicksOn(TranslatePage.SelectBook("Matthew"));
 
-            user2.ClicksOn(TranslatePage.ChapterSelector);
-            user2.ClicksOn(TranslatePage.SelectChapter(3));
+            m_User2.ClicksOn(TranslatePage.ChapterSelector);
+            m_User2.ClicksOn(TranslatePage.SelectChapter(3));
 
             // Give JavaScript for the page time to load...
             Thread.Sleep(TimeSpan.FromSeconds(2));
 
             Log("34.Click on the verse 1");
-            user2.ClicksOn(TranslatePage.TargetVerseText(3, 1));
+            m_User2.ClicksOn(TranslatePage.TargetVerseText(3, 1));
 
             Log("35.Verify that the Add comment(fab) button appears");
-            user2.WaitsForVisible(TranslatePage.AddCommentButton);
+            m_User2.WaitsForVisible(TranslatePage.AddCommentButton);
 
             Log("36.Click on the Add comment(fab) button");
-            user2.WaitsForVisible(TranslatePage.AddCommentButton);
-            user2.ClicksOn(TranslatePage.AddCommentButton);
+            m_User2.WaitsForVisible(TranslatePage.AddCommentButton);
+            m_User2.ClicksOn(TranslatePage.AddCommentButton);
 
             Log("37.Enter the text comment as “I have a query in < SF project >” in the ‘Your comment’ text box");
-            user2.WaitsForVisible(TranslatePage.AddCommentLabel);
-            user2.SetsTextOfTo(TranslatePage.AddCommentTextArea, "I have a query in < SF project >");
+            m_User2.WaitsForVisible(TranslatePage.AddCommentLabel);
+            m_User2.SetsTextOfTo(TranslatePage.AddCommentTextArea, "I have a query in < SF project >");
 
             Log("38.Click on the ‘Save’ button");
-            user2.ClicksOn(TranslatePage.AddCommentSaveButton);
+            m_User2.ClicksOn(TranslatePage.AddCommentSaveButton);
 
             Log("39.Verify that the SF note(star) icon appeared without any error");
-            user2.WaitsForVisible(TranslatePage.TargetVerseNote(3, 1));
+            m_User2.WaitsForVisible(TranslatePage.TargetVerseNote(3, 1));
 
-            page2.CloseAsync().Wait();
-            context2.CloseAsync().Wait();
-            browser2.CloseAsync().Wait();
+            m_Page2.CloseAsync().Wait();
+            m_Page2 = null;
+            m_Context2.CloseAsync().Wait();
+            m_Context2 = null;
+            m_Browser2.CloseAsync().Wait();
+            m_Browser2 = null;
 
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
@@ -3336,52 +3383,57 @@ namespace SFTests
             Log("Viewer 1(Browser 2)");
             Log("Open a web browser");
             IPlaywright playwright = Playwright.CreateAsync().Result;
-            IBrowser browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
-            IBrowserContext context2 = browser2.NewContextAsync(ContextOptions).Result;
+            this.m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            this.m_Context2 = this.m_Browser2.NewContextAsync(ContextOptions).Result;
 
-            IPage page2 = context2.NewPageAsync().Result;
-            User user2 = new User(page2);
-            Task task2 = new Task(user2);
+            this.m_Page2 = this.m_Context2.NewPageAsync().Result;
+            this.m_User2 = new User(this.m_Page2);
+            this.m_Task2 = new Task(this.m_User2);
 
             Log("Open the invite URL copied by the Admin");
             Log("Verify that the user lands on the Join project page");
             Log("Enter the user name in the Name input field");
             Log("Click on the Join button");
             Log("Verify that the user joined the project successfully");
-            task2.LogsInWithLink(Settings["CheckerName"], link, TranslatePage.UrlSuffix);
+            this.m_Task2.LogsInWithLink(Settings["CheckerName"], link, TranslatePage.UrlSuffix);
 
             Log("Shut down second browser.");
-            page2.CloseAsync().Wait();
-            context2.CloseAsync().Wait();
-            browser2.CloseAsync().Wait();
+            this.m_Page2.CloseAsync().Wait();
+            this.m_Page2 = null;
+            this.m_Context2.CloseAsync().Wait();
+            this.m_Context2 = null;
+            this.m_Browser2.CloseAsync().Wait();
+            this.m_Browser2 = null;
 
             Log("Viewer 2(Browser 3)");
             Log("Open a web browser");
-            IPlaywright playwright3 = Playwright.CreateAsync().Result;
-            IBrowser browser3 = playwright3.Chromium.LaunchAsync(BrowserOptions).Result;
-            IBrowserContext context3 = browser3.NewContextAsync(ContextOptions).Result;
+            m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Context2 = m_Browser2.NewContextAsync(ContextOptions).Result;
 
-            IPage page3 = context3.NewPageAsync().Result;
-            User user3 = new User(page3);
-            Task task3 = new Task(user3);
+            m_Page2 = m_Context2.NewPageAsync().Result;
+            m_User2 = new User(m_Page2);
+            m_Task2 = new Task(m_User2);
 
             Log("Open the invite URL copied by the Admin");
-            user3.GoesToUrl(link);
+            m_User2.GoesToUrl(link);
 
             Log("Verify that the warning dialog appears with message “The project link has already been used by another user.Please contact the person who sent you the link and ask for a new one.”");
-            user3.WaitsForVisible(PageCommon.InvalidLinkMessage);
-            Assert.That(user3.GetsTextOf(PageCommon.InvalidLinkMessage), Contains.Substring("The project link has already been used by another user. Please contact the person who sent you the link and ask for a new one."));
+            m_User2.WaitsForVisible(PageCommon.InvalidLinkMessage);
+            Assert.That(m_User2.GetsTextOf(PageCommon.InvalidLinkMessage), Contains.Substring("The project link has already been used by another user. Please contact the person who sent you the link and ask for a new one."));
 
             Log("Click on the Close button");
-            user3.ClicksOn(PageCommon.CloseButton);
+            m_User2.ClicksOn(PageCommon.CloseButton);
 
             Log("Verify that the user is redirected to the Scriptureforge home page");
-            user3.WaitsForUrl(SFTests.UrlBase, true);
+            m_User2.WaitsForUrl(SFTests.UrlBase, true);
 
             Log("Shut down third browser.");
-            page3.CloseAsync().Wait();
-            context3.CloseAsync().Wait();
-            browser3.CloseAsync().Wait();
+            m_Page2.CloseAsync().Wait();
+            m_Page2 = null;
+            m_Context2.CloseAsync().Wait();
+            m_Context2 = null;
+            m_Browser2.CloseAsync().Wait();
+            m_Browser2 = null;
 
 
             Log("Cleanup steps:");
@@ -4084,68 +4136,71 @@ namespace SFTests
 
             Log("1.Open the different browser (e.g. Firefox)");
             IPlaywright playwright = Playwright.CreateAsync().Result;
-            IBrowser browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
-            IBrowserContext context2 = browser2.NewContextAsync(ContextOptions).Result;
+            m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Context2 = m_Browser2.NewContextAsync(ContextOptions).Result;
 
-            IPage page2 = context2.NewPageAsync().Result;
-            User user2 = new User(page2);
-            Task task2 = new Task(user2);
+            m_Page2 = m_Context2.NewPageAsync().Result;
+            m_User2 = new User(m_Page2);
+            m_Task2 = new Task(m_User2);
 
             Log("2. Paste the URL copied by the admin");
             Log("3. Verify that the join button appears");
             Log("4. Add a name (e.g. Commenter user)");
             Log("5. Click on the Join button");
-            task2.LogsInWithLink(Settings["CheckerName"], link);
+            m_Task2.LogsInWithLink(Settings["CheckerName"], link);
 
             Log("6. Verify that the user has been redirected to the Questions & Answers page");
             //m_User.WaitsForUrl(CheckingBookPage.???);
 
             Log("7. Verify that the Question and added by the admin appears");
-            questionFromSf = user2.GetsTextOf(CheckingBookPage.QuestionText(1));
+            questionFromSf = m_User2.GetsTextOf(CheckingBookPage.QuestionText(1));
             Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
 
             Log("8.  Click on the Add Answer button");
-            user2.ClicksOn(CheckingBookPage.AddAnswerButton);
+            m_User2.ClicksOn(CheckingBookPage.AddAnswerButton);
 
             Log("9. Add a text answer");
-            user2.SetsTextOfTo(CheckingBookPage.AnswerTextArea, "That is a good question.");
+            m_User2.SetsTextOfTo(CheckingBookPage.AnswerTextArea, "That is a good question.");
 
             Log("10.  Click save");
-            user2.ClicksOn(CheckingBookPage.SaveAnswerButton);
+            m_User2.ClicksOn(CheckingBookPage.SaveAnswerButton);
 
             Log("11.    Verify that the answer has been saved successfully");
-            user2.WaitsForVisible(CheckingBookPage.NumAnswersText);
+            m_User2.WaitsForVisible(CheckingBookPage.NumAnswersText);
 
             Log("12.    Verify that the answer added by the admin appears");
-            user2.WaitsFor(() => user2.GetsTextOf(CheckingBookPage.NumAnswersText).Contains("2 Answers"));
+            m_User2.WaitsFor(() => m_User2.GetsTextOf(CheckingBookPage.NumAnswersText).Contains("2 Answers"));
 
             // Note: My answer is first, the admin's answer is second.
             //       We are not allowed to like our own answer, so work with answer 2.
             Log("13.    Verify the like button appears before the answer");
-            user2.WaitsForVisible(CheckingBookPage.AnswerLikeButton(2));
+            m_User2.WaitsForVisible(CheckingBookPage.AnswerLikeButton(2));
             
             Log("14.    Click on the like button of answer saved by the admin");
-            user2.ClicksOn(CheckingBookPage.AnswerLikeButton(2));
+            m_User2.ClicksOn(CheckingBookPage.AnswerLikeButton(2));
 
             Log("15.    Verify that the like button turns to blue color");
-            user2.WaitsFor(() => user2.GetsAttributeOf(CheckingBookPage.AnswerLikeButton(2), "class").Contains("liked"));
+            m_User2.WaitsFor(() => m_User2.GetsAttributeOf(CheckingBookPage.AnswerLikeButton(2), "class").Contains("liked"));
 
             Log("16.    Verify that the like count update to 1 (count +1)");
-            user2.WaitsFor(() => user2.GetsTextOf(CheckingBookPage.AnswerLikeCounts(2)) == "1");
+            m_User2.WaitsFor(() => m_User2.GetsTextOf(CheckingBookPage.AnswerLikeCounts(2)) == "1");
 
             Log("17.    Click on the like button again");
-            user2.ClicksOn(CheckingBookPage.AnswerLikeButton(2));
+            m_User2.ClicksOn(CheckingBookPage.AnswerLikeButton(2));
 
             Log("18.    Like button color turns to gray color");
-            user2.WaitsFor(() => false == user2.GetsAttributeOf(CheckingBookPage.AnswerLikeButton(2), "class").Contains("liked"));
+            m_User2.WaitsFor(() => false == m_User2.GetsAttributeOf(CheckingBookPage.AnswerLikeButton(2), "class").Contains("liked"));
 
             Log("19.    Verify that the like count update to 0 (count - 1)");
-            user2.WaitsFor(() => user2.GetsTextOf(CheckingBookPage.AnswerLikeCounts(2)) == "0");
+            m_User2.WaitsFor(() => m_User2.GetsTextOf(CheckingBookPage.AnswerLikeCounts(2)) == "0");
 
             Log("Shut down second browser.");
-            page2.CloseAsync().Wait();
-            context2.CloseAsync().Wait();
-            browser2.CloseAsync().Wait();
+            m_Page2.CloseAsync().Wait();
+            m_Page2 = null;
+            m_Context2.CloseAsync().Wait();
+            m_Context2 = null;
+            m_Browser2.CloseAsync().Wait();
+            m_Browser2 = null;
 
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
@@ -4652,75 +4707,75 @@ namespace SFTests
             Log("Community Checker:");
             Log("Open a second browser window.");
             IPlaywright playwright = Playwright.CreateAsync().Result;
-            IBrowser browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
-            IBrowserContext context2 = browser2.NewContextAsync(ContextOptions).Result;
+            m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Context2 = m_Browser2.NewContextAsync(ContextOptions).Result;
 
-            IPage page2 = context2.NewPageAsync().Result;
-            User user2 = new User(page2);
-            Task task2 = new Task(user2);
+            m_Page2 = m_Context2.NewPageAsync().Result;
+            m_User2 = new User(m_Page2);
+            m_Task2 = new Task(m_User2);
 
             Log("1.Paste the project URL received shared by the admin user and press Enter.");
             Log("2.Verify that the navigation leads to the “You've been invited to join” page.");
             Log("3.Enter the username \"James\" in the Name field.");
             Log("4.Click the \"Join\" button.");
-            task2.LogsInWithLink(Settings["CheckerName"], link);
+            m_Task2.LogsInWithLink(Settings["CheckerName"], link);
 
             Log("5.Verify that the project \"ScriptureForge QA\" is joined successfully.");
-            user2.WaitsForVisible(PageCommon.ProjectName);
-            user2.WaitsFor(() => user2.GetsTextOf(PageCommon.ProjectName) == Settings["ProjectName"]);
+            m_User2.WaitsForVisible(PageCommon.ProjectName);
+            m_User2.WaitsFor(() => m_User2.GetsTextOf(PageCommon.ProjectName) == Settings["ProjectName"]);
 
             Log("6.Verify  that “My Progress” appears in the navigation drawer under Community Checking.");
-            user2.WaitsForVisible(PageCommon.CommunityCheckingMyProgress);
+            m_User2.WaitsForVisible(PageCommon.CommunityCheckingMyProgress);
 
             Log("7.Verify that “Questions & Answers” appears in the navigation drawer under Community Checking.");
-            user2.WaitsForVisible(PageCommon.CommunityQandA);
+            m_User2.WaitsForVisible(PageCommon.CommunityQandA);
 
             Log("8.Click on “Questions & Answers” in the navigation drawer.");
-            user2.ClicksOn(PageCommon.CommunityQandA);
+            m_User2.ClicksOn(PageCommon.CommunityQandA);
 
             Log("9.Verify that the added books in PT are displayed in the dropdown list.");
-            user2.ClicksOn(CheckingBookPage.BookDropdown);
-            string bookName = user2.GetsTextOf(CheckingBookPage.BookInDropDown(1));
+            m_User2.ClicksOn(CheckingBookPage.BookDropdown);
+            string bookName = m_User2.GetsTextOf(CheckingBookPage.BookInDropDown(1));
             Assert.That(bookName, Contains.Substring("Matthew"), "First item in dropdown should be 'Matthew'.");
-            bookName = user2.GetsTextOf(CheckingBookPage.BookInDropDown(2));
+            bookName = m_User2.GetsTextOf(CheckingBookPage.BookInDropDown(2));
             Assert.That(bookName, Contains.Substring("Mark"), "Second item in dropdown should be 'Mark'.");
-            bookName = user2.GetsTextOf(CheckingBookPage.BookInDropDown(3));
+            bookName = m_User2.GetsTextOf(CheckingBookPage.BookInDropDown(3));
             Assert.That(bookName, Contains.Substring("Acts"), "Third item in dropdown should be 'Acts'.");
 
             Log("10.Select the book \"Genesis\" and Chapter 1 from the dropdown list.");
-            user2.ClicksOn(CheckingBookPage.BookInDropDown(1));
-            user2.ClicksOn(CheckingBookPage.ChapterSelect);
-            user2.ClicksOn(CheckingBookPage.SelectChapter(5));
+            m_User2.ClicksOn(CheckingBookPage.BookInDropDown(1));
+            m_User2.ClicksOn(CheckingBookPage.ChapterSelect);
+            m_User2.ClicksOn(CheckingBookPage.SelectChapter(5));
 
             Log("11.Verify that the admin added two questions—\"Question One?\" and \"Question Two?\"—appeared in the questions pane.");
-            string questionFromSF = user2.GetsTextOf(CheckingBookPage.QuestionText(1));
+            string questionFromSF = m_User2.GetsTextOf(CheckingBookPage.QuestionText(1));
             Assert.That(questionFromSF, Contains.Substring(questionOneText), "Question 1 matches.");
-            questionFromSF = user2.GetsTextOf(CheckingBookPage.QuestionText(2));
+            questionFromSF = m_User2.GetsTextOf(CheckingBookPage.QuestionText(2));
             Assert.That(questionFromSF, Contains.Substring(questionTwoText), "Question 2 matches.");
 
             Log("12.Select \"Question Two?\" in the questions pane.");
-            user2.ClicksOn(CheckingBookPage.SelectQuestion(2));
+            m_User2.ClicksOn(CheckingBookPage.SelectQuestion(2));
 
             Log("13.Verify that the selected question is highlighted in purple.");
-            questionFromSF = user2.GetsTextOf(CheckingBookPage.QuestionIsSelected(2));
+            questionFromSF = m_User2.GetsTextOf(CheckingBookPage.QuestionIsSelected(2));
             Assert.That(questionFromSF, Contains.Substring(questionTwoText), "Question 2 is selected.");
 
             Log("14.Click the “Add Answer” button located at the bottom of the right-side pane.");
-            user2.ClicksOn(CheckingBookPage.AddAnswerButton);
+            m_User2.ClicksOn(CheckingBookPage.AddAnswerButton);
 
             Log("15.Verify that the “Your Answer” text box appears.");
             Log("16.Enter the text \"Answer two\" in the “Your Answer” text box.");
             string checkerAnswerText = "This is the checker's answer";
-            user2.SetsTextOfTo(CheckingBookPage.AnswerTextArea, checkerAnswerText);
+            m_User2.SetsTextOfTo(CheckingBookPage.AnswerTextArea, checkerAnswerText);
 
             Log("17.Click the “Save” button.");
-            user2.ClicksOn(CheckingBookPage.SaveAnswerButton);
+            m_User2.ClicksOn(CheckingBookPage.SaveAnswerButton);
 
             Log("18.Verify that the answer background is highlighted in green, then disappears.");
             // Can't: It goes away before I can get the XPath.
 
             Log("19.Verify that the text \"Answer two\" appears under the question \"Question Two?\".");
-            string answerFromSf = user2.GetsTextOf(CheckingBookPage.AnswerText(1));
+            string answerFromSf = m_User2.GetsTextOf(CheckingBookPage.AnswerText(1));
             Assert.That(answerFromSf, Is.EqualTo(checkerAnswerText), "Answer matches what was set.");
 
             Log("Admin :");
@@ -4758,25 +4813,28 @@ namespace SFTests
             Log("Community Checker :");
 
             Log("1.Navigate to the “Questions & Answers” page.");
-            user2.ClicksOn(PageCommon.CommunityQandA);
+            m_User2.ClicksOn(PageCommon.CommunityQandA);
 
             Log("2.Select the book \"Genesis\" and Chapter 1 from the dropdown list.");
-            user2.ClicksOn(CheckingBookPage.BookDropdown);
-            user2.ClicksOn(CheckingBookPage.SelectBook("Matthew"));
-            user2.ClicksOn(CheckingBookPage.ChapterSelect);
-            user2.ClicksOn(CheckingBookPage.SelectChapter(5));
+            m_User2.ClicksOn(CheckingBookPage.BookDropdown);
+            m_User2.ClicksOn(CheckingBookPage.SelectBook("Matthew"));
+            m_User2.ClicksOn(CheckingBookPage.ChapterSelect);
+            m_User2.ClicksOn(CheckingBookPage.SelectChapter(5));
 
             Log("3.Select the question \"Question Two?\" from the Questions Pane.");
-            user2.ClicksOn(CheckingBookPage.SelectQuestion(2));
+            m_User2.ClicksOn(CheckingBookPage.SelectQuestion(2));
 
             Log("4.Verify that the answer \"Answer two\" has been removed from the question \"Question Two?\".");
             Thread.Sleep(TimeSpan.FromSeconds(5));
-            Assert.That(user2.AsksIsVisible(CheckingBookPage.AnswerText(1)), Is.False, "Answer is not there.");
+            Assert.That(m_User2.AsksIsVisible(CheckingBookPage.AnswerText(1)), Is.False, "Answer is not there.");
 
             Log("Shut down second browser.");
-            page2.CloseAsync().Wait();
-            context2.CloseAsync().Wait();
-            browser2.CloseAsync().Wait();
+            m_Page2.CloseAsync().Wait();
+            m_Page2 = null;
+            m_Context2.CloseAsync().Wait();
+            m_Context2 = null;
+            m_Browser2.CloseAsync().Wait();
+            m_Browser2 = null;
 
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
@@ -4923,49 +4981,49 @@ namespace SFTests
             Log("Community checker");
             Log("29.Open a web browser");
             IPlaywright playwright = Playwright.CreateAsync().Result;
-            IBrowser browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
-            IBrowserContext context2 = browser2.NewContextAsync(ContextOptions).Result;
+            m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Context2 = m_Browser2.NewContextAsync(ContextOptions).Result;
 
-            IPage page2 = context2.NewPageAsync().Result;
-            User user2 = new User(page2);
-            Task task2 = new Task(user2);
+            m_Page2 = m_Context2.NewPageAsync().Result;
+            m_User2 = new User(m_Page2);
+            m_Task2 = new Task(m_User2);
 
             Log("30.Open the invite URL copied by the Admin");
             Log("31.Verify that the user lands on the Join project page");
             Log("32.Enter the user name in the Name input field");
             Log("33.Click on the Join button");
-            task2.LogsInWithLink(Settings["CheckerName"], link);
+            m_Task2.LogsInWithLink(Settings["CheckerName"], link);
 
             Log("34.Verify that the user joined the project successfully");
             // Checking user should see these:
-            user2.WaitsForVisible(PageCommon.CommunityCheckingSection);
-            user2.WaitsForVisible(PageCommon.CommunityCheckingMyProgress);
-            user2.WaitsForVisible(PageCommon.CommunityQandA);
+            m_User2.WaitsForVisible(PageCommon.CommunityCheckingSection);
+            m_User2.WaitsForVisible(PageCommon.CommunityCheckingMyProgress);
+            m_User2.WaitsForVisible(PageCommon.CommunityQandA);
 
             Log("35.Click on the \"Questions and answers\" from the navigation menu");
-            user2.ClicksOn(PageCommon.CommunityQandA);
+            m_User2.ClicksOn(PageCommon.CommunityQandA);
 
             Log("36.Verify that the question created by the admin appeared on the ‘Questions’ pane");
             Log("   Select the book “Acts” and Chapter 3 from the dropdown");
-            user2.ClicksOn(CheckingBookPage.BookDropdown);
-            user2.ClicksOn(CheckingBookPage.SelectBook("Acts"));
-            user2.ClicksOn(CheckingBookPage.ChapterSelect);
-            user2.ClicksOn(CheckingBookPage.SelectChapter(3));
-            user2.WaitsForVisible(CheckingBookPage.SelectQuestion(1));
+            m_User2.ClicksOn(CheckingBookPage.BookDropdown);
+            m_User2.ClicksOn(CheckingBookPage.SelectBook("Acts"));
+            m_User2.ClicksOn(CheckingBookPage.ChapterSelect);
+            m_User2.ClicksOn(CheckingBookPage.SelectChapter(3));
+            m_User2.WaitsForVisible(CheckingBookPage.SelectQuestion(1));
 
             Log("37.Click on the ‘Add answer’ button");
-            user2.ClicksOn(CheckingBookPage.SelectQuestion(1));
-            user2.ClicksOn(CheckingBookPage.AddAnswerButton);
+            m_User2.ClicksOn(CheckingBookPage.SelectQuestion(1));
+            m_User2.ClicksOn(CheckingBookPage.AddAnswerButton);
 
             Log("38.Add text in the ‘Your answer’ text box");
             string checkerAnswerText = "This is the checker's answer";
-            user2.SetsTextOfTo(CheckingBookPage.AnswerTextArea, checkerAnswerText);
+            m_User2.SetsTextOfTo(CheckingBookPage.AnswerTextArea, checkerAnswerText);
 
             Log("39.Click on the Save button");
-            user2.ClicksOn(CheckingBookPage.SaveAnswerButton);
+            m_User2.ClicksOn(CheckingBookPage.SaveAnswerButton);
 
             Log("40.Verify that the answer is saved below the question");
-            string answerFromSf = user2.GetsTextOf(CheckingBookPage.AnswerText(1));
+            string answerFromSf = m_User2.GetsTextOf(CheckingBookPage.AnswerText(1));
             Assert.That(answerFromSf, Is.EqualTo(checkerAnswerText), "Answer matches what was set.");
 
             Log("Admin");
@@ -4980,17 +5038,17 @@ namespace SFTests
 
             Log("Community checker");
             Log("44.Click on the ‘Add comment’ button below the answer");
-            user2.ClicksOn(CheckingBookPage.AddCommentButton(1));
+            m_User2.ClicksOn(CheckingBookPage.AddCommentButton(1));
 
             Log("45.Enter the text in the ‘Your comment’ text box");
             string myText = "My wonderful comment.";
-            user2.SetsTextOfTo(CheckingBookPage.CommentInput, myText);
+            m_User2.SetsTextOfTo(CheckingBookPage.CommentInput, myText);
 
             Log("46.Click on the Save button");
-            user2.ClicksOn(CheckingBookPage.SaveCommentButton);
+            m_User2.ClicksOn(CheckingBookPage.SaveCommentButton);
 
             Log("47.Verify that the comment is saved");
-            user2.WaitsFor(() => user2.GetsTextOf(CheckingBookPage.CommentText(1)) == myText);
+            m_User2.WaitsFor(() => m_User2.GetsTextOf(CheckingBookPage.CommentText(1)) == myText);
 
             Log("Admin");
             Log("48.Click on the Manage questions from the navigation drawer");
@@ -5026,9 +5084,12 @@ namespace SFTests
             m_User.WaitsFor(() => m_User.GetsTextOf(CheckingBookPage.NumberQuestions).Contains("(0)"));
 
             Log("    Shut down second browser.");
-            page2.CloseAsync().Wait();
-            context2.CloseAsync().Wait();
-            browser2.CloseAsync().Wait();
+            m_Page2.CloseAsync().Wait();
+            m_Page2 = null;
+            m_Context2.CloseAsync().Wait();
+            m_Context2 = null;
+            m_Browser2.CloseAsync().Wait();
+            m_Browser2 = null;
 
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
@@ -5940,85 +6001,88 @@ namespace SFTests
             Log("As a Community checker 1...");
             Log("1.Open the Browser (Firefox) and paste URL from clipboard");
             IPlaywright playwright = Playwright.CreateAsync().Result;
-            IBrowser browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
-            IBrowserContext context2 = browser2.NewContextAsync(ContextOptions).Result;
+            m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Context2 = m_Browser2.NewContextAsync(ContextOptions).Result;
 
-            IPage page2 = context2.NewPageAsync().Result;
-            User user2 = new User(page2);
-            Task task2 = new Task(user2);
+            m_Page2 = m_Context2.NewPageAsync().Result;
+            m_User2 = new User(m_Page2);
+            m_Task2 = new Task(m_User2);
 
             Log("2.Verify that the user redirected to the Join page");
             Log("3.Enter the name (Checker 1)");
             Log("4.Click on the Join button");
             Log("5.Verify that the Checker user joined the project successfully");
-            task2.LogsInWithLink(Settings["CheckerName"], link);
+            m_Task2.LogsInWithLink(Settings["CheckerName"], link);
 
             Log("   Verify the project added to the checker user.");
-            user2.WaitsForVisible(PageCommon.ProjectName);
-            user2.WaitsFor(() => user2.GetsTextOf(PageCommon.ProjectName) == Settings["ProjectName"]);
+            m_User2.WaitsForVisible(PageCommon.ProjectName);
+            m_User2.WaitsFor(() => m_User2.GetsTextOf(PageCommon.ProjectName) == Settings["ProjectName"]);
 
             Log("6.Click on the “Questions & answers” section in the Navigation drawer.");
-            user2.ClicksOn(PageCommon.CommunityQandA);
+            m_User2.ClicksOn(PageCommon.CommunityQandA);
 
             Log("7.Select the book and chapter(Genesis 1) from dropdown list.");
 
             Log("8.Verify that the admin added \"Question 1\" is displayed");
-            user2.WaitsForVisible(CheckingBookPage.SelectQuestion(1));
+            m_User2.WaitsForVisible(CheckingBookPage.SelectQuestion(1));
 
             Log("9.Click on the Question and Click “Add answer” button");
-            user2.ClicksOn(CheckingBookPage.SelectQuestion(1));
-            user2.ClicksOn(CheckingBookPage.AddAnswerButton);
+            m_User2.ClicksOn(CheckingBookPage.SelectQuestion(1));
+            m_User2.ClicksOn(CheckingBookPage.AddAnswerButton);
 
             Log("10.Enter the text answer and click on the save button");
-            user2.SetsTextOfTo(CheckingBookPage.AnswerTextArea, "This is my final answer");
-            user2.ClicksOn(CheckingBookPage.SaveAnswerButton);
+            m_User2.SetsTextOfTo(CheckingBookPage.AnswerTextArea, "This is my final answer");
+            m_User2.ClicksOn(CheckingBookPage.SaveAnswerButton);
 
             Log("11.Verify that the added answer appeared under the question");
-            user2.WaitsForVisible(CheckingBookPage.NumAnswersText);
+            m_User2.WaitsForVisible(CheckingBookPage.NumAnswersText);
 
             Log("   Logout from the checker user");
-            task2.LogsOut();
+            m_Task2.LogsOut();
 
             Log("As a Community checker 2");
             Log("1.Open the Browser (Brave) and paste URL from clipboard");
             Log("2.Verify that the user redirected to the Join page");
             Log("3.Enter the name (Checker 2)");
             Log("4.Click on the Join button");
-            task2.LogsInWithLink(Settings["NonuserName"], link);
+            m_Task2.LogsInWithLink(Settings["NonuserName"], link);
 
             Log("5.Verify that the Checker user joined the project successfully");
-            user2.WaitsForVisible(PageCommon.ProjectName);
-            user2.WaitsFor(() => user2.GetsTextOf(PageCommon.ProjectName) == Settings["ProjectName"]);
+            m_User2.WaitsForVisible(PageCommon.ProjectName);
+            m_User2.WaitsFor(() => m_User2.GetsTextOf(PageCommon.ProjectName) == Settings["ProjectName"]);
 
             Log("6.Click on the Questions and answers");
-            user2.ClicksOn(PageCommon.CommunityQandA);
+            m_User2.ClicksOn(PageCommon.CommunityQandA);
 
             Log("7.Select the book and chapter(Genesis 1) from dropdown list.");
 
             Log("8.Verify that the admin added \"Question 1\" is displayed");
-            user2.WaitsForVisible(CheckingBookPage.SelectQuestion(1));
+            m_User2.WaitsForVisible(CheckingBookPage.SelectQuestion(1));
 
             Log("9.Click on the Question and Click “Add answer” button");
-            user2.ClicksOn(CheckingBookPage.SelectQuestion(1));
-            user2.ClicksOn(CheckingBookPage.AddAnswerButton);
+            m_User2.ClicksOn(CheckingBookPage.SelectQuestion(1));
+            m_User2.ClicksOn(CheckingBookPage.AddAnswerButton);
 
             Log("10.Enter the text answer and click on the save button");
-            user2.SetsTextOfTo(CheckingBookPage.AnswerTextArea, "This is my best answer");
-            user2.ClicksOn(CheckingBookPage.SaveAnswerButton);
+            m_User2.SetsTextOfTo(CheckingBookPage.AnswerTextArea, "This is my best answer");
+            m_User2.ClicksOn(CheckingBookPage.SaveAnswerButton);
 
             Log("11.Verify that the added answer appeared under the question");
-            user2.WaitsFor(() => user2.GetsTextOf(CheckingBookPage.AnswerAuthor(2)).Contains(Settings["CheckerName"]));
+            m_User2.WaitsFor(() => m_User2.GetsTextOf(CheckingBookPage.AnswerAuthor(2)).Contains(Settings["CheckerName"]));
 
             Log("12.Verify the answer added by the community checker 1 user appears");
-            user2.WaitsFor(() => user2.GetsTextOf(CheckingBookPage.AnswerAuthor(1)).Contains("Me"));
+            m_User2.WaitsFor(() => m_User2.GetsTextOf(CheckingBookPage.AnswerAuthor(1)).Contains("Me"));
 
             Log("Logout from the checker user2");
-            task2.LogsOut();
+            m_Task2.LogsOut();
 
             Log("Shut down second browser.");
-            page2.CloseAsync().Wait();
-            context2.CloseAsync().Wait();
-            browser2.CloseAsync().Wait();
+            m_Page2.CloseAsync().Wait();
+            m_Page2 = null;
+            m_Context2.CloseAsync().Wait();
+            m_Context2 = null;
+            m_Browser2.CloseAsync().Wait();
+            m_Browser2 = null;
 
 
             Log("Cleanup steps:");
@@ -6276,36 +6340,39 @@ namespace SFTests
             Log("As a viewer user.");
             Log("31.    Open a web browser");
             IPlaywright playwright = Playwright.CreateAsync().Result;
-            IBrowser browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
-            IBrowserContext context2 = browser2.NewContextAsync(ContextOptions).Result;
+            m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Context2 = m_Browser2.NewContextAsync(ContextOptions).Result;
 
-            IPage page2 = context2.NewPageAsync().Result;
-            User user2 = new User(page2);
-            Task task2 = new Task(user2);
+            m_Page2 = m_Context2.NewPageAsync().Result;
+            m_User2 = new User(m_Page2);
+            m_Task2 = new Task(m_User2);
 
             Log("32.    Paste the invitation URL copied by the Admin.");
             Log("33.    Verify that the user lands on the Join project page.");
             Log("34.    Enter the user name in the Name input field.");
             Log("35.    Click on the Join button.");
 #pragma warning disable CS8604  // We check for null above
-            task2.LogsInWithLink(Settings["CheckerName"], link, urlSuffix: TranslatePage.UrlSuffix);
+            m_Task2.LogsInWithLink(Settings["CheckerName"], link, urlSuffix: TranslatePage.UrlSuffix);
 #pragma warning restore CS8604
             Log("36.    Verify that the user joined the project successfully.");
-            user2.WaitsForVisible(PageCommon.TranslateEditAndReview);
+            m_User2.WaitsForVisible(PageCommon.TranslateEditAndReview);
 
             Log("37.    Click on the \"Edit & review\" from the navigation menu.");
-            user2.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User2.ClicksOn(PageCommon.TranslateEditAndReview);
 
             Log("38.    Verify that the share icon appears above the quill box ");
-            user2.WaitsForVisible(TranslatePage.ShareButton);
+            m_User2.WaitsForVisible(TranslatePage.ShareButton);
 
             Log("       Log out from the Viewer user.");
-            task2.LogsOut();
+            m_Task2.LogsOut();
 
             Log("Shut down second browser.");
-            page2.CloseAsync().Wait();
-            context2.CloseAsync().Wait();
-            browser2.CloseAsync().Wait();
+            m_Page2.CloseAsync().Wait();
+            m_Page2 = null;
+            m_Context2.CloseAsync().Wait();
+            m_Context2 = null;
+            m_Browser2.CloseAsync().Wait();
+            m_Browser2 = null;
 
 
             Log("Cleanup steps:");
@@ -6607,93 +6674,96 @@ namespace SFTests
 
             Log("As a Community checker 1");
             IPlaywright playwright = Playwright.CreateAsync().Result;
-            IBrowser browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
-            IBrowserContext context2 = browser2.NewContextAsync(ContextOptions).Result;
+            m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Context2 = m_Browser2.NewContextAsync(ContextOptions).Result;
 
-            IPage page2 = context2.NewPageAsync().Result;
-            User user2 = new User(page2);
-            Task task2 = new Task(user2);
+            m_Page2 = m_Context2.NewPageAsync().Result;
+            m_User2 = new User(m_Page2);
+            m_Task2 = new Task(m_User2);
 
             Log("29.Open the Browser(Firefox) and paste the copied URL");
             Log("30.Verify that the user redirected to the Join page");
             Log("31.Enter the name(Checker 1) and Click on the Join button");
-            task2.LogsInWithLink(Settings["CheckerEmail"], link);
+            m_Task2.LogsInWithLink(Settings["CheckerEmail"], link);
 
             Log("32.Verify that the Checker user joined the project successfully");
-            user2.WaitsForVisible(PageCommon.CommunityQandA);
+            m_User2.WaitsForVisible(PageCommon.CommunityQandA);
 
             Log("33.Click on the ‘Questions & answers’");
-            user2.ClicksOn(PageCommon.CommunityQandA);
+            m_User2.ClicksOn(PageCommon.CommunityQandA);
 
             Log("34.Verify that the admin created question appeared in the question pane");
             m_User.WaitsFor(() => m_User.GetsTextOf(CheckingBookPage.QuestionText(1)) == questionOneText);
 
             Log("35.Click on the Question and Click “Add answer” button");
-            user2.ClicksOn(CheckingBookPage.SelectQuestion(1));
-            user2.ClicksOn(CheckingBookPage.AddAnswerButton);
+            m_User2.ClicksOn(CheckingBookPage.SelectQuestion(1));
+            m_User2.ClicksOn(CheckingBookPage.AddAnswerButton);
 
             Log("36.Enter the text answer and click on the save button");
             string answer1 = "My wonderful answer.";
-            user2.SetsTextOfTo(CheckingBookPage.AnswerTextArea, answer1);
-            user2.ClicksOn(CheckingBookPage.SaveAnswerButton);
+            m_User2.SetsTextOfTo(CheckingBookPage.AnswerTextArea, answer1);
+            m_User2.ClicksOn(CheckingBookPage.SaveAnswerButton);
 
             Log("37.Verify that the added answer appeared under the question");
-            user2.WaitsFor(() => user2.GetsTextOf(CheckingBookPage.AnswerText(1)) == answer1);
+            m_User2.WaitsFor(() => m_User2.GetsTextOf(CheckingBookPage.AnswerText(1)) == answer1);
 
             Log("    Log out checker 1");
-            task2.LogsOut();
+            m_Task2.LogsOut();
 
             Log("As a Community checker 2");
             Log("38.Open the Browser(Brave) and paste the copied URL");
             Log("39.Verify that the user redirected to the Join page");
             Log("40.Enter the name(Checker 2) and Click on the Join button");
-            task2.LogsInWithLink("Checker Two", link);
+            m_Task2.LogsInWithLink("Checker Two", link);
 
             Log("41.Verify that the Checker user joined the project successfully");
-            user2.WaitsForVisible(PageCommon.CommunityQandA);
+            m_User2.WaitsForVisible(PageCommon.CommunityQandA);
 
             Log("42.Click on the ‘Questions & answers’");
-            user2.ClicksOn(PageCommon.CommunityQandA);
+            m_User2.ClicksOn(PageCommon.CommunityQandA);
 
             Log("43.Verify that the admin created question appeared in the question pane");
-            user2.WaitsFor(() => user2.GetsTextOf(CheckingBookPage.QuestionText(1)) == questionOneText);
+            m_User2.WaitsFor(() => m_User2.GetsTextOf(CheckingBookPage.QuestionText(1)) == questionOneText);
 
             Log("44.Click on the Question and Click “Add answer” button");
-            user2.ClicksOn(CheckingBookPage.SelectQuestion(1));
-            user2.ClicksOn(CheckingBookPage.AddAnswerButton);
+            m_User2.ClicksOn(CheckingBookPage.SelectQuestion(1));
+            m_User2.ClicksOn(CheckingBookPage.AddAnswerButton);
 
             Log("45.Enter the text answer and click on the save button");
             string answer2 = "An even better answer.";
-            user2.SetsTextOfTo(CheckingBookPage.AnswerTextArea, answer2);
-            user2.ClicksOn(CheckingBookPage.SaveAnswerButton);
+            m_User2.SetsTextOfTo(CheckingBookPage.AnswerTextArea, answer2);
+            m_User2.ClicksOn(CheckingBookPage.SaveAnswerButton);
 
             Log("46.Verify that the added answer appeared under the question");
-            user2.WaitsFor(() => user2.GetsTextOf(CheckingBookPage.AnswerText(1)) == answer2);
+            m_User2.WaitsFor(() => m_User2.GetsTextOf(CheckingBookPage.AnswerText(1)) == answer2);
 
             Log("47.Verify the answer added by the community checker 1 appeared");
-            user2.WaitsFor(() => user2.GetsTextOf(CheckingBookPage.AnswerText(2)) == answer1);
+            m_User2.WaitsFor(() => m_User2.GetsTextOf(CheckingBookPage.AnswerText(2)) == answer1);
 
             Log("48.Click on the Like button for the answer added by the community checker 1");
-            user2.ClicksOn(CheckingBookPage.AnswerLikeButton(2));
+            m_User2.ClicksOn(CheckingBookPage.AnswerLikeButton(2));
 
             Log("49.Click on the Add comment button below the answer of community checker 1");
-            user2.ClicksOn(CheckingBookPage.AddCommentButton(2));
+            m_User2.ClicksOn(CheckingBookPage.AddCommentButton(2));
 
             Log("50.Add a text comment and click save button");
             string myComment = "My wonderful comment.";
-            user2.SetsTextOfTo(CheckingBookPage.CommentInput, myComment);
-            user2.ClicksOn(CheckingBookPage.SaveCommentButton);
+            m_User2.SetsTextOfTo(CheckingBookPage.CommentInput, myComment);
+            m_User2.ClicksOn(CheckingBookPage.SaveCommentButton);
 
             Log("51.Verify that the comment has been created");
-            user2.WaitsFor(() => user2.GetsTextOf(CheckingBookPage.CommentText(1)) == myComment);
+            m_User2.WaitsFor(() => m_User2.GetsTextOf(CheckingBookPage.CommentText(1)) == myComment);
 
             Log("    Log out checker 2");
-            task2.LogsOut();
+            m_Task2.LogsOut();
 
             Log("Shut down second browser.");
-            page2.CloseAsync().Wait();
-            context2.CloseAsync().Wait();
-            browser2.CloseAsync().Wait();
+            m_Page2.CloseAsync().Wait();
+            m_Page2 = null;
+            m_Context2.CloseAsync().Wait();
+            m_Context2 = null;
+            m_Browser2.CloseAsync().Wait();
+            m_Browser2 = null;
 
             Log("Admin");
             Log("52.Click on the Manage questions from the navigation drawer");
@@ -7106,84 +7176,87 @@ namespace SFTests
             Log("As Community checker user:");
             Log("1.    Launch the Firefox browser.");
             IPlaywright playwright = Playwright.CreateAsync().Result;
-            IBrowser browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
-            IBrowserContext context2 = browser2.NewContextAsync(ContextOptions).Result;
+            m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Context2 = m_Browser2.NewContextAsync(ContextOptions).Result;
 
-            IPage page2 = context2.NewPageAsync().Result;
-            User user2 = new User(page2);
-            Task task2 = new Task(user2);
+            m_Page2 = m_Context2.NewPageAsync().Result;
+            m_User2 = new User(m_Page2);
+            m_Task2 = new Task(m_User2);
 
             Log("2.    Paste the project invitation URL shared by the SF Admin.");
             Log("3.    Verify that the page is directed to “You've been invited to join”.");
             Log("4.    Enter \"CCuser1\" in the Name field.");
             Log("5.    Click the Join button.");
-            task2.LogsInWithLink(Settings["CheckerEmail"], link);
+            m_Task2.LogsInWithLink(Settings["CheckerEmail"], link);
 
             Log("6.    Verify that the user joins the project successfully ");
-            user2.WaitsFor(() => user2.GetsTextOf(PageCommon.ProjectName) == Settings["ProjectName"]);
+            m_User2.WaitsFor(() => m_User2.GetsTextOf(PageCommon.ProjectName) == Settings["ProjectName"]);
 
             Log("7.    Verify that the menus My Progress and Questions & Answers are displayed under Community Checking");
-            user2.WaitsForVisible(PageCommon.CommunityCheckingMyProgress);
-            user2.WaitsForVisible(PageCommon.CommunityQandA);
+            m_User2.WaitsForVisible(PageCommon.CommunityCheckingMyProgress);
+            m_User2.WaitsForVisible(PageCommon.CommunityQandA);
 
             Log("8.    Navigate to the Questions & Answers page.");
-            user2.ClicksOn(PageCommon.CommunityQandA);
+            m_User2.ClicksOn(PageCommon.CommunityQandA);
 
             Log("9.    Select the book and chapter (Genesis 1).");
             
             Log("10.    Verify that the question added by the SF Admin appeared in the Questions pane.");
-            string questionFromSf = user2.GetsTextOf(CheckingBookPage.QuestionText(1));
+            string questionFromSf = m_User2.GetsTextOf(CheckingBookPage.QuestionText(1));
             Assert.That(questionFromSf, Is.EqualTo(questionOneText));
 
             Log("11.    Select the question from the questions pane.");
-            user2.ClicksOn(CheckingBookPage.SelectQuestion(1));
+            m_User2.ClicksOn(CheckingBookPage.SelectQuestion(1));
 
             Log("12.    Click the “Add answer” button.");
-            user2.ClicksOn(CheckingBookPage.AddAnswerButton);
+            m_User2.ClicksOn(CheckingBookPage.AddAnswerButton);
 
             Log("13.    Verify the focus moves to the “Answer” tab.");
-            user2.WaitsForVisible(CheckingBookPage.AnswerTextArea);
+            m_User2.WaitsForVisible(CheckingBookPage.AnswerTextArea);
 
             Log("14.    Verify the “Your answer” text box appeared");
-            user2.WaitsForVisible(CheckingBookPage.AnswerTextArea);
+            m_User2.WaitsForVisible(CheckingBookPage.AnswerTextArea);
 
             Log("15.    Enter some text in the “Your answer” text box.");
             string myText = "My wonderful comment.";
-            user2.SetsTextOfTo(CheckingBookPage.AnswerTextArea, myText);
+            m_User2.SetsTextOfTo(CheckingBookPage.AnswerTextArea, myText);
 
             Log("16.    Verify that no error appears after entering the text.");
             // Can't do: How do I generate an error so I know what an error looks like
 
             Log("17.    Click the “Save ” button.");
-            user2.ClicksOn(CheckingBookPage.SaveAnswerButton);
+            m_User2.ClicksOn(CheckingBookPage.SaveAnswerButton);
 
             Log("18.    Verify that the answer background is highlighted in green and then disappears.");
             // Can't do: It disappears too quickly for me to get its XPath.
 
             Log("19.    Verify the Delete button is displayed for Answer after adding the answer");
-            user2.WaitsForVisible(CheckingBookPage.DeleteAnswerButton);
+            m_User2.WaitsForVisible(CheckingBookPage.DeleteAnswerButton);
 
             Log("20.    Click on the Delete button");
-            user2.ClicksOn(CheckingBookPage.DeleteAnswerButton);
+            m_User2.ClicksOn(CheckingBookPage.DeleteAnswerButton);
 
             Log("21.    Verify the warning message dialog appeared as Are you sure you want to delete this answer?");
-            user2.WaitsForVisible(CheckingBookPage.DeleteConfirmTitle);
-            string confirmText = user2.GetsTextOf(CheckingBookPage.DeleteConfirmTitle);
+            m_User2.WaitsForVisible(CheckingBookPage.DeleteConfirmTitle);
+            string confirmText = m_User2.GetsTextOf(CheckingBookPage.DeleteConfirmTitle);
             Assert.That(confirmText, Contains.Substring("Are you sure you want to delete this answer?"), "Confirm text appears.");
 
             Log("22.    Click on the \"Delete\" button.");
-            user2.ClicksOn(CheckingBookPage.DeleteConfirmButton);
+            m_User2.ClicksOn(CheckingBookPage.DeleteConfirmButton);
 
             Log("23.    Verify the Answer is deleted successfully under the question.");
-            user2.WaitsFor(() => user2.AsksIsVisible(CheckingBookPage.NumAnswersText) == false);
+            m_User2.WaitsFor(() => m_User2.AsksIsVisible(CheckingBookPage.NumAnswersText) == false);
 
             Log("       Log out from the Checker user.");
-            task2.LogsOut();
+            m_Task2.LogsOut();
 
             Log("Shut down second browser.");
-            page2.CloseAsync().Wait();
-            context2.CloseAsync().Wait();
-            browser2.CloseAsync().Wait();
+            m_Page2.CloseAsync().Wait();
+            m_Page2 = null;
+            m_Context2.CloseAsync().Wait();
+            m_Context2 = null;
+            m_Browser2.CloseAsync().Wait();
+            m_Browser2 = null;
 
             Log("Clean-up Steps:");
             Log("       Delete the project.");
