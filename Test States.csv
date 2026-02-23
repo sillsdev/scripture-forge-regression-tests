@@ -10,7 +10,7 @@ DOK008,TC78,Can’t do,I don’t know Arabic
 DOK009,TC87,Won’t do,We do Send/Receives in other test cases.
 DOK010,TC102,Can't do,I don't have Transcelerator (See 'Full Regression')
 DOK011,TC103,Can't do,Need to do something special in Paratext (See 'Full Regression')
-DOK012,TC104,,I can't turn off the internet (See 'Full Regression')
+DOK012,TC104,Done,
 DOK013,TC134,,I can't turn off the internet (See 'Full Regression')
 DOK014,TC135,Can’t do,Requires interaction with Paratext
 DOK015,TC136,Can’t do,Can’t log in as different Paratext user

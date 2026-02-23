@@ -946,6 +946,78 @@ namespace SFTests
         /// <dokimiondate>7/25/25</dokimiondate>
         [Test]
         [Category("Daily")]
+        public void DOK012_RedirectAfterOffline()
+        {
+            // Was TestLodge TC104
+            Log("In DOK012_RedirectAfterOffline...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("17.Navigate to the settings page.");
+            m_User.ClicksOn(PageCommon.Settings);
+            m_User.WaitsForUrl(SettingsPage.UrlSuffix);
+
+            Log("18.Turn off the internet connection.");
+            m_Context.SetOfflineAsync(true).Wait();
+
+            Log("19.Verify the offline message \"Project settings cannot be changed while offline.\" appears");
+            m_User.WaitsForVisible(SynchronizePage.OfflineWarning);
+            string text = m_User.GetsTextOf(SynchronizePage.OfflineWarning);
+            Assert.That(text, Contains.Substring("Project settings cannot be changed while offline"), "Warning message has correct text.");
+
+            Log("20.Turn on the internet connection.");
+            m_Context.SetOfflineAsync(false).Wait();
+
+            Log("   Wait for the message to go away.");
+            m_User.WaitsFor(() => m_User.AsksIsVisible(SynchronizePage.OfflineWarning) == false);
+
+            Log("21.Verify that the user stays on the Settings page.");
+            Thread.Sleep(TimeSpan.FromSeconds(5));
+            Assert.That(m_User.CurrentUrl, Contains.Substring(SettingsPage.UrlSuffix), "We stay on the settings page.");
+
+            Log("22.Reload the page.");
+            m_User.RefreshesPage();
+
+            Log("23.Verify that the user stays on the Settings page");
+            Thread.Sleep(TimeSpan.FromSeconds(5));
+            Assert.That(m_User.CurrentUrl, Contains.Substring(SettingsPage.UrlSuffix), "We stay on the settings page.");
+
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK012_RedirectAfterOffline has completed!");
+        }
+
+
+
+        /// <dokimiondate>7/25/25</dokimiondate>
+        [Test]
+        [Category("Daily")]
         public void DOK029_BookOrder()
         {
             // Was TestLodge TC151
