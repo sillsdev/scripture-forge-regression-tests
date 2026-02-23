@@ -11,7 +11,9 @@ namespace SFTests
         static public string SFLogo = "//*[@id='sf-logo-button']";
         static public string LanguageMenu = "//header/mat-toolbar[1]/mat-toolbar-row[1]/button[1]";
         static public string HelpMenu = "//header/mat-toolbar[1]/mat-toolbar-row[1]/button[2]";
-        static public string UserMenu = "//header/mat-toolbar[1]/mat-toolbar-row[1]/button[3]";
+        static public string UserMenu = "//button[contains(@class,'user-menu-btn')]";
+        static public string OfflineIcon = UserMenu + "//mat-icon";
+
         // When one of the above menus is opened there is a transparent backdrop that
         // covers everything else so we can't click on anything else, including the
         // button that opened the menu.  If we click on the backdrop, the menu closes.

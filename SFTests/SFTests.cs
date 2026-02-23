@@ -1014,6 +1014,109 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>7/25/25</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK013_OfflineEdits()
+        {
+            // Was TestLodge TC134
+            Log("In DOK013_OfflineEdits...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("17.Turn off the network connection.");
+            m_Context.SetOfflineAsync(true).Wait();
+
+            Log("18.Verify that the offline symbol appears on the avatar icon in the header");
+            m_User.WaitsForVisible(PageCommon.OfflineIcon);
+
+            Log("19.Click on the “Edit & review” section from the navigation menu.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("20.Select the book “Genesis” and chapter 1.");
+            m_User.ClicksOn(CheckingBookPage.BookDropdown);
+            m_User.ClicksOn(CheckingBookPage.SelectBook("Matthew"));
+
+            m_User.ClicksOn(CheckingBookPage.ChapterSelect);
+            m_User.ClicksOn(CheckingBookPage.SelectChapter(1));
+
+            Log("21.Enter some text in verse 1, verse 2 and verse 3.");
+            // At least some of these Sleeps are necessary for the text to be
+            // correct when we read it back after the refresh.  I didn't take the 
+            // time to figure out which ones and for how long.  But these were 
+            // enough for the test to pass fairly consistently.
+
+            string newText1 = "This is my text for verse 1.";
+            string newText2 = "This is more text for verse two.";
+            string newText3 = "This is my final text for verse three.";
+
+            // There might be existing text left over from a previous test, so clear it:
+            m_User.ClearTextOf(TranslatePage.TargetVerseText(1, 1));
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            m_User.PressKeysOn(TranslatePage.TargetVerseText(1, 1), newText1);
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            m_User.ClearTextOf(TranslatePage.TargetVerseText(1, 2));
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            m_User.PressKeysOn(TranslatePage.TargetVerseText(1, 2), newText2);
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            m_User.ClearTextOf(TranslatePage.TargetVerseText(1, 3));
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            m_User.PressKeysOn(TranslatePage.TargetVerseText(1, 3), newText3);
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            Log("22.Turn on the network connection.");
+            m_Context.SetOfflineAsync(false).Wait();
+
+            Log("23.Reload the page.");
+            m_User.RefreshesPage();
+
+            Log("24.Verify that the text contents are retained and not duplicated.");
+            string currentText1 = m_User.GetsTextOf(TranslatePage.TargetVerseText(1, 1)).Trim();
+            Assert.That(currentText1, Is.EqualTo(newText1), $"");
+
+            string currentText2 = m_User.GetsTextOf(TranslatePage.TargetVerseText(1, 2)).Trim();
+            Assert.That(currentText2, Is.EqualTo(newText2), $"");
+
+            string currentText3 = m_User.GetsTextOf(TranslatePage.TargetVerseText(1, 3)).Trim();
+            Assert.That(currentText3, Is.EqualTo(newText3), $"");
+
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK013_OfflineEdits has completed!");
+        }
+
 
         /// <dokimiondate>7/25/25</dokimiondate>
         [Test]
@@ -7921,12 +8024,6 @@ namespace SFTests
         public void DOK011_DummyTestcase() { }
 
         /// <dokimiondate>7/25/25</dokimiondate>
-        public void DOK012_DummyTestcase() { }
-
-        /// <dokimiondate>7/25/25</dokimiondate>
-        public void DOK013_DummyTestcase() { }
-
-        /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK014_DummyTestcase() { }
 
         /// <dokimiondate>7/25/25</dokimiondate>
@@ -8755,6 +8852,30 @@ namespace SFTests
             Log("Setup steps");
             Log("... many steps ...");
             Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+
 
             Assert.Fail("This test is incomplete");
 
