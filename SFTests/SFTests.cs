@@ -3405,6 +3405,62 @@ namespace SFTests
             Log("... many steps ...");
             Log("   Automation does none of the above; it uses an existing Paratext project.");
 
+            Log("If the chapter we want has some text, clear it out.");
+
+            Log("Log in");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("Connect to our project.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("Click on the \"Edit & Review\" from the navigation menu.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("Select the book “Genesis” and Chapter 1 from the dropdown.");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
+
+            m_User.ClicksOn(TranslatePage.ChapterSelector);
+            m_User.ClicksOn(TranslatePage.SelectChapter(1));
+
+            string newText1 = "This is my text for verse 1.";
+            string newText2 = "This is more text for verse two.";
+            string newText3 = "This is my final text for verse three.";
+
+            bool changed = false;
+            for (int i = 1; i <= 3; i++)
+            {
+                string originalText = m_User.GetsTextOf(TranslatePage.TargetVerseText(1, i));
+                if (originalText.Contains("This is "))
+                {
+                    Log($"Clear out text for verse {i}.");
+                    m_User.ClearTextOf(TranslatePage.TargetVerseText(1, i));
+                    Thread.Sleep(TimeSpan.FromSeconds(2));
+                    changed = true;
+                }
+            }
+
+            if (changed)
+            {
+                Log("Navigate to the \"Sync with Paratext\" page.");
+                m_User.ClicksOn(PageCommon.Synchronize);
+                m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
+
+                Log("Click the \"Sync with Paratext\" button.");
+                Thread.Sleep(TimeSpan.FromSeconds(1));
+                m_User.QuickClicks(SynchronizePage.SynchronizeButton);
+
+                Log("Verify that the synchronization has completed successfully without any errors.");
+                m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, waitSeconds: 600);
+
+                Log("Wait for message to go away");
+                m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
+
+                Log("Delete the project.");
+                TryToDeleteCurrentProject();
+            }
+
 
             Log("Action Steps:");
             Log("Open a web browser");
@@ -3442,10 +3498,6 @@ namespace SFTests
             // "Empty" verses have some strange content.
             // I get whatever &nbsp; translates to in Unicode?
             // So, just make sure they don't have what we will insert.
-            string newText1 = "This is my text for verse 1.";
-            string newText2 = "This is more text for verse two.";
-            string newText3 = "This is my final text for verse three.";
-
             string originalText1 = m_User.GetsTextOf(TranslatePage.TargetVerseText(1, 1)).Trim();
             Assert.That(originalText1.Contains(newText1), Is.False, $"{originalText1} should not contain {newText1}");
 
