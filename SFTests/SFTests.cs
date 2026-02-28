@@ -441,6 +441,9 @@ namespace SFTests
             Log("In TeardownAfterEachTest()");
             Log("URL at end of test case: " + m_User.CurrentUrl);
 
+            // Make sure we are online in case a test failed while offline
+            m_Context.SetOfflineAsync(false).Wait();
+
             // A failure might be caused by an unexpected error showing up
             if (m_User.AsksIsVisible(PageCommon.ProjectErrorDialogTitle))
             {
@@ -2847,15 +2850,16 @@ namespace SFTests
             Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.ClicksOn(PageCommon.CommunityQandA);
             Thread.Sleep(TimeSpan.FromSeconds(1));
-
-            Log("26.    Verify that the no error appeared");
+            m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
             Thread.Sleep(TimeSpan.FromSeconds(1));
 
+            Log("26.    Verify that the no error appeared");
+
             Log("27.    Click on the \"Sync with Paratext\" from the navigation menu.");
-            m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
+            LocatorClickOptions options = new() { Timeout = 600 * 1000 };
+            m_User.ClicksOn(PageCommon.Synchronize, null, options);
 
             Log("28.    Verify that the Synchronization is successfully completed without any error");
-            m_User.ClicksOn(PageCommon.Synchronize);
             m_User.WaitsForVisible(SynchronizePage.SynchronizeButton, waitSeconds: 600);
 
             Log("     Delete the project.");

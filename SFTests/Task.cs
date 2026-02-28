@@ -108,6 +108,7 @@ namespace SFTests
                     }
                     SFTests.Log("Enter User email");
                     m_User.SetsTextOfTo(LoginPages.ParatextEmailInput, userEmail);
+                    Thread.Sleep(TimeSpan.FromMilliseconds(500));
                     SFTests.Log("Click Submit");
                     LocatorClickOptions options = new LocatorClickOptions();
                     options.Timeout = 120*1000;
@@ -117,11 +118,13 @@ namespace SFTests
                     {
                         SFTests.Log("Enter User password");
                         m_User.SetsTextOfTo(LoginPages.ParatextPasswordInput, password);
+                        Thread.Sleep(TimeSpan.FromMilliseconds(500));
                         SFTests.Log("Click Submit again");
                         m_User.ClicksOn(LoginPages.ParatextSubmitButton, null, options);
                     }
                     SFTests.Log($"Wait Paratext 'Accept' button to show.");
                     m_User.WaitsForVisible(LoginPages.ParatextAcceptButton);
+                    Thread.Sleep(TimeSpan.FromMilliseconds(500));
                     //Thread.Sleep(TimeSpan.FromSeconds(5));
                     //SFTests.Log("Determine if the Paratext 'Accept' button is visible");
                     //if (m_User.AsksIsVisible(LoginPages.ParatextAcceptButton))
