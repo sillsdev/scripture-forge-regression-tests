@@ -938,6 +938,48 @@ namespace SFTests
             Log("   Wait for message to go away");
             m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
 
+            Log("   Clear text and resync for future test cases");
+            Log("   Click on the \"Edit & Review\" section from the navigation menu.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            m_User.ClicksOn(TranslatePage.TargetVerseText(1, 1));
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+
+            m_User.ClearTextOf(TranslatePage.TargetVerseText(1, 1));
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            m_User.ClearTextOf(TranslatePage.TargetVerseText(1, 2));
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            m_User.ClearTextOf(TranslatePage.TargetVerseText(1, 3));
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            // Click somewhere else to indicate we are done with verse 3:
+            m_User.ClicksOn(TranslatePage.TargetVerseText(1, 4));
+
+            Log("   Navigate to the \"Sync with Paratext\" page.");
+            m_User.ClicksOn(PageCommon.Synchronize);
+            m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
+
+            Log("   Click the \"Sync with Paratext\" button.");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+            m_User.QuickClicks(SynchronizePage.SynchronizeButton);
+
+            Log("   Verify that the progress bar is loading");
+            // We need to wait for the actual project synching, not just the initial steps
+            m_User.WaitsFor(() =>
+            {
+                string headerText = m_User.GetsTextOf(SynchronizePage.ProgressDialogHeader);
+                return headerText.Contains("Scripture Forge Test Project1");
+            }, 300, "Wait for project name to show in progress");
+
+            Log("   Verify that the synchronization has completed successfully without any errors.");
+            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, waitSeconds: 600);
+
+            Log("   Wait for message to go away");
+            m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
+
 
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
