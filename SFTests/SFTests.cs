@@ -1725,6 +1725,86 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>7/25/25</dokimiondate>
+        [Test]
+        [Category("New")]
+        public void DOK048_ShareLinkWhenOffline()
+        {
+            // Was TestLodge TC171
+            Log("In DOK048_ShareLinkWhenOffline...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("17.Navigate to the “Questions & answers” page");
+            m_User.ClicksOn(PageCommon.CommunityQandA);
+            m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
+
+            Log("18.Click on the Share button");
+            Log("19.Verify that the Share dialog box appeared");
+            Log("20.Select the invite language as English - US in the language option");
+            Log("21.Click on the “Copy Link” button");
+            Log("22.Verify that the snackbar appeared with the message “Link copied to clipboard”");
+            Log("23.Close the Share dialog by clicking on the “X” button");
+            string link = m_Task.GetLink();
+
+            Log("24.Turn off the internet connection");
+            m_Context.SetOfflineAsync(true).Wait();
+
+            Log("25.Open the Share dialog by clicking on the Share button");
+            m_User.ClicksOn(UsersPage.ShareLinkButton);
+
+            Log("26.Verify that the Share dialog box appeared");
+            m_User.WaitsForVisible(ShareDialog.DialogTitle);
+
+            Log("27.Verify that the “Copy Link” button disabled");
+            m_User.WaitsFor(() => m_User.AsksIsEnabled(ShareDialog.CopyLinkButton) == false);
+
+            Log("28.Verify that the warning message “Inviting users by link sharing is unavailable while offline” appeared");
+            m_User.WaitsForVisible(ShareDialog.AppNotice);
+            string notice = m_User.GetsTextOf(ShareDialog.AppNotice);
+            Assert.That(notice, Contains.Substring("Inviting users by link sharing is unavailable while offline"), "Proper notice appears.");
+
+            Log("   Reconnect the internet connection.");
+            m_Context.SetOfflineAsync(false).Wait();
+
+            Log("   Wait for close button to become enabled");
+            m_User.WaitsFor(() => m_User.AsksIsEnabled(ShareDialog.CloseButton));
+
+            Log("   Close the share dialog");
+            m_User.ClicksOn(ShareDialog.CloseButton);
+
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK048_ShareLinkWhenOffline has completed!");
+        }
+
+
         /// <dokimiondate>3/1/26</dokimiondate>
         [Test]
         [Category("Daily")]
@@ -8172,9 +8252,6 @@ namespace SFTests
 
         /// <dokimiondate>12/1/24</dokimiondate>
         public void DOK047_DummyTestcase() { }
-
-        /// <dokimiondate>7/25/25</dokimiondate>
-        public void DOK048_DummyTestcase() { }
 
         /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK050_DummyTestcase() { }
