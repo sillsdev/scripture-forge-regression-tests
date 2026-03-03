@@ -32,15 +32,26 @@ namespace SFTests
         public static string SourcePane = "//*[@id='source-text-area']";
         public static string TargetPane = "//*[@id='target-text-area']";
 
-        public static string SourceProjectTab = SourcePane + "//app-tab-header[1]";
-        public static string SourceAddTab = SourcePane + "//app-tab-header[2]";
-        public static string TargetProjectTab = TargetPane + "//app-tab-header[1]";
-        public static string TargetAddTab = TargetPane + "//app-tab-header[2]";
+        private static string ProjectTab = "//app-tab-header[1]";
+        private static string AddTab = "//app-tab-header[contains(@class,'add-tab')]";
+        private static string CloseTab(int n) => $"//app-tab-header[{n}]/button";
+
+        public static string SourceProjectTab = SourcePane + ProjectTab;
+        public static string SourceAddTab = SourcePane + AddTab;
+        public static string SourceCloseTab(int n) => SourcePane + CloseTab(n);
+
+        public static string TargetProjectTab = TargetPane + ProjectTab;
+        public static string TargetAddTab = TargetPane + AddTab;
+        public static string TargetCloseTab(int n) => TargetPane + CloseTab(n);
+
         public static string BiblicalTermsChoice = "//*[text() = 'Biblical Terms']//ancestor::button";
         public static string HistoryChoice = "//*[text() = 'History']//ancestor::button";
         public static string ResourceChoice = "//*[text() = 'Resource...']//ancestor::button";
+
         public static string BiblicalTermsTab = "//*[@data-mat-icon-name='biblical_terms']//ancestor::app-tab-header";
         public static string HistoryTab = "//mat-icon[text()='history']";
+        public static string ResourceTab(string name) => $"//mat-icon[text()='{name}']";
+
         public static string TargetChapterNumber = TargetPane + "//usx-chapter/span"; 
 
         // This may show up for different reasons:
@@ -107,6 +118,14 @@ namespace SFTests
         public static string HistoryConfirmRestoreDialogTitle = "//app-generic-dialog//h2";
         public static string HistoryConfirmRestoreButton = "//app-generic-dialog//button//span[contains(text(),'Restore')]";
         public static string HistoryMessage = "//*[contains(text(),'Successfully restored previous version')]";
+
+        // Open Resource Tab "dialog"
+        public static string OpenResourceTabTitle = "//h1[@mat-dialog-title]";
+        public static string OpenResourceTabDropdown = "//input";
+        public static string OpenResourceTabInput = "//input";
+        public static string OpenResourceTabSelector(int n) => $"//mat-optgroup/mat-option[{n}]";
+        public static string OpenResourceTabCancelButton = "//mat-dialog-actions/button[1]";
+        public static string OpenResourceTabSelectButton = "//mat-dialog-actions/button[2]";
 
 
         public static string[] EnterVerseText(int chapter, User user, bool erase=false)

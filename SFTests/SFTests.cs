@@ -1727,7 +1727,7 @@ namespace SFTests
 
         /// <dokimiondate>7/25/25</dokimiondate>
         [Test]
-        [Category("New")]
+        [Category("Daily")]
         public void DOK048_ShareLinkWhenOffline()
         {
             // Was TestLodge TC171
@@ -3181,6 +3181,116 @@ namespace SFTests
         }
 
 
+        // BROKEN:  If I am offline when I click the note at step 28 an empty dialog shows up.
+        // The existing note does not appear.
+        // There is no delete button.
+        /// <dokimiondate>8/15/25</dokimiondate>
+        [Test]
+        [Category("Broken")]
+        public void DOK088_DeleteNoteOffline()
+        {
+            // Was TestLodge TC277
+            Log("In DOK088_DeleteNoteOffline...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("17.Click on the \"Edit & Review\" from the navigation menu.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("18.Select the book “Genesis” and Chapter “1” from the dropdown.");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
+
+            m_User.ClicksOn(TranslatePage.ChapterSelector);
+            m_User.ClicksOn(TranslatePage.SelectChapter(1));
+
+            // Give JavaScript for the page time to load...
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            Log("19.Click on the 1st verse.");
+            m_User.ClicksOn(TranslatePage.TargetVerseText(1, 1));
+
+            Log("20.Verify that the ‘Add comment’ (fab)button is appeared");
+            m_User.WaitsForVisible(TranslatePage.AddCommentButton);
+
+            Log("21.Click on the ‘Add comment’ button");
+            m_User.WaitsForVisible(TranslatePage.AddCommentButton);
+            m_User.ClicksOn(TranslatePage.AddCommentButton);
+
+            Log("22.Verify that the SF note dialog appeared");
+            m_User.WaitsForVisible(TranslatePage.AddCommentLabel);
+
+            Log("23.Enter the text in the ‘Your comment’ text box");
+            m_User.SetsTextOfTo(TranslatePage.AddCommentTextArea, "I have a query.");
+
+            Log("24.Click on the Save button");
+            m_User.ClicksOn(TranslatePage.AddCommentSaveButton);
+
+            Log("25.Verify that the SF note(star icon) appeared on the 1st verse");
+            m_User.WaitsForVisible(TranslatePage.TargetVerseNote(1, 1));
+
+            Log("26.Turn off the Internet connection");
+            m_Context.SetOfflineAsync(true).Wait();
+
+            Log("27.Verify that the offline symbol appears on the ‘Avatar’ icon in the header");
+            m_User.WaitsForVisible(PageCommon.OfflineIcon);
+
+            Log("28.Click on the SF note(star icon)");
+            m_User.ClicksOn(TranslatePage.TargetVerseNote(1, 1));
+
+            Log("29.Verify that the SF note dialog is opened");
+            m_User.WaitsForVisible(TranslatePage.NotesDialog);
+
+            Log("30.Click on the delete note icon");
+
+            Log("31.Verify that the ‘Permanently delete this comment ?’ confirmation dialog appears");
+            Log("32.Click on the ‘Delete’ button");
+            Log("33.Verify that the SF note(star icon) is disappeared");
+            Log("34.Turn on the internet connection");
+            m_Context.SetOfflineAsync(false).Wait();
+
+            Log("35.Verify that the offline symbol disappeared on the ‘Avatar’ icon in the header");
+            m_User.WaitsFor(() => m_User.AsksIsVisible(PageCommon.OfflineIcon) == false);
+
+            Log("36.Reload the webpage");
+            m_User.RefreshesPage();
+
+            Log("37.Verify that the SF note icon does not appear.");
+
+
+            Assert.Fail("This test is incomplete");
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK088_DeleteNoteOffline has completed!");
+        }
+
         /// <dokimiondate>8/11/25</dokimiondate>
         [Test]
         [Category("Daily")]
@@ -3933,6 +4043,169 @@ namespace SFTests
             Log("DOK117_RevertHistory has completed!");
         }
 
+
+        /// <dokimiondate>8/22/25</dokimiondate>
+        [Test]
+        [Category("New")]
+        public void DOK119_OpenResourceAsTab()
+        {
+            // Was TestLodge TC308
+            Log("In DOK119_OpenResourceAsTab...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+
+            Log("Click on the \"Edit & Review\" from the navigation menu.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("Turn off the internet connection");
+            m_Context.SetOfflineAsync(true).Wait();
+
+            Log("Verify that the offline symbol appeared on the user avatar icon in the header");
+            m_User.WaitsForVisible(PageCommon.OfflineIcon);
+
+            Log("Click on “Add tab” (+)");
+            m_User.ClicksOn(TranslatePage.TargetAddTab);
+
+            Log("Verify that the  “Resources…” button is not available offline");
+            m_User.WaitsForVisible(TranslatePage.HistoryChoice);
+            Assert.That(m_User.AsksIsVisible(TranslatePage.ResourceChoice), Is.False, "Resource option does not appear");
+
+            Log("Turn \"On\" the internet connection");
+            m_Context.SetOfflineAsync(false).Wait();
+
+            Log("Verify that the offline symbol disappeared on the user avatar icon in the header");
+            m_User.WaitsFor(() => m_User.AsksIsVisible(PageCommon.OfflineIcon) == false);
+
+            Log("Click on “Add tab” (+) button in the source pane");
+            m_User.ClicksOn(TranslatePage.SourceAddTab);
+
+            Log("Verify that the “Resources…” button is available");
+            m_User.WaitsForVisible(TranslatePage.ResourceChoice);
+
+            Log("Click on “Resources…” ");
+            m_User.ClicksOn(TranslatePage.ResourceChoice);
+
+            Log("Verify that the “Open Resource Tab” dialog box appeared");
+            m_User.WaitsForVisible(TranslatePage.OpenResourceTabTitle);
+
+            Log("Click on “Project or resource” input field");
+            m_User.ClicksOn(TranslatePage.OpenResourceTabDropdown);
+
+            Log("Verify that list of Projects and DBL resources are appeared");
+            m_User.WaitsForVisible(TranslatePage.OpenResourceTabSelector(1));
+
+            Log("Type the text ‘EASY’ in the ‘Project or resource’ input field");
+            m_User.SetsTextOfTo(TranslatePage.OpenResourceTabInput, "EASY");
+
+            Log("Click on the DBL resource ‘EASY’");
+            string resourceName = m_User.GetsTextOf(TranslatePage.OpenResourceTabSelector(1));
+            Assert.That(resourceName, Contains.Substring("EasyEnglish Bible"), "Right resource shows at top of list.");
+            m_User.ClicksOn(TranslatePage.OpenResourceTabSelector(1));
+
+            Log("Verify that the resource is selected");
+            resourceName = m_User.GetsTextOf(TranslatePage.OpenResourceTabInput);
+            resourceName = m_User.GetsInputValueOf(TranslatePage.OpenResourceTabInput);
+            Assert.That(resourceName, Contains.Substring("EasyEnglish Bible"), "Right resource is selected.");
+
+            Log("Click on the Select button");
+            m_User.ClicksOn(TranslatePage.OpenResourceTabSelectButton);
+
+            Log("Verify that the resource starts loading");
+            // TODO...
+
+            Log("Verify that Resource tab is displayed after Successful loading");
+            Log("Verify that the resource tab added is named as ‘EASY’");
+            m_User.WaitsForVisible(TranslatePage.ResourceTab("EASY"));
+
+            Log("Click on “Add tab” (+) button in the source pane");
+            m_User.ClicksOn(TranslatePage.SourceAddTab);
+
+            Log("Verify that the “Resources…” button is available");
+            m_User.WaitsForVisible(TranslatePage.ResourceChoice);
+
+            Log("Click on “Resources…” ");
+            m_User.ClicksOn(TranslatePage.ResourceChoice);
+
+            Log("Verify that the “Open Resource Tab” dialog box appeared");
+            m_User.WaitsForVisible(TranslatePage.OpenResourceTabTitle);
+
+            Log("Click on “Project or resource” input field");
+            m_User.ClicksOn(TranslatePage.OpenResourceTabDropdown);
+            m_User.WaitsForVisible(TranslatePage.OpenResourceTabSelector(1));
+
+            Log("Type the text ‘EASY’ in the ‘Project or resource’ input field");
+            m_User.SetsTextOfTo(TranslatePage.OpenResourceTabInput, "EASY");
+
+            Log("Verify that already opened Resource project is not listed in the list");
+            resourceName = m_User.GetsTextOf(TranslatePage.OpenResourceTabSelector(1));
+            Assert.That(resourceName.Contains("EasyEnglish Bible"), Is.False, "Already open resource does not show at top of list.");
+
+            Log("Click the Cancel button on the “Open Resource Tab” dialog");
+            m_User.ClicksOn(TranslatePage.OpenResourceTabCancelButton);
+
+            Log("Click on the ‘x’ on the resource tab ‘EASY’");
+            m_User.ClicksOn(TranslatePage.SourceCloseTab(2));
+
+            Log("Verify that the resource tab is closed");
+            m_User.WaitsFor(() => m_User.AsksIsVisible(TranslatePage.ResourceTab("EASY")) == false);
+
+            Log("Click on the “Add tab” (+) button in the target pane");
+            m_User.ClicksOn(TranslatePage.TargetAddTab);
+
+            Log("Click on the “Resources…” ");
+            m_User.ClicksOn(TranslatePage.ResourceChoice);
+
+            Log("Click on “Project or resource” input field");
+            m_User.ClicksOn(TranslatePage.OpenResourceTabDropdown);
+            m_User.WaitsForVisible(TranslatePage.OpenResourceTabSelector(1));
+
+            Log("Select a project ‘EASY’ that is already loaded before");
+            m_User.SetsTextOfTo(TranslatePage.OpenResourceTabInput, "EASY");
+            resourceName = m_User.GetsTextOf(TranslatePage.OpenResourceTabSelector(1));
+            Assert.That(resourceName, Contains.Substring("EasyEnglish Bible"), "Right resource shows at top of list.");
+            m_User.ClicksOn(TranslatePage.OpenResourceTabSelector(1));
+
+            Log("Verify that Resource tab should open immediately without taking much time");
+            m_User.WaitsForVisible(TranslatePage.ResourceTab("EASY"));
+
+            Log("Verify that the user is able to open Resource tab from both source pane and target pane");
+            Log("Verify that no error occurs while adding the Project or DBL sources as resource");
+            Log("Verify that the user is able to resource tab in Mobile UI");
+
+
+            Assert.Fail("This test is incomplete");
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK119_OpenResourceAsTab has completed!");
+        }
 
         /// <dokimiondate>8/22/25</dokimiondate>
         [Test]
@@ -8268,6 +8541,7 @@ namespace SFTests
         /// <dokimiondate>12/1/24</dokimiondate>
         public void DOK056_DummyTestcase() { }
 
+        // This has been deprecated.
         /// <dokimiondate>8/3/25</dokimiondate>
         public void DOK058_DummyTestcase() { }
 
@@ -8339,9 +8613,6 @@ namespace SFTests
 
         /// <dokimiondate>8/15/25</dokimiondate>
         public void DOK085_DummyTestcase() { }
-
-        /// <dokimiondate>8/15/25</dokimiondate>
-        public void DOK088_DummyTestcase() { }
 
         // This has been deprecated.
         /// <dokimiondate>12/2/24</dokimiondate>
@@ -8424,9 +8695,6 @@ namespace SFTests
 
         /// <dokimiondate>1/2/26</dokimiondate>
         public void DOK118_DummyTestcase() { }
-
-        /// <dokimiondate>8/22/25</dokimiondate>
-        public void DOK119_DummyTestcase() { }
 
         // This has been deprecated.
         /// <dokimiondate>8/22/25</dokimiondate>

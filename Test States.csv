@@ -56,7 +56,7 @@ DOK054,TC179,Can’t do,I don’t know Arabic to know if RTL is correct.
 DOK055,TC180,Done,
 DOK056,TC185,Can’t do,Need to access local file system.
 DOK057,TC186,Done,
-DOK058,TC188,,I can't turn off the internet
+DOK058,TC188,Deprecated,
 DOK059,TC189,Can’t do,I don’t know Arabic to know if RTL is correct.
 DOK060,TC191,Done,
 DOK061,TC193,Can’t do,Need two Paratext users: Do we need to log in when we have a link?
@@ -86,7 +86,7 @@ DOK084,TC273,Deprecated,
 DOK085,TC274,Can’t do,Need to interact with Paratext during test case execution
 DOK086,TC275,Done,
 DOK087,TC276,Done,
-DOK088,TC277,,I can't turn off the internet
+DOK088,TC277,Broken,If I am offline when I click the note at step 28 an empty dialog shows up.  The existing note does not appear.  There is no delete button. 
 DOK089,TC278,Deprecated,
 DOK090,TC279,Deprecated,
 DOK091,TC280,Deprecated,
