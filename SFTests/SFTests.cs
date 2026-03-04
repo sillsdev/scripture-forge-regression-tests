@@ -594,7 +594,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>7/25/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK003_CancelSync()
@@ -744,7 +744,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>8/15/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK005_LocalLanguageForLogin()
@@ -817,7 +817,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>7/25/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK006_SyncWithConnectionFailure()
@@ -988,7 +988,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>7/25/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK012_RedirectAfterOffline()
@@ -1059,7 +1059,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>7/25/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK013_OfflineEdits()
@@ -1163,7 +1163,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>7/25/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK029_BookOrder()
@@ -1332,7 +1332,7 @@ namespace SFTests
             Log("DOK030_DetectDuplicateNotes has completed!");
         }
 
-        /// <dokimiondate>7/25/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK031_QuestionIcons()
@@ -1471,7 +1471,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>7/25/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK036_FailedSyncShownInMenu()
@@ -1575,7 +1575,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>7/25/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK038_InformWhenLackingPermission()
@@ -1654,7 +1654,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>8/15/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK045_QuestionHighlightsVerse()
@@ -1806,7 +1806,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/1/26</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK049_HelpLinksOnFooter()
@@ -1912,7 +1912,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>8/3/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK052_SyncPortuguese()
@@ -2002,7 +2002,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>8/3/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK055_SendReceiveTimestamp()
@@ -2073,7 +2073,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>8/3/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK057_RefreshAndSync()
@@ -2202,7 +2202,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>8/3/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK060_AddingCheckerUser()
@@ -2291,7 +2291,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>8/3/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK065_VerseHighlighting()
@@ -2433,7 +2433,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>8/3/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK066_NoteThreadVisibility()
@@ -2586,7 +2586,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>8/3/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK075_AllowAdminsToAnswerQuestions()
@@ -2766,7 +2766,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>8/3/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK077_TwoBrowsers()
@@ -2902,7 +2902,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>8/15/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK086_NavigatingDuringSync()
@@ -2993,7 +2993,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>8/15/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK087_CountOfAnswers()
@@ -3310,7 +3310,7 @@ namespace SFTests
             Log("DOK088_DeleteNoteOffline has completed!");
         }
 
-        /// <dokimiondate>8/11/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK097_UnformattedChapter()
@@ -3492,7 +3492,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>8/22/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK107_NoteWithSymbols()
@@ -3605,7 +3605,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>8/15/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK109_LegacyStudyBibleSupport()
@@ -3693,7 +3693,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>8/22/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK115_BadLinkMessage()
@@ -3721,7 +3721,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>8/22/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK116_UsedLinkMessage()
@@ -3878,7 +3878,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>8/22/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK117_RevertHistory()
@@ -4327,7 +4327,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>8/22/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK125_ErrorShown()
@@ -4478,7 +4478,7 @@ namespace SFTests
 
 
 
-        /// <dokimiondate>8/22/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK138_QuestionIconHandling()
@@ -4547,7 +4547,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>8/29/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK142_DeletingProject()
@@ -4709,7 +4709,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>8/29/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK161_EditCommentUnderAnswer()
@@ -4844,7 +4844,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>8/29/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK164_LikeUnlikeOtherUserAnswer()
@@ -4991,7 +4991,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>1/9/26</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK172_AddAndEditQuestionOnOverviewPage()
@@ -5076,7 +5076,7 @@ namespace SFTests
             Log("DOK172_AddAndEditQuestionOnOverviewPage has completed!");
         }
 
-        /// <dokimiondate>9/15/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK174_ArchivedQuestionsOnManageQuestionsPage()
@@ -5182,7 +5182,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>9/15/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK178_AddAndEditQuestionOnBookPage()
@@ -5292,7 +5292,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>9/15/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK179_ArchivedQuestionsOnBookPage()
@@ -5397,7 +5397,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>9/15/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK180_DeleteAnswer()
@@ -5631,7 +5631,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>9/12/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK185_CreateQforBook2FromBook1()
@@ -5708,7 +5708,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>9/12/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK187_AnswerAndCommentCounts()
@@ -5889,7 +5889,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>9/15/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK190_RepublishQuestions()
@@ -6020,7 +6020,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>1/2/26</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK194_EnterVerseInQuillBox()
@@ -6134,7 +6134,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/12/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK201_VerifyLocalization()
@@ -6247,8 +6247,7 @@ namespace SFTests
         }
 
 
-
-        /// <dokimiondate>12/12/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK202_PageNotFound()
@@ -6305,7 +6304,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK208_ShowNotes()
@@ -6368,7 +6367,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/12/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK210_ChangeSourceProject()
@@ -6451,7 +6450,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/12/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK211_UnselectDblProject()
@@ -6524,7 +6523,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/12/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK213_CheckSettingsAfterNavigation()
@@ -6610,7 +6609,7 @@ namespace SFTests
             Log("DOK213_CheckSettingsAfterNavigation has completed!");
         }
 
-        /// <dokimiondate>12/12/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK214_TaskStateWhenSettingsChange()
@@ -6666,7 +6665,7 @@ namespace SFTests
             Log("DOK214_TaskStateWhenSettingsChange has completed!");
         }
 
-        /// <dokimiondate>12/12/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK215_SelectSourceProject()
@@ -6726,7 +6725,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>1/2/26</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK216_SeeOthersAnswers()
@@ -6886,7 +6885,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>9/12/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK219_BulkImport()
@@ -6949,7 +6948,7 @@ namespace SFTests
             Log("DOK219_BulkImport has completed!");
         }
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK226_CancelInvite()
@@ -7028,7 +7027,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>1/23/26</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK230_ShareFeatureTranslator()
@@ -7325,7 +7324,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/12/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK232_SortQuestions()
@@ -7425,7 +7424,7 @@ namespace SFTests
             Log("DOK232_SortQuestions has completed!");
         }
 
-        /// <dokimiondate>1/23/26</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK233_CheckManageQuestionsCounts()
@@ -7594,7 +7593,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK234_VerifyNoteIcon()
@@ -7659,7 +7658,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>1/23/26</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK236_VerifyNoteComment()
@@ -7735,7 +7734,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>2/1/26</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK246_VerifyShowNoteChanges()
@@ -7845,7 +7844,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK253_RoleDescription()
@@ -7912,7 +7911,7 @@ namespace SFTests
             Log("DOK253_RoleDescription has completed!");
         }
 
-        /// <dokimiondate>1/9/26</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK257_ConfirmBeforeDeleteAnswer()
@@ -8079,7 +8078,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK296_VerifyHideScripture()
@@ -8150,8 +8149,7 @@ namespace SFTests
         }
 
 
-        // BROKEN: We set text in "discussion"" and verify it in "Rendering"; it isn't there
-        /// <dokimiondate>2/7/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK309_BiblicalTerms()
@@ -8253,7 +8251,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>9/12/25</dokimiondate>
+        /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK335_UnsupportedUSFM()
