@@ -119,7 +119,7 @@ DOK117,TC306,Done,
 DOK118,TC307,Can’t do,Can’t interact with email program.
 DOK119,TC308,Done,
 DOK120,TC309,Deprecated,
-DOK121,TC310,,Can’t turn off internet
+DOK121,TC310,Done,
 DOK122,TC311,Deprecated,
 DOK123,TC312,Can’t do,Need to interact with Paratext during test case execution
 DOK124,TC313,Deprecated,

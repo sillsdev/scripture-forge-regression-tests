@@ -1368,6 +1368,7 @@ namespace SFTests
 
             Log("17.Navigate to the “Manage Questions” page from the navigation drawer.");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+            m_User.WaitsForUrl(ManageQuestionsPage.UrlSuffix);
 
             Log("18.Click on the 'Add Questions' button.");
             Log("19.Click on the Scripture Reference and Enter the reference as ‘GEN 1:1’");
@@ -4261,6 +4262,74 @@ namespace SFTests
         /// <dokimiondate>8/22/25</dokimiondate>
         [Test]
         [Category("Daily")]
+        public void DOK121_DontImportOffline()
+        {
+            // Was TestLodge TC310
+            Log("In DOK121_DontImportOffline...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("Turn off the internet connection");
+            m_Context.SetOfflineAsync(true).Wait();
+
+            Log("Navigate to the \"Manage questions\" page.");
+            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+            m_User.WaitsForUrl(ManageQuestionsPage.UrlSuffix);
+
+            Log("Click on the \"Import\" button.");
+            m_User.ClicksOn(ManageQuestionsPage.ImportButton);
+
+            Log("Verify that the “Import Questions” dialog is opened");
+            m_User.WaitsForVisible(ImportDialog.Title);
+
+            Log("Verify that the ‘Import from Transcelerator’ button is disabled offline");
+            m_User.WaitsFor(() => m_User.AsksIsEnabled(ImportDialog.ImportFromTransceleratorButton) == false);
+
+            Log("Verify that the message \"Importing from Transcelerator is not available offline” appeared in red colour without overlapping");
+            m_User.WaitsForVisible(ImportDialog.TransceleratorError);
+            string message = m_User.GetsTextOf(ImportDialog.TransceleratorError);
+            Assert.That(message, Contains.Substring("Importing from Transcelerator is not available offline"), "Message should have correct text.");
+
+            Log("   Turn on the internet connection");
+            m_Context.SetOfflineAsync(false).Wait();
+
+            Log("   Close the import dialog");
+            m_User.ClicksOn(ImportDialog.CloseButton);
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK121_DontImportOffline has completed!");
+        }
+
+
+        /// <dokimiondate>8/22/25</dokimiondate>
+        [Test]
+        [Category("Daily")]
         public void DOK125_ErrorShown()
         {
             // Was TestLodge TC314
@@ -4872,6 +4941,7 @@ namespace SFTests
 
             Log("17.Navigate to the “ Manage questions ” page under Community Checking");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+            m_User.WaitsForUrl(ManageQuestionsPage.UrlSuffix);
 
             Log("18.Click on the “Add question” button");
             m_User.ClicksOn(ManageQuestionsPage.AddQuestionButton);
@@ -4956,6 +5026,7 @@ namespace SFTests
 
             Log("17.Navigate to the Manage Questions from the navigation drawer");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+            m_User.WaitsForUrl(ManageQuestionsPage.UrlSuffix);
 
             Log("18.Click on the “Add Question” button");
             Thread.Sleep(TimeSpan.FromMilliseconds(3000));
@@ -5061,6 +5132,7 @@ namespace SFTests
 
             Log("17. Navigate to the “Manage Questions” page under Community Checking.");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+            m_User.WaitsForUrl(ManageQuestionsPage.UrlSuffix);
 
             Log("18. Click on the Add Question Button");
             // We need to wait some time or else the dialog doesn't know what books are in the project.
@@ -5171,6 +5243,7 @@ namespace SFTests
             Log("Action Steps:");
             Log("17. Navigate to the “Manage Questions” page under Community Checking.");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+            m_User.WaitsForUrl(ManageQuestionsPage.UrlSuffix);
 
             Log("18. Click on the Add Question Button");
             // We need to wait some time or else the dialog doesn't know what books are in the project.
@@ -5223,6 +5296,7 @@ namespace SFTests
 
             Log("30.    Navigate to the “Manage Questions” page under Community Checking.");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+            m_User.WaitsForUrl(ManageQuestionsPage.UrlSuffix);
 
             Log("31.    Verify that the question appeared under the \"Archived Questions\" section");
             // We need to expand the twisties to see the question:
@@ -5274,6 +5348,7 @@ namespace SFTests
 
             Log("17.Navigate to the “Manage Questions” page under Community Checking.");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+            m_User.WaitsForUrl(ManageQuestionsPage.UrlSuffix);
 
             Log("18.Click on the Add Question Button");
             // We need to wait some time or else the dialog doesn't know what books are in the project.
@@ -5657,6 +5732,7 @@ namespace SFTests
             Log("Admin");
             Log("41.Click on the Manage questions from the navigation drawer");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+            m_User.WaitsForUrl(ManageQuestionsPage.UrlSuffix);
 
             Log("42.Verify that the ‘Question’ count is appeared as 1");
             m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionCount).Trim() == "1");
@@ -5681,6 +5757,7 @@ namespace SFTests
             Log("Admin");
             Log("48.Click on the Manage questions from the navigation drawer");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+            m_User.WaitsForUrl(ManageQuestionsPage.UrlSuffix);
 
             Log("49.Verify that the ‘Comments’ count is appeared as ‘1’");
             m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.CommentCount).Trim() == "1");
@@ -5697,6 +5774,7 @@ namespace SFTests
 
             Log("53.Click on the Manage questions from the navigation drawer");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+            m_User.WaitsForUrl(ManageQuestionsPage.UrlSuffix);
 
             Log("54.Verify that the ‘Like’ count is appeared as ‘1’");
             m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.LikeCount).Trim() == "1");
@@ -5761,6 +5839,7 @@ namespace SFTests
 
             Log("17.  Navigate to the “Manage Questions” page.");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+            m_User.WaitsForUrl(ManageQuestionsPage.UrlSuffix);
 
             Log("18.    Click on the “Add Question” button.");
             m_User.WaitsForVisible(ManageQuestionsPage.AddQuestionButton);
@@ -6030,6 +6109,7 @@ namespace SFTests
 
             Log("20.    Click on the Manage Questions");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestionsSpanish);
+            m_User.WaitsForUrl(ManageQuestionsPage.UrlSuffix);
 
             Log("21.    Verify that all the components have been translated to the selected language.");
             m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.ManageQuestionsAreaHeader).Contains("Administrar preguntas"));
@@ -6757,6 +6837,7 @@ namespace SFTests
 
             Log("14. Click on the “Manage questions” section under the community checking task");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+            m_User.WaitsForUrl(ManageQuestionsPage.UrlSuffix);
 
             Log("15. Click on the “Bulk Import” button");
             m_User.ClicksOn(ManageQuestionsPage.ImportButton);
@@ -7412,6 +7493,7 @@ namespace SFTests
             Log("Admin");
             Log("52.Click on the Manage questions from the navigation drawer");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+            m_User.WaitsForUrl(ManageQuestionsPage.UrlSuffix);
 
             Log("53.Verify that the count has been updated for Questions(1), Answers(2), Comments(1) and Likes(1)");
             m_User.WaitsFor(() => m_User.GetsTextOf(ManageQuestionsPage.QuestionCount) == "1");
@@ -7784,6 +7866,7 @@ namespace SFTests
 
             Log("17.Click on the “Manage questions” section under the community checking task");
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+            m_User.WaitsForUrl(ManageQuestionsPage.UrlSuffix);
 
 
             Log("18.Click the Add Question button.");
