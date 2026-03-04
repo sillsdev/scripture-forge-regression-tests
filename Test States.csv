@@ -86,7 +86,7 @@ DOK084,TC273,Deprecated,
 DOK085,TC274,Can’t do,Need to interact with Paratext during test case execution
 DOK086,TC275,Done,
 DOK087,TC276,Done,
-DOK088,TC277,Broken,If I am offline when I click the note at step 28 an empty dialog shows up.  The existing note does not appear.  There is no delete button. 
+DOK088,TC277,Done,
 DOK089,TC278,Deprecated,
 DOK090,TC279,Deprecated,
 DOK091,TC280,Deprecated,

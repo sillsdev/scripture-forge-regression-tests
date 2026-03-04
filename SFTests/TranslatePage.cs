@@ -86,6 +86,10 @@ namespace SFTests
         public static string NoteCommentText = CommentArea + "//*[@class='note-content']";
         public static string NoteCommentUserName = CommentArea + "//*[@class='user-name']";
         public static string NoteCommentDate = CommentArea + "//*[@class='date-created']";
+        public static string NoteCloseButton = "//button[contains(@class,'close-button')]";
+        public static string NoteDeleteButton = "//button[contains(@class,'delete-button')]";
+        public static string NoteConfirmTitle = "//h2";
+        public static string NoteConfirmDeleteButton = "//button//*[contains(text(),'Delete')]";
 
         // Biblical Terms tab items:
         public static string BiblicalTermsTable = "//tbody";

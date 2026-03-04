@@ -3181,12 +3181,9 @@ namespace SFTests
         }
 
 
-        // BROKEN:  If I am offline when I click the note at step 28 an empty dialog shows up.
-        // The existing note does not appear.
-        // There is no delete button.
         /// <dokimiondate>8/15/25</dokimiondate>
         [Test]
-        [Category("Broken")]
+        [Category("Daily")]
         public void DOK088_DeleteNoteOffline()
         {
             // Was TestLodge TC277
@@ -3254,6 +3251,19 @@ namespace SFTests
             Log("25.Verify that the SF note(star icon) appeared on the 1st verse");
             m_User.WaitsForVisible(TranslatePage.TargetVerseNote(1, 1));
 
+            // We need to show the note while online for it to show when offline
+            Log("   Click on the SF note(star icon)");
+            m_User.ClicksOn(TranslatePage.TargetVerseNote(1, 1));
+
+            Log("   Verify that the SF note dialog is opened");
+            m_User.WaitsForVisible(TranslatePage.NotesDialog);
+
+            Log("   Verify that the SF note text shows");
+            Assert.That(m_User.GetsTextOf(TranslatePage.NoteTextText), Contains.Substring("I have a query."), "Note text appears");
+
+            Log("   Close the note");
+            m_User.ClicksOn(TranslatePage.NoteCloseButton);
+
             Log("26.Turn off the Internet connection");
             m_Context.SetOfflineAsync(true).Wait();
 
@@ -3267,10 +3277,18 @@ namespace SFTests
             m_User.WaitsForVisible(TranslatePage.NotesDialog);
 
             Log("30.Click on the delete note icon");
+            m_User.ClicksOn(TranslatePage.NoteDeleteButton);
 
             Log("31.Verify that the ‘Permanently delete this comment ?’ confirmation dialog appears");
+            m_User.WaitsForVisible(TranslatePage.NoteConfirmTitle);
+            Assert.That(m_User.GetsTextOf(TranslatePage.NoteConfirmTitle), Contains.Substring("Permanently delete this comment?"), "Confirm dialog appears");
+
             Log("32.Click on the ‘Delete’ button");
+            m_User.ClicksOn(TranslatePage.NoteConfirmDeleteButton);
+
             Log("33.Verify that the SF note(star icon) is disappeared");
+            m_User.WaitsFor(() => m_User.AsksIsVisible(TranslatePage.TargetVerseNote(1, 1)) == false);
+
             Log("34.Turn on the internet connection");
             m_Context.SetOfflineAsync(false).Wait();
 
@@ -3281,9 +3299,9 @@ namespace SFTests
             m_User.RefreshesPage();
 
             Log("37.Verify that the SF note icon does not appear.");
-
-
-            Assert.Fail("This test is incomplete");
+            // Give it a chance to go away:
+            Thread.Sleep(TimeSpan.FromSeconds(5));
+            Assert.That(m_User.AsksIsVisible(TranslatePage.TargetVerseNote(1, 1)), Is.False, "Note icon should not reappear");
 
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
