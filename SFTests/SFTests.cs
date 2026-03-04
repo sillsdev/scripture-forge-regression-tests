@@ -4064,7 +4064,7 @@ namespace SFTests
 
         /// <dokimiondate>8/22/25</dokimiondate>
         [Test]
-        [Category("New")]
+        [Category("Daily")]
         public void DOK119_OpenResourceAsTab()
         {
             // Was TestLodge TC308
@@ -4113,6 +4113,9 @@ namespace SFTests
             Log("Verify that the  “Resources…” button is not available offline");
             m_User.WaitsForVisible(TranslatePage.HistoryChoice);
             Assert.That(m_User.AsksIsVisible(TranslatePage.ResourceChoice), Is.False, "Resource option does not appear");
+
+            Log("    Close tab choices");
+            m_User.ClicksOn(TranslatePage.AddTabBackdrop);
 
             Log("Turn \"On\" the internet connection");
             m_Context.SetOfflineAsync(false).Wait();
@@ -4185,6 +4188,8 @@ namespace SFTests
             Assert.That(resourceName.Contains("EasyEnglish Bible"), Is.False, "Already open resource does not show at top of list.");
 
             Log("Click the Cancel button on the “Open Resource Tab” dialog");
+            // Click on whatever is first so that the cancel button shows
+            m_User.ClicksOn(TranslatePage.OpenResourceTabSelector(1));
             m_User.ClicksOn(TranslatePage.OpenResourceTabCancelButton);
 
             Log("Click on the ‘x’ on the resource tab ‘EASY’");
@@ -4208,16 +4213,44 @@ namespace SFTests
             resourceName = m_User.GetsTextOf(TranslatePage.OpenResourceTabSelector(1));
             Assert.That(resourceName, Contains.Substring("EasyEnglish Bible"), "Right resource shows at top of list.");
             m_User.ClicksOn(TranslatePage.OpenResourceTabSelector(1));
+            m_User.ClicksOn(TranslatePage.OpenResourceTabSelectButton);
 
             Log("Verify that Resource tab should open immediately without taking much time");
             m_User.WaitsForVisible(TranslatePage.ResourceTab("EASY"));
 
             Log("Verify that the user is able to open Resource tab from both source pane and target pane");
+
+            Log("   Click on the ‘x’ on the resource tab ‘EASY’");
+            m_User.ClicksOn(TranslatePage.TargetCloseTab(2));
+
+            Log("   Verify that the resource tab is closed");
+            m_User.WaitsFor(() => m_User.AsksIsVisible(TranslatePage.ResourceTab("EASY")) == false);
+
+            Log("   Click on the “Add tab” (+) button in the target pane");
+            m_User.ClicksOn(TranslatePage.SourceAddTab);
+
+            Log("   Click on the “Resources…” ");
+            m_User.ClicksOn(TranslatePage.ResourceChoice);
+
+            Log("   Click on “Project or resource” input field");
+            m_User.ClicksOn(TranslatePage.OpenResourceTabDropdown);
+            m_User.WaitsForVisible(TranslatePage.OpenResourceTabSelector(1));
+
+            Log("   Select a project ‘EASY’ that is already loaded before");
+            m_User.SetsTextOfTo(TranslatePage.OpenResourceTabInput, "EASY");
+            resourceName = m_User.GetsTextOf(TranslatePage.OpenResourceTabSelector(1));
+            Assert.That(resourceName, Contains.Substring("EasyEnglish Bible"), "Right resource shows at top of list.");
+            m_User.ClicksOn(TranslatePage.OpenResourceTabSelector(1));
+            m_User.ClicksOn(TranslatePage.OpenResourceTabSelectButton);
+
+            Log("   Verify that Resource tab should open immediately without taking much time");
+            m_User.WaitsForVisible(TranslatePage.ResourceTab("EASY"));
+
             Log("Verify that no error occurs while adding the Project or DBL sources as resource");
+            // Checked in TearDown for every test case.
+
             Log("Verify that the user is able to resource tab in Mobile UI");
-
-
-            Assert.Fail("This test is incomplete");
+            // TODO: Mobile?
 
             Log("     Delete the project.");
             TryToDeleteCurrentProject();

@@ -43,6 +43,7 @@ namespace SFTests
         public static string TargetProjectTab = TargetPane + ProjectTab;
         public static string TargetAddTab = TargetPane + AddTab;
         public static string TargetCloseTab(int n) => TargetPane + CloseTab(n);
+        public static string AddTabBackdrop = "//div[contains(@class,'cdk-overlay-backdrop')]";
 
         public static string BiblicalTermsChoice = "//*[text() = 'Biblical Terms']//ancestor::button";
         public static string HistoryChoice = "//*[text() = 'History']//ancestor::button";
@@ -50,7 +51,7 @@ namespace SFTests
 
         public static string BiblicalTermsTab = "//*[@data-mat-icon-name='biblical_terms']//ancestor::app-tab-header";
         public static string HistoryTab = "//mat-icon[text()='history']";
-        public static string ResourceTab(string name) => $"//mat-icon[text()='{name}']";
+        public static string ResourceTab(string name) => $"//div[contains(text(),'{name}')]";
 
         public static string TargetChapterNumber = TargetPane + "//usx-chapter/span"; 
 
