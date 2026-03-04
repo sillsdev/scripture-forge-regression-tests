@@ -4396,6 +4396,91 @@ namespace SFTests
         /// <dokimiondate>8/22/25</dokimiondate>
         [Test]
         [Category("Daily")]
+        public void DOK128_NoHistoryForResources()
+        {
+            // Was TestLodge TC317
+            Log("In DOK128_NoHistoryForResources...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("Click on the SF logo on the header");
+            m_User.ClicksOn(PageCommon.SFLogo);
+
+            Log("Verify that the page redirected to the “My projects” page");
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
+
+            Log("Verify that the DBL resource “FRC97” is listed below Digital Bible Library resources");
+            Log("Click on the resource “FRC97”");
+            bool ok = ProjectsPage.OpenProject(m_User, Settings["SourceProjectName"]);
+            Assert.That(ok, Is.True, $"We can open resource {Settings["SourceProjectName"]}");
+
+            Log("Verify that the user is redirected to the Edit &Review");
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("Click on the Add tab(“+”) icon");
+            m_User.ClicksOn(TranslatePage.TargetAddTab);
+
+            Log("Verify that the History tab option is not present");
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            Assert.That(m_User.AsksIsVisible(TranslatePage.HistoryChoice), Is.False, "History tab option is not present");
+
+            Log("  Close the add tab");
+            m_User.ClicksOn(TranslatePage.AddTabBackdrop);
+
+            Log("Turn off the internet connection");
+            m_Context.SetOfflineAsync(true).Wait();
+
+            Log("Verify that the offline symbol appears on the avatar");
+            m_User.WaitsForVisible(PageCommon.OfflineIcon);
+
+            Log("Click on the Add tab(“+”) icon");
+            m_User.ClicksOn(TranslatePage.TargetAddTab);
+
+            Log("Verify that the “No tabs available” message appeared");
+            m_User.WaitsForVisible(TranslatePage.NoChoice);
+            Assert.That(m_User.GetsTextOf(TranslatePage.NoChoice), Contains.Substring("No tabs available"), "Correct text should appear");
+
+            Log("  Close the add tab");
+            m_User.ClicksOn(TranslatePage.AddTabBackdrop);
+
+            Log("   Turn on the internet connection");
+            m_Context.SetOfflineAsync(false).Wait();
+
+            // Don't try to delete the resource!
+            
+
+            Log("DOK128_NoHistoryForResources has completed!");
+        }
+
+
+
+        /// <dokimiondate>8/22/25</dokimiondate>
+        [Test]
+        [Category("Daily")]
         public void DOK138_QuestionIconHandling()
         {
             // Was TestLodge TC327
@@ -8834,9 +8919,6 @@ namespace SFTests
         /// <dokimiondate>8/22/25</dokimiondate>
         public void DOK120_DummyTestcase() { }
 
-        /// <dokimiondate>8/22/25</dokimiondate>
-        public void DOK121_DummyTestcase() { }
-
         // This has been deprecated.
         /// <dokimiondate>8/3/25</dokimiondate>
         public void DOK122_DummyTestcase() { }
@@ -8854,9 +8936,6 @@ namespace SFTests
         // This has been deprecated.
         /// <dokimiondate>8/22/25</dokimiondate>
         public void DOK127_DummyTestcase() { }
-
-        /// <dokimiondate>8/22/25</dokimiondate>
-        public void DOK128_DummyTestcase() { }
 
         /// <dokimiondate>8/22/25</dokimiondate>
         public void DOK129_DummyTestcase() { }

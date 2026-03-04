@@ -126,7 +126,7 @@ DOK124,TC313,Deprecated,
 DOK125,TC314,Done,
 DOK126,TC315,Can’t do,"Since I don’t know what the “black background” looks like, I don’t know how to test for it."
 DOK127,TC316,Deprecated,
-DOK128,TC317,,Can’t turn off internet
+DOK128,TC317,Done,Can’t turn off internet
 DOK129,TC318,Can’t do,I don’t know how to “switch to mobile view”
 DOK130,TC319,Can’t do,I don’t know how to test for tooltips
 DOK131,TC320,Can’t do,I don’t know how to test for tooltips

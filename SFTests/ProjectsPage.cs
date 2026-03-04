@@ -10,11 +10,13 @@ namespace SFTests
         public static string ConnectProjectButton = $"//div[@data-pt-project-id='{SFTests.ProjectGuid}']//span[contains(text(),'Connect')]";
         public static string ConnectOtherProjectButtonByGuid(string guid) => $"//div[@data-pt-project-id='{guid}']//span[contains(text(),'Connect')]";
         public static string ConnectOtherProjectButtonByName(string name) => $"//span[contains(text(),'{name}')]//ancestor::div[contains(@class,'user-unconnected-project')]//span[contains(text(),'Connect')]";
+        public static string Projects = "//mat-card";
         public static string OpenProjectButton(int n) => $"//mat-card[{n}]";
         public static string OpenProjectName(int n) => OpenProjectButton(n) + "//span[contains(@class,'project-name')]";
         public static string ActiveProjectButton = "//mat-card[contains(@class,'active-project')]";
         public static string ActiveProjectName = ActiveProjectButton + "//span[contains(@class,'project-name')]";
         public static string ConnectedProjects = "//mat-card[contains(@class,'user-connected-project')]";
+        public static string DblResources = "//mat-card[contains(@class,'user-connected-resource')]";
 
         public static string ProjectName(string name) => $"//span[contains(text(), '{name}')]";
         public static string ProjectShortName(string name) => $"//b[contains(text(), '{name}')]";
@@ -32,6 +34,21 @@ namespace SFTests
                 }
             }
             return 0;
+        }
+
+        public static bool OpenProject(User user, string projectName)
+        {
+            int count = user.GetsCountOf(ProjectsPage.Projects);
+            for (int i = 1; i <= count; i++)
+            {
+                string theConnectedProjectName = user.GetsTextOf(ProjectsPage.OpenProjectName(i));
+                if (theConnectedProjectName.Contains(projectName))
+                {
+                    user.ClicksOn(OpenProjectButton(i));
+                    return true;
+                }
+            }
+            return false;
         }
     }
 }
