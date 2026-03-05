@@ -6304,6 +6304,76 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>2/1/26</dokimiondate>
+        [Test]
+        [Category("New")]
+        public void DOK206_SfmLabelsShow()
+        {
+            // Was TestLodge TC68
+            Log("In DOK206_SfmLabelsShow...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            // See MAT chapter 8 for the SFM markers
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("17.Click on the \"Edit & Review\" from the navigation menu.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("18.Select the book “Genesis” and Chapter 1 from the dropdown.");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
+
+            m_User.ClicksOn(TranslatePage.ChapterSelector);
+            m_User.ClicksOn(TranslatePage.SelectChapter(8));
+
+            Log("19.Verify the marker/ style that appeared in the chapter(which is set in the PT)");
+            m_User.WaitsForVisible(TranslatePage.TargetSfmSegment("mte_1"));
+            m_User.WaitsForVisible(TranslatePage.TargetSfmSegment("p_1"));
+            m_User.WaitsForVisible(TranslatePage.TargetSfmSegment("p_2"));
+            m_User.WaitsForVisible(TranslatePage.TargetSfmSegment("s_1"));
+
+            Log("20.Click on the segment which has style");
+            m_User.ClicksOn(TranslatePage.TargetSfmSegment("mte_1"));
+
+            Log("21.Verify the segment name and description appeared in the segment label");
+            string description = m_User.GetsAttributeOf(TranslatePage.TargetSfmSegment("mte_1"), "data-style-description");
+            Assert.That(description, Contains.Substring("Major Title Ending"), "Description is correct.");
+
+            m_User.ClicksOn(TranslatePage.TargetSfmSegment("s_1"));
+            description = m_User.GetsAttributeOf(TranslatePage.TargetSfmSegment("s_1"), "data-style-description");
+            Assert.That(description, Contains.Substring("Heading - Section Level 1"), "Description is correct.");
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK206_SfmLabelsShow has completed!");
+        }
+
+
         /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
@@ -9134,6 +9204,15 @@ namespace SFTests
         // This has been deprecated.
         /// <dokimiondate>12/12/25</dokimiondate>
         public void DOK204_DummyTestcase() { }
+
+        /// <dokimiondate>12/2/24</dokimiondate>
+        public void DOK207_DummyTestcase() { }
+
+        /// <dokimiondate>12/12/25</dokimiondate>
+        public void DOK209_DummyTestcase() { }
+
+        /// <dokimiondate>12/12/25</dokimiondate>
+        public void DOK212_DummyTestcase() { }
 
         /// <dokimiondate>12/2/24</dokimiondate>
         public void DOK217_DummyTestcase() { }

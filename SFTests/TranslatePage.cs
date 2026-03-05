@@ -32,6 +32,7 @@ namespace SFTests
         public static string SourcePane = "//*[@id='source-text-area']";
         public static string TargetPane = "//*[@id='target-text-area']";
 
+        // The tabs:
         private static string ProjectTab = "//app-tab-header[1]";
         private static string AddTab = "//app-tab-header[contains(@class,'add-tab')]";
         private static string CloseTab(int n) => $"//app-tab-header[{n}]/button";
@@ -60,13 +61,16 @@ namespace SFTests
         public static string AppNotice = "//app-notice";
         public static string WarningNotice = "//*[@class='notice-content']";
 
+        // Text and markup in panes:
         public static string SourceVerseText(int chapter, int verse) => SourcePane + $"//app-tab-body[@class='active']//usx-segment[@data-segment = 'verse_{chapter}_{verse}']";
         public static string TargetVerseText(int chapter, int verse) => TargetPane + $"//app-tab-body[@class='active']//usx-segment[@data-segment = 'verse_{chapter}_{verse}']";
         public static string TargetVerseText(int chapter, string verse) => TargetPane + $"//app-tab-body[@class='active']//usx-segment[contains(@data-segment, 'verse_{chapter}_{verse}')]";
         public static string SourceVerseNote(int chapter, int verse, int note=1) => SourceVerseText(chapter, verse) + $"//display-note[{note}]";
         public static string TargetVerseNote(int chapter, int verse, int note=1) => TargetVerseText(chapter, verse) + $"//display-note[{note}]";
         public static string TargetVerseNote(int chapter, string verse, int note = 1) => TargetVerseText(chapter, verse) + $"//display-note[{note}]";
+        public static string TargetSfmSegment(string id) => TargetPane + $"//usx-segment[@data-segment='{id}']";
 
+        // Adding comments:
         public static string AddCommentButton = "//mat-icon[text()='add_comment']/ancestor::button";
         public static string AddCommentLabel = "//mat-label[text()='Your comment']";
         public static string AddCommentTextArea = "//textarea";

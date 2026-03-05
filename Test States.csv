@@ -204,7 +204,7 @@ DOK202,TC59,Done,
 DOK203,TC60,Can’t do,Requires interaction with Paratext to delete a book
 DOK204,TC64,Deprecated,
 DOK205,TC66,Can’t do,Requires interaction with Paratext to verify sync with two users
-DOK206,TC68,,Sent email to Santhosh 1/27/26.
+DOK206,TC68,Done,
 DOK207,TC71,Won't do,I don’t want to create another project.
 DOK208,TC73,Done,
 DOK209,TC74,Won't do,We select related source on almost every test.
