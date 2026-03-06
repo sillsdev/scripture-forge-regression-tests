@@ -405,12 +405,12 @@ namespace SFTests
                 SFTests.Log("   d. Enter Source Project name");
                 m_User.ClicksOn(ConnectProjectPage.SourceTextInput);
                 // Give SF time to load list of resources:
-                Thread.Sleep(TimeSpan.FromMilliseconds(20000));
+                Thread.Sleep(TimeSpan.FromMilliseconds(5000));
 
                 foreach (char c in sourceProject)
                 {
                     m_User.PressKey(c);
-                    Thread.Sleep(TimeSpan.FromMilliseconds(2000));
+                    Thread.Sleep(TimeSpan.FromMilliseconds(500));
                 }
                 Thread.Sleep(TimeSpan.FromSeconds(3));
                 m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));

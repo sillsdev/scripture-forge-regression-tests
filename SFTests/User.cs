@@ -95,8 +95,18 @@ namespace SFTests
         public bool AsksIsChecked(string selector, PageLocatorOptions? locateOptions=null, LocatorIsCheckedOptions? checkedOptions = null) =>
             m_Page.Locator(selector, locateOptions).IsCheckedAsync(checkedOptions).Result;
 
-        public void SetCheckedState(string selector, bool desiredState, PageLocatorOptions? locateOptions=null, LocatorSetCheckedOptions? setCheckedOptions=null) =>
-            m_Page.Locator(selector, locateOptions).SetCheckedAsync(desiredState, setCheckedOptions).Wait();
+        public void SetCheckedState(string selector, bool desiredState, PageLocatorOptions? locateOptions=null, LocatorSetCheckedOptions? setCheckedOptions=null)
+        {
+            if (m_Page.Locator(selector, locateOptions).IsCheckedAsync().Result == desiredState)
+            {
+                SFTests.Log("Checkbox is in the correct state already, so we won't change it");
+            }
+            else
+            {
+                SFTests.Log($"Changing checkbox to {desiredState}");
+                m_Page.Locator(selector, locateOptions).SetCheckedAsync(desiredState, setCheckedOptions).Wait();
+            }
+        }
 
         public void SelectOption(string selector, string choice, PageLocatorOptions? locateOptions = null)
         {

@@ -4633,6 +4633,7 @@ namespace SFTests
 
             Log("32.Click on the Settings from the navigation drawer");
             m_User.ClicksOn(PageCommon.Settings);
+            m_User.WaitsForUrl(SettingsPage.UrlSuffix);
 
             Log("33.Verify that the user is redirected to the Settings page");
             m_User.WaitsForUrl(SettingsPage.UrlSuffix);
@@ -5475,6 +5476,7 @@ namespace SFTests
 
             Log("30.Navigate to the “Settings” page.");
             m_User.ClicksOn(PageCommon.Settings);
+            m_User.WaitsForUrl(SettingsPage.UrlSuffix);
 
             Log("31.Enable the “ Allow community checkers to invite community checkers” check box Under Sharing Settings");
             m_User.ClicksOn(SettingsPage.AllowCheckersToInviteCheckers);
@@ -6628,6 +6630,7 @@ namespace SFTests
             Log("16.Navigate to the “Settings” page");
             Thread.Sleep(TimeSpan.FromSeconds(2));
             m_User.ClicksOn(PageCommon.Settings);
+            m_User.WaitsForUrl(SettingsPage.UrlSuffix);
 
             Log("17.    Verify the \"Source text\" textbox appeared with the project selected on step 9 ");
             m_User.WaitsForVisible(SettingsPage.SourceTextInput);
@@ -6713,11 +6716,15 @@ namespace SFTests
 
             Log("16.Click on Settings page");
             m_User.ClicksOn(PageCommon.Settings);
+            m_User.WaitsForUrl(SettingsPage.UrlSuffix);
 
             Log("17.Uncheck the Enable Community checking option");
             // If we try to click too soon, it doesn't take.
             m_User.WaitsForVisible(SettingsPage.CommunityCheckingCheckbox);
             Thread.Sleep(TimeSpan.FromSeconds(2));
+            // It should be checked by default.
+            Assert.That(m_User.AsksIsChecked(SettingsPage.CommunityCheckingCheckbox), Is.True, "Enable Community Checking should be enabled by default.");
+
             m_User.SetCheckedState(SettingsPage.CommunityCheckingCheckbox, false);
 
             Log("18.Verify that the green tick appeared");
@@ -6768,6 +6775,7 @@ namespace SFTests
 
             Log("15.Navigate to the “Settings” page");
             m_User.ClicksOn(PageCommon.Settings);
+            m_User.WaitsForUrl(SettingsPage.UrlSuffix);
 
             Log("16.Click on the “Source Text” field");
             m_User.ClicksOn(SettingsPage.SourceTextInput);
@@ -7133,6 +7141,7 @@ namespace SFTests
 
             Log("17.Navigate to the Setting page.");
             m_User.ClicksOn(PageCommon.Settings);
+            m_User.WaitsForUrl(SettingsPage.UrlSuffix);
 
             Log("18.Check the “Allow viewers to invite viewers” checkbox under the ‘Scripture Forge guests’ section");
             m_User.ClicksOn(SettingsPage.AllowViewersToInviteViewers);
@@ -7281,6 +7290,7 @@ namespace SFTests
 
             Log("13.Navigate to the “Settings” page.");
             m_User.ClicksOn(PageCommon.Settings);
+            m_User.WaitsForUrl(SettingsPage.UrlSuffix);
 
             Log("14.Enable the “Allow Community Checkers to invite community checkers” check box under the \"Sharing Settings --> Scripture forge guests\" pane.");
             m_User.ClicksOn(SettingsPage.AllowCheckersToInviteCheckers);
@@ -8191,6 +8201,7 @@ namespace SFTests
 
             Log("15.    Navigate to the settings page");
             m_User.ClicksOn(PageCommon.Settings);
+            m_User.WaitsForUrl(SettingsPage.UrlSuffix);
 
             Log("16.    Verify that the “Hide Scripture text” checkbox is displayed under the Community Checking section");
             m_User.WaitsForVisible(SettingsPage.CommunityHideScriptureCheckbox);
@@ -8252,6 +8263,7 @@ namespace SFTests
 
             Log("13.Navigate to the settings page");
             m_User.ClicksOn(PageCommon.Settings);
+            m_User.WaitsForUrl(SettingsPage.UrlSuffix);
 
             Log("14.Check the “Enable Biblical Terms” option");
             m_User.ClicksOn(SettingsPage.EnableBiblicalTermsCheckbox);
@@ -8509,11 +8521,12 @@ namespace SFTests
             Thread.Sleep(TimeSpan.FromSeconds(1));
 
             Log("12.Check the Community Checking check box");
-            string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
-            if (false == checkboxClass.Contains("checkbox-checked"))
-            {
-                m_User.ClicksOn(ConnectProjectPage.CommunityCheckingCheckbox);
-            }
+            //string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
+            //if (false == checkboxClass.Contains("checkbox-checked"))
+            //{
+            //    m_User.ClicksOn(ConnectProjectPage.CommunityCheckingCheckbox);
+            //}
+            m_User.SetCheckedState(ConnectProjectPage.CommunityCheckingCheckbox, true);
 
             Log("13.Click on the Connect button");
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
@@ -8534,7 +8547,7 @@ namespace SFTests
             m_User.ClicksOn(DraftGenerationPage.ServalAdministrationToggle);
 
             Log("18.Verify that the “Pre - Translation Drafting Enabled” checkbox is not checked.");
-            checkboxClass = m_User.GetsAttributeOf(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox, "class");
+            string checkboxClass = m_User.GetsAttributeOf(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox, "class");
             Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
 
             Log("19.Click the “Pre - Translation Drafting Enabled” checkbox so it is now checked.");
