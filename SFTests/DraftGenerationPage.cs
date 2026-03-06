@@ -3,6 +3,7 @@
     internal class DraftGenerationPage
     {
         // Main page:
+        public static string UrlSuffix = "draft-generation";
         public static string Title = "//app-draft-generation//h1";
         public static string GenerateDraftButton = "//span[@class='mdc-button__label'][contains(text(), 'Generate draft')]";
         public static string SignUpForDraftingButton = "//span[@class='mdc-button__label'][contains(text(), 'Sign up for drafting')]";

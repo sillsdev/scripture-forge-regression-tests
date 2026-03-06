@@ -138,7 +138,7 @@ namespace SFTests
         public static string OpenResourceTabSelectButton = "//mat-dialog-actions/button[2]";
 
 
-        public static string[] EnterVerseText(int chapter, User user, bool erase=false)
+        public static string[] EnterVerseText(int chapter, User user, bool justErase=false)
         {
             string[] verses = {
                 "Now when Jesus was born in Bethlehem of Judaea in the days of Herod the king, behold, there came wise men from the east to Jerusalem,",
@@ -160,20 +160,16 @@ namespace SFTests
                 Thread.Sleep(TimeSpan.FromSeconds(1));
 
                 // There might be existing text left over from a previous test, so clear it:
-                user.ClearTextOf(TranslatePage.TargetVerseText(2, i + 1));
+                user.ClearTextOf(TargetVerseText(chapter, i + 1));
 
                 // SetsTextOfTo quit working for setting scripture verse text, so use this:
-                if (erase)
-                {
-                    user.ClearTextOf(TargetVerseText(chapter, i + 1));
-                }
-                else
+                if (false == justErase)
                 {
                     user.PressKeysOn(TargetVerseText(chapter, i + 1), verses[i]);
-                    Thread.Sleep(TimeSpan.FromSeconds(5));
+                    Thread.Sleep(TimeSpan.FromSeconds(1));
                     user.ClicksOn(TargetVerseText(chapter, i + 2));
                 }
-                Thread.Sleep(TimeSpan.FromSeconds(5));
+                Thread.Sleep(TimeSpan.FromSeconds(1));
             }
             return verses;
         }
