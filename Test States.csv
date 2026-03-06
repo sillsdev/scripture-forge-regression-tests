@@ -11,7 +11,7 @@ DOK009,TC87,Won’t do,We do Send/Receives in other test cases.
 DOK010,TC102,Can't do,I don't have Transcelerator (See 'Full Regression')
 DOK011,TC103,Can't do,Need to do something special in Paratext (See 'Full Regression')
 DOK012,TC104,Done,
-DOK013,TC134,Done,I can't turn off the internet (See 'Full Regression')
+DOK013,TC134,Done,
 DOK014,TC135,Can’t do,Requires interaction with Paratext
 DOK015,TC136,Can’t do,Can’t log in as different Paratext user
 DOK016,TC137,Can’t do,Don't have a “back translation” project.
@@ -46,7 +46,7 @@ DOK044,TC167,Deprecated,
 DOK045,TC168,Done,
 DOK046,TC169,Can’t do,Need two Paratext users
 DOK047,TC170,Can’t do,I don’t know Arabic to know if RTL is correct.
-DOK048,TC171,Done,I can't turn off the internet
+DOK048,TC171,Done,
 DOK049,TC172,Done,
 DOK050,TC174,Can’t do,Need to interact with Paratext during test case execution
 DOK051,TC176,Can’t do,I don’t know Arabic to know if RTL is correct.
@@ -126,7 +126,7 @@ DOK124,TC313,Deprecated,
 DOK125,TC314,Done,
 DOK126,TC315,Can’t do,"Since I don’t know what the “black background” looks like, I don’t know how to test for it."
 DOK127,TC316,Deprecated,
-DOK128,TC317,Done,Can’t turn off internet
+DOK128,TC317,Done,
 DOK129,TC318,Can’t do,I don’t know how to “switch to mobile view”
 DOK130,TC319,Can’t do,I don’t know how to test for tooltips
 DOK131,TC320,Can’t do,I don’t know how to test for tooltips
@@ -246,8 +246,8 @@ DOK244,TC126,Can’t do,Requires interaction with Paratext to un-resolve a note
 DOK245,TC127,Can’t do,Requires interaction with Paratext to see a note conflict
 DOK246,TC128,Done,Has some TODO’s.
 DOK247,TC129,Can’t do,Requires interaction with Paratext to delete a note
-DOK248,TC131,,Can we see “unread” state of a note in SF?
-DOK249,TC132,,Can we see “unread” state of a note in SF?
+DOK248,TC131,Done,
+DOK249,TC132,Can’t do,I can’t tell where the note is.
 DOK250,TC133,Can’t do,Requires interaction with Paratext to delete text for a note
 DOK251,TC173,Can’t do,Requires interaction with Paratext to resolve a note
 DOK252,TC175,Can’t do,Requires interaction with Paratext to change note icon type
@@ -333,5 +333,5 @@ DOK330,TC82,Deprecated,
 DOK331,TC83,Deprecated,
 DOK332,TC84,Deprecated,
 DOK333,TC85,Deprecated,
-DOK334,TC130,Deprecated,I don’t think I can drag and drop precisely enough
+DOK334,TC130,Deprecated,
 DOK335,n/a,Done,
