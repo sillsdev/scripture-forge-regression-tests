@@ -6324,7 +6324,7 @@ namespace SFTests
 
         /// <dokimiondate>2/1/26</dokimiondate>
         [Test]
-        [Category("New")]
+        [Category("Daily")]
         public void DOK206_SfmLabelsShow()
         {
             // Was TestLodge TC68
@@ -6984,7 +6984,7 @@ namespace SFTests
 
         /// <dokimiondate>12/2/24</dokimiondate>
         [Test]
-        [Category("New")]
+        [Category("Daily")]
         public void DOK218_AddTextOffline()
         {
             // Was TestLodge TC95
@@ -8028,6 +8028,77 @@ namespace SFTests
             TryToDeleteCurrentProject();
 
             Log("DOK246_VerifyShowNoteChanges has completed!");
+        }
+
+
+        /// <dokimiondate>2/1/26</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK248_NoteOnEmptyVerse()
+        {
+            // Was TestLodge TC131
+            Log("In DOK248_NoteOnEmptyVerse...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            // The project has a note on empty verse Matthew 8:11 with text "This is a note on verse 11.".
+
+            Log("17.Click on the \"Edit & Review\" from the navigation menu.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("18.Select the book “Genesis” and Chapter 1 from the dropdown.");
+            m_User.ClicksOn(CheckingBookPage.BookDropdown);
+            m_User.ClicksOn(CheckingBookPage.SelectBook("Matthew"));
+
+            m_User.ClicksOn(CheckingBookPage.ChapterSelect);
+            m_User.ClicksOn(CheckingBookPage.SelectChapter(8));
+
+            Log("19.Verify the note icon appeared on the empty verse box.");
+            m_User.WaitsForVisible(TranslatePage.TargetVerseNote(8, 11));
+
+            Log("20.Verify the same note symbol that selected in PT appeared");
+            string noteStyle = m_User.GetsAttributeOf(TranslatePage.TargetVerseNote(8, 11), "style");
+            Assert.That(noteStyle, Contains.Substring("flag"), "Note has right icon");
+
+            Log("21.Click on the note icon");
+            m_User.ClicksOn(TranslatePage.TargetVerseNote(8, 11));
+
+            Log("22.Verify that the text added in PT appeared in the dialog box");
+            string noteText = m_User.GetsTextOf(TranslatePage.NoteTextText);
+            Assert.That(noteText, Contains.Substring("This is a note on verse 11."), "Note has correct text");
+
+            Log("   Close the note dialog");
+            m_User.ClicksOn(TranslatePage.NoteCloseButton);
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK248_NoteOnEmptyVerse has completed!");
         }
 
 
@@ -9340,9 +9411,6 @@ namespace SFTests
 
         /// <dokimiondate>12/2/24</dokimiondate>
         public void DOK217_DummyTestcase() { }
-
-        /// <dokimiondate>12/2/24</dokimiondate>
-        public void DOK218_DummyTestcase() { }
 
         /// <dokimiondate>9/12/25</dokimiondate>
         public void DOK220_DummyTestcase() { }
