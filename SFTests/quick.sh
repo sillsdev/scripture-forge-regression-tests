@@ -14,5 +14,5 @@ rm -f TestResult.xml
 mv SFTests.xml TestResult.xml
 
 # Extract and mail the result summary:
-../../Utilities/ExtractSummary/bin/Debug/net8.0/ExtractSummary . ../testconfig.json
+../../Utilities/ExtractSummary/bin/Debug/net8.0/ExtractSummary . ../testconfig.json TRUE
 

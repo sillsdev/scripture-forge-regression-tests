@@ -8665,12 +8665,13 @@ namespace SFTests
             Thread.Sleep(TimeSpan.FromSeconds(1));
 
             Log("12.Check the Community Checking check box");
-            //string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
-            //if (false == checkboxClass.Contains("checkbox-checked"))
-            //{
-            //    m_User.ClicksOn(ConnectProjectPage.CommunityCheckingCheckbox);
-            //}
-            m_User.SetCheckedState(ConnectProjectPage.CommunityCheckingCheckbox, true);
+            string checkboxClass = m_User.GetsAttributeOf(ConnectProjectPage.CommunityCheckingCheckbox, "class");
+            if (false == checkboxClass.Contains("checkbox-checked"))
+            {
+               m_User.ClicksOn(ConnectProjectPage.CommunityCheckingCheckbox);
+            }
+            // Not a checkbox?
+            //m_User.SetCheckedState(ConnectProjectPage.CommunityCheckingCheckbox, true);
 
             Log("13.Click on the Connect button");
             m_User.ClicksOn(ConnectProjectPage.ConnectProjectButton);
@@ -8692,7 +8693,7 @@ namespace SFTests
             m_User.ClicksOn(DraftGenerationPage.ServalAdministrationToggle);
 
             Log("18.Verify that the “Pre - Translation Drafting Enabled” checkbox is not checked.");
-            string checkboxClass = m_User.GetsAttributeOf(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox, "class");
+            checkboxClass = m_User.GetsAttributeOf(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox, "class");
             Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
 
             Log("19.Click the “Pre - Translation Drafting Enabled” checkbox so it is now checked.");
