@@ -4689,6 +4689,101 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>8/29/25</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK145_SfLogoNavigation()
+        {
+            // Was TestLodge TC334
+            Log("In DOK145_SfLogoNavigation...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("17.Click on the ‘Edit and Review’ from the navigation drawer");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("18.Click on the ‘SF logo’ in the header");
+            m_User.ClicksOn(PageCommon.SFLogo);
+
+            Log("19.Verify that the user is redirected to the ‘My Projects’ page");
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
+
+            Log("20.Click on the ‘SF logo’ in the header");
+            m_User.ClicksOn(PageCommon.SFLogo);
+
+            Log("21.Verify that the user is redirected to the ‘Edit and Review’ page");
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("22.Click on the ‘Settings’ from the navigation drawer");
+            m_User.ClicksOn(PageCommon.Settings);
+
+            Log("23.Verify that the user is redirected to the Settings page");
+            m_User.WaitsForUrl(SettingsPage.UrlSuffix);
+
+            Log("24.Click on the ‘SF logo’ in the header");
+            m_User.ClicksOn(PageCommon.SFLogo);
+
+            Log("25.Verify that the user is redirected to the ‘My Projects’ page");
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
+
+            Log("26.Click on the ‘SF logo’ in the header");
+            m_User.ClicksOn(PageCommon.SFLogo);
+
+            Log("27.Verify that the user is redirected to the ‘Edit and Review’ page");
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("28.Switch to the Mobile UI in the browser console");
+            Log("       Set the ViewPort to emulate a mobile device.");
+            m_Page.SetViewportSizeAsync(MobileWidth, MobileHeight).Wait();
+
+            Log("29.Tap on the ‘SF logo’ in the header");
+            m_User.ClicksOn(PageCommon.SFLogo);
+
+            Log("30.Verify that the user is redirected to the ‘My Projects’ page");
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
+
+            Log("31.Tap on the ‘SF logo’ in the header");
+            m_User.ClicksOn(PageCommon.SFLogo);
+
+            Log("32.Verify that the user is redirected to the ‘Edit and Review’ page");
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("       Restore the ViewPort to desktop dimensions.");
+            m_Page.SetViewportSizeAsync(DesktopWidth, DesktopHeight).Wait();
+
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK145_SfLogoNavigation has completed!");
+        }
+
+
         /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
@@ -9467,9 +9562,6 @@ namespace SFTests
         // This has been deprecated.
         /// <dokimiondate>12/2/24</dokimiondate>
         public void DOK144_DummyTestcase() { }
-
-        /// <dokimiondate>8/29/25</dokimiondate>
-        public void DOK145_DummyTestcase() { }
 
         /// <dokimiondate>8/29/25</dokimiondate>
         public void DOK146_DummyTestcase() { }

@@ -127,7 +127,7 @@ DOK125,TC314,Done,
 DOK126,TC315,Can’t do,"Since I don’t know what the “black background” looks like, I don’t know how to test for it."
 DOK127,TC316,Deprecated,
 DOK128,TC317,Done,
-DOK129,TC318,Can’t do,I don’t know how to “switch to mobile view”
+DOK129,TC318,Can’t do,I don’t know how to have automation detect “the UI breaks”.
 DOK130,TC319,Can’t do,I don’t know how to test for tooltips
 DOK131,TC320,Can’t do,I don’t know how to test for tooltips
 DOK132,TC321,Can’t do,Need to interact with Paratext during test case execution
@@ -143,7 +143,7 @@ DOK141,TC330,Can’t do,"I can’t tell what part of a verse is selected, if any
 DOK142,TC331,Done,
 DOK143,TC332,Deprecated,
 DOK144,TC333,Deprecated,
-DOK145,TC334,Can’t do,Can’t emulate mobile UI.
+DOK145,TC334,Done,
 DOK146,TC01,Won’t do,Subset of TC06
 DOK147,TC02,Can’t do,Can't retrieve email invite.
 DOK148,TC03,Can’t do,The read/unread indicators are hidden in CSS so I can’t tell if they are correct.
