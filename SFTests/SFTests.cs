@@ -20,12 +20,13 @@ namespace SFTests
         public static string ProjectGuid = "";
         public static Dictionary<string, string> Settings = new();
 
+        // Our main browser"
         private BrowserTypeLaunchOptions BrowserOptions;
         private BrowserNewContextOptions ContextOptions;
         private IBrowser m_Browser;
         private IBrowserContext m_Context;
 
-        // Our "user"
+        // Our main "user":
         private IPage m_Page;
         private User m_User;
         private Task m_Task;
@@ -36,6 +37,11 @@ namespace SFTests
         private IPage? m_Page2 = null;
         private User? m_User2 = null;
         private Task? m_Task2 = null;
+
+        private const int DesktopWidth = 1500;
+        private const int DesktopHeight = 700;
+        private const int MobileWidth = 400;
+        private const int MobileHeight = 600;
 
 
 #if PLAYWRIGHT_TRACING
@@ -195,8 +201,8 @@ namespace SFTests
             ContextOptions = new BrowserNewContextOptions();
             ContextOptions.Permissions = new[] { "clipboard-write", "clipboard-read" };
             ContextOptions.ViewportSize = new ViewportSize();
-            ContextOptions.ViewportSize.Width = 1500;
-            ContextOptions.ViewportSize.Height = 700;
+            ContextOptions.ViewportSize.Width = DesktopWidth;
+            ContextOptions.ViewportSize.Height = DesktopHeight;
             m_Context = m_Browser.NewContextAsync(ContextOptions).Result;
 
 #if PLAYWRIGHT_TRACING
@@ -443,6 +449,9 @@ namespace SFTests
 
             // Make sure we are online in case a test failed while offline
             m_Context.SetOfflineAsync(false).Wait();
+
+            // Restore viewport to desktop size in case it was changed.
+            m_Page.SetViewportSizeAsync(DesktopWidth, DesktopHeight).Wait();
 
             // A failure might be caused by an unexpected error showing up
             if (m_User.AsksIsVisible(PageCommon.ProjectErrorDialogTitle))
@@ -6611,7 +6620,7 @@ namespace SFTests
             m_User.ClicksOn(PageCommon.Settings);
             m_User.WaitsForUrl(SettingsPage.UrlSuffix);
 
-            Log("17.    Verify the \"Source text\" textbox appeared with the project selected on step 9 ");
+            Log("17.    Verify the \"Source text\" textbox appeared with the project selected on step 13 ");
             m_User.WaitsForVisible(SettingsPage.SourceTextInput);
 
             Log("18.Verify the “Enable Biblical Terms” check box appeared");
@@ -6631,20 +6640,28 @@ namespace SFTests
             m_User.WaitsFor(() => m_User.AsksIsChecked(SettingsPage.FlaggedForReviewRadioButton));
 
             Log("24.Scroll down to Sharing Setting section");
-            Log("25.Verify that the “Allow translators to invite any guest role” check box appeared ");
+            bool checkedState;
+            Log("25.Verify that the “Allow translators to invite any guest role” check box is displayed as unchecked");
             m_User.WaitsForVisible(SettingsPage.AllowTranslatorsToInviteAnyGuestRole);
+            checkedState = m_User.AsksIsChecked(SettingsPage.AllowTranslatorsToInviteAnyGuestRole);
+            Assert.That(checkedState, Is.False, "AllowTranslatorsToInviteAnyGuestRole should be unchecked.");
 
-            Log("26.Verify that the Checkbox appeared for the Scripture Forge guests user");
-            // TODO: What is this?
-
-            Log("27.Verify that the “Allow community checkers to invite community checkers” check box appeared ");
+            Log("26.Verify that the Checkboxes appeared for the Scripture Forge guests user");
             m_User.WaitsForVisible(SettingsPage.AllowCheckersToInviteCheckers);
-
-            Log("28.Verify that the “Allow commenters to invite commenters” checkbox appeared");
             m_User.WaitsForVisible(SettingsPage.AllowCommentersToInviteCommenters);
-
-            Log("29.Verify that the “Allow viewers to invite viewers” checkbox appeared");
             m_User.WaitsForVisible(SettingsPage.AllowViewersToInviteViewers);
+
+            Log("27.Verify that the “Allow community checkers to invite community checkers” check box is displayed as unchecked");
+            checkedState = m_User.AsksIsChecked(SettingsPage.AllowCheckersToInviteCheckers);
+            Assert.That(checkedState, Is.False, "AllowCheckersToInviteCheckers should be unchecked.");
+
+            Log("28.Verify that the “Allow commenters to invite commenters” checkbox is displayed as unchecked");
+            checkedState = m_User.AsksIsChecked(SettingsPage.AllowCommentersToInviteCommenters);
+            Assert.That(checkedState, Is.False, "AllowCommentersToInviteCommenters should be unchecked.");
+
+            Log("29.Verify that the “Allow viewers to invite viewers” checkbox is displayed as unchecked");
+            checkedState = m_User.AsksIsChecked(SettingsPage.AllowViewersToInviteViewers);
+            Assert.That(checkedState, Is.False, "AllowViewersToInviteViewers should be unchecked.");
 
             Log("30.Verify that the “Insights” section appeared with “Enable auto-corrections” and “Enable assessments” checkboxes");
             m_User.WaitsForVisible(SettingsPage.InsightSectionTitle);
@@ -7521,7 +7538,8 @@ namespace SFTests
             AddQuestionDialog.AddQuestion(m_User, "MAT 1:4", questionOneText);
 
             Log("21.    Verify that the Questions is created successfully for the reference ‘GEN 1:1’");
-            // TODO
+            string questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(1));
+            Assert.That(questionFromSf, Is.EqualTo(questionOneText), "Question matches what was set.");
 
             Log("22.    Add 2 more questions on the same book, same chapter and same verse");
             string questionTwoText = "The second question?";
@@ -7786,7 +7804,7 @@ namespace SFTests
             m_User.WaitsForVisible(TranslatePage.TargetVerseNote(1, 1));
 
             Log("16.    Verify the same note symbol that selected in PT appeared");
-            // TODO
+            m_User.WaitsFor(() => m_User.GetsAttributeOf(TranslatePage.TargetVerseNote(1, 1, 1), "style").Contains("flag1.png"));
 
             Log("17.    Click on the note icon");
             m_User.ClicksOn(TranslatePage.TargetVerseNote(1, 1));
@@ -8567,14 +8585,35 @@ namespace SFTests
             string message = m_User.GetsTextOf(CheckingBookPage.AudioDialogWarning);
             Assert.That(message, Contains.Substring("Audio files cannot be uploaded without connecting to the internet"), "Message appears.");
 
-            Log("18.    Verify the Chapter audio dialog box in mobile UI");
-            // TODO?
+            Log("       Click on the  Cancel button to close the Audio dialog");
+            m_User.ClicksOn(CheckingBookPage.AudioDialogCancelButton);
 
-            Log("19.    Verify the Chapter audio dialog box in Arabic RTL UI");
-            // Won't Do
+            Log("18.    Verify the Chapter audio dialog box in mobile UI");
+            Log("       Set the ViewPort to emulate a mobile device.");
+            m_Page.SetViewportSizeAsync(MobileWidth, MobileHeight).Wait();
+
+            // Open the audio dialog and make sure the elements are as expected...
+            Log("       Click on the  “Manage Audio” icon");
+            m_User.ClicksOn(CheckingBookPage.ManageAudioButton);
+
+            Log("       Verify that the chapter audio cannot be added/edited in offline mode");
+            m_User.WaitsForVisible(CheckingBookPage.AudioDialog);
+            enabled = m_User.AsksIsEnabled(CheckingBookPage.AudioDialogSaveButton);
+            Assert.That(enabled, Is.False, "Save button should not be enabled.");
+
+            Log("       Verify that the “Audio files cannot be uploaded without connecting to the internet.” message appears in offline mode");
+            m_User.WaitsForVisible(CheckingBookPage.AudioDialogWarning);
+            message = m_User.GetsTextOf(CheckingBookPage.AudioDialogWarning);
+            Assert.That(message, Contains.Substring("Audio files cannot be uploaded without connecting to the internet"), "Message appears.");
 
             Log("       Click on the  Cancel button to close the Audio dialog");
             m_User.ClicksOn(CheckingBookPage.AudioDialogCancelButton);
+
+            Log("       Restore the ViewPort to desktop dimensions.");
+            m_Page.SetViewportSizeAsync(DesktopWidth, DesktopHeight).Wait();
+
+            Log("19.    Verify the Chapter audio dialog box in Arabic RTL UI");
+            // Won't Do
 
             Log("       Turn the internet connection back on");
             m_Context.SetOfflineAsync(false).Wait();
