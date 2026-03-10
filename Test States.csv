@@ -288,8 +288,8 @@ DOK286,TC237,Can’t do,Requires interaction with Paratext to verify an edit sho
 DOK287,TC238,Can’t do,Requires interaction with Paratext to verify a deleted answer doesn’t show
 DOK288,TC239,Done,
 DOK289,TC240,Done,
-DOK290,TC241,,Try setting up new books in project with different permissions
-DOK291,TC242,,Try setting up new books in project with different permissions
+DOK290,TC241,Won’t do,I don’t want to remove edit permissions from EVERY book in the project.
+DOK291,TC242,Deprecated,
 DOK292,TC243,Can’t do,Requires interaction with Paratext to create a note
 DOK293,TC244,Can’t do,Can’t log in as different Paratext user
 DOK294,TC245,Can’t do,Requires interaction with Paratext to create a new project
@@ -302,7 +302,7 @@ DOK300,TC252,Can’t do,Need to access local file system.
 DOK301,TC253,Can’t do,Need to access local file system.
 DOK302,TC254,Can’t do,Need to access local file system.
 DOK303,TC255,Can’t do,Need to access local file system.
-DOK304,TC256,,Automation can’t disconnect internet
+DOK304,TC256,Done,
 DOK305,TC257,Can’t do,Can’t log in as different Paratext user
 DOK306,TC258,Can’t do,Can’t log in as different Paratext user
 DOK307,TC259,Can’t do,Requires interaction with Paratext to change a user role

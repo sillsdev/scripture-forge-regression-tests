@@ -8517,6 +8517,78 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>12/2/24</dokimiondate>
+        [Test]
+        [Category("New")]
+        public void DOK304_CantUploadAudioOffline()
+        {
+            // Was TestLodge TC256
+            Log("In DOK304_CantUploadAudioOffline...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/. ");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click on the \"Login with Paratext\" on the login page.");
+            Log("4.Enter the Paratext admin credentials and click \"Login\".");
+            Log("5.Verify that the admin user is logged in successfully.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("7.Click \"Connect\" on the project \"Project Alpha\".");
+            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Select the DBL resources or any project as the Source project.");
+            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("11.Click on the “Connect” button");
+            Log("12.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true);
+
+            Log("13.    Click on the Questions & Answers from Navigation bar");
+            m_User.ClicksOn(PageCommon.CommunityQandA);
+            m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
+
+            Log("14.    Turn off the internet connection");
+            m_Context.SetOfflineAsync(true).Wait();
+            m_User.WaitsForVisible(PageCommon.OfflineIcon);
+
+            Log("15.    Click on the  “Manage Audio” icon");
+            m_User.ClicksOn(CheckingBookPage.ManageAudioButton);
+
+            Log("16.    Verify that the chapter audio cannot be added/edited in offline mode");
+            m_User.WaitsForVisible(CheckingBookPage.AudioDialog);
+            bool enabled = m_User.AsksIsEnabled(CheckingBookPage.AudioDialogSaveButton);
+            Assert.That(enabled, Is.False, "Save button should not be enabled.");
+
+            Log("17.    Verify that the “Audio files cannot be uploaded without connecting to the internet.” message appears in offline mode");
+            m_User.WaitsForVisible(CheckingBookPage.AudioDialogWarning);
+            string message = m_User.GetsTextOf(CheckingBookPage.AudioDialogWarning);
+            Assert.That(message, Contains.Substring("Audio files cannot be uploaded without connecting to the internet"), "Message appears.");
+
+            Log("18.    Verify the Chapter audio dialog box in mobile UI");
+            // TODO?
+
+            Log("19.    Verify the Chapter audio dialog box in Arabic RTL UI");
+            // Won't Do
+
+            Log("       Click on the  Cancel button to close the Audio dialog");
+            m_User.ClicksOn(CheckingBookPage.AudioDialogCancelButton);
+
+            Log("       Turn the internet connection back on");
+            m_Context.SetOfflineAsync(false).Wait();
+            m_User.WaitsFor(() => m_User.AsksIsVisible(PageCommon.OfflineIcon) == false);
+
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK304_CantUploadAudioOffline has completed!");
+        }
+
+
         /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
@@ -9702,6 +9774,13 @@ namespace SFTests
         public void DOK287_DummyTestcase() { }
 
         /// <dokimiondate>12/2/24</dokimiondate>
+        public void DOK290_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>12/2/24</dokimiondate>
+        public void DOK291_DummyTestcase() { }
+
+        /// <dokimiondate>12/2/24</dokimiondate>
         public void DOK292_DummyTestcase() { }
 
         /// <dokimiondate>12/2/24</dokimiondate>
@@ -9733,9 +9812,6 @@ namespace SFTests
 
         /// <dokimiondate>8/22/25</dokimiondate>
         public void DOK303_DummyTestcase() { }
-
-        /// <dokimiondate>12/2/24</dokimiondate>
-        public void DOK304_DummyTestcase() { }
 
         /// <dokimiondate>12/2/24</dokimiondate>
         public void DOK305_DummyTestcase() { }

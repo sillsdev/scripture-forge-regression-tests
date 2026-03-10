@@ -89,5 +89,10 @@ namespace SFTests
 
         public static string LikeError = "//div[@role=\"status\"][contains(text(),'Only Community Checkers can like answers')]";
 
+        // Dialogs:
+        public static string AudioDialog = "//app-chapter-audio-dialog";
+        public static string AudioDialogWarning = AudioDialog + "//app-notice/span";
+        public static string AudioDialogSaveButton = AudioDialog + "//button[@id='audio-save-btn']";
+        public static string AudioDialogCancelButton = AudioDialog + "//button[@id='audio-cancel-btn']";
     }
 }
