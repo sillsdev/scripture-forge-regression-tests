@@ -287,7 +287,7 @@ DOK285,TC236,Can’t do,Requires interaction with Paratext to verify a new answe
 DOK286,TC237,Can’t do,Requires interaction with Paratext to verify an edit shows
 DOK287,TC238,Can’t do,Requires interaction with Paratext to verify a deleted answer doesn’t show
 DOK288,TC239,Done,
-DOK289,TC240,,Try setting up new books in project with different permissions
+DOK289,TC240,Done,
 DOK290,TC241,,Try setting up new books in project with different permissions
 DOK291,TC242,,Try setting up new books in project with different permissions
 DOK292,TC243,Can’t do,Requires interaction with Paratext to create a note
