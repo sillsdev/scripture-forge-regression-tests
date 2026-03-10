@@ -62,6 +62,7 @@ namespace SFTests
         public static string WarningNotice = "//*[@class='notice-content']";
 
         // Text and markup in panes:
+        public static string ChapterNumberText = "//usx-chapter/span";
         public static string SourceVerseText(int chapter, int verse) => SourcePane + $"//app-tab-body[@class='active']//usx-segment[@data-segment = 'verse_{chapter}_{verse}']";
         public static string TargetVerseText(int chapter, int verse) => TargetPane + $"//app-tab-body[@class='active']//usx-segment[@data-segment = 'verse_{chapter}_{verse}']";
         public static string TargetVerseText(int chapter, string verse) => TargetPane + $"//app-tab-body[@class='active']//usx-segment[contains(@data-segment, 'verse_{chapter}_{verse}')]";

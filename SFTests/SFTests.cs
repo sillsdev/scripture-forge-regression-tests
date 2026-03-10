@@ -8302,6 +8302,76 @@ namespace SFTests
         }
 
 
+
+        /// <dokimiondate>12/2/24</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK288_VerifyBookPermissions()
+        {
+            // Was TestLodge TC239
+            Log("In DOK288_VerifyBookPermissions...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/. ");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click on the \"Login with Paratext\" on the login page.");
+            Log("4.Enter the Paratext admin credentials and click \"Login\".");
+            Log("5.Verify that the admin user is logged in successfully.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("7.Click \"Connect\" on the project \"Project Alpha\".");
+            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Select the DBL resources or any project as the Source project.");
+            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("11.Click on the “Connect” button");
+            Log("12.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true);
+
+            Log("13.Click on Edit and Review");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            
+            Log("14.Select the book “Ruth” from the drop-down list");
+            // Our book without permissions is Acts
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Acts"));
+            m_User.ClicksOn(CheckingBookPage.ChapterSelect);
+            m_User.ClicksOn(CheckingBookPage.SelectChapter(1));
+
+            Log("15.Verify that “You don't have permission to edit this chapter, even though you have the Administrator role. Permissions can only be changed in Paratext.” message appears");
+            // Done below for each chapter
+
+            Log("16.Verify that the user cannot add / edit the text in the verses of any chapter in the book “Ruth”");
+            for (int chapter = 1; chapter <= 28;  chapter++)
+            {
+                m_User.ClicksOn(TranslatePage.ChapterSelector);
+                m_User.ClicksOn(TranslatePage.SelectChapter(chapter));
+                m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.ChapterNumberText) == $"{chapter}");
+                // Verify message
+                string desired = "You don't have permission to edit this chapter, even though you have the Administrator role. Permissions can only be changed in Paratext";
+                m_User.WaitsForVisible(TranslatePage.WarningNotice);
+                string actual = m_User.GetsTextOf(TranslatePage.WarningNotice);
+                Assert.That(actual, Contains.Substring(desired), "Warning matches expected.");
+                // Verify can't edit
+                string originalText = m_User.GetsTextOf(TranslatePage.TargetVerseText(chapter, 1));
+                m_User.PressKeysOn(TranslatePage.TargetVerseText(chapter, 1), "This is my new text.");
+                string newText = m_User.GetsTextOf(TranslatePage.TargetVerseText(chapter, 1));
+                Assert.That(newText, Is.EqualTo(originalText), "Text is not changed.");
+            }
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK288_VerifyBookPermissions has completed!");
+        }
+
         /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
@@ -8964,7 +9034,7 @@ namespace SFTests
 
         // This has been deprecated.
         /// <dokimiondate>7/25/25</dokimiondate>
-        public void DOK044_BooksShowWhenChangeLanguage() { }
+        public void DOK044_DummyTestcase() { }
         
         /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK046_DummyTestcase() { }

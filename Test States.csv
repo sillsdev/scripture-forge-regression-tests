@@ -211,7 +211,7 @@ DOK209,TC74,Won't do,We select related source on almost every test.
 DOK210,TC75,Done,
 DOK211,TC76,Done,
 DOK212,TC86,Can’t do,Requires interaction with Paratext to verify text added in SF shows in Paratext
-DOK213,TC88,Done,
+DOK213,TC88,,Do the TODO.
 DOK214,TC89,Done,
 DOK215,TC90,Done,
 DOK216,TC93,Done,
@@ -230,9 +230,9 @@ DOK228,TC108,Can’t do,Need multiple Paratext users.
 DOK229,TC110,Deprecated,
 DOK230,TC111,Done,
 DOK231,TC112,Done,
-DOK232,TC114,Done,
+DOK232,TC114,,Do the TODO.
 DOK233,TC115,Done,
-DOK234,TC116,Done,
+DOK234,TC116,,Do the TODO.
 DOK235,TC117,Can’t do,Can’t tell difference between “read” and “unread” states of icon.
 DOK236,TC118,Done,
 DOK237,TC119,Can’t do,Requires interaction with Paratext to edit a comment.
@@ -286,7 +286,7 @@ DOK284,TC235,Can’t do,Requires interaction with Paratext to verify a new quest
 DOK285,TC236,Can’t do,Requires interaction with Paratext to verify a new answer shows
 DOK286,TC237,Can’t do,Requires interaction with Paratext to verify an edit shows
 DOK287,TC238,Can’t do,Requires interaction with Paratext to verify a deleted answer doesn’t show
-DOK288,TC239,,Try setting up new books in project with different permissions
+DOK288,TC239,Done,
 DOK289,TC240,,Try setting up new books in project with different permissions
 DOK290,TC241,,Try setting up new books in project with different permissions
 DOK291,TC242,,Try setting up new books in project with different permissions
