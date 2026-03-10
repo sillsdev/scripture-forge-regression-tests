@@ -7322,10 +7322,9 @@ namespace SFTests
         }
 
 
-        // BROKEN: I need to start up a second browser for the second user.
         /// <dokimiondate>1/9/26</dokimiondate>
         [Test]
-        [Category("Broken")]
+        [Category("Daily")]
         public void DOK231_ShareFeatureCommunity()
         {
             // Was TestLodge TC112
@@ -8519,7 +8518,7 @@ namespace SFTests
 
         /// <dokimiondate>12/2/24</dokimiondate>
         [Test]
-        [Category("New")]
+        [Category("Daily")]
         public void DOK304_CantUploadAudioOffline()
         {
             // Was TestLodge TC256
