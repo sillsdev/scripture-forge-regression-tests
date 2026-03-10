@@ -55,7 +55,9 @@ namespace SFTests
         public static string HistoryTab = "//mat-icon[text()='history']";
         public static string ResourceTab(string name) => $"//div[contains(text(),'{name}')]";
 
-        public static string TargetChapterNumber = TargetPane + "//usx-chapter/span"; 
+        public static string TargetChapterNumber = TargetPane + "//usx-chapter/span";
+        public static string MobileTargetChapterNumber = TargetPane + "//app-tab-body[2]//usx-chapter/span";
+        public static string TargetBook = TargetPane + "//usx-book";
 
         // This may show up for different reasons:
         public static string AppNotice = "//app-notice";

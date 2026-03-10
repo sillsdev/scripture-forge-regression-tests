@@ -6218,6 +6218,119 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>12/12/25</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK197_SelectingChapters()
+        {
+            // Was TestLodge TC54
+            Log("In DOK197_SelectingChapters...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/  ");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click on the \"Login with Paratext\" on the login page.");
+            Log("4.Enter the Paratext admin credentials and click \"Login\".");
+            Log("5.Verify that the admin user is logged in successfully.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("7.Click \"Connect\" on the project \"Project SIL\".");
+            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Select the DBL resources or any project as the Source project.");
+            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("11.Click on the “Connect” button");
+            Log("12.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+
+            Log("13.Click on the Edit and Review from navigation drawer");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("14.Select the book Ruth from the drop-down");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Mark"));
+
+            Log("15.Verify that the book “Ruth” has been opened");
+            string bookId = m_User.GetsAttributeOf(TranslatePage.TargetBook, "data-code");
+            Assert.That(bookId, Is.EqualTo("MRK"), "The book ID is correct.");
+
+            Log("16.Verify that the “chapter 1” is opened by default");
+            string chapter = m_User.GetsTextOf(TranslatePage.TargetChapterNumber);
+            Assert.That(chapter, Is.EqualTo("1"), "The correct chapter is shown.");
+
+            Log("17.Click on the book “1 John” from the drop-down");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("John"));
+
+            Log("18.Verify that the book “1 John” is opened");
+            bookId = m_User.GetsAttributeOf(TranslatePage.TargetBook, "data-code");
+            Assert.That(bookId, Is.EqualTo("JHN"), "The book ID is correct.");
+
+            Log("19.Click on the chapter drop-down");
+            m_User.ClicksOn(CheckingBookPage.ChapterSelect);
+
+            Log("20.Select the chapter number “2”");
+            m_User.ClicksOn(CheckingBookPage.SelectChapter(2));
+
+            Log("21.Verify that the chapter 2 of “1 John” has been opened.");
+            chapter = m_User.GetsTextOf(TranslatePage.TargetChapterNumber);
+            Assert.That(chapter, Is.EqualTo("2"), "The correct chapter is shown.");
+
+            Log("22.Verify that steps 13 to 21 in mobile UI.");
+
+            Log("       Set the ViewPort to emulate a mobile device.");
+            m_Page.SetViewportSizeAsync(MobileWidth, MobileHeight).Wait();
+
+            Log("13M.Click on the Edit and Review from navigation drawer");
+            // The navigation drawer is not there; there is a hamburger menu to get to this.
+            // We are already in the right place, so just continue.
+
+            Log("14M.Select the book Ruth from the drop-down");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Mark"));
+
+            Log("15M.Verify that the book “Ruth” has been opened");
+            bookId = m_User.GetsAttributeOf(TranslatePage.TargetBook, "data-code");
+            Assert.That(bookId, Is.EqualTo("MRK"), "The book ID is correct.");
+
+            Log("16M.Verify that the “chapter 1” is opened by default");
+            chapter = m_User.GetsTextOf(TranslatePage.MobileTargetChapterNumber);
+            Assert.That(chapter, Is.EqualTo("1"), "The correct chapter is shown.");
+
+            Log("17M.Click on the book “1 John” from the drop-down");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("John"));
+
+            Log("18M.Verify that the book “1 John” is opened");
+            bookId = m_User.GetsAttributeOf(TranslatePage.TargetBook, "data-code");
+            Assert.That(bookId, Is.EqualTo("JHN"), "The book ID is correct.");
+
+            Log("19M.Click on the chapter drop-down");
+            m_User.ClicksOn(CheckingBookPage.ChapterSelect);
+
+            Log("20M.Select the chapter number “2”");
+            m_User.ClicksOn(CheckingBookPage.SelectChapter(2));
+
+            Log("21M.Verify that the chapter 2 of “1 John” has been opened.");
+            chapter = m_User.GetsTextOf(TranslatePage.MobileTargetChapterNumber);
+            Assert.That(chapter, Is.EqualTo("2"), "The correct chapter is shown.");
+
+            Log("       Restore the ViewPort to desktop dimensions.");
+            m_Page.SetViewportSizeAsync(DesktopWidth, DesktopHeight).Wait();
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK197_SelectingChapters has completed!");
+        }
+
         /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
@@ -9693,9 +9806,6 @@ namespace SFTests
         /// <dokimiondate>12/12/25</dokimiondate>
         public void DOK196_DummyTestcase() { }
 
-        /// <dokimiondate>12/12/25</dokimiondate>
-        public void DOK197_DummyTestcase() { }
-
         // This has been deprecated.
         /// <dokimiondate>1/2/26</dokimiondate>
         public void DOK198_DummyTestcase() { }
@@ -10095,6 +10205,22 @@ namespace SFTests
             Log("16.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
+
+            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/  ");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click on the \"Login with Paratext\" on the login page.");
+            Log("4.Enter the Paratext admin credentials and click \"Login\".");
+            Log("5.Verify that the admin user is logged in successfully.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("7.Click \"Connect\" on the project \"Project SIL\".");
+            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Select the DBL resources or any project as the Source project.");
+            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("11.Click on the “Connect” button");
+            Log("12.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
 
             Assert.Fail("This test is incomplete");
