@@ -603,7 +603,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK003_CancelSync()
@@ -753,80 +753,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
-        [Test]
-        [Category("Daily")]
-        public void DOK005_LocalLanguageForLogin()
-        {
-            // Was TestLodge TC067
-            Log("In DOK005_LocalLanguageForLogin...");
-
-            Log("Setup steps");
-            Log("... many steps ...");
-            Log("   Automation does none of the above; it uses an existing Paratext project.");
-
-            Log("Log out so we can log back in");
-            m_Task.LogsOut();
-
-            Log("Actions Steps");
-            Log("1.Open a web browser");
-            Log("2.Open the URL https://qa.scriptureforge.org/");
-            m_User.GoesToUrl("https://qa.scriptureforge.org/");
-
-            Log("3.Verify that the user is redirected to Scripture forge home page");
-            m_User.WaitsForUrl("https://qa.scriptureforge.org/");
-
-            Log("4.Verify that the user is able to change the UI to French language");
-            m_User.ClicksOn(LoginPages.SelectLanguage);
-            m_User.SelectOption(LoginPages.SelectLanguage, "fr");
-
-            Log("5.Verify that the UI is changed to selected language French");
-            m_User.WaitsFor(() => m_User.GetsTextOf(LoginPages.BigText).Contains("Une application en ligne"));
-
-            Log("6.Click on the Sign Up button");
-            m_User.ClicksOn(LoginPages.SignUpButton);
-
-            Log("7.Verify that the UI of auth0 is translated to the selected language French");
-            m_User.WaitsFor(() => m_User.GetsTextOf(LoginPages.WithParatextButton).Contains("avec Paratext"));
-
-            Log("8.Click on the back button in the browser");
-            m_User.GoesBack();
-
-            Log("9.Verify that the user is redirected to the home page");
-            m_User.WaitsForUrl("https://qa.scriptureforge.org/");
-
-            Log("10.Click on the Login button in the home page");
-            m_User.ClicksOn(LoginPages.LoginButton);
-
-            Log("11.Verify that the UI of auth0 is translated to the selected language French");
-            m_User.WaitsFor(() => m_User.GetsTextOf(LoginPages.WithParatextButton).Contains("avec Paratext"));
-
-            Log("12.Click on the ‘Login with Paratext’");
-            m_User.ClicksOn(LoginPages.WithParatextButton);
-
-            Log("13.Verify that the UI of paratext registry page is in selected language French");
-            m_User.WaitsFor(() => m_User.GetsTextOf(LoginPages.ParatextLoginTitle).Contains("aimerait"));
-
-            Log("Cleanup:");
-            Log("Restore the language to English");
-            Log("Open the URL https://qa.scriptureforge.org/");
-            m_User.GoesToUrl("https://qa.scriptureforge.org/");
-
-            Log("Verify that the user is redirected to Scripture forge home page");
-            m_User.WaitsForUrl("https://qa.scriptureforge.org/");
-
-            Log("Verify that the user is able to change the UI to English language");
-            m_User.ClicksOn(LoginPages.SelectLanguage);
-            m_User.SelectOption(LoginPages.SelectLanguage, "en");
-
-            Log("Verify that the UI is changed to selected language English");
-            m_User.WaitsFor(() => m_User.GetsTextOf(LoginPages.BigText).Contains("An online app for team-based translation"));
-
-            Log("DOK005_LocalLanguageForLogin has completed!");
-        }
-
-
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK006_SyncWithConnectionFailure()
@@ -997,7 +924,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK012_RedirectAfterOffline()
@@ -1068,7 +995,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK013_OfflineEdits()
@@ -1172,7 +1099,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK029_BookOrder()
@@ -1342,7 +1269,7 @@ namespace SFTests
             Log("DOK030_DetectDuplicateNotes has completed!");
         }
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK031_QuestionIcons()
@@ -1481,111 +1408,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
-        [Test]
-        [Category("Daily")]
-        public void DOK036_FailedSyncShownInMenu()
-        {
-            // Was TestLodge TC158
-            // Was not in TestLodge
-            Log("In DOK036_FailedSyncShownInMenu...");
-
-            Log("Setup steps");
-            Log("... many steps ...");
-            Log("   Automation does none of the above; it uses an existing Paratext project.");
-
-            Log("Action Steps:");
-
-            Log("1.Open the URL https://qa.scriptureforge.org/ in any browser.");
-            Log("2.Click the \"Login button.");
-            Log("3.Click \"Login with Paratext\" on the login page.");
-            Log("4.Enter your Paratext credentials and click \"Login.\"");
-            Log("5.Verify that the user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
-
-            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            Log("7.Click \"Connect\" on the \"Sample French\" project.");
-            Log("8.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
-            Log("9.Select \"DBL resources\" or any project from the \"Source Text (optional)\" dropdown list.");
-            Log("10.Verify that the \"Enable Community Checking\" checkbox is checked.");
-            Log("11.Click the \"Connect\" button.");
-            Log("12.Wait for a few minutes");
-            Log("13.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
-
-            Log("14.Click on the “ Edit & review” section from the navigation menu");
-            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
-
-            Log("15.Verify the dropdown menu in the header should have a book");
-            string book = m_User.GetsTextOf(TranslatePage.BookSelector);
-            Assert.That(book, Is.EqualTo("Matthew"), "The book dropdown contains our book");
-
-
-            // Add some text so there is something to sync.
-            Log("   Select the book and chapter from the dropdown in the header");
-            m_User.ClicksOn(TranslatePage.BookSelector);
-            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
-
-            m_User.ClicksOn(TranslatePage.ChapterSelector);
-            m_User.ClicksOn(TranslatePage.SelectChapter(1));
-
-            Log("   Enter some text");
-            m_User.ClicksOn(TranslatePage.TargetVerseText(1, 1));
-            Thread.Sleep(TimeSpan.FromSeconds(1));
-
-            // There might be existing text left over from a previous test, so clear it:
-            m_User.ClearTextOf(TranslatePage.TargetVerseText(1, 1));
-
-            m_User.PressKeysOn(TranslatePage.TargetVerseText(1, 1), "This is some different text.");
-
-            m_User.ClearTextOf(TranslatePage.TargetVerseText(1, 2));
-
-            m_User.PressKeysOn(TranslatePage.TargetVerseText(1, 2), "This is more different text for verse two.");
-
-            m_User.ClearTextOf(TranslatePage.TargetVerseText(1, 3));
-
-            m_User.PressKeysOn(TranslatePage.TargetVerseText(1, 3), "This is my final different text for verse three.");
-
-
-            Log("16.Navigate to the “Sync with Paratext” page.");
-            m_User.ClicksOn(PageCommon.Synchronize);
-            m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
-
-            Log("17.Click the “Sync with Paratext” button.");
-            Thread.Sleep(TimeSpan.FromSeconds(1));
-            m_User.QuickClicks(SynchronizePage.SynchronizeButton);
-
-            Log("18.Verify the progress is started to sync with PT.");
-            // We need to wait for the actual project synching, not just the initial steps
-            m_User.WaitsFor(() =>
-            {
-                string headerText = m_User.GetsTextOf(SynchronizePage.ProgressDialogHeader);
-                return headerText.Contains("Scripture Forge Test Project1");
-            }, 300, "Wait for project name to show in progress");
-
-            Log("19.Click the cancel button.");
-            m_User.ClicksOn(SynchronizePage.CancelButton);
-
-            Log("20.Verify the error icon displayed on the Sync with paratext menu in the navigation drawer.");
-            m_User.WaitsFor(() =>
-            {
-                string iconClass = m_User.GetsAttributeOf(PageCommon.SyncIcon, "class");
-                return false == iconClass.Contains("mat-badge-hidden");
-            });
-
-            Log("21.Log out from the SF administrator.");
-            Log("   We don't so we can delete the project.");
-
-            Log("Clean-up Steps:");
-            Log("     Delete the project.");
-            TryToDeleteCurrentProject();
-
-            Log("DOK036_FailedSynShownInMenu has completed!");
-        }
-
-
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK038_InformWhenLackingPermission()
@@ -1664,7 +1487,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK045_QuestionHighlightsVerse()
@@ -1736,7 +1559,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>7/25/25</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK048_ShareLinkWhenOffline()
@@ -1816,7 +1639,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK049_HelpLinksOnFooter()
@@ -1922,7 +1745,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK052_SyncPortuguese()
@@ -2012,210 +1835,12 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
-        [Test]
-        [Category("Daily")]
-        public void DOK055_SendReceiveTimestamp()
-        {
-            // Was TestLodge TC180
-            Log("In DOK055_SendReceiveTimestamp...");
-
-            Log("Setup steps");
-            Log("... many steps ...");
-            Log("   Automation does none of the above; it uses an existing Paratext project.");
-
-            Log("Action Steps:");
-            
-            Log("1.Open the URL https://qa.scriptureforge.org/  in any browser.");
-            Log("2.Click the \"Login\" button.");
-            Log("3.Click \"Login with Paratext\" on the login page.");
-            Log("4.Enter your Paratext credentials and click \"Login.\"");
-            Log("5.Verify that the user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
-
-            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            Log("7.Click \"Connect\" on the \"Sample French\" project.");
-            Log("8.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
-            Log("9.Select \"DBL resources\" or any project from the \"Source Text (optional)\" dropdown list.");
-            Log("10.Verify that the \"Enable Community Checking\" checkbox is checked.");
-            Log("11.Click the \"Connect\" button.");
-            Log("12.Wait for a few minutes");
-            Log("13.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
-
-            Log("14.Verify the \"Translator\" and “Community Checking” tasks should appear in the Navigation drawer.");
-            m_User.WaitsForVisible(PageCommon.TranslateSection);
-            m_User.WaitsForVisible(PageCommon.CommunityCheckingSection);
-
-            Log("15.Navigate to the \"Sync with Paratext\" page.");
-            m_User.ClicksOn(PageCommon.Synchronize);
-            m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
-
-            Log("16.Verify the \"Sync with Paratext\" button appeared");
-            m_User.WaitsForVisible(SynchronizePage.SynchronizeButton);
-
-            Log("17.Click the \"Sync with Paratext\" button.");
-            Thread.Sleep(TimeSpan.FromSeconds(1));
-            DateTime start = DateTime.Now;
-            m_User.ClicksOn(SynchronizePage.SynchronizeButton);
-
-            Log("18.Verify the green \"Progress\" start.");
-            m_User.WaitsForVisible(SynchronizePage.SyncProgressBar);
-
-            Log("19.Verify the synchronization is complete and a successful message appeared on the snack bar.");
-            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, waitSeconds:600);
-            TimeSpan duration = DateTime.Now - start;
-            Log($"Synchronization took {duration.TotalSeconds} seconds");
-
-            Log("20.Verify the updated timestamp appeared.");
-            string timestamp = m_User.GetsTextOf(SynchronizePage.LastSyncTimestamp);
-            string today = DateTime.Today.ToString("MMM d, yyyy");
-            Assert.That(timestamp, Contains.Substring(today));
-
-            Log("    Wait for message to go away");
-            m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
-
-            Log("Cleanup steps");
-            Log("   Delete the project.");
-            TryToDeleteCurrentProject();
-
-            Log("DOK055_SendReceiveTimestamp has completed!");
-        }
-
-
-        /// <dokimiondate>3/4/26</dokimiondate>
-        [Test]
-        [Category("Daily")]
-        public void DOK057_RefreshAndSync()
-        {
-            // Was TestLodge TC186
-            Log("In DOK057_RefreshAndSync...");
-
-            Log("Setup steps");
-            Log("... many steps ...");
-            Log("   Automation does none of the above; it uses an existing Paratext project.");
-
-            Log("Action Steps:");
-            
-            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/. ");
-            Log("2.Click the \"Login\" button.");
-            Log("3.Click on the \"Login with Paratext\" on the login page.");
-            Log("4.Enter the Paratext admin credentials and click \"Login\".");
-            Log("5.Verify that the admin user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
-
-            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            Log("7.Click \"Connect\" on the project \"Project Alpha\".");
-            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
-            Log("9.Select the DBL resources or any project as the Source project.");
-            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
-            Log("11.Click on the “Connect” button");
-            Log("12.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true);
-
-            Log("13.Click on Edit and Review");
-            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
-
-            Log("14.Enter text content in the verses");
-            Log("   Select a book by clicking the books list box that has an empty chapter.");
-            m_User.ClicksOn(TranslatePage.BookSelector);
-            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
-
-            Log("   Select the empty chapter by clicking the list box. ");
-            // Chapter 1 has some content; Chapter 2 is empty
-            m_User.ClicksOn(TranslatePage.ChapterSelector);
-            m_User.ClicksOn(TranslatePage.SelectChapter(2));
-
-            // Give JavaScript for the page time to load...
-            Thread.Sleep(TimeSpan.FromSeconds(2));
-
-            Log("   Enter the text");
-            string[] verses = TranslatePage.EnterVerseText(2, m_User);
-
-            // Give scripture forge a chance to digest the text...
-            Thread.Sleep(TimeSpan.FromSeconds(10));
-
-            Log("15.Refresh the webpage");
-            m_User.RefreshesPage();
-
-            Log("16.Verify that the text content in the verses are saved after the page reload");
-            TranslatePage.CheckVerses(m_User, 2, verses);
-
-            Log("17.Click on ‘Sync with Paratext’");
-            m_User.ClicksOn(PageCommon.Synchronize);
-
-            Log("18.Verify that the user navigates to the Synchronize page");
-            m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
-
-            Log("19.Click on  ‘Sync with Paratext’ button");
-            Thread.Sleep(TimeSpan.FromSeconds(1));
-            DateTime start = DateTime.Now;
-            m_User.ClicksOn(SynchronizePage.SynchronizeButton);
-
-            Log("20.Verify that the synchronization starts and completes successfully");
-            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, waitSeconds:600);
-            TimeSpan duration = DateTime.Now - start;
-            Log($"Synchronization took {duration.TotalSeconds} seconds");
-
-            // Wait for message to go away
-            m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
-
-            Log("Cleanup:");
-            Log("   Remove entered text.");
-            Log("   Click on Edit and Review");
-            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
-            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
-
-            Log("   Select a book by clicking the books list box that has an empty chapter.");
-            m_User.ClicksOn(TranslatePage.BookSelector);
-            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
-
-            Log("   Select the empty chapter by clicking the list box. ");
-            // Chapter 1 has some content; Chapter 2 is empty
-            m_User.ClicksOn(TranslatePage.ChapterSelector);
-            m_User.ClicksOn(TranslatePage.SelectChapter(2));
-
-            // Give JavaScript for the page time to load...
-            Thread.Sleep(TimeSpan.FromSeconds(2));
-
-            Log("   Remove the text");
-            TranslatePage.EnterVerseText(2, m_User, true);
-
-            Log("   Resync with removed text.");
-            Log("   Click on ‘Sync with Paratext’");
-            m_User.ClicksOn(PageCommon.Synchronize);
-
-            Log("   Verify that the user navigates to the Synchronize page");
-            m_User.WaitsForUrl(SynchronizePage.UrlSuffix);
-
-            Log("   Click on  ‘Sync with Paratext’ button");
-            Thread.Sleep(TimeSpan.FromSeconds(1));
-            start = DateTime.Now;
-            m_User.ClicksOn(SynchronizePage.SynchronizeButton);
-
-            Log("   Verify that the synchronization starts and completes successfully");
-            m_User.WaitsForVisible(SynchronizePage.SynchronizeSuccessMessage, waitSeconds:600);
-            duration = DateTime.Now - start;
-            Log($"   Synchronization took {duration.TotalSeconds} seconds");
-
-            // Wait for message to go away
-            m_User.WaitsFor(() => false == m_User.AsksIsVisible(SynchronizePage.SynchronizeSuccessMessage));
-
-            Log("   Delete the project.");
-            TryToDeleteCurrentProject();
-
-            Log("DOK057_RefreshAndSync has completed!");
-        }
-
-
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK060_AddingCheckerUser()
         {
             // Was TestLodge TC191
-            // Was not in TestLodge
             Log("In DOK060_AddingCheckerUser...");
 
             Log("Setup steps");
@@ -2299,7 +1924,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK065_VerseHighlighting()
@@ -2441,7 +2066,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK066_NoteThreadVisibility()
@@ -2595,13 +2220,12 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK075_AllowAdminsToAnswerQuestions()
         {
             // Was TestLodge TCxxx
-            // Was not in TestLodge
             Log("In DOK075_AllowAdminsToAnswerQuestions...");
 
             Log("Setup steps");
@@ -2776,7 +2400,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK077_TwoBrowsers()
@@ -2912,7 +2536,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK086_NavigatingDuringSync()
@@ -3004,199 +2628,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
-        [Test]
-        [Category("Daily")]
-        public void DOK087_CountOfAnswers()
-        {
-            // Was TestLodge TC276
-            Log("In DOK087_CountOfAnswers...");
-
-            Log("Setup steps");
-            Log("... many steps ...");
-            Log("   Automation does none of the above; it uses an existing Paratext project.");
-
-
-            Log("Action Steps:");
-            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/ ");
-            Log("2.Click the \"Login\" button.");
-            Log("3.Click on the \"Login with Paratext\" on the login page.");
-            Log("4.Enter the Paratext admin credentials and click \"Login\".");
-            Log("5.Verify that the admin user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
-
-            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            Log("7.Click \"Connect\" on the project \"Project Alpha\".");
-            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
-            Log("9.Select the DBL resources or any project as the Source project.");
-            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
-            Log("11.Click on the “Connect” button");
-            Log("12.Verify that the project is connected successfully");
-            m_Task.SetUpTestCase(true);
-
-            Log("13.Click on the Questions & Answers from Navigation bar");
-            m_User.ClicksOn(PageCommon.CommunityQandA);
-            m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
-
-            Log("14.Click on Add question button");
-            Thread.Sleep(TimeSpan.FromMilliseconds(3000));
-            m_User.ClicksOn(CheckingBookPage.AddQuestionButton);
-
-            Log("15.Add question and click save");
-            string desiredQuestionText = "This is my question.";
-            AddQuestionDialog.AddQuestion(m_User, "MAT 1:1", desiredQuestionText);
-
-            Log("16.Click on the Questions & Answers in Community checking section");
-            m_User.ClicksOn(PageCommon.CommunityQandA);
-            m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
-
-            Log("17.Verify that the Questions created in the above steps are listed in Questions & Answers");
-            string questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(1));
-            Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
-
-            Log("18.Click on the Users from Navigation bar");
-            m_User.ClicksOn(PageCommon.Users);
-            m_User.WaitsForUrl(UsersPage.UrlSuffix);
-
-            Log("19.Click on the share button");
-            Log("20.Select the invitation language");
-            Log("21.Click on the Copy button");
-            string link = m_Task.GetLink();
-
-            Log("As a Community checker 1");
-            Log("22.Open the Browser(Firefox) and paste URL from clipboard");
-            IPlaywright playwright = Playwright.CreateAsync().Result;
-            m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
-            m_Context2 = m_Browser2.NewContextAsync(ContextOptions).Result;
-
-            m_Page2 = m_Context2.NewPageAsync().Result;
-            m_User2 = new User(m_Page2);
-            m_Task2 = new Task(m_User2);
-
-            Log("23.Verify that the user redirected to the Join page");
-            Log("24.Enter the name(Checker 1) and Click on the Join button");
-            Log("25.Verify that the Checker user joined the project successfully");
-            m_Task2.LogsInWithLink(Settings["CheckerName"], link);
-
-            Log("26.Click on the Questions and answers");
-            m_User2.ClicksOn(PageCommon.CommunityQandA);
-            m_User2.WaitsForUrl(CheckingBookPage.UrlSuffix);
-
-            Log("27.Navigate to the book in which the question is created by the admin");
-            m_User2.WaitsForVisible(CheckingBookPage.SelectQuestion(1));
-
-            Log("28.Click on the Question and Click “Add answer” button");
-            m_User2.ClicksOn(CheckingBookPage.SelectQuestion(1));
-            m_User2.ClicksOn(CheckingBookPage.AddAnswerButton);
-
-            Log("29.Enter the text answer and click on the save button");
-            m_User2.SetsTextOfTo(CheckingBookPage.AnswerTextArea, "This is Checker 1's answer");
-            m_User2.ClicksOn(CheckingBookPage.SaveAnswerButton);
-
-            Log("   Determine if the  “Confirm your name” dialog box appeared");
-            Thread.Sleep(TimeSpan.FromSeconds(5));
-            bool isVisible = m_User2.AsksIsVisible(CheckingBookPage.ConfirmNameTitle);
-
-            if (isVisible)
-            {
-                Log("30.Verify the “Confirm your name” dialog box appeared. (This dialog appeared if the user is adding an answer for the first time)");
-                m_User2.WaitsForVisible(CheckingBookPage.ConfirmNameTitle);
-
-                Log("31.Click the “Confirm” button.");
-                m_User2.ClicksOn(CheckingBookPage.SaveAnswerButton);
-
-                Log("32.Verify the “Confirm your name” dialog box closed.");
-                m_User2.WaitsFor(() => m_User2.AsksIsVisible(CheckingBookPage.ConfirmNameTitle) == false);
-            }
-            else
-            {
-                Log("   “Confirm your name” dialog box did not appear");
-            }
-
-            Log("33.Verify that the added answer appeared under the question");
-            string answerCount = m_User2.GetsTextOf(CheckingBookPage.NumAnswersText);
-            Assert.That(answerCount, Contains.Substring("1 Answer"), "There should be 1 answer");
-
-            Log("    Log out so the second checker can log in.");
-            m_Task2.LogsOut();
-
-            Log("As a Community checker 2");
-            Log("34.Open the Browser(Brave) and paste URL from clipboard");
-            Log("   Continue to use the same browser the first checker used, but log in again.");
-            Log("35.Verify that the user redirected to the Join page");
-            Log("36.Enter the name(Checker 2) and Click on the Join button");
-            Log("37.Verify that the Checker user joined the project successfully");
-            m_Task2.LogsInWithLink(Settings["NonuserName"], link);
-
-            Log("38.Click on the Questions and answers");
-            m_User2.ClicksOn(PageCommon.CommunityQandA);
-            m_User2.WaitsForUrl(CheckingBookPage.UrlSuffix);
-
-            Log("39.Navigate to the book in which the question is created by the admin");
-            m_User2.WaitsForVisible(CheckingBookPage.SelectQuestion(1));
-
-            Log("40.Click on the Question and Click “Add answer” button");
-            m_User2.ClicksOn(CheckingBookPage.SelectQuestion(1));
-            m_User2.ClicksOn(CheckingBookPage.AddAnswerButton);
-
-            Log("41.Enter the text answer and click on the save button");
-            m_User2.SetsTextOfTo(CheckingBookPage.AnswerTextArea, "This is Checker 2's answer");
-            m_User2.ClicksOn(CheckingBookPage.SaveAnswerButton);
-
-            Log("   Determine if the  “Confirm your name” dialog box appeared");
-            Thread.Sleep(TimeSpan.FromSeconds(5));
-            isVisible = m_User2.AsksIsVisible(CheckingBookPage.ConfirmNameTitle);
-
-            if (isVisible)
-            {
-                Log("42.Verify the “Confirm your name” dialog box appeared. (This dialog appeared if the user is adding an answer for the first time)");
-                m_User2.WaitsForVisible(CheckingBookPage.ConfirmNameTitle);
-
-                Log("43.Click the “Confirm” button.");
-                m_User2.ClicksOn(CheckingBookPage.SaveAnswerButton);
-
-                Log("44.Verify the “Confirm your name” dialog box closed.");
-                m_User2.WaitsFor(() => m_User2.AsksIsVisible(CheckingBookPage.ConfirmNameTitle) == false);
-            }
-            else
-            {
-                Log("   “Confirm your name” dialog box did not appear");
-            }
-
-            Log("45.Verify that the added answer appeared under the question");
-            answerCount = m_User2.GetsTextOf(CheckingBookPage.NumAnswersText);
-            Assert.That(answerCount, Contains.Substring("2 Answers"), "There should be 2 answers");
-
-            Log("Shut down second browser.");
-            m_Page2.CloseAsync().Wait();
-            m_Page2 = null;
-            m_Context2.CloseAsync().Wait();
-            m_Context2 = null;
-            m_Browser2.CloseAsync().Wait();
-            m_Browser2 = null;
-
-
-            Log("As Admin");
-            Log("46.Navigate to the Manage Questions from Navigation bar");
-            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
-            m_User.WaitsForUrl(ManageQuestionsPage.UrlSuffix);
-
-            Log("47.Verify that the created question appears under manage questions");
-            string questionCount = m_User.GetsTextOf(ManageQuestionsPage.BookQuestionsCount("Matthew"));
-            Assert.That(questionCount, Contains.Substring("1 question"), "There should be 1 question");
-
-            Log("48.Verify that the answers count is shown a “2 answers”");
-            answerCount = m_User.GetsTextOf(ManageQuestionsPage.BookAnswersCount("Matthew"));
-            Assert.That(answerCount, Contains.Substring("2 answers"), "There should be 2 answers");
-
-            Log("     Delete the project.");
-            TryToDeleteCurrentProject();
-
-            Log("DOK087_CountOfAnswers has completed!");
-        }
-
-
-        /// <dokimiondate>8/15/25</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK088_DeleteNoteOffline()
@@ -3324,7 +2756,7 @@ namespace SFTests
             Log("DOK088_DeleteNoteOffline has completed!");
         }
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK097_UnformattedChapter()
@@ -3506,7 +2938,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK107_NoteWithSymbols()
@@ -3620,7 +3052,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK109_LegacyStudyBibleSupport()
@@ -3709,7 +3141,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK115_BadLinkMessage()
@@ -3737,7 +3169,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK116_UsedLinkMessage()
@@ -3894,7 +3326,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK117_RevertHistory()
@@ -4079,7 +3511,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/6/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK119_OpenResourceAsTab()
@@ -4238,7 +3670,7 @@ namespace SFTests
             Log("DOK119_OpenResourceAsTab has completed!");
         }
 
-        /// <dokimiondate>8/22/25</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK121_DontImportOffline()
@@ -4306,7 +3738,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK125_ErrorShown()
@@ -4372,7 +3804,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>8/22/25</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK128_NoHistoryForResources()
@@ -4557,7 +3989,7 @@ namespace SFTests
             Log("DOK130_TooltipsOnTabs has completed!");
         }
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK138_QuestionIconHandling()
@@ -4626,7 +4058,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK142_DeletingProject()
@@ -4789,7 +4221,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>8/29/25</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK145_SfLogoNavigation()
@@ -4884,7 +4316,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK161_EditCommentUnderAnswer()
@@ -5019,155 +4451,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
-        [Test]
-        [Category("Daily")]
-        public void DOK164_LikeUnlikeOtherUserAnswer()
-        {
-            // Was TestLodge TC20
-            Log("In DOK164_LikeUnlikeOtherUserAnswer...");
-
-            Log("Setup steps:");
-            Log("... many steps ...");
-            Log("   Automation does none of the above; it uses an existing Paratext project.");
-
-            Log("Action Steps");
-            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/  ");
-            Log("2.Click the \"Login\" button.");
-            Log("3.Click on the \"Login with Paratext\" on the login page.");
-            Log("4.Enter the Paratext admin credentials and click \"Login\".");
-            Log("5.Verify that the admin user is logged in successfully.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
-
-            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            Log("7.Click \"Connect\" on the project \"Project SIL\".");
-            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
-            Log("9.Select the DBL resources or any project as the Source project.");
-            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
-            Log("11.Click on the “Connect” button");
-            Log("12.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
-
-            Log("16.Click on “Questions & Answers” from Navigation drawer");
-            m_User.ClicksOn(PageCommon.CommunityQandA);
-            m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
-
-            Log("17.Click on the “Add Question” button");
-            Thread.Sleep(TimeSpan.FromMilliseconds(3000));
-            m_User.ClicksOn(CheckingBookPage.AddQuestionButton);
-
-            Log("18.Select the Book, Chapter and verse from the drop-down");
-            Log("19.Add a text question and Click Save button");
-            string desiredQuestionText = "This is my question.";
-            AddQuestionDialog.AddQuestion(m_User, "MAT 1:1", desiredQuestionText);
-
-            Log("20.Verify that the Question has been saved successfully");
-            string questionFromSf = m_User.GetsTextOf(CheckingBookPage.QuestionText(1));
-            Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
-
-            Log("21.Select the Question from the question list");
-            m_User.ClicksOn(CheckingBookPage.SelectQuestion(1));
-
-            Log("22.Click on the Add answers button");
-            m_User.ClicksOn(CheckingBookPage.AddAnswerButton);
-
-            Log("23.Add a text answer and Click Save button");
-            string desiredAnswerText = "This is my final answer";
-            m_User.SetsTextOfTo(CheckingBookPage.AnswerTextArea, desiredAnswerText);
-            m_User.ClicksOn(CheckingBookPage.SaveAnswerButton);
-
-            Log("24.Verify that the answer has been saved");
-            string answerFromSf = m_User.GetsTextOf(CheckingBookPage.AnswerText(1));
-            Assert.That(answerFromSf, Is.EqualTo(desiredAnswerText), "Answer matches what was set.");
-
-            Log("25.Click on the Users from navigation drawer");
-            m_User.ClicksOn(PageCommon.Users);
-            m_User.WaitsForUrl(UsersPage.UrlSuffix);
-
-            Log("26.Click on the share button");
-            Log("Select the share invite language (e.g. English)");
-            Log("Copy the invite URL for commenter role (default role)");
-            Log("Verify that the invite URL has been copied");
-            string link = m_Task.GetLink();
-
-            Log("As a Commenter User");
-
-            Log("1.Open the different browser (e.g. Firefox)");
-            IPlaywright playwright = Playwright.CreateAsync().Result;
-            m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
-            m_Context2 = m_Browser2.NewContextAsync(ContextOptions).Result;
-
-            m_Page2 = m_Context2.NewPageAsync().Result;
-            m_User2 = new User(m_Page2);
-            m_Task2 = new Task(m_User2);
-
-            Log("2. Paste the URL copied by the admin");
-            Log("3. Verify that the join button appears");
-            Log("4. Add a name (e.g. Commenter user)");
-            Log("5. Click on the Join button");
-            m_Task2.LogsInWithLink(Settings["CheckerName"], link);
-
-            Log("6. Verify that the user has been redirected to the Questions & Answers page");
-            //m_User.WaitsForUrl(CheckingBookPage.???);
-
-            Log("7. Verify that the Question and added by the admin appears");
-            questionFromSf = m_User2.GetsTextOf(CheckingBookPage.QuestionText(1));
-            Assert.That(questionFromSf, Is.EqualTo(desiredQuestionText), "Question matches what was set.");
-
-            Log("8.  Click on the Add Answer button");
-            m_User2.ClicksOn(CheckingBookPage.AddAnswerButton);
-
-            Log("9. Add a text answer");
-            m_User2.SetsTextOfTo(CheckingBookPage.AnswerTextArea, "That is a good question.");
-
-            Log("10.  Click save");
-            m_User2.ClicksOn(CheckingBookPage.SaveAnswerButton);
-
-            Log("11.    Verify that the answer has been saved successfully");
-            m_User2.WaitsForVisible(CheckingBookPage.NumAnswersText);
-
-            Log("12.    Verify that the answer added by the admin appears");
-            m_User2.WaitsFor(() => m_User2.GetsTextOf(CheckingBookPage.NumAnswersText).Contains("2 Answers"));
-
-            // Note: My answer is first, the admin's answer is second.
-            //       We are not allowed to like our own answer, so work with answer 2.
-            Log("13.    Verify the like button appears before the answer");
-            m_User2.WaitsForVisible(CheckingBookPage.AnswerLikeButton(2));
-            
-            Log("14.    Click on the like button of answer saved by the admin");
-            m_User2.ClicksOn(CheckingBookPage.AnswerLikeButton(2));
-
-            Log("15.    Verify that the like button turns to blue color");
-            m_User2.WaitsFor(() => m_User2.GetsAttributeOf(CheckingBookPage.AnswerLikeButton(2), "class").Contains("liked"));
-
-            Log("16.    Verify that the like count update to 1 (count +1)");
-            m_User2.WaitsFor(() => m_User2.GetsTextOf(CheckingBookPage.AnswerLikeCounts(2)) == "1");
-
-            Log("17.    Click on the like button again");
-            m_User2.ClicksOn(CheckingBookPage.AnswerLikeButton(2));
-
-            Log("18.    Like button color turns to gray color");
-            m_User2.WaitsFor(() => false == m_User2.GetsAttributeOf(CheckingBookPage.AnswerLikeButton(2), "class").Contains("liked"));
-
-            Log("19.    Verify that the like count update to 0 (count - 1)");
-            m_User2.WaitsFor(() => m_User2.GetsTextOf(CheckingBookPage.AnswerLikeCounts(2)) == "0");
-
-            Log("Shut down second browser.");
-            m_Page2.CloseAsync().Wait();
-            m_Page2 = null;
-            m_Context2.CloseAsync().Wait();
-            m_Context2 = null;
-            m_Browser2.CloseAsync().Wait();
-            m_Browser2 = null;
-
-            Log("     Delete the project.");
-            TryToDeleteCurrentProject();
-
-            Log("DOK164_LikeUnlikeOtherUserAnswer has completed!");
-        }
-
-
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK172_AddAndEditQuestionOnOverviewPage()
@@ -5252,7 +4536,7 @@ namespace SFTests
             Log("DOK172_AddAndEditQuestionOnOverviewPage has completed!");
         }
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK174_ArchivedQuestionsOnManageQuestionsPage()
@@ -5358,7 +4642,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK178_AddAndEditQuestionOnBookPage()
@@ -5471,7 +4755,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK179_ArchivedQuestionsOnBookPage()
@@ -5576,7 +4860,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK180_DeleteAnswer()
@@ -5814,7 +5098,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK185_CreateQforBook2FromBook1()
@@ -5891,7 +5175,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK187_AnswerAndCommentCounts()
@@ -6073,7 +5357,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK190_RepublishQuestions()
@@ -6204,7 +5488,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK194_EnterVerseInQuillBox()
@@ -6318,7 +5602,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/12/25</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK197_SelectingChapters()
@@ -6431,7 +5715,7 @@ namespace SFTests
             Log("DOK197_SelectingChapters has completed!");
         }
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK201_VerifyLocalization()
@@ -6545,7 +5829,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK202_PageNotFound()
@@ -6602,7 +5886,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>2/1/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK206_SfmLabelsShow()
@@ -6672,7 +5956,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK208_ShowNotes()
@@ -6735,7 +6019,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK210_ChangeSourceProject()
@@ -6818,7 +6102,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK211_UnselectDblProject()
@@ -6891,7 +6175,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK213_CheckSettingsAfterNavigation()
@@ -6986,7 +6270,7 @@ namespace SFTests
             Log("DOK213_CheckSettingsAfterNavigation has completed!");
         }
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK214_TaskStateWhenSettingsChange()
@@ -7046,7 +6330,7 @@ namespace SFTests
             Log("DOK214_TaskStateWhenSettingsChange has completed!");
         }
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK215_SelectSourceProject()
@@ -7107,7 +6391,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK216_SeeOthersAnswers()
@@ -7270,7 +6554,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK218_AddTextOffline()
@@ -7352,70 +6636,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
-        [Test]
-        [Category("Daily")]
-        public void DOK219_BulkImport()
-        {
-            // Was TestLodge TC96
-            Log("In DOK219_BulkImport");
-
-            Log("Setup steps:");
-            Log("... many steps ...");
-            Log("   Automation does none of the above; it uses an existing Paratext project.");
-
-
-            Log("#Action steps");
-            Log("1. Open the URL https://qa.scriptureforge.org/ in any browser.");
-            Log("2. Click the Login button on the “landing” page.");
-            Log("3. Click the “Log In With Paratext” button.");
-            Log("4. Enter the project admin credentials.");
-            Log("5.    Verify that the user is logged in successfully.");
-            Log("6.    Verify that the user lands on the \"My Projects\" page upon successful login.");
-            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
-
-            Log("   Navigate to the “Connect-Project” page");
-            ConnectProjectPage.NavigateToConnectToProject(m_User);
-
-            Log("7.    Click \"Connect\" on the \"Sample French\" project.");
-            Log("8.    Verify that the page is redirected to the \"Connect Paratext Project\" page.");
-            Log("9.    Select \"DBL resources\" or any project from the \"Source Text (optional)\" dropdown list.");
-            Log("10.    Verify that the \"Enable Community Checking\" checkbox is checked.");
-            Log("11.    Click the \"Connect\" button.");
-            Log("12.    Wait for a few minutes ");
-            Log("13.    Verify that the project is connected successfully");
-            m_Task.SetUpTestCase(true);
-
-            Log("14. Click on the “Manage questions” section under the community checking task");
-            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
-            m_User.WaitsForUrl(ManageQuestionsPage.UrlSuffix);
-
-            Log("15. Click on the “Bulk Import” button");
-            m_User.ClicksOn(ManageQuestionsPage.ImportButton);
-
-            Log("16. Verify the dialog box opened for “Import Questions”");
-            m_User.WaitsForVisible(ImportDialog.Title);
-
-            Log("17. Verify the dialog should have “Import from Transcelerator” and “Import from CSV” file buttons");
-            m_User.WaitsForVisible(ImportDialog.ImportFromTransceleratorButton);
-            m_User.WaitsForVisible(ImportDialog.ImportFromSpreadsheetButton);
-
-            Log("18. Verify the “Learn More” and link button appeared on the dialog");
-            m_User.WaitsForVisible(ImportDialog.TransceleratorLearnMore);
-            m_User.WaitsForVisible(ImportDialog.SpreadsheetLearnMore);
-
-            Log("19. Verify the dialog should close when clicking outside of the dialog");
-            m_User.ClicksAt(ImportDialog.Background, 10, 10);
-            m_User.WaitsFor(() => false == (m_User.AsksIsVisible(ImportDialog.Title)));
-
-            Log("Cleanup steps:");
-            Log("     Delete the project.");
-            TryToDeleteCurrentProject();
-
-            Log("DOK219_BulkImport has completed!");
-        }
-
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK226_CancelInvite()
@@ -7495,7 +6716,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK230_ShareFeatureTranslator()
@@ -7647,7 +6868,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>1/9/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK231_ShareFeatureCommunity()
@@ -7796,7 +7017,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK232_SortQuestions()
@@ -7897,7 +7118,7 @@ namespace SFTests
             Log("DOK232_SortQuestions has completed!");
         }
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK233_CheckManageQuestionsCounts()
@@ -8068,7 +7289,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK234_VerifyNoteIcon()
@@ -8133,7 +7354,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK236_VerifyNoteComment()
@@ -8209,7 +7430,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK246_VerifyShowNoteChanges()
@@ -8319,7 +7540,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>2/1/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK248_NoteOnEmptyVerse()
@@ -8390,7 +7611,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK253_RoleDescription()
@@ -8458,7 +7679,7 @@ namespace SFTests
             Log("DOK253_RoleDescription has completed!");
         }
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK257_ConfirmBeforeDeleteAnswer()
@@ -8627,7 +7848,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK288_VerifyBookPermissions()
@@ -8697,7 +7918,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK289_VerifyChapterPermissions()
@@ -8770,7 +7991,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK296_VerifyHideScripture()
@@ -8842,7 +8063,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK304_CantUploadAudioOffline()
@@ -8935,7 +8156,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK309_BiblicalTerms()
@@ -9038,7 +8259,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>3/4/26</dokimiondate>
+        /// <dokimiondate>3/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK335_UnsupportedUSFM()
@@ -9433,6 +8654,9 @@ namespace SFTests
         /// <dokimiondate>8/15/25</dokimiondate>
         public void DOK004_DummyTestcase() { }
 
+        /// <dokimiondate>3/4/26</dokimiondate>
+        public void DOK005_DummyTestcase() { }
+
         /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK007_DummyTestcase() { }
 
@@ -9505,6 +8729,10 @@ namespace SFTests
         /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK035_DummyTestcase() { }
 
+        // This has been deprecated.
+        /// <dokimiondate>3/4/26</dokimiondate>
+        public void DOK036_DummyTestcase() { }
+
         /// <dokimiondate>7/25/25</dokimiondate>
         public void DOK037_DummyTestcase() { }
 
@@ -9545,8 +8773,16 @@ namespace SFTests
         /// <dokimiondate>8/3/25</dokimiondate>
         public void DOK054_DummyTestcase() { }
 
+        // This has been deprecated.
+        /// <dokimiondate>3/4/26</dokimiondate>
+        public void DOK055_DummyTestcase() { }
+
         /// <dokimiondate>12/1/24</dokimiondate>
         public void DOK056_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>3/4/26</dokimiondate>
+        public void DOK057_DummyTestcase() { }
 
         // This has been deprecated.
         /// <dokimiondate>8/3/25</dokimiondate>
@@ -9623,6 +8859,10 @@ namespace SFTests
 
         /// <dokimiondate>8/15/25</dokimiondate>
         public void DOK085_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>3/4/26</dokimiondate>
+        public void DOK087_DummyTestcase() { }
 
         // This has been deprecated.
         /// <dokimiondate>12/2/24</dokimiondate>
@@ -9825,6 +9065,10 @@ namespace SFTests
         public void DOK163_DummyTestcase() { }
 
         // This has been deprecated.
+        /// <dokimiondate>3/4/26</dokimiondate>
+        public void DOK164_DummyTestcase() { }
+
+        // This has been deprecated.
         /// <dokimiondate>8/29/25</dokimiondate>
         public void DOK165_DummyTestcase() { }
 
@@ -9936,6 +9180,10 @@ namespace SFTests
 
         /// <dokimiondate>12/2/24</dokimiondate>
         public void DOK217_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>3/4/26</dokimiondate>
+        public void DOK219_DummyTestcase() { }
 
         /// <dokimiondate>9/12/25</dokimiondate>
         public void DOK220_DummyTestcase() { }

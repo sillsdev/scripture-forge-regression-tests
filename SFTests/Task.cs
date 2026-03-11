@@ -373,7 +373,7 @@ namespace SFTests
 
         }
 
-        public void ConnectToProject(string projectName, string? sourceProject)
+        public void ConnectToProject(string projectName, string? sourceProjectShortName)
         {
             // Assumes we are on "My Projects" page
 
@@ -400,14 +400,14 @@ namespace SFTests
             SFTests.Log("   c. Wait for Connect Paratext Project page to appear");
             m_User.WaitsForUrl(ConnectProjectPage.UrlSuffix);
 
-            if (sourceProject != null)
+            if (sourceProjectShortName != null)
             {
-                SFTests.Log("   d. Enter Source Project name");
+                SFTests.Log("   d. Enter Source Project short name");
                 m_User.ClicksOn(ConnectProjectPage.SourceTextInput);
                 // Give SF time to load list of resources:
                 Thread.Sleep(TimeSpan.FromMilliseconds(5000));
 
-                foreach (char c in sourceProject)
+                foreach (char c in sourceProjectShortName)
                 {
                     m_User.PressKey(c);
                     Thread.Sleep(TimeSpan.FromMilliseconds(500));
@@ -425,7 +425,7 @@ namespace SFTests
             Assert.That(ConnectProjectPage.VerifyProjectConnected(m_User, projectName), Is.True, "Should successfully connect");
         }
 
-        public void SetUpTestCase(bool doDelete, string? sourceProject = null)
+        public void SetUpTestCase(bool doDelete, string? sourceProjectShortName = null)
         {
             SFTests.Log("In SetupTestCase, where we expect it to be the project page, the URL is: " + m_User.CurrentUrl);
             // If we don't have a project open, we will be on the Projects Page.
@@ -441,7 +441,7 @@ namespace SFTests
 
             // Reconnect to our project
             SFTests.Log("Connect to project");
-            ConnectToProject(SFTests.ProjectName, sourceProject);
+            ConnectToProject(SFTests.ProjectName, sourceProjectShortName);
 
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
         }
