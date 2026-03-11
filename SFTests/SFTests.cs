@@ -8318,6 +8318,107 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>1/2/26</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK341_ChangeProjectOffline()
+        {
+            // Was not in TestLodge
+            Log("In DOK341_ChangeProjectOffline...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("17.Click on the \"Edit & Review\" from the navigation menu.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("18.Select the book “Genesis” and Chapter 1 from the dropdown.");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
+
+            m_User.ClicksOn(TranslatePage.ChapterSelector);
+            m_User.ClicksOn(TranslatePage.SelectChapter(1));
+
+            Log("19.Click the SF icon from the top left corner.");
+            m_User.ClicksOn(PageCommon.SFLogo);
+
+            Log("20.Verify that the page redirects to My projects page.");
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
+
+            Log("21.Disable the Internet in the machine.");
+            m_Context.SetOfflineAsync(true).Wait();
+
+            Log("22.Verify that the user went to offline mode.");
+            m_User.WaitsForVisible(PageCommon.OfflineIcon);
+
+            Log("23.Select the another project(e.g.Back translation)");
+            m_Task.ConnectToProject("AAfST", null);
+
+            Log("24.Navigate to the Questions & Answers page.");
+            m_User.ClicksOn(PageCommon.CommunityQandA);
+
+            Log("25.Verify that the navigate moved on the “checking” page.");
+            m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
+
+            Log("26.Click the 'Add Question' button");
+            m_User.ClicksOn(CheckingBookPage.AddQuestionButton);
+
+            Log("27.Verify that the New Question dialog box opens without any error in offline mode.");
+            m_User.WaitsForVisible(AddQuestionDialog.QuestionText);
+
+            Log("28.Enable the Internet connection");
+            m_Context.SetOfflineAsync(false).Wait();
+            m_User.WaitsFor(() => m_User.AsksIsVisible(PageCommon.OfflineIcon) == false);
+
+            Log("29.Verify that the no error dialog box appears");
+            // Done it TearDown
+
+            Log("   Close the Add Question dialog");
+            m_User.ClicksOn(AddQuestionDialog.CancelButton);
+
+            Log("   Reopen our original project so it can be deleted.");
+            Log("   Click the SF icon from the top left corner.");
+            m_User.ClicksOn(PageCommon.SFLogo);
+
+            Log("   Verify that the page redirects to My projects page.");
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
+
+            Log("   Open the project");
+            m_Task.ConnectToProject(ProjectName, null);
+
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK341_ChangeProjectOffline has completed!");
+        }
+
+
+
         /// <dokimiondate>1/1/01</dokimiondate>
         [Test]
         [Category("Drafting")]
@@ -9504,6 +9605,36 @@ namespace SFTests
         // This has been deprecated.
         /// <dokimiondate>8/23/24</dokimiondate>
         public void DOK334_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>9/12/25</dokimiondate>
+        public void DOK336_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>4/8/25</dokimiondate>
+        public void DOK337_DummyTestcase() { }
+
+        /// <dokimiondate>12/2/24</dokimiondate>
+        public void DOK339_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>4/8/25</dokimiondate>
+        public void DOK340_DummyTestcase() { }
+
+        /// <dokimiondate>11/21/25</dokimiondate>
+        public void DOK342_DummyTestcase() { }
+
+        /// <dokimiondate>12/2/24</dokimiondate>
+        public void DOK343_DummyTestcase() { }
+
+        /// <dokimiondate>12/2/24</dokimiondate>
+        public void DOK345_DummyTestcase() { }
+
+        /// <dokimiondate>12/2/24</dokimiondate>
+        public void DOK348_DummyTestcase() { }
+
+        /// <dokimiondate>1/9/26</dokimiondate>
+        public void DOK349_DummyTestcase() { }
 
 
 

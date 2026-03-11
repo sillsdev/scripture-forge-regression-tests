@@ -30,7 +30,7 @@ namespace SFTests
             m_User = user;
         }
 
-        public void LogsIn(string userEmail, string desiredUserName, string? password=null)
+        public void LogsIn(string userEmail, string desiredUserName, string password)
         {
             SFTests.Log("Trying to log in: "+ desiredUserName);
 
@@ -73,7 +73,7 @@ namespace SFTests
                     // Log that person out and log in the right person
                     SFTests.Log("First logging out: "+ username);
                     LogsOut();
-                    LogsIn(userEmail, desiredUserName);
+                    LogsIn(userEmail, desiredUserName, password);
                 }
                 else
                 {
@@ -105,6 +105,7 @@ namespace SFTests
                     {
                         SFTests.Log("Deselecting \"Remember Me\"");
                         m_User.ClicksOn(LoginPages.ParatextRememberMeCheckbox);
+                        Thread.Sleep(TimeSpan.FromMilliseconds(500));
                     }
                     SFTests.Log("Enter User email");
                     m_User.SetsTextOfTo(LoginPages.ParatextEmailInput, userEmail);
@@ -113,15 +114,13 @@ namespace SFTests
                     LocatorClickOptions options = new LocatorClickOptions();
                     options.Timeout = 120*1000;
                     m_User.ClicksOn(LoginPages.ParatextSubmitButton, null, options);
-                    Thread.Sleep(TimeSpan.FromSeconds(2));
-                    if (m_User.AsksIsVisible(LoginPages.ParatextPasswordInput) && password != null)
-                    {
-                        SFTests.Log("Enter User password");
-                        m_User.SetsTextOfTo(LoginPages.ParatextPasswordInput, password);
-                        Thread.Sleep(TimeSpan.FromMilliseconds(500));
-                        SFTests.Log("Click Submit again");
-                        m_User.ClicksOn(LoginPages.ParatextSubmitButton, null, options);
-                    }
+                    m_User.WaitsForVisible(LoginPages.ParatextPasswordInput);
+                    Thread.Sleep(TimeSpan.FromMilliseconds(500));
+                    SFTests.Log("Enter User password");
+                    m_User.SetsTextOfTo(LoginPages.ParatextPasswordInput, password);
+                    Thread.Sleep(TimeSpan.FromMilliseconds(500));
+                    SFTests.Log("Click Submit again");
+                    m_User.ClicksOn(LoginPages.ParatextSubmitButton, null, options);
                     SFTests.Log($"Wait Paratext 'Accept' button to show.");
                     m_User.WaitsForVisible(LoginPages.ParatextAcceptButton);
                     Thread.Sleep(TimeSpan.FromMilliseconds(500));
