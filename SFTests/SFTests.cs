@@ -4457,6 +4457,106 @@ namespace SFTests
 
 
 
+        /// <dokimiondate>8/22/25</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK130_TooltipsOnTabs()
+        {
+            // Was TestLodge TC319
+            Log("In DOK130_TooltipsOnTabs...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+
+            Log("17.Click on the \"Edit & Review\" from the navigation menu.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("18.Click on the Add tab(+) button in the target quill box");
+            m_User.ClicksOn(TranslatePage.TargetAddTab);
+
+            Log("19.Verify that “History” and “Resource” appeared in the list");
+            m_User.WaitsForVisible(TranslatePage.HistoryChoice);
+            m_User.WaitsForVisible(TranslatePage.ResourceChoice);
+
+            Log("20.Click on the “History” button");
+            m_User.ClicksOn(TranslatePage.HistoryChoice);
+
+            Log("21.Verify that the History tab added next to the target project tab");
+            m_User.WaitsForVisible(TranslatePage.HistoryTab);
+
+            Log("22.Click on the Add tab(+) button in the target quill box");
+            m_User.ClicksOn(TranslatePage.TargetAddTab);
+
+            Log("23.Verify that “History” and “Resource” option appeared");
+            m_User.WaitsForVisible(TranslatePage.HistoryChoice);
+            m_User.WaitsForVisible(TranslatePage.ResourceChoice);
+
+            Log("24.Click on the “Resource” button");
+            m_User.ClicksOn(TranslatePage.ResourceChoice);
+
+            Log("25.Verify that the “Open Resource Tab” dialog box appeared");
+            m_User.WaitsForVisible(TranslatePage.OpenResourceTabTitle);
+
+            Log("26.Select the resource “DHH94” from the “Project or resource” dropdown");
+            m_User.ClicksOn(TranslatePage.OpenResourceTabDropdown);
+            m_User.WaitsForVisible(TranslatePage.OpenResourceTabSelector(1));
+            m_User.SetsTextOfTo(TranslatePage.OpenResourceTabInput, "EASY");
+            string resourceName = m_User.GetsTextOf(TranslatePage.OpenResourceTabSelector(1));
+            Assert.That(resourceName, Contains.Substring("EasyEnglish Bible"), "Right resource shows at top of list.");
+            m_User.ClicksOn(TranslatePage.OpenResourceTabSelector(1));
+
+            Log("27.Click on the Select button");
+            m_User.ClicksOn(TranslatePage.OpenResourceTabSelectButton);
+
+            Log("28.Verify that the resource “DHH94” added next to the History tab in the target quill box");
+            m_User.WaitsForVisible(TranslatePage.ResourceTab("EASY"));
+
+            Log("29.Hover the mouse on the source project,target project, history and resource tabs");
+            Log("30.Verify that the tooltip appeared with the full name for the source project, target project, history and resource tabs");
+            string sourceId = m_User.GetsAttributeOf(TranslatePage.TabTooltipIdHolder("source", 1), TranslatePage.ToolTipIdAttribute);
+            string sourceTooltip = m_User.GetsTextOf(TranslatePage.ToolTipLookup(sourceId));
+            Assert.That(sourceTooltip, Is.EqualTo(Settings["SourceProjectLongName"]), "Tooltip is as expected.");
+            string targetId = m_User.GetsAttributeOf(TranslatePage.TabTooltipIdHolder("target", 1), TranslatePage.ToolTipIdAttribute);
+            string targetTooltip = m_User.GetsTextOf(TranslatePage.ToolTipLookup(targetId));
+            Assert.That(targetTooltip, Is.EqualTo(Settings["ProjectName"]), "Tooltip is as expected.");
+            string historyId = m_User.GetsAttributeOf(TranslatePage.TabTooltipIdHolder("target", 2), TranslatePage.ToolTipIdAttribute);
+            string historyTooltip = m_User.GetsTextOf(TranslatePage.ToolTipLookup(historyId));
+            Assert.That(historyTooltip, Contains.Substring(Settings["ProjectName"] + " - "), "Tooltip is as expected.");
+            string resourceId = m_User.GetsAttributeOf(TranslatePage.TabTooltipIdHolder("target", 3), TranslatePage.ToolTipIdAttribute);
+            string resourceTooltip = m_User.GetsTextOf(TranslatePage.ToolTipLookup(resourceId));
+            Assert.That(resourceTooltip, Is.EqualTo("EasyEnglish Bible 2018"), "Tooltip is as expected.");
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK130_TooltipsOnTabs has completed!");
+        }
+
         /// <dokimiondate>3/4/26</dokimiondate>
         [Test]
         [Category("Daily")]
@@ -9630,9 +9730,6 @@ namespace SFTests
 
         /// <dokimiondate>8/22/25</dokimiondate>
         public void DOK129_DummyTestcase() { }
-
-        /// <dokimiondate>8/22/25</dokimiondate>
-        public void DOK130_DummyTestcase() { }
 
         /// <dokimiondate>8/22/25</dokimiondate>
         public void DOK131_DummyTestcase() { }
