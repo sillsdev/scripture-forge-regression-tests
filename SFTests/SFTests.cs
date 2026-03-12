@@ -4994,7 +4994,9 @@ namespace SFTests
             bookName = m_User2.GetsTextOf(CheckingBookPage.BookInDropDown(2));
             Assert.That(bookName, Contains.Substring("Mark"), "Second item in dropdown should be 'Mark'.");
             bookName = m_User2.GetsTextOf(CheckingBookPage.BookInDropDown(3));
-            Assert.That(bookName, Contains.Substring("Acts"), "Third item in dropdown should be 'Acts'.");
+            Assert.That(bookName, Contains.Substring("John"), "Third item in dropdown should be 'John'.");
+            bookName = m_User2.GetsTextOf(CheckingBookPage.BookInDropDown(4));
+            Assert.That(bookName, Contains.Substring("Acts"), "Fourth item in dropdown should be 'Acts'.");
 
             Log("10.Select the book \"Genesis\" and Chapter 1 from the dropdown list.");
             m_User2.ClicksOn(CheckingBookPage.BookInDropDown(1));
