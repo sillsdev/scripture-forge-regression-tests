@@ -229,6 +229,12 @@ namespace SFTests
         }
 
 
+        public void WaitsForNotVisible(string selector, PageLocatorOptions? locateOptions = null, int waitSeconds = 30)
+        {
+            WaitsFor(() => m_Page.Locator(selector, locateOptions).First.IsVisibleAsync().Result == false, waitSeconds, "Locator to be NOT visible");
+        }
+
+
         public void WaitsFor(Func<bool> f, int timeoutSeconds = 30, string? conditionName = null)
         {
             string condition = conditionName == null ? "condition to be met" : conditionName;

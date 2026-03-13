@@ -105,6 +105,24 @@ namespace SFTests
         public static string NoteConfirmDeleteButton = "//button//*[contains(text(),'Delete')]";
 
         // Biblical Terms tab items:
+        public static string BTSettingsButton = "//th/div/button";
+        public static string BTSettingTransliterate = "//*[@class='cdk-overlay-container']//button";
+        public static string BTShowDropdown = "//th//mat-form-field[1]//mat-select";
+        public static string BTShowVerse = "//*[@class='cdk-overlay-container']//mat-option[1]";
+        public static string BTShowChapter = "//*[@class='cdk-overlay-container']//mat-option[2]";
+        public static string BTShowBook = "//*[@class='cdk-overlay-container']//mat-option[3]";
+        public static string BTCategoryDropdown = "//th//mat-form-field[2]//mat-select";
+        public static string BTCategoryN(int n) => $"//*[@class='cdk-overlay-container']//mat-option[{n}]";
+        public static string BTCategoryAll = BTCategoryN(1);
+        public static string BTCategoryAttributes = BTCategoryN(2);
+        public static string BTCategoryBeings = BTCategoryN(3);
+        public static string BTCategoryFauna = BTCategoryN(4);
+        public static string BTCategoryFlora = BTCategoryN(5);
+        public static string BTCategoryMisc = BTCategoryN(6);
+        public static string BTCategoryName = BTCategoryN(7);
+        public static string BTCategoryRealia = BTCategoryN(8);
+        public static string BTCategoryRituals = BTCategoryN(9);
+
         public static string BiblicalTermsTable = "//tbody";
         public const int TermColumn = 1;
         public const int CategoryColumn = 2;

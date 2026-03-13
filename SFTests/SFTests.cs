@@ -7883,7 +7883,6 @@ namespace SFTests
             Log("13.Click on Edit and Review");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
             m_User.WaitsForUrl(TranslatePage.UrlSuffix);
-
             
             Log("14.Select the book “Ruth” from the drop-down list");
             // Our book without permissions is Acts
@@ -8319,6 +8318,154 @@ namespace SFTests
             Log("DOK335_UnsupportedUSFM has completed!");
         }
 
+
+        /// <dokimiondate>12/2/24</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK344_BiblicalTerms()
+        {
+            // Was not in TestLodge
+            Log("In DOK344_BiblicalTerms...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+
+            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/  ");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click on the \"Login with Paratext\" on the login page.");
+            Log("4.Enter the Paratext admin credentials and click \"Login\".");
+            Log("5.Verify that the admin user is logged in successfully.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("7.Click \"Connect\" on the project \"Project SIL\".");
+            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Select the DBL resources or any project as the Source project.");
+            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("11.Click on the “Connect” button");
+            Log("12.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("13.Click on Settings");
+            m_User.ClicksOn(PageCommon.Settings);
+            m_User.WaitsForUrl(SettingsPage.UrlSuffix);
+
+            Log("14.Check the “Enable Biblical Terms” option");
+            m_User.SetCheckedState(SettingsPage.EnableBiblicalTermsCheckbox, true);
+
+            Log("15.Click on Edit and Review");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("   Select a book, chapter, verse.");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
+
+            m_User.ClicksOn(TranslatePage.ChapterSelector);
+            m_User.ClicksOn(TranslatePage.SelectChapter(1));
+
+            m_User.ClicksOn(TranslatePage.TargetVerseText(1, 1));
+
+            for (int i=0; i < 2; i++)
+            {
+                if (i == 1)
+                {
+                    Log("   Set the ViewPort to emulate a mobile device.");
+                    m_Page.SetViewportSizeAsync(MobileWidth, MobileHeight).Wait();
+                }
+
+                Log("16.Click Add tab(+) icon");
+                m_User.ClicksOn(TranslatePage.TargetAddTab);
+
+                Log("17.Verify that the Biblical terms option is present");
+                m_User.WaitsForVisible(TranslatePage.BiblicalTermsChoice);
+
+                Log("18.Click on Biblical terms");
+                m_User.ClicksOn(TranslatePage.BiblicalTermsChoice);
+
+                Log("19.Verify that the Biblical terms tab is opened");
+                m_User.WaitsForVisible(TranslatePage.BiblicalTermsTab);
+
+                Log("20.Verify that the Filters dropdown(Show, Category) were shown");
+                m_User.WaitsForVisible(TranslatePage.BTShowDropdown);
+                m_User.WaitsForVisible(TranslatePage.BTCategoryDropdown);
+
+                Log("   Set filters to default");
+                m_User.ClicksOn(TranslatePage.BTShowDropdown);
+                m_User.ClicksOn(TranslatePage.BTShowVerse);
+                m_User.ClicksOn(TranslatePage.BTCategoryDropdown);
+                m_User.ClicksOn(TranslatePage.BTCategoryAll);
+
+                string before = m_User.GetsTextOf(TranslatePage.Term(1));
+                Assert.That(before, Is.EqualTo("Ἀβραάμ"), "Term should be Greek letters");
+
+                Log("21.Click on Settings icon in Biblical terms tab");
+                m_User.ClicksOn(TranslatePage.BTSettingsButton);
+
+                Log("22.Check the Transliterate option");
+                m_User.ClicksOn(TranslatePage.BTSettingTransliterate);
+
+                Log("23.Verify that the Biblical terms were translated");
+                string after = m_User.GetsTextOf(TranslatePage.Term(1));
+                Assert.That(after, Is.EqualTo("Abraam"), "Term should be English letters");
+
+                Log("24.Click on the Filters drop down and apply different filter combinations");
+                Log("25.Verify that the results were filtered based on respective filter combinations");
+                m_User.ClicksOn(TranslatePage.BTCategoryDropdown);
+                m_User.ClicksOn(TranslatePage.BTCategoryAll);
+                m_User.ClicksOn(TranslatePage.BTShowDropdown);
+                m_User.ClicksOn(TranslatePage.BTShowVerse);
+                int verseCount = m_User.GetsCountOf(TranslatePage.Rows);
+                Assert.That(verseCount, Is.EqualTo(5), "There should be 5 rows of terms for this verse.");
+                m_User.ClicksOn(TranslatePage.BTShowDropdown);
+                m_User.ClicksOn(TranslatePage.BTShowChapter );
+                int chapterCount = m_User.GetsCountOf(TranslatePage.Rows);
+                Assert.That(chapterCount, Is.GreaterThan(verseCount), "There should be more terms for chapter than verse.");
+                m_User.ClicksOn(TranslatePage.BTShowDropdown);
+                m_User.ClicksOn(TranslatePage.BTShowBook);
+                int bookCount = m_User.GetsCountOf(TranslatePage.Rows);
+                Assert.That(bookCount, Is.GreaterThan(chapterCount), "There should be more terms for book than chapter.");
+                m_User.ClicksOn(TranslatePage.BTShowDropdown);
+                m_User.ClicksOn(TranslatePage.BTShowVerse);
+                m_User.ClicksOn(TranslatePage.BTCategoryDropdown);
+                m_User.ClicksOn(TranslatePage.BTCategoryName);
+                int nameCount = m_User.GetsCountOf(TranslatePage.Rows);
+                Assert.That(nameCount, Is.EqualTo(4), "There should be 4 rows of names for this verse.");
+
+                m_User.ClicksOn(TranslatePage.BTCategoryDropdown);
+                m_User.ClicksOn(TranslatePage.BTCategoryRealia);
+                int realiaCount = m_User.GetsCountOf(TranslatePage.Rows);
+                Assert.That(realiaCount, Is.EqualTo(1), "There should be 4 rows of realia for this verse.");
+
+                Log("Restore Transliterate back to default for next time through.");
+                m_User.ClicksOn(TranslatePage.BTSettingsButton);
+                m_User.ClicksOn(TranslatePage.BTSettingTransliterate);
+
+                Log("26.Click on “x” in the tab");
+                int tabNumber = i == 0 ? 2 : 3;
+                m_User.ClicksOn(TranslatePage.TargetCloseTab(tabNumber));
+        
+                Log("27.Verify that the Biblical terms tab is closed");
+                m_User.WaitsForNotVisible(TranslatePage.BiblicalTermsTab);
+
+                Log("28.Verify the Biblical terms tab on Mobile UI");
+
+                if (i == 1)
+                {
+                    Log("   Set the ViewPort to back to desktop.");
+                    m_Page.SetViewportSizeAsync(DesktopWidth, DesktopHeight).Wait();
+                }
+            }
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK344_BiblicalTerms has completed!");
+        }
 
         /// <dokimiondate>1/2/26</dokimiondate>
         [Test]
@@ -9615,6 +9762,9 @@ namespace SFTests
         // This has been deprecated.
         /// <dokimiondate>4/8/25</dokimiondate>
         public void DOK337_DummyTestcase() { }
+
+        /// <dokimiondate>12/2/24</dokimiondate>
+        public void DOK338_DummyTestcase() { }
 
         /// <dokimiondate>12/2/24</dokimiondate>
         public void DOK339_DummyTestcase() { }
