@@ -8581,7 +8581,7 @@ namespace SFTests
 
         /// <dokimiondate>12/2/24</dokimiondate>
         [Test]
-        [Category("New")]
+        [Category("Daily")]
         public void DOK346_BadInternet()
         {
             // Was not in TestLodge
@@ -8642,6 +8642,84 @@ namespace SFTests
 
             Log("DOK346_BadInternet has completed!");
         }
+
+
+        /// <dokimiondate>1/9/26</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK347_LeavingBiblicalTermsTab()
+        {
+            // Was not in TestLodge
+            Log("In DOK347_LeavingBiblicalTermsTab...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("17.Navigate to the Settings page");
+            m_User.ClicksOn(PageCommon.Settings);
+            m_User.WaitsForUrl(SettingsPage.UrlSuffix);
+
+            Log("18.Select “Enable Biblical Terms” option in the Translate section");
+            m_User.ClicksOn(SettingsPage.EnableBiblicalTermsCheckbox);
+
+            Log("19.Navigate to the Edit & review page.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("20.Click plus ”+” tab, then select the options “Biblical Terms”.");
+            m_User.ClicksOn(TranslatePage.TargetAddTab);
+            m_User.ClicksOn(TranslatePage.BiblicalTermsChoice);
+
+            Log("21.Verify that the “Biblical Terms” data is loaded.");
+            m_User.WaitsForVisible(TranslatePage.BiblicalTermsTab);
+
+            Log("22.Navigate to the Overview page.");
+            m_User.QuickClicks(PageCommon.TranslateOverview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("23.Navigate to the Edit & review page.");
+            m_User.QuickClicks(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("24.Quickly Navigate to the Overview page.");
+            m_User.QuickClicks(PageCommon.TranslateOverview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("25.Verify that the no error dialog appears");
+            // Give error a chance to appear:
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            Assert.That(m_User.AsksIsVisible(PageCommon.ProjectErrorDialogTitle), Is.False, "Error should not show.");
+
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK347_LeavingBiblicalTermsTab has completed!");
+        }
+
 
         /// <dokimiondate>1/1/01</dokimiondate>
         [Test]
@@ -9226,10 +9304,10 @@ namespace SFTests
         /// <dokimiondate>8/15/25</dokimiondate>
         public void DOK099_DummyTestcase() { }
 
-        /// <dokimiondate>11/14/25</dokimiondate>
+        /// <dokimiondate>3/13/26</dokimiondate>
         public void DOK100_DummyTestcase() { }
 
-        /// <dokimiondate>11/14/25</dokimiondate>
+        /// <dokimiondate>3/13/26</dokimiondate>
         public void DOK101_DummyTestcase() { }
 
         // This has been deprecated.
@@ -9240,7 +9318,7 @@ namespace SFTests
         /// <dokimiondate>8/15/25</dokimiondate>
         public void DOK103_DummyTestcase() { }
 
-        /// <dokimiondate>11/21/25</dokimiondate>
+        /// <dokimiondate>3/13/26</dokimiondate>
         public void DOK104_DummyTestcase() { }
 
         // This has been deprecated.
@@ -9258,7 +9336,7 @@ namespace SFTests
         /// <dokimiondate>1/16/26</dokimiondate>
         public void DOK111_DummyTestcase() { }
 
-        /// <dokimiondate>11/14/25</dokimiondate>
+        /// <dokimiondate>3/13/26</dokimiondate>
         public void DOK112_DummyTestcase() { }
 
         // This has been deprecated.
@@ -9302,10 +9380,10 @@ namespace SFTests
         /// <dokimiondate>8/22/25</dokimiondate>
         public void DOK132_DummyTestcase() { }
 
-        /// <dokimiondate>11/14/25</dokimiondate>
+        /// <dokimiondate>3/13/26</dokimiondate>
         public void DOK133_DummyTestcase() { }
 
-        /// <dokimiondate>11/14/25</dokimiondate>
+        /// <dokimiondate>3/13/26</dokimiondate>
         public void DOK134_DummyTestcase() { }
 
         // This has been deprecated.
@@ -9316,7 +9394,7 @@ namespace SFTests
         /// <dokimiondate>8/22/25</dokimiondate>
         public void DOK136_DummyTestcase() { }
 
-        /// <dokimiondate>11/14/25</dokimiondate>
+        /// <dokimiondate>3/13/26</dokimiondate>
         public void DOK137_DummyTestcase() { }
 
         // This has been deprecated.

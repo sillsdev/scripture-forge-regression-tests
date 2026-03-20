@@ -123,20 +123,14 @@ namespace SFTests
                     m_User.ClicksOn(LoginPages.ParatextSubmitButton, null, options);
                     SFTests.Log($"Wait Paratext 'Accept' button to show.");
                     m_User.WaitsForVisible(LoginPages.ParatextAcceptButton);
-                    Thread.Sleep(TimeSpan.FromMilliseconds(500));
-                    //Thread.Sleep(TimeSpan.FromSeconds(5));
-                    //SFTests.Log("Determine if the Paratext 'Accept' button is visible");
-                    //if (m_User.AsksIsVisible(LoginPages.ParatextAcceptButton))
-                    {
-                        SFTests.Log("Click 'Accept'");
-                        // Just do actionability checks (attempt to fix clicking not taking effect)
-                        options.Trial = true;
-                        m_User.ClicksOn(LoginPages.ParatextAcceptButton, null, options);
-                        Thread.Sleep(TimeSpan.FromSeconds(2));
-                        // Now, do the actual click
-                        options.Trial = false;
-                        m_User.ClicksOn(LoginPages.ParatextAcceptButton, null, options);
-                    }
+                    SFTests.Log("Click 'Accept'");
+                    // Just do actionability checks (attempt to fix clicking not taking effect)
+                    options.Trial = true;
+                    m_User.ClicksOn(LoginPages.ParatextAcceptButton, null, options);
+                    Thread.Sleep(TimeSpan.FromSeconds(2));
+                    // Now, do the actual click
+                    options.Trial = false;
+                    m_User.ClicksOn(LoginPages.ParatextAcceptButton, null, options);
                     SFTests.Log($"Wait for url to contain {ProjectsPage.UrlSuffix}");
                     m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
                     Thread.Sleep(TimeSpan.FromSeconds(5));
