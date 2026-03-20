@@ -2582,37 +2582,52 @@ namespace SFTests
 
             Log("20.    Verify that the synchronization starts");
             // We need to wait for the actual project synching, not just the initial steps
-            m_User.WaitsFor(() =>
-            {
-                string headerText = m_User.GetsTextOf(SynchronizePage.ProgressDialogHeader);
-                return headerText.Contains("Scripture Forge Test Project1");
-            }, 300, "Wait for project name to show in progress");
+            m_User.WaitsFor(() => m_User.GetsTextOf(SynchronizePage.ProgressDialogStatus).Contains("Initializing"),
+                    300, "Wait for project name to show in progress");
+            //{
+            //    string headerText = m_User.GetsTextOf(SynchronizePage.ProgressDialogHeader);
+            //    return headerText.Contains("Scripture Forge Test Project1");
+            //}, 300, "Wait for project name to show in progress");
 
             Log("21.    Click on the Generate draft from the navigation drawer once the synchronization is started");
             m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
             m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
 
             Log("22.    Verify that the no error appeared");
-            Thread.Sleep(TimeSpan.FromSeconds(1));
+            // Give a chance to appear:
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            Assert.That(m_User.AsksIsVisible(PageCommon.ProjectErrorDialogTitle), Is.False, "Error should not show.");
 
             Log("23.    Click on the ‘Edit and Review’ from the navigation drawer");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
             m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("24.    Verify that the no error appeared");
-            Thread.Sleep(TimeSpan.FromSeconds(1));
+            // Give a chance to appear:
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            Assert.That(m_User.AsksIsVisible(PageCommon.ProjectErrorDialogTitle), Is.False, "Error should not show.");
 
             Log("25.    Click on the other pages from the navigation drawer");
-            m_User.ClicksOn(PageCommon.TranslateOverview);
-            Thread.Sleep(TimeSpan.FromSeconds(1));
-            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
-            Thread.Sleep(TimeSpan.FromSeconds(1));
-            m_User.ClicksOn(PageCommon.CommunityQandA);
-            Thread.Sleep(TimeSpan.FromSeconds(1));
-            m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
-            Thread.Sleep(TimeSpan.FromSeconds(1));
-
             Log("26.    Verify that the no error appeared");
+            m_User.ClicksOn(PageCommon.TranslateOverview);
+            // Give a chance to appear:
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            Assert.That(m_User.AsksIsVisible(PageCommon.ProjectErrorDialogTitle), Is.False, "Error should not show.");
+
+            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+            // Give a chance to appear:
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            Assert.That(m_User.AsksIsVisible(PageCommon.ProjectErrorDialogTitle), Is.False, "Error should not show.");
+
+            m_User.ClicksOn(PageCommon.CommunityQandA);
+            // Give a chance to appear:
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            Assert.That(m_User.AsksIsVisible(PageCommon.ProjectErrorDialogTitle), Is.False, "Error should not show.");
+
+            m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
+            // Give a chance to appear:
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            Assert.That(m_User.AsksIsVisible(PageCommon.ProjectErrorDialogTitle), Is.False, "Error should not show.");
 
             Log("27.    Click on the \"Sync with Paratext\" from the navigation menu.");
             LocatorClickOptions options = new() { Timeout = 600 * 1000 };

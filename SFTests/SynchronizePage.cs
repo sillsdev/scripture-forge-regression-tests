@@ -16,6 +16,7 @@ namespace SFTests
         public static string LastSyncTimestamp = "//mat-hint[@id='date-last-sync']";
         public static string SyncProgressBar = "//app-sync-progress";
         public static string ProgressDialogHeader = "//div[contains(@class,'sync-header')]/h3";
+        public static string ProgressDialogStatus = "//div[contains(@class,'sync-status')]";
         public static string SynchronizeMessage = "//mat-hint[@id='sync-message']";
         public static string SynchronizeSuccessMessage = "//div[contains(text(),'Successfully synchronized')]";
         public static string SynchronizeFailureMessage = "//*[@id='sync-failure-support-message']";
