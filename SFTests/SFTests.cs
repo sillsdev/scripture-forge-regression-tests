@@ -2581,20 +2581,16 @@ namespace SFTests
             m_User.QuickClicks(SynchronizePage.SynchronizeButton);
 
             Log("20.    Verify that the synchronization starts");
-            // We need to wait for the actual project synching, not just the initial steps
+            // We only wait for the very start of synchronization
             m_User.WaitsFor(() => m_User.GetsTextOf(SynchronizePage.ProgressDialogStatus).Contains("Initializing"),
-                    300, "Wait for project name to show in progress");
-            //{
-            //    string headerText = m_User.GetsTextOf(SynchronizePage.ProgressDialogHeader);
-            //    return headerText.Contains("Scripture Forge Test Project1");
-            //}, 300, "Wait for project name to show in progress");
+                    300, "Wait for sync to start.");
 
             Log("21.    Click on the Generate draft from the navigation drawer once the synchronization is started");
             m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
             m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
 
             Log("22.    Verify that the no error appeared");
-            // Give a chance to appear:
+            // Give error a chance to appear:
             Thread.Sleep(TimeSpan.FromSeconds(2));
             Assert.That(m_User.AsksIsVisible(PageCommon.ProjectErrorDialogTitle), Is.False, "Error should not show.");
 
@@ -2603,29 +2599,29 @@ namespace SFTests
             m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("24.    Verify that the no error appeared");
-            // Give a chance to appear:
+            // Give error a chance to appear:
             Thread.Sleep(TimeSpan.FromSeconds(2));
             Assert.That(m_User.AsksIsVisible(PageCommon.ProjectErrorDialogTitle), Is.False, "Error should not show.");
 
             Log("25.    Click on the other pages from the navigation drawer");
             Log("26.    Verify that the no error appeared");
             m_User.ClicksOn(PageCommon.TranslateOverview);
-            // Give a chance to appear:
+            // Give error a chance to appear:
             Thread.Sleep(TimeSpan.FromSeconds(2));
             Assert.That(m_User.AsksIsVisible(PageCommon.ProjectErrorDialogTitle), Is.False, "Error should not show.");
 
             m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
-            // Give a chance to appear:
+            // Give error a chance to appear:
             Thread.Sleep(TimeSpan.FromSeconds(2));
             Assert.That(m_User.AsksIsVisible(PageCommon.ProjectErrorDialogTitle), Is.False, "Error should not show.");
 
             m_User.ClicksOn(PageCommon.CommunityQandA);
-            // Give a chance to appear:
+            // Give error a chance to appear:
             Thread.Sleep(TimeSpan.FromSeconds(2));
             Assert.That(m_User.AsksIsVisible(PageCommon.ProjectErrorDialogTitle), Is.False, "Error should not show.");
 
             m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
-            // Give a chance to appear:
+            // Give error a chance to appear:
             Thread.Sleep(TimeSpan.FromSeconds(2));
             Assert.That(m_User.AsksIsVisible(PageCommon.ProjectErrorDialogTitle), Is.False, "Error should not show.");
 
