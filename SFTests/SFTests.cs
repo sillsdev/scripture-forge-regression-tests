@@ -5768,7 +5768,11 @@ namespace SFTests
             m_User.ClicksOn(PageCommon.Spanish);
 
             Log("15.    Verify that the UI has been changed to the selected language.");
-            // TODO
+            m_User.WaitsForVisible(PageCommon.TranslateOverviewSpanish);
+            m_User.WaitsForVisible(PageCommon.TranslateEditAndReviewSpanish);
+            m_User.WaitsForVisible(PageCommon.TranslateGenerateDraftSpanish);
+            m_User.WaitsForVisible(PageCommon.CommunityCheckingManageQuestionsSpanish);
+            m_User.WaitsForVisible(PageCommon.CommunityQandASpanish);
 
             Log("16.Click on the Overview page");
             m_User.ClicksOn(PageCommon.TranslateOverviewSpanish);
@@ -8950,6 +8954,73 @@ namespace SFTests
             TryToDeleteCurrentProject();
 
             Log("DOK353_HistoryTabWithOtherUiLanguage has completed!");
+        }
+
+
+        /// <dokimiondate>1/2/26</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK354_DeleteDuringSync()
+        {
+            // Was not in TestLodge
+            Log("In DOK354_DeleteDuringSync...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+
+            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/  ");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click on the \"Login with Paratext\" on the login page.");
+            Log("4.Enter the Paratext admin credentials and click \"Login\".");
+            Log("5.Verify that the admin user is logged in successfully.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("7.Click \"Connect\" on the project \"Project SIL\".");
+            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("10.Click on the “Connect” button");
+            Log("11.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true);
+
+            Log("12.Click on the “Sync with Paratext” from the navigation drawer.");
+            m_User.ClicksOn(PageCommon.Synchronize);
+
+            Log("13.Click on the “Sync with Paratext” button.");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+            m_User.QuickClicks(SynchronizePage.SynchronizeButton);
+
+            Log("14.Verify that the Synchronization starts successfully");
+            // We need to wait for the actual project synching, not just the initial steps
+            m_User.WaitsFor(() =>
+            {
+                string headerText = m_User.GetsTextOf(SynchronizePage.ProgressDialogHeader);
+                return headerText.Contains("Scripture Forge Test Project1");
+            }, 300, "Wait for project name to show in progress");
+
+            Log("15.Click on the Settings from the navigation drawer");
+            m_User.ClicksOn(PageCommon.Settings);
+
+            Log("16.Scroll down to the “Danger Zone” that appears bottom of the page.");
+            m_User.ScrollTo(SettingsPage.DeleteProjectButton);
+
+            Log("17.Verify that the “delete this project” button appears in invisible state.");
+            Log("18.Verify that the unable to click the “delete this project” button while sync is progress.");
+            Assert.That(m_User.AsksIsEnabled(SettingsPage.DeleteProjectButton), Is.False, "Delete button should be disabled.");
+
+            Log("19.Verify that the “delete this project” button appears in a clickable state after sync icon stopped spinning.");
+            m_User.WaitsForVisible(PageCommon.InactiveProgressBar,waitSeconds: 200);
+            m_User.WaitsFor(() => m_User.AsksIsEnabled(SettingsPage.DeleteProjectButton));
+
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK354_DeleteDuringSync has completed!");
         }
 
 
