@@ -8878,6 +8878,81 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>12/2/24</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK353_HistoryTabWithOtherUiLanguage()
+        {
+            // Was not in TestLodge
+            Log("In DOK353_HistoryTabWithOtherUiLanguage...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+
+            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/  ");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click on the \"Login with Paratext\" on the login page.");
+            Log("4.Enter the Paratext admin credentials and click \"Login\".");
+            Log("5.Verify that the admin user is logged in successfully.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("7.Click \"Connect\" on the project \"Project SIL\".");
+            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Select the DBL resources or any project as the Source project.");
+            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("11.Click on the “Connect” button");
+            Log("12.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("13.Click on the “Edit and Review” from the navigation drawer.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("14.Click on the “+” Add tab button");
+            m_User.ClicksOn(TranslatePage.TargetAddTab);
+
+            Log("15.Click on the History tab");
+            m_User.WaitsForVisible(TranslatePage.HistoryChoice);
+            m_User.ClicksOn(TranslatePage.HistoryChoice);
+
+            Log("16.Verify that the History tab is opened");
+            m_User.WaitsForVisible(TranslatePage.HistoryTab);
+
+            Log("17.Click on the UI change icon from the header");
+            m_User.ClicksOn(PageCommon.LanguageMenu);
+
+            Log("18.Select the UI to “French” ");
+            m_User.WaitsForVisible(PageCommon.Spanish);
+            m_User.ClicksOn(PageCommon.Spanish);
+
+            Log("19.Verify that UI of the webpage changed to the French");
+            m_User.WaitsForVisible(PageCommon.TranslateOverviewSpanish);
+            m_User.WaitsForVisible(PageCommon.TranslateEditAndReviewSpanish);
+            m_User.WaitsForVisible(PageCommon.TranslateGenerateDraftSpanish);
+            m_User.WaitsForVisible(PageCommon.CommunityCheckingManageQuestionsSpanish);
+            m_User.WaitsForVisible(PageCommon.CommunityQandASpanish);
+
+            Log("20.Verify that the History tab UI changed to the French UI");
+            string text = m_User.GetsTextOf(TranslatePage.ResourceShowDiffButtonLabel);
+            Assert.That(text, Contains.Substring("Ocultar los cambios"), "Button should have Spanish label");
+            text = m_User.GetsTextOf(TranslatePage.ResourceRevertButtonLabel);
+            Assert.That(text, Contains.Substring("Restaurar esta versión"), "Button should have Spanish label");
+
+            Log("    Restore the UI language to English");
+            SetUiLanguageToEnglish();
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK353_HistoryTabWithOtherUiLanguage has completed!");
+        }
+
+
         /// <dokimiondate>1/1/01</dokimiondate>
         [Test]
         [Category("Drafting")]

@@ -55,6 +55,9 @@ namespace SFTests
         public static string HistoryTab = "//mat-icon[text()='history']";
         public static string ResourceTab(string name) => $"//div[contains(text(),'{name}')]";
 
+        public static string ResourceShowDiffButtonLabel = "//button[contains(@class,'show-diff')]//span[@class='mdc-button__label']";
+        public static string ResourceRevertButtonLabel = "//button[contains(@class,'revert-history')]//span[@class='mdc-button__label']";
+
         public static string TabTooltipIdHolder(string pane, int tabNumber) => $"//div[@id='{pane}']//app-tab-header[{tabNumber}]/div";
         public static string ToolTipIdAttribute = "aria-describedby";
         public static string ToolTipLookup(string id) => $"//div[@id='{id}']";
