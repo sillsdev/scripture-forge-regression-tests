@@ -8794,6 +8794,90 @@ namespace SFTests
             Log("DOK350_SmallDisplay has completed!");
         }
 
+
+        /// <dokimiondate>1/2/26</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK351_BtWithNoBook()
+        {
+            // Was not in TestLodge
+            Log("In DOK351_BtWithNoBook...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Click on the \"Connect\" button.");
+            Log("15.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+
+            Log("16.Click on Settings");
+            m_User.ClicksOn(PageCommon.Settings);
+            m_User.WaitsForUrl(SettingsPage.UrlSuffix);
+
+            Log("17.Check the “ Enable Biblical Terms ” option");
+            m_User.ClicksOn(SettingsPage.EnableBiblicalTermsCheckbox);
+
+            Log("18.Click on the \"Edit & Review\" from the navigation menu.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("19.Select the book “Genesis” and Chapter 1 from the dropdown.");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
+
+            m_User.ClicksOn(TranslatePage.ChapterSelector);
+            m_User.ClicksOn(TranslatePage.SelectChapter(1));
+
+            Log("20.Click on Add tab icon “+” and open Biblical terms tab");
+            m_User.ClicksOn(TranslatePage.SourceAddTab);
+            m_User.ClicksOn(TranslatePage.BiblicalTermsChoice);
+
+            Log("21.Verify that the Biblical terms tab is opened");
+            m_User.WaitsForVisible(TranslatePage.BiblicalTermsTab);
+
+            Log("22.Close the “Biblical terms tab” by clicking on the close button(x)");
+            m_User.ClicksOn(TranslatePage.SourceCloseTab(2));
+
+            Log("23.Select the book(Eg: Song of 3 Young Men ) which does not have source book");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Song of 3 Young Men"));
+
+            m_User.ClicksOn(TranslatePage.ChapterSelector);
+            m_User.ClicksOn(TranslatePage.SelectChapter(1));
+
+            Log("24.Click on Add tab icon “+” and open Biblical terms tab");
+            m_User.ClicksOn(TranslatePage.SourceAddTab);
+            m_User.ClicksOn(TranslatePage.BiblicalTermsChoice);
+
+            Log("25.Verify that Biblical terms tab is opened");
+            m_User.WaitsForVisible(TranslatePage.BiblicalTermsTab);
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK351_BtWithNoBook has completed!");
+        }
+
+
         /// <dokimiondate>1/1/01</dokimiondate>
         [Test]
         [Category("Drafting")]
