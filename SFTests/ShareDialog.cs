@@ -26,6 +26,5 @@
         public static string EnglishUSChoice = "//span[contains(text(),'English (US)')]";
 
         public static string AppNotice = "//div[contains(@class,'mdc-dialog__container')]//app-notice";
-        public static string SnackBar = "//div[contains(@class, 'mdc-snackbar__label')]";
     }
 }

@@ -3249,9 +3249,9 @@ namespace SFTests
             m_User.ClicksOn(ShareDialog.CopyLinkButton);
 
             Log("Verify that the ‘Link Copied to the clipboard’ message appeared in the snackbar");
-            m_User.WaitsForVisible(ShareDialog.SnackBar);
+            m_User.WaitsForVisible(PageCommon.SnackBar);
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
-            string text = m_User.GetsTextOf(ShareDialog.SnackBar);
+            string text = m_User.GetsTextOf(PageCommon.SnackBar);
             Assert.That(text.Contains("Link copied to clipboard"));
 
             SFTests.Log("   Get link from clipboard");
@@ -6703,8 +6703,8 @@ namespace SFTests
             m_User.ClicksOn(UsersPage.SendButton);
 
             Log("18.Verify the message “An invitation email has been sent to “Email address” is displayed on the “snack bar”");
-            m_User.WaitsForVisible(UsersPage.SnackBar);
-            Assert.That(m_User.GetsTextOf(UsersPage.SnackBar), Contains.Substring("An invitation email has been sent"), "Invite sent message should be sent");
+            m_User.WaitsForVisible(PageCommon.SnackBar);
+            Assert.That(m_User.GetsTextOf(PageCommon.SnackBar), Contains.Substring("An invitation email has been sent"), "Invite sent message should be sent");
 
             Log("19.Verify the user’s status is displayed as “Awaiting response from “Email address” has added in the user’s list");
             m_User.WaitsFor(() => m_User.GetsTextOf(UsersPage.NewUserStatus).Contains("Awaiting response"));
@@ -6824,9 +6824,9 @@ namespace SFTests
             m_User.ClicksOn(ShareDialog.CopyLinkButton);
 
             Log("29.Verify that ‘Link copied to clipboard’ snackbar message appeared");
-            m_User.WaitsForVisible(ShareDialog.SnackBar);
+            m_User.WaitsForVisible(PageCommon.SnackBar);
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
-            string text = m_User.GetsTextOf(ShareDialog.SnackBar);
+            string text = m_User.GetsTextOf(PageCommon.SnackBar);
             Assert.That(text.Contains("Link copied to clipboard"));
 
             Log("     Get link from clipboard");
@@ -8941,9 +8941,9 @@ namespace SFTests
             m_User.WaitsForVisible(PageCommon.CommunityQandASpanish);
 
             Log("20.Verify that the History tab UI changed to the French UI");
-            string text = m_User.GetsTextOf(TranslatePage.ResourceShowDiffButtonLabel);
+            string text = m_User.GetsTextOf(TranslatePage.HistoryShowDiffButtonLabel);
             Assert.That(text, Contains.Substring("Ocultar los cambios"), "Button should have Spanish label");
-            text = m_User.GetsTextOf(TranslatePage.ResourceRevertButtonLabel);
+            text = m_User.GetsTextOf(TranslatePage.HistoryRevertButtonLabel);
             Assert.That(text, Contains.Substring("Restaurar esta versión"), "Button should have Spanish label");
 
             Log("    Restore the UI language to English");
@@ -9105,6 +9105,117 @@ namespace SFTests
             TryToDeleteCurrentProject();
 
             Log("DOK356_ResourceTabOnMobileUI has completed!");
+        }
+
+
+        /// <dokimiondate>12/2/24</dokimiondate>
+        [Test]
+        [Category("New")]
+        public void DOK360_RestoreVersionWhileOffline()
+        {
+            // Was not in TestLodge
+            Log("In DOK360_RestoreVersionWhileOffline...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+
+            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/  ");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click on the \"Login with Paratext\" on the login page.");
+            Log("4.Enter the Paratext admin credentials and click \"Login\".");
+            Log("5.Verify that the admin user is logged in successfully.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("7.Click \"Connect\" on the project \"Project SIL\".");
+            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Select the DBL resources or any project as the Source project.");
+            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("11.Click on the “Connect” button");
+            Log("12.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("13.Click on the “Edit and Review” from the navigation drawer.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("14.Select the book Genesis from the drop-down list");
+            m_User.ClicksOn(CheckingBookPage.BookDropdown);
+            m_User.ClicksOn(CheckingBookPage.SelectBook("Mark"));
+
+            m_User.ClicksOn(TranslatePage.ChapterSelector);
+            m_User.ClicksOn(TranslatePage.SelectChapter(3));
+
+            Log("15.Add some text to the verses");
+            // At least some of these Sleeps are necessary for the text to be
+            // correct when we read it back after the refresh.  I didn't take the 
+            // time to figure out which ones and for how long.  But these were 
+            // enough for the test to pass fairly consistently.
+            m_User.ClicksOn(TranslatePage.TargetVerseText(3, 1));
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+
+            // There might be existing text left over from a previous test, so clear it:
+            m_User.ClearTextOf(TranslatePage.TargetVerseText(3, 1));
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            m_User.PressKeysOn(TranslatePage.TargetVerseText(3, 1), "This is my text.");
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            m_User.ClearTextOf(TranslatePage.TargetVerseText(3, 2));
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            m_User.PressKeysOn(TranslatePage.TargetVerseText(3, 2), "This is more text for verse two.");
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            m_User.ClearTextOf(TranslatePage.TargetVerseText(3, 3));
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            m_User.PressKeysOn(TranslatePage.TargetVerseText(3, 3), "This is my final text for verse three.");
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            // Click somewhere else to indicate we are done with verse 3:
+            m_User.ClicksOn(TranslatePage.TargetVerseText(3, 4));
+
+            Log("16.Click on the “+” Add tab button");
+            m_User.ClicksOn(TranslatePage.SourceAddTab);
+
+            Log("17.Click on the History tab");
+            m_User.WaitsForVisible(TranslatePage.HistoryChoice);
+            m_User.ClicksOn(TranslatePage.HistoryChoice);
+
+            Log("18.Verify that the History tab is opened");
+            m_User.WaitsForVisible(TranslatePage.HistoryTab);
+
+            Log("19.Verify that the “Show / Hide changes” and “Restore to this version” button appears");
+            m_User.WaitsForVisible(TranslatePage.HistoryShowDiffButtonLabel);
+            m_User.WaitsForVisible(TranslatePage.HistoryRevertButtonLabel);
+
+            Log("20.Turn off the internet connection");
+            m_Context.SetOfflineAsync(true).Wait();
+
+            Log("21.Verify that the offline symbol appears on the avatar");
+            m_User.WaitsForVisible(PageCommon.OfflineIcon);
+
+            Log("22.Click on the “Restore to this version”");
+            m_User.ClicksOn(TranslatePage.HistoryRevertButtonLabel);
+
+            Log("23.Verify that the snack bar appeared with a message as “Please connect to the internet to restore this version.”");
+            m_User.WaitsForVisible(PageCommon.SnackBar);
+            string message = m_User.GetsTextOf(PageCommon.SnackBar);
+            Assert.That(message, Contains.Substring("Please connect to the internet"), "Correct message should appear.");
+
+            Log("   Reconnect the internet connection.");
+            m_Context.SetOfflineAsync(false).Wait();
+
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK360_RestoreVersionWhileOffline has completed!");
         }
 
 

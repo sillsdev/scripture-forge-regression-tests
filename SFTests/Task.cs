@@ -557,9 +557,9 @@ namespace SFTests
             m_User.ClicksOn(ShareDialog.CopyLinkButton);
 
             SFTests.Log("  j. Verify that the snackbar message appears: \"Link copied to clipboard\"");
-            m_User.WaitsForVisible(ShareDialog.SnackBar);
+            m_User.WaitsForVisible(PageCommon.SnackBar);
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
-            string text = m_User.GetsTextOf(ShareDialog.SnackBar);
+            string text = m_User.GetsTextOf(PageCommon.SnackBar);
             Assert.That(text.Contains("Link copied to clipboard"));
 
             SFTests.Log("  k. Get link from clipboard");

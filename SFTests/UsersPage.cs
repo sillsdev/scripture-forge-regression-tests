@@ -34,8 +34,6 @@ namespace SFTests
         public static string SendButton = "//*[@id='send-btn']";
         public static string SendButtonLabel = SendButton + "//*[contains(@class,'mdc-button__label')]";
 
-        public static string SnackBar = "//simple-snack-bar/div";
-
         public static string ShareLinkButton = "//app-share-button";
         public static string ShareLinkButtonLabel = ShareLinkButton + "//*[contains(@class,'mdc-button__label')]";
         public static string RemoveUserButton(int row) => $"//tr[{row}]//button";

@@ -82,6 +82,7 @@ namespace SFTests
         public static string TryAgainButton = "//*[contains(text(),'Try Again')]";
         public static string ShowDetailsButton = "//a[text()='Show details']";
         public static string CloseErrorButton = "//ng-component//*[contains(text(), 'Close')]";
+        public static string SnackBar = "//div[contains(@class, 'mdc-snackbar__label')]";
 
         // "Page not found" items:
         static public string PageNotFound = "//h1[contains(text(),'Page not found')]";
