@@ -3604,7 +3604,6 @@ namespace SFTests
             m_User.ClicksOn(TranslatePage.OpenResourceTabSelector(1));
 
             Log("Verify that the resource is selected in the input field");
-            resourceName = m_User.GetsTextOf(TranslatePage.OpenResourceTabInput);
             resourceName = m_User.GetsInputValueOf(TranslatePage.OpenResourceTabInput);
             Assert.That(resourceName, Contains.Substring("EasyEnglish Bible"), "Right resource is selected.");
 
@@ -9021,6 +9020,91 @@ namespace SFTests
             TryToDeleteCurrentProject();
 
             Log("DOK354_DeleteDuringSync has completed!");
+        }
+
+
+        /// <dokimiondate>12/2/24</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK356_ResourceTabOnMobileUI()
+        {
+            // Was not in TestLodge
+            Log("In DOK356_ResourceTabOnMobileUI...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+
+            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/  ");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click on the \"Login with Paratext\" on the login page.");
+            Log("4.Enter the Paratext admin credentials and click \"Login\".");
+            Log("5.Verify that the admin user is logged in successfully.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("7.Click \"Connect\" on the project \"Project SIL\".");
+            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Select the DBL resources or any project as the Source project.");
+            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("11.Click on the “Connect” button");
+            Log("12.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("13.Click on the Edit and Review from the navigation drawer");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("14.Click on the “+” Add tab button");
+            m_User.ClicksOn(TranslatePage.TargetAddTab);
+
+            Log("15.Click on the “Resources” tab");
+            m_User.ClicksOn(TranslatePage.ResourceChoice);
+
+            Log("16.Verify that the resources dialog box is opened");
+            m_User.WaitsForVisible(TranslatePage.OpenResourceTabTitle);
+
+            Log("17.Select the resources in the resource field");
+            m_User.ClicksOn(TranslatePage.OpenResourceTabDropdown);
+            m_User.WaitsForVisible(TranslatePage.OpenResourceTabSelector(1));
+            m_User.SetsTextOfTo(TranslatePage.OpenResourceTabInput, "EASY");
+            string resourceName = m_User.GetsTextOf(TranslatePage.OpenResourceTabSelector(1));
+            Assert.That(resourceName, Contains.Substring("EasyEnglish Bible"), "Right resource shows at top of list.");
+            m_User.ClicksOn(TranslatePage.OpenResourceTabSelector(1));
+            resourceName = m_User.GetsInputValueOf(TranslatePage.OpenResourceTabInput);
+            Assert.That(resourceName, Contains.Substring("EasyEnglish Bible"), "Right resource is selected.");
+
+            Log("18.Click on the Select button");
+            m_User.ClicksOn(TranslatePage.OpenResourceTabSelectButton);
+
+            Log("19.Verify that the Resource tab is opened with the resource name as tab name");
+            m_User.WaitsForVisible(TranslatePage.ResourceTab("EASY"));
+
+            Log("20.Switch to the mobile UI");
+            m_Page.SetViewportSizeAsync(MobileWidth, MobileHeight).Wait();
+            m_User.WaitsForVisible(TranslatePage.ResourceTab("EASY"));
+
+            Log("21.Verify that the tab on the pixels from 350px to 950px");
+            for (int height = 350; height <= 950; height += 50)
+            {
+                Log("22.Verify that the UI does not break on any dimensions");
+                m_Page.SetViewportSizeAsync(MobileWidth, height).Wait();
+                m_User.WaitsForVisible(TranslatePage.ResourceTab("EASY"));
+                // Give error a chance to appear:
+                Thread.Sleep(TimeSpan.FromSeconds(2));
+                Assert.That(m_User.AsksIsVisible(PageCommon.ProjectErrorDialogTitle), Is.False, "Error should not show.");
+            }
+
+            Log("       Restore the ViewPort to desktop dimensions.");
+            m_Page.SetViewportSizeAsync(DesktopWidth, DesktopHeight).Wait();
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK356_ResourceTabOnMobileUI has completed!");
         }
 
 
