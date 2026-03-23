@@ -74,6 +74,7 @@ namespace SFTests
         public static string ChapterNumberText = "//usx-chapter/span";
         public static string SourceVerseText(int chapter, int verse) => SourcePane + $"//app-tab-body[@class='active']//usx-segment[@data-segment = 'verse_{chapter}_{verse}']";
         public static string TargetVerseText(int chapter, int verse) => TargetPane + $"//app-tab-body[@class='active']//usx-segment[@data-segment = 'verse_{chapter}_{verse}']";
+        public static string TargetSegment(string segment) => TargetPane + $"//app-tab-body[@class='active']//usx-segment[@data-segment = '{segment}']";
         public static string TargetVerseText(int chapter, string verse) => TargetPane + $"//app-tab-body[@class='active']//usx-segment[contains(@data-segment, 'verse_{chapter}_{verse}')]";
         public static string SourceVerseNote(int chapter, int verse, int note=1) => SourceVerseText(chapter, verse) + $"//display-note[{note}]";
         public static string TargetVerseNote(int chapter, int verse, int note=1) => TargetVerseText(chapter, verse) + $"//display-note[{note}]";

@@ -9110,7 +9110,7 @@ namespace SFTests
 
         /// <dokimiondate>12/2/24</dokimiondate>
         [Test]
-        [Category("New")]
+        [Category("Daily")]
         public void DOK360_RestoreVersionWhileOffline()
         {
             // Was not in TestLodge
@@ -9216,6 +9216,79 @@ namespace SFTests
             TryToDeleteCurrentProject();
 
             Log("DOK360_RestoreVersionWhileOffline has completed!");
+        }
+
+
+        /// <dokimiondate>1/2/26</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK366_EditorHighlighting()
+        {
+            // Was not in TestLodge
+            Log("In DOK366_EditorHighlighting...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("17.Click on the \"Edit & Review\" from the navigation menu.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("18.Click the book “Genesis” and “chapter 1” from the drop-down menu");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("John"));
+
+            m_User.ClicksOn(TranslatePage.ChapterSelector);
+            m_User.ClicksOn(TranslatePage.SelectChapter(2));
+
+            Log("19.Click on a verse with a section heading in the target project.");
+            m_User.ClicksOn(TranslatePage.TargetVerseText(2, 2));
+
+            Log("20.Verify that the respective verse is highlighted in the source project.");
+            string attribute = m_User.GetsAttributeOf(TranslatePage.SourceVerseText(2, 2), "class");
+            Assert.That(attribute, Contains.Substring("highlight-segment"));
+
+            Log("21.Click on the verse 1 in the target Project");
+            m_User.ClicksOn(TranslatePage.TargetVerseText(2, 1));
+
+            Log("22.Verify that the respective verse is highlighted in the source project.");
+            attribute = m_User.GetsAttributeOf(TranslatePage.SourceVerseText(2, 1), "class");
+            Assert.That(attribute, Contains.Substring("highlight-segment"));
+
+            Log("23.Click on any white box in the Target project.");
+            m_User.ClicksOn(TranslatePage.TargetSegment("s1_1"));
+
+            Log("24.Verify that the USFM description is appeared");
+            string description = m_User.GetsAttributeOf(TranslatePage.TargetSegment("s1_1"), "data-style-description");
+            Assert.That(description, Contains.Substring("s1 - Heading - Section Level 1"), "Description is correct.");
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK366_EditorHighlighting has completed!");
         }
 
 
@@ -10453,6 +10526,33 @@ namespace SFTests
 
         /// <dokimiondate>1/2/26</dokimiondate>
         public void DOK359_DummyTestcase() { }
+
+        /// <dokimiondate>11/21/25</dokimiondate>
+        public void DOK361_DummyTestcase() { }
+
+        /// <dokimiondate>3/13/26</dokimiondate>
+        public void DOK362_DummyTestcase() { }
+
+        /// <dokimiondate>11/21/25</dokimiondate>
+        public void DOK363_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>8/3/25</dokimiondate>
+        public void DOK364_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>8/29/25</dokimiondate>
+        public void DOK365_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>1/2/26</dokimiondate>
+        public void DOK367_DummyTestcase() { }
+
+        /// <dokimiondate>12/8/24</dokimiondate>
+        public void DOK368_DummyTestcase() { }
+
+        /// <dokimiondate>12/8/24</dokimiondate>
+        public void DOK369_DummyTestcase() { }
 
 
 
