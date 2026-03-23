@@ -8721,6 +8721,79 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>12/2/24</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK350_SmallDisplay()
+        {
+            // Was not in TestLodge
+            Log("In DOK350_SmallDisplay...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+
+            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/  ");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click on the \"Login with Paratext\" on the login page.");
+            Log("4.Enter the Paratext admin credentials and click \"Login\".");
+            Log("5.Verify that the admin user is logged in successfully.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("7.Click \"Connect\" on the project \"Project SIL\".");
+            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Select the DBL resources or any project as the Source project.");
+            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("11.Click on the “Connect” button");
+            Log("12.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("13.Navigate to the Settings page.");
+            m_User.ClicksOn(PageCommon.Settings);
+            m_User.WaitsForUrl(SettingsPage.UrlSuffix);
+
+            Log("14.Click the checkbox to enable Biblical Terms.");
+            m_User.ClicksOn(SettingsPage.EnableBiblicalTermsCheckbox);
+
+            Log("15.Navigate to the Edit & Review page.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("16.Click the “+” icon for the Biblical Terms.");
+            m_User.ClicksOn(TranslatePage.SourceAddTab);
+            m_User.ClicksOn(TranslatePage.BiblicalTermsChoice);
+
+            Log("17.Verify that the three tabs(Source, Target, Biblical Terms) are open.");
+            m_User.WaitsForVisible(TranslatePage.SourceProjectTab);
+            m_User.WaitsForVisible(TranslatePage.TargetProjectTab);
+            m_User.WaitsForVisible(TranslatePage.BiblicalTermsTab);
+
+            Log("18.Right - click and choose the “Inspect” option.");
+            Log("19.Click the icon to toggle the device toolbar(Ctrl + Shift + M).");            
+            Log("20.Adjust the screen to a small viewport(575px or less).");
+            m_Page.SetViewportSizeAsync(MobileWidth, 575).Wait();
+
+            Log("21.Click the refresh icon or press F5 in your browser.");
+            m_User.RefreshesPage();
+
+            Log("22.Verify that no error dialog box appears.");
+            // Give error a chance to appear:
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            Assert.That(m_User.AsksIsVisible(PageCommon.ProjectErrorDialogTitle), Is.False, "Error should not show.");
+
+            Log("       Restore the ViewPort to desktop dimensions.");
+            m_Page.SetViewportSizeAsync(DesktopWidth, DesktopHeight).Wait();
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK350_SmallDisplay has completed!");
+        }
+
         /// <dokimiondate>1/1/01</dokimiondate>
         [Test]
         [Category("Drafting")]
@@ -9940,6 +10013,21 @@ namespace SFTests
 
         /// <dokimiondate>1/9/26</dokimiondate>
         public void DOK349_DummyTestcase() { }
+
+        /// <dokimiondate>1/2/26</dokimiondate>
+        public void DOK352_DummyTestcase() { }
+
+        /// <dokimiondate>1/2/26</dokimiondate>
+        public void DOK355_DummyTestcase() { }
+
+        /// <dokimiondate>1/2/26</dokimiondate>
+        public void DOK357_DummyTestcase() { }
+
+        /// <dokimiondate>1/2/26</dokimiondate>
+        public void DOK358_DummyTestcase() { }
+
+        /// <dokimiondate>1/2/26</dokimiondate>
+        public void DOK359_DummyTestcase() { }
 
 
 
