@@ -78,12 +78,22 @@ namespace SFTests
         public static string TargetVerseNote(int chapter, string verse, int note = 1) => TargetVerseText(chapter, verse) + $"//display-note[{note}]";
         public static string TargetSfmSegment(string id) => TargetPane + $"//usx-segment[@data-segment='{id}']";
 
-        // Adding comments:
+        // Adding comments to Scripture text:
         public static string AddCommentButton = "//mat-icon[text()='add_comment']/ancestor::button";
+
+        // These work for comments in Scripture text and notes in Biblical Terms:
+        public static string AddCommentDialogTitle = "//h1";
         public static string AddCommentLabel = "//mat-label[text()='Your comment']";
         public static string AddCommentTextArea = "//textarea";
-        public static string AddCommentCloseButton = "//button[contains(@class,'close-button')]";
-        public static string AddCommentSaveButton = "//mat-button-toggle/button";
+        public static string CommentCloseButton = "//mat-dialog-actions//button[contains(@class,'close-button')]";
+        public static string CommentSaveButton = "//mat-dialog-actions//mat-button-toggle[contains(@class,'save-button')]";
+        public static string CommentSaveOptionsButton = "//mat-dialog-actions//mat-button-toggle[contains(@class,'save-options-trigger')]";
+        public static string CommentSaveAndResolveButton = "//*[text() = 'Save and resolve']";
+        public static string CommentEditButton = "//button[contains(@class,'edit-button')]";
+        public static string CommentDeleteButton = "//button[contains(@class,'delete-button')]";
+        public static string CommentStateIcon = "//div[@class='note']//img";
+        public static string CommentTimeStamp = "//*[@class='date-created']";
+        public static string NoteText(int note) => $"//div[@class='note'][{note}]//div[@class='note-content']";
 
         // This is in the popup when clicking on the VerseNote in the text:
         public static string NotesDialog = "//mat-dialog-content";
@@ -142,9 +152,6 @@ namespace SFTests
         public static string EditButtonText(int row) => BiblicalTermsTable + $"/tr[{row}]/td[{ActionColumn}]/button[2]/mat-icon";
 
         // Biblical Terms Notes Dialog:
-        public static string DialogTitle = "//h1";
-        public static string NoteText = "//div[contains(@class,'note-content-and-actions')]/div";
-        public static string CloseButton = "//mat-dialog-actions//button[contains(@class,'close-button')]";
 
         // History tab
         public static string HistoryChooser = "//app-history-chooser//mat-select";

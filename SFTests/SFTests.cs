@@ -1982,7 +1982,7 @@ namespace SFTests
             m_User.SetsTextOfTo(TranslatePage.AddCommentTextArea, "This is my comment on verse 1");
 
             Log("61.    Click on the Save button");
-            m_User.ClicksOn(TranslatePage.AddCommentSaveButton);
+            m_User.ClicksOn(TranslatePage.CommentSaveButton);
 
             Log("62.    Verify that the SF note (star) icon appeared in verse 1");
             m_User.WaitsForVisible(TranslatePage.TargetVerseNote(1, 1));
@@ -2001,7 +2001,7 @@ namespace SFTests
             m_User.WaitsForVisible(TranslatePage.AddCommentLabel);
 
             Log("66.    Close the note dialog by clicking the “Close” button");
-            m_User.ClicksOn(TranslatePage.AddCommentCloseButton);
+            m_User.ClicksOn(TranslatePage.CommentCloseButton);
 
             Log("67.    Click on the verse 3");
             m_User.ClicksOn(TranslatePage.TargetVerseText(1, 3));
@@ -2020,7 +2020,7 @@ namespace SFTests
             m_User.ClicksOn(TranslatePage.AddCommentButton);
             m_User.WaitsForVisible(TranslatePage.AddCommentLabel);
             m_User.SetsTextOfTo(TranslatePage.AddCommentTextArea, "This is my comment on verse 7");
-            m_User.ClicksOn(TranslatePage.AddCommentSaveButton);
+            m_User.ClicksOn(TranslatePage.CommentSaveButton);
             m_User.WaitsForVisible(TranslatePage.TargetVerseNote(1, 7));
 
             Log("       Add a comment on verse 11");
@@ -2029,7 +2029,7 @@ namespace SFTests
             m_User.ClicksOn(TranslatePage.AddCommentButton);
             m_User.WaitsForVisible(TranslatePage.AddCommentLabel);
             m_User.SetsTextOfTo(TranslatePage.AddCommentTextArea, "This is my comment on verse 11");
-            m_User.ClicksOn(TranslatePage.AddCommentSaveButton);
+            m_User.ClicksOn(TranslatePage.CommentSaveButton);
             m_User.WaitsForVisible(TranslatePage.TargetVerseNote(1, 11));
 
             Log("       Add a comment on verse 15");
@@ -2038,14 +2038,14 @@ namespace SFTests
             m_User.ClicksOn(TranslatePage.AddCommentButton);
             m_User.WaitsForVisible(TranslatePage.AddCommentLabel);
             m_User.SetsTextOfTo(TranslatePage.AddCommentTextArea, "This is my comment on verse 15");
-            m_User.ClicksOn(TranslatePage.AddCommentSaveButton);
+            m_User.ClicksOn(TranslatePage.CommentSaveButton);
             m_User.WaitsForVisible(TranslatePage.TargetVerseNote(1, 15));
 
             Log("70.    Click any one of the three notes");
             m_User.ClicksOn(TranslatePage.TargetVerseNote(1, 11));
             m_User.WaitsForVisible(TranslatePage.AddCommentLabel);
             Log("       Close the note dialog by clicking the “Close” button");
-            m_User.ClicksOn(TranslatePage.AddCommentCloseButton);
+            m_User.ClicksOn(TranslatePage.CommentCloseButton);
 
             Log("71.    Verify that only the selected note's verse number is highlighted");
             attribute = m_User.GetsAttributeOf(TranslatePage.TargetVerseText(1, 11), "class");
@@ -2130,7 +2130,7 @@ namespace SFTests
             m_User.SetsTextOfTo(TranslatePage.AddCommentTextArea, "This is my comment on verse 3");
 
             Log("26.    Click on the Save button");
-            m_User.ClicksOn(TranslatePage.AddCommentSaveButton);
+            m_User.ClicksOn(TranslatePage.CommentSaveButton);
 
             Log("27.    Verify that the SF note icon appeared at the beginning of the verse 3");
             m_User.WaitsForVisible(TranslatePage.TargetVerseNote(1, 3));
@@ -2202,7 +2202,7 @@ namespace SFTests
             m_User2.SetsTextOfTo(TranslatePage.AddCommentTextArea, "This is my comment on verse 5");
 
             Log("50.    Click on the Save button");
-            m_User2.ClicksOn(TranslatePage.AddCommentSaveButton);
+            m_User2.ClicksOn(TranslatePage.CommentSaveButton);
 
             Log("51.    Verify that SF note is created by Commenter user");
             m_User2.WaitsForVisible(TranslatePage.TargetVerseNote(1, 5));
@@ -2704,7 +2704,7 @@ namespace SFTests
             m_User.SetsTextOfTo(TranslatePage.AddCommentTextArea, "I have a query.");
 
             Log("24.Click on the Save button");
-            m_User.ClicksOn(TranslatePage.AddCommentSaveButton);
+            m_User.ClicksOn(TranslatePage.CommentSaveButton);
 
             Log("25.Verify that the SF note(star icon) appeared on the 1st verse");
             m_User.WaitsForVisible(TranslatePage.TargetVerseNote(1, 1));
@@ -2834,7 +2834,7 @@ namespace SFTests
             m_User.SetsTextOfTo(TranslatePage.AddCommentTextArea, myComment);
 
             Log("Click on the Save button.");
-            m_User.ClicksOn(TranslatePage.AddCommentSaveButton);
+            m_User.ClicksOn(TranslatePage.CommentSaveButton);
 
             Log("Verify that the SF note is added to the verse.");
             m_User.WaitsForVisible(TranslatePage.TargetVerseNote(7, "1(1)"));
@@ -3044,7 +3044,7 @@ namespace SFTests
             m_User2.SetsTextOfTo(TranslatePage.AddCommentTextArea, "I have a query in < SF project >");
 
             Log("38.Click on the ‘Save’ button");
-            m_User2.ClicksOn(TranslatePage.AddCommentSaveButton);
+            m_User2.ClicksOn(TranslatePage.CommentSaveButton);
 
             Log("39.Verify that the SF note(star) icon appeared without any error");
             m_User2.WaitsForVisible(TranslatePage.TargetVerseNote(3, 1));
@@ -6019,13 +6019,13 @@ namespace SFTests
             m_User.ClicksOn(TranslatePage.TargetVerseNote(5, 1, 1));
             m_User.WaitsForVisible(TranslatePage.NotesDialog);
             m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.NoteTextText).Contains("Note 1 with flag."));
-            m_User.ClicksOn(TranslatePage.CloseButton);
+            m_User.ClicksOn(TranslatePage.CommentCloseButton);
             m_User.WaitsFor(() => m_User.AsksIsVisible(TranslatePage.NotesDialog) == false);
 
             m_User.ClicksOn(TranslatePage.TargetVerseNote(5, 2, 1));
             m_User.WaitsForVisible(TranslatePage.NotesDialog);
             m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.NoteTextText).Contains("Note 2 with label icon."));
-            m_User.ClicksOn(TranslatePage.CloseButton);
+            m_User.ClicksOn(TranslatePage.CommentCloseButton);
             m_User.WaitsFor(() => m_User.AsksIsVisible(TranslatePage.NotesDialog) == false);
 
             Log("     Delete the project.");
@@ -8256,15 +8256,15 @@ namespace SFTests
             m_User.ClicksOn(TranslatePage.NotesButton(row));
 
             Log("23. Verify that the “Biblical Term” note dialog appeared");
-            m_User.WaitsForVisible(TranslatePage.DialogTitle);
+            m_User.WaitsForVisible(TranslatePage.AddCommentDialogTitle);
 
             Log("23. Verify that the comment added in the PT appeared in the note dialog ");
-            m_User.WaitsForVisible(TranslatePage.NoteText);
-            string note = m_User.GetsTextOf(TranslatePage.NoteText);
+            m_User.WaitsForVisible(TranslatePage.NoteText(1));
+            string note = m_User.GetsTextOf(TranslatePage.NoteText(1));
             Assert.That(note.Contains("This is a comment on the word \"God\""));
 
             Log("   Close the dialog");
-            m_User.ClicksOn(TranslatePage.CloseButton);
+            m_User.ClicksOn(TranslatePage.CommentCloseButton);
 
             Log("Clean-up Steps:");
             Log("     Delete the project.");
@@ -9500,9 +9500,9 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/20/24</dokimiondate>
+        /// <dokimiondate>1/29/25</dokimiondate>
         [Test]
-        [Category("New")]
+        [Category("Daily")]
         public void DOK373_BiblicalTermsWhenDisconnected()
         {
             // Was not in TestLodge
@@ -9588,6 +9588,153 @@ namespace SFTests
 
             Log("DOK373_BiblicalTermsWhenDisconnected has completed!");
         }
+
+
+        /// Broken: I can't figure out how to delete all the comments
+        /// from a biblical term.
+        /// <dokimiondate>1/2/26</dokimiondate>
+        [Test]
+        [Category("Broken")]
+        public void DOK378_CommentIcons()
+        {
+            // Was not in TestLodge
+            Log("In DOK378_CommentIcons...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+
+            Log("17.Click on the Settings page.");
+            m_User.ClicksOn(PageCommon.Settings);
+            m_User.WaitsForUrl(SettingsPage.UrlSuffix);
+
+            Log("18.Check the “Enable Biblical Terms” checkbox.");
+            m_User.SetCheckedState(SettingsPage.EnableBiblicalTermsCheckbox, true);
+
+            Log("19.Click on the “Edit and Review” from the Navigation bar.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("20.Click on the Add tab “+” button.");
+            m_User.ClicksOn(TranslatePage.TargetAddTab);
+
+            Log("21.Verify that the “Biblical Terms” tab is present.");
+            m_User.WaitsForVisible(TranslatePage.BiblicalTermsChoice);
+
+            Log("22.Click on the “Biblical Terms”.");
+            m_User.ClicksOn(TranslatePage.BiblicalTermsChoice);
+
+            Log("23.Verify that the “Biblical Terms” tab is opened.");
+            m_User.WaitsForVisible(TranslatePage.BiblicalTermsTab);
+
+            Log("24.Verify that the notes icon is available");
+            m_User.WaitsForVisible(TranslatePage.NotesButtonText(1));
+
+            Log("25.Click on the Notes icon");
+            m_User.ClicksOn(TranslatePage.NotesButtonText(1));
+
+            Log("26.Verify that the Biblical Terms comment dialog box is opened");
+            m_User.WaitsForVisible(TranslatePage.AddCommentDialogTitle);
+
+            Log("27.Enter a text comment and click save");
+            string myComment = "This is my comment.";
+            m_User.SetsTextOfTo(TranslatePage.AddCommentTextArea, myComment);
+            m_User.ClicksOn(TranslatePage.CommentSaveButton);
+
+            Log("28.Click on the Notes icon again");
+            m_User.ClicksOn(TranslatePage.NotesButtonText(1));
+
+            Log("29.Verify that the previously added comment is present");
+            string sfComment = m_User.GetsTextOf(TranslatePage.NoteText(1));
+            Assert.That(sfComment, Is.EqualTo(myComment), "Comment should match.");
+
+            Log("30.Verify that the timestamp and to -do icon(small blue icon near time stamp) is present");
+            m_User.WaitsForVisible(TranslatePage.CommentTimeStamp);
+            m_User.WaitsForVisible(TranslatePage.CommentStateIcon);
+            string icon = m_User.GetsAttributeOf(TranslatePage.CommentStateIcon, "src");
+            Assert.That(icon, Contains.Substring("biblicalterm1.png"), "Note has correct icon.");
+
+            Log("31.Verify that the edit icon and delete icon is present");
+            m_User.WaitsForVisible(TranslatePage.CommentEditButton);
+            m_User.WaitsForVisible(TranslatePage.CommentDeleteButton);
+
+            Log("32.Click on the Edit icon");
+            m_User.ClicksOn(TranslatePage.CommentEditButton);
+
+            Log("33.Edit the text comment");
+            myComment = "My changed comment";
+            m_User.SetsTextOfTo(TranslatePage.AddCommentTextArea, myComment);
+
+            Log("34.Click on the “Save and Resolve” button by clicking the arrow button near save button");
+            m_User.ClicksOn(TranslatePage.CommentSaveOptionsButton);
+            m_User.ClicksOn(TranslatePage.CommentSaveAndResolveButton);
+            m_User.ClicksOn(TranslatePage.CommentSaveButton);
+
+            Log("35.Click on the Notes icon");
+            m_User.ClicksOn(TranslatePage.NotesButtonText(1));
+
+            Log("36.Verify that the edited text comment is present");
+            sfComment = m_User.GetsTextOf(TranslatePage.NoteText(1));
+            Assert.That(sfComment, Is.EqualTo(myComment), "Comment should match.");
+
+            Log("37.Verify that the resolve icon(small icon near time stamp) is present");
+            icon = m_User.GetsAttributeOf(TranslatePage.CommentStateIcon, "src");
+            Assert.That(icon, Contains.Substring("biblicalterm5.png"), "Note has correct icon.");
+
+            Log("38.Click on the Edit icon");
+            m_User.ClicksOn(TranslatePage.CommentEditButton);
+
+            Log("39.Edit a text comment and click save button");
+            myComment = "My final comment";
+            m_User.SetsTextOfTo(TranslatePage.AddCommentTextArea, myComment);
+            m_User.ClicksOn(TranslatePage.CommentSaveButton);
+
+            Log("40.Click on the Notes icon");
+            m_User.ClicksOn(TranslatePage.NotesButtonText(1));
+
+            Log("41.Verify that the edited comment is present");
+            sfComment = m_User.GetsTextOf(TranslatePage.NoteText(1));
+            Assert.That(sfComment, Is.EqualTo(myComment), "Comment should match.");
+
+            Log("42.Verify that the resolve icon is replaced with to -do icon");
+            icon = m_User.GetsAttributeOf(TranslatePage.CommentStateIcon, "src");
+            Assert.That(icon, Contains.Substring("biblicalterm1.png"), "Note has correct icon.");
+
+            Log("   Close the dialog");
+            m_User.ClicksOn(TranslatePage.CommentCloseButton);
+
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK378_CommentIcons has completed!");
+        }
+
+
+
 
 
         /// <dokimiondate>1/1/01</dokimiondate>
@@ -10867,6 +11014,8 @@ namespace SFTests
         /// <dokimiondate>8/29/25</dokimiondate>
         public void DOK376_DummyTestcase() { }
 
+        /// <dokimiondate>1/27/25</dokimiondate>
+        public void DOK377_DummyTestcase() { }
 
 
 
