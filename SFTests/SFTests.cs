@@ -2592,7 +2592,7 @@ namespace SFTests
             Log("22.    Verify that the no error appeared");
             // Give error a chance to appear:
             Thread.Sleep(TimeSpan.FromSeconds(2));
-            Assert.That(m_User.AsksIsVisible(PageCommon.ProjectErrorDialogTitle), Is.False, "Error should not show.");
+            Assert.That(m_User.AsksIsVisible(PageCommon.ProjectErrorDialogTitle), Is.False, "Error should not show.  See Jira SF-3501.");
 
             Log("23.    Click on the ‘Edit and Review’ from the navigation drawer");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
@@ -9497,6 +9497,96 @@ namespace SFTests
             TryToDeleteCurrentProject();
 
             Log("DOK372_HighlightAfterRestoreHistory has completed!");
+        }
+
+
+        /// <dokimiondate>12/20/24</dokimiondate>
+        [Test]
+        [Category("New")]
+        public void DOK373_BiblicalTermsWhenDisconnected()
+        {
+            // Was not in TestLodge
+            Log("In DOK373_BiblicalTermsWhenDisconnected...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+
+            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/  ");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click on the \"Login with Paratext\" on the login page.");
+            Log("4.Enter the Paratext admin credentials and click \"Login\".");
+            Log("5.Verify that the admin user is logged in successfully.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("7.Click \"Connect\" on the project \"Project SIL\".");
+            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Select the DBL resources or any project as the Source project.");
+            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("11.Click on the “Connect” button");
+            Log("12.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("13.Click on the Settings from navigation drawer");
+            m_User.ClicksOn(PageCommon.Settings);
+            m_User.WaitsForUrl(SettingsPage.UrlSuffix);
+
+            Log("14.Check the Enable Biblical terms checkbox");
+            m_User.SetCheckedState(SettingsPage.EnableBiblicalTermsCheckbox, true);
+
+            Log("15.Navigate to the “Edit & review” page");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("16.Disable the Internet connection");
+            m_Context.SetOfflineAsync(true).Wait();
+            Log("   Verify that the offline symbol appears on the ‘Avatar’ icon in the header");
+            m_User.WaitsForVisible(PageCommon.OfflineIcon);
+
+            Log("17.Open the Biblical Terms by clicking on the plus icon");
+            m_User.ClicksOn(TranslatePage.SourceAddTab);
+            m_User.ClicksOn(TranslatePage.BiblicalTermsChoice);
+
+            Log("18.Verify that the “Currently unavailable offline.Please connect to the internet to access Biblical Terms.” (if contents are not loaded earlier)");
+            m_User.WaitsForVisible(TranslatePage.BTOfflineMessage);
+            string message = m_User.GetsTextOf(TranslatePage.BTOfflineMessage);
+            Assert.That(message, Contains.Substring("Currently unavailable offline"), "Message has correct text.");
+
+            Log("19.Verify that the Biblical terms are displayed(if loaded earlier)");
+            // They are not loaded earlier
+
+            Log("   Enable the internet");
+            m_Context.SetOfflineAsync(false).Wait();
+            Log("   Verify that the offline symbol disappeared on the ‘Avatar’ icon in the header");
+            m_User.WaitsFor(() => m_User.AsksIsVisible(PageCommon.OfflineIcon) == false);
+
+            Log("20.Verify that the Biblical terms data is loaded.");
+            int rows = m_User.GetsCountOf(TranslatePage.Rows);
+            Assert.That(rows, Is.GreaterThan(0), "There is some data in Biblical Terms");
+
+            Log("21.Disable the Internet connection.");
+            m_Context.SetOfflineAsync(true).Wait();
+            Log("   Verify that the offline symbol appears on the ‘Avatar’ icon in the header");
+            m_User.WaitsForVisible(PageCommon.OfflineIcon);
+
+            Log("22.Verify that the Biblical data is loaded in offline mode.");
+            rows = m_User.GetsCountOf(TranslatePage.Rows);
+            Assert.That(rows, Is.GreaterThan(0), "There is some data in Biblical Terms");
+
+            Log("   Enable the internet");
+            m_Context.SetOfflineAsync(false).Wait();
+            Log("   Verify that the offline symbol disappeared on the ‘Avatar’ icon in the header");
+            m_User.WaitsFor(() => m_User.AsksIsVisible(PageCommon.OfflineIcon) == false);
+
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK373_BiblicalTermsWhenDisconnected has completed!");
         }
 
 

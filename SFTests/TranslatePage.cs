@@ -107,6 +107,7 @@ namespace SFTests
 
         // Biblical Terms tab items:
         public static string BTSettingsButton = "//th/div/button";
+        public static string BTOfflineMessage = "//span[@class='offline-message']";
         public static string BTSettingTransliterate = "//*[@class='cdk-overlay-container']//button";
         public static string BTShowDropdown = "//th//mat-form-field[1]//mat-select";
         public static string BTShowVerse = "//*[@class='cdk-overlay-container']//mat-option[1]";
