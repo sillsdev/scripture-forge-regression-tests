@@ -55,9 +55,6 @@ namespace SFTests
         public static string HistoryTab = "//mat-icon[text()='history']";
         public static string ResourceTab(string name) => $"//div[contains(text(),'{name}')]";
 
-        public static string HistoryShowDiffButtonLabel = "//button[contains(@class,'show-diff')]//span[@class='mdc-button__label']";
-        public static string HistoryRevertButtonLabel = "//button[contains(@class,'revert-history')]//span[@class='mdc-button__label']";
-
         public static string TabTooltipIdHolder(string pane, int tabNumber) => $"//div[@id='{pane}']//app-tab-header[{tabNumber}]/div";
         public static string ToolTipIdAttribute = "aria-describedby";
         public static string ToolTipLookup(string id) => $"//div[@id='{id}']";
@@ -151,6 +148,8 @@ namespace SFTests
         // History tab
         public static string HistoryChooser = "//app-history-chooser//mat-select";
         public static string HistoryHideButton = "//app-history-chooser//button//span[contains(text(),'Hide')]";
+        public static string HistoryShowDiffButtonLabel = "//button[contains(@class,'show-diff')]//span[@class='mdc-button__label']";
+        public static string HistoryRestoreThisButtonLabel = "//button[contains(@class,'revert-history')]//span[@class='mdc-button__label']";
         public static string HistoryRestoreButton = "//app-history-chooser//button//span[contains(text(),'Restore')]";
         public static string HistoryEntryForCounting = $"//mat-option";
         public static string HistoryEntry(int n) => $"//mat-option[{n}]";

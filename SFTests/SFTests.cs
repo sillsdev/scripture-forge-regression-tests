@@ -3488,7 +3488,7 @@ namespace SFTests
 
             Log("Verify that the ‘Restore this version’ button is displayed and enabled");
             Thread.Sleep(TimeSpan.FromSeconds(2));
-            // It's aways visible and enabled?
+            // It's always visible and enabled?
 
             Log("Click on the ‘Restore this version’");
             m_User.ClicksOn(TranslatePage.HistoryRestoreButton);
@@ -8943,7 +8943,7 @@ namespace SFTests
             Log("20.Verify that the History tab UI changed to the French UI");
             string text = m_User.GetsTextOf(TranslatePage.HistoryShowDiffButtonLabel);
             Assert.That(text, Contains.Substring("Ocultar los cambios"), "Button should have Spanish label");
-            text = m_User.GetsTextOf(TranslatePage.HistoryRevertButtonLabel);
+            text = m_User.GetsTextOf(TranslatePage.HistoryRestoreThisButtonLabel);
             Assert.That(text, Contains.Substring("Restaurar esta versión"), "Button should have Spanish label");
 
             Log("    Restore the UI language to English");
@@ -9192,7 +9192,7 @@ namespace SFTests
 
             Log("19.Verify that the “Show / Hide changes” and “Restore to this version” button appears");
             m_User.WaitsForVisible(TranslatePage.HistoryShowDiffButtonLabel);
-            m_User.WaitsForVisible(TranslatePage.HistoryRevertButtonLabel);
+            m_User.WaitsForVisible(TranslatePage.HistoryRestoreThisButtonLabel);
 
             Log("20.Turn off the internet connection");
             m_Context.SetOfflineAsync(true).Wait();
@@ -9201,7 +9201,7 @@ namespace SFTests
             m_User.WaitsForVisible(PageCommon.OfflineIcon);
 
             Log("22.Click on the “Restore to this version”");
-            m_User.ClicksOn(TranslatePage.HistoryRevertButtonLabel);
+            m_User.ClicksOn(TranslatePage.HistoryRestoreThisButtonLabel);
 
             Log("23.Verify that the snack bar appeared with a message as “Please connect to the internet to restore this version.”");
             m_User.WaitsForVisible(PageCommon.SnackBar);
@@ -9347,6 +9347,9 @@ namespace SFTests
             Log("17.Click on the Select button");
             m_User.ClicksOn(TranslatePage.OpenResourceTabSelectButton);
 
+            Log("    Wait for dialog to close (It closes after loading project).");
+            m_User.WaitsForNotVisible(TranslatePage.OpenResourceTabTitle, waitSeconds: 200);
+
             Log("18.Verify that the selected project ‘Project Alpha’ added as a resource tab");
             m_User.WaitsForVisible(TranslatePage.ResourceTab("AAfST"));
 
@@ -9380,11 +9383,13 @@ namespace SFTests
             m_User.ClicksOn(SettingsPage.ReallyDeleteButton);
 
             Log("25.Verify that the page redirected to the “My Projects” page after project deletion");
-            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 200);
 
             Log("26.Click on the ‘Project Beta’ project");
             m_User.WaitsForVisible(ProjectsPage.ProjectShortName(Settings["ProjectShortName"]));
-            m_User.ClicksOn(ProjectsPage.ProjectShortName(Settings["ProjectShortName"]));
+            LocatorClickOptions options = new();
+            options.Timeout = 120 * 1000;
+            m_User.ClicksOn(ProjectsPage.ProjectShortName(Settings["ProjectShortName"]), clickOptions: options);
 
             Log("27.Navigate to the “Edit & review” page");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
@@ -9403,6 +9408,95 @@ namespace SFTests
             TryToDeleteCurrentProject();
 
             Log("DOK370_ProjectAsResource has completed!");
+        }
+
+
+        /// <dokimiondate>12/20/24</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK372_HighlightAfterRestoreHistory()
+        {
+            // Was not in TestLodge
+            Log("In DOK372_HighlightAfterRestoreHistory...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+
+            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/  ");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click on the \"Login with Paratext\" on the login page.");
+            Log("4.Enter the Paratext admin credentials and click \"Login\".");
+            Log("5.Verify that the admin user is logged in successfully.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("7.Click \"Connect\" on the project \"Project SIL\".");
+            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Select the DBL resources or any project as the Source project.");
+            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("11.Click on the “Connect” button");
+            Log("12.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("13.Navigate to the “Edit & review” page");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("14.Verify that the added text in the paratext appeared");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
+
+            m_User.ClicksOn(TranslatePage.ChapterSelector);
+            m_User.ClicksOn(TranslatePage.SelectChapter(6));
+
+            string text = m_User.GetsTextOf(TranslatePage.TargetVerseText(6, 2));
+            Assert.That(text, Contains.Substring("So when you give to the needy"), "Verse contains text.");
+
+            Log("15.Click on the verse 2");
+            m_User.ClicksOn(TranslatePage.TargetVerseText(6, 2));
+
+            Log("16.Open the History tab by clicking on the plus icon");
+            m_User.ClicksOn(TranslatePage.TargetAddTab);
+            m_User.ClicksOn(TranslatePage.HistoryChoice);
+            m_User.WaitsForVisible(TranslatePage.TargetPane + TranslatePage.HistoryTab);
+
+            Log("17.Select the previous date from the dropdown");
+            m_User.ClicksOn(TranslatePage.HistoryChooser);
+            m_User.ClicksOn(TranslatePage.HistoryEntry(2));
+
+            Log("18.Click on the “Restore this version” button");
+            m_User.ClicksOn(TranslatePage.HistoryRestoreThisButtonLabel);
+
+            Log("19.Click on the “Restore” button in the dialog box");
+            m_User.WaitsForVisible(TranslatePage.HistoryConfirmRestoreDialogTitle);
+            string title = m_User.GetsTextOf(TranslatePage.HistoryConfirmRestoreDialogTitle);
+            Assert.That(title, Contains.Substring("Are you sure you want to restore this chapter to the selected revision?"), "Title should be correct");
+            m_User.ClicksOn(TranslatePage.HistoryConfirmRestoreButton);
+
+            Log("20.Verify that the target quill box updated with the previous version");
+            m_User.ClicksOn(TranslatePage.TargetProjectTab);
+
+            Log("21.Click on the verse 5");
+            m_User.ClicksOn(TranslatePage.TargetVerseText(6, 5));
+
+            Log("22.Verify that only verse 5 is highlighted");
+            string attribute = m_User.GetsAttributeOf(TranslatePage.SourceVerseText(6, 5), "class");
+            bool highlighted = attribute.Contains("highlight-segment");
+            Assert.That(highlighted, Is.True, "Verse 5 is highlighted.");
+
+            attribute = m_User.GetsAttributeOf(TranslatePage.SourceVerseText(6, 2), "class");
+            highlighted = attribute.Contains("highlight-segment");
+            Assert.That(highlighted, Is.False, "Verse 2 is not highlighted.");
+
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK372_HighlightAfterRestoreHistory has completed!");
         }
 
 
