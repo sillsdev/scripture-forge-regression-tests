@@ -9292,6 +9292,120 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>12/13/24</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK370_ProjectAsResource()
+        {
+            // Was not in TestLodge
+            Log("In DOK370_ProjectAsResource...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+
+            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/  ");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click on the \"Login with Paratext\" on the login page.");
+            Log("4.Enter the Paratext admin credentials and click \"Login\".");
+            Log("5.Verify that the admin user is logged in successfully.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("7.Click \"Connect\" on the project \"Project SIL\".");
+            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Select the DBL resources or any project as the Source project.");
+            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("11.Click on the “Connect” button");
+            Log("12.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("13.Navigate to Edit &review page");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("14.Click the " + " add tab button, then select Resource");
+            m_User.ClicksOn(TranslatePage.TargetAddTab);
+            m_User.ClicksOn(TranslatePage.ResourceChoice);
+
+            Log("15.Verify that the “Open Resource Tab” dialog appeared");
+            m_User.WaitsForVisible(TranslatePage.OpenResourceTabTitle);
+
+            Log("16.Select the project ‘Project Alpha’ from the dropdown");
+            m_User.ClicksOn(TranslatePage.OpenResourceTabDropdown);
+            m_User.WaitsForVisible(TranslatePage.OpenResourceTabSelector(1));
+            m_User.SetsTextOfTo(TranslatePage.OpenResourceTabInput, "AAfST");
+            string resourceName = m_User.GetsTextOf(TranslatePage.OpenResourceTabSelector(1));
+            Assert.That(resourceName, Contains.Substring("Ayta Abellen for SF Testing"), "Right resource shows at top of list.");
+            m_User.ClicksOn(TranslatePage.OpenResourceTabSelector(1));
+            resourceName = m_User.GetsInputValueOf(TranslatePage.OpenResourceTabInput);
+            Assert.That(resourceName, Contains.Substring("Ayta Abellen for SF Testing"), "Right resource is selected.");
+
+            Log("17.Click on the Select button");
+            m_User.ClicksOn(TranslatePage.OpenResourceTabSelectButton);
+
+            Log("18.Verify that the selected project ‘Project Alpha’ added as a resource tab");
+            m_User.WaitsForVisible(TranslatePage.ResourceTab("AAfST"));
+
+            Log("19.Navigate to the “My Projects” page by clicking on the project logo");
+            m_User.ClicksOn(PageCommon.SFLogo);
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
+
+            Log("20.Click on the ‘Project Alpha’ project");
+            m_User.WaitsForVisible(ProjectsPage.ProjectShortName("AAfST"));
+            m_User.ClicksOn(ProjectsPage.ProjectShortName("AAfST"));
+
+            Log("21.Verify that the page redirected to the ‘Project Alpha’ project page");
+            m_User.WaitsFor(() => m_User.GetsTextOf(PageCommon.ProjectShortName).Contains("AAfST"));
+
+            Log("22.Navigate to the Settings page");
+            m_User.ClicksOn(PageCommon.Settings);
+            m_User.WaitsForUrl(SettingsPage.UrlSuffix);
+
+            Log("23.Scroll down to the “Danger Zone” section");
+            m_User.ScrollTo(SettingsPage.DeleteProjectButton);
+
+            Log("24.Delete the ‘Project Alpha’ project by clicking on the Delete this project");
+            m_User.WaitsFor(() => m_User.AsksIsEnabled(SettingsPage.DeleteProjectButton));
+            m_User.ClicksOn(SettingsPage.DeleteProjectButton);
+            m_User.WaitsForVisible(SettingsPage.DeleteProjectNameInput);
+            bool enabled = m_User.AsksIsEnabled(SettingsPage.ReallyDeleteButton);
+            Assert.That(enabled, Is.False, "Delete button should be disabled until we enter project name.");
+            m_User.SetsTextOfTo(SettingsPage.DeleteProjectNameInput, "Ayta Abellen for SF Testing") ;
+            enabled = m_User.AsksIsEnabled(SettingsPage.ReallyDeleteButton);
+            Assert.That(enabled, Is.True, "Delete button should be enabled after we enter project name.");
+            m_User.ClicksOn(SettingsPage.ReallyDeleteButton);
+
+            Log("25.Verify that the page redirected to the “My Projects” page after project deletion");
+            m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
+
+            Log("26.Click on the ‘Project Beta’ project");
+            m_User.WaitsForVisible(ProjectsPage.ProjectShortName(Settings["ProjectShortName"]));
+            m_User.ClicksOn(ProjectsPage.ProjectShortName(Settings["ProjectShortName"]));
+
+            Log("27.Navigate to the “Edit & review” page");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("28.Verify that no error occurs");
+            // Give error a chance to appear:
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            Assert.That(m_User.AsksIsVisible(PageCommon.ProjectErrorDialogTitle), Is.False, "Error should not show.");
+
+            Log("29.Verify that the ‘Project Alpha’ resource tab removed from the header");
+            m_User.WaitsForNotVisible(TranslatePage.ResourceTab("AAfST"));
+
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK370_ProjectAsResource has completed!");
+        }
+
+
         /// <dokimiondate>1/1/01</dokimiondate>
         [Test]
         [Category("Drafting")]
@@ -10553,6 +10667,21 @@ namespace SFTests
 
         /// <dokimiondate>12/8/24</dokimiondate>
         public void DOK369_DummyTestcase() { }
+
+        /// <dokimiondate>1/2/26</dokimiondate>
+        public void DOK371_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>8/3/25</dokimiondate>
+        public void DOK374_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>10/17/25</dokimiondate>
+        public void DOK375_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>8/29/25</dokimiondate>
+        public void DOK376_DummyTestcase() { }
 
 
 
