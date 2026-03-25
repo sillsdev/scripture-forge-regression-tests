@@ -9292,9 +9292,11 @@ namespace SFTests
         }
 
 
+        // BROKEN: I think deleting the AAfST project breaks other test cases:
+        // 77, 210, 341, 372, 373
         /// <dokimiondate>12/13/24</dokimiondate>
         [Test]
-        [Category("Daily")]
+        [Category("Broken")]
         public void DOK370_ProjectAsResource()
         {
             // Was not in TestLodge
