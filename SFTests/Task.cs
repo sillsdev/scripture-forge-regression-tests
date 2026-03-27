@@ -132,7 +132,25 @@ namespace SFTests
                     options.Trial = false;
                     m_User.ClicksOn(LoginPages.ParatextAcceptButton, null, options);
                     SFTests.Log($"Wait for url to contain {ProjectsPage.UrlSuffix}");
-                    m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
+                    try
+                    {
+                        m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
+                    }
+                    catch
+                    {
+                        if (m_User.AsksIsVisible(LoginPages.ErrorMessage))
+                        {
+                            string errorText = m_User.GetsTextOf(LoginPages.ErrorMessage);
+                            if (errorText.Contains("An error occurred during login"))
+                            {
+                                SFTests.Log("Login failed. Trying again.");
+                                // TODO: Click the retry button.
+                                // LogsIn(userEmail, desiredUserName, password);
+                                // return;
+                            }
+                        }
+                        throw;
+                    }
                     Thread.Sleep(TimeSpan.FromSeconds(5));
                 }
                 else

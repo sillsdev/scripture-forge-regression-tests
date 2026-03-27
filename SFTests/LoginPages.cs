@@ -34,5 +34,6 @@
         static public string ParatextRememberMeCheckbox = "//*[@id='remember-me']";
         static public string GoogleUserButton(string user) => $"//div[text()='{user}']";
         static public string LogoutConfirmButton = "//*[contains(text(),'Yes, log out')]";
+        static public string ErrorMessage = "//app-generic-dialog/h2";
     }
 }

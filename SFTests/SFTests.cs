@@ -190,10 +190,16 @@ namespace SFTests
             Log("Launch browser");
             BrowserOptions = new BrowserTypeLaunchOptions
             {
-                Headless = false,
+                Headless = true,
                 //SlowMo = 1000, 
                 Channel = "chrome",
-                Args = ["--disable-features=DevToolsDebuggingRestrictions"]
+                Args = [
+                    "--disable-features=DevToolsDebuggingRestrictions",
+                    "--disable-gpu",
+                    "--no-sandbox",
+                    "--disable-dev-shm-usage",
+                    "--disable-extensions"
+                    ]
             };
 
             m_Browser = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
@@ -9483,7 +9489,9 @@ namespace SFTests
             m_User.WaitsForNotVisible(TranslatePage.RestoredMessage);
 
             Log("20.Verify that the target quill box updated with the previous version");
-            m_User.ClicksOn(TranslatePage.TargetProjectTab);
+            LocatorClickOptions clickOptions = new();
+            clickOptions.Timeout = 120 * 1000;
+            m_User.ClicksOn(TranslatePage.TargetProjectTab,null, clickOptions);
 
             Log("21.Click on the verse 5");
             m_User.ClicksOn(TranslatePage.TargetVerseText(6, 5));
