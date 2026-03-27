@@ -9479,6 +9479,9 @@ namespace SFTests
             Assert.That(title, Contains.Substring("Are you sure you want to restore this chapter to the selected revision?"), "Title should be correct");
             m_User.ClicksOn(TranslatePage.HistoryConfirmRestoreButton);
 
+            m_User.WaitsForVisible(TranslatePage.RestoredMessage);
+            m_User.WaitsForNotVisible(TranslatePage.RestoredMessage);
+
             Log("20.Verify that the target quill box updated with the previous version");
             m_User.ClicksOn(TranslatePage.TargetProjectTab);
 

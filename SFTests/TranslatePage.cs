@@ -164,6 +164,7 @@ namespace SFTests
         public static string HistoryConfirmRestoreDialogTitle = "//app-generic-dialog//h2";
         public static string HistoryConfirmRestoreButton = "//app-generic-dialog//button//span[contains(text(),'Restore')]";
         public static string HistoryMessage = "//*[contains(text(),'Successfully restored previous version')]";
+        public static string RestoredMessage = "//simple-snack-bar";
 
         // Open Resource Tab "dialog"
         public static string OpenResourceTabTitle = "//h1[@mat-dialog-title]";
