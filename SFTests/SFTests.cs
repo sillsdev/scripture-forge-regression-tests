@@ -9419,9 +9419,10 @@ namespace SFTests
         }
 
 
+        // BROKEN: Runs at my desk, but not in VM.
         /// <dokimiondate>12/20/24</dokimiondate>
         [Test]
-        [Category("Daily")]
+        [Category("Broken")]
         public void DOK372_HighlightAfterRestoreHistory()
         {
             // Was not in TestLodge
