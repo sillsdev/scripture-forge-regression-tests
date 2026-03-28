@@ -9,7 +9,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading;
-using TextCopy;     // For ClipboardService
 
 namespace SFTests
 {
@@ -3261,7 +3260,7 @@ namespace SFTests
             Assert.That(text.Contains("Link copied to clipboard"));
 
             SFTests.Log("   Get link from clipboard");
-            string? link = ClipboardService.GetText();
+            string? link = m_Page.EvaluateAsync<string>("navigator.clipboard.readText()").Result;
             if (link == null)
             {
                 Assert.Fail("We should have a non-null link.");
@@ -6836,7 +6835,7 @@ namespace SFTests
             Assert.That(text.Contains("Link copied to clipboard"));
 
             Log("     Get link from clipboard");
-            string? link = ClipboardService.GetText();
+            string? link = m_Page.EvaluateAsync<string>("navigator.clipboard.readText()").Result;
             Assert.That(string.IsNullOrEmpty(link), Is.False, "We should get a link from clipboard");
 
             Log("30.Close the share dialog by clicking the \"X\" button.");
@@ -6989,7 +6988,7 @@ namespace SFTests
             m_User.ClicksOn(ShareDialog.CopyLinkButton);
 
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
-            string? link = ClipboardService.GetText();
+            string? link = m_Page.EvaluateAsync<string>("navigator.clipboard.readText()").Result;
             Assert.That(string.IsNullOrEmpty(link), Is.False, "Link from clipboard should not be null");
 
             Log("26.Close the share dialog by clicking the \"X\" button.");

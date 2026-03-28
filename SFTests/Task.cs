@@ -4,8 +4,6 @@ using System.Threading;
 using Microsoft.Playwright;
 using NUnit.Framework;
 
-using TextCopy;     // For ClipboardService
-
 namespace SFTests
 {
     /// <summary>
@@ -17,6 +15,8 @@ namespace SFTests
         private IPage m_Page;
 
         // Default constructor is private to avoid it being used.
+        // This code should never be called so we can ignore this warning:
+#pragma warning disable CS8618
         private Task()
         {
 #pragma warning disable CS8625 // Cannot convert null literal to non-nullable reference type.
@@ -24,6 +24,7 @@ namespace SFTests
             m_User = new(null);
 #pragma warning restore CS8625 // Cannot convert null literal to non-nullable reference type.
         }
+#pragma warning restore CS8618
 
         // Provide the user who will be performing these tasks
         public Task (User user, IPage page)
