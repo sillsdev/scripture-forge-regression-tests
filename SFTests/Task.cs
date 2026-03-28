@@ -14,6 +14,7 @@ namespace SFTests
     public class Task
     {
         private User m_User;
+        private IPage m_Page;
 
         // Default constructor is private to avoid it being used.
         private Task()
@@ -25,9 +26,10 @@ namespace SFTests
         }
 
         // Provide the user who will be performing these tasks
-        public Task (User user)
+        public Task (User user, IPage page)
         {
             m_User = user;
+            m_Page = page;
         }
 
         public void LogsIn(string userEmail, string desiredUserName, string password)
@@ -581,7 +583,7 @@ namespace SFTests
             Assert.That(text.Contains("Link copied to clipboard"));
 
             SFTests.Log("  k. Get link from clipboard");
-            string? link = ClipboardService.GetText();
+            string? link = m_Page.EvaluateAsync<string>("navigator.clipboard.readText()").Result;
             if (string.IsNullOrEmpty(link))
             {
                 return "";

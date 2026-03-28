@@ -227,7 +227,7 @@ namespace SFTests
             Log("Open Page");
             m_Page = m_Context.NewPageAsync().Result;
             m_User = new User(m_Page);
-            m_Task = new Task(m_User);
+            m_Task = new Task(m_User, m_Page);
 
             m_SavedVersion = false;
 
@@ -352,7 +352,7 @@ namespace SFTests
             Log("Open Page");
             m_Page = m_Context.NewPageAsync().Result;
             m_User = new User(m_Page);
-            m_Task = new Task(m_User);
+            m_Task = new Task(m_User, m_Page);
             
             // If there is an error dialog showing, close it
             CloseErrorDialog();
@@ -1896,7 +1896,7 @@ namespace SFTests
 
             m_Page2 = m_Context2.NewPageAsync().Result;
             m_User2 = new User(m_Page2);
-            m_Task2 = new Task(m_User2);
+            m_Task2 = new Task(m_User2, m_Page2);
 
             Log("25.Open the invite URL shared by the Admin");
             Log("26.Verify that the user lands on the Join project page");
@@ -2159,7 +2159,7 @@ namespace SFTests
 
             m_Page2 = m_Context2.NewPageAsync().Result;
             m_User2 = new User(m_Page2);
-            m_Task2 = new Task(m_User2);
+            m_Task2 = new Task(m_User2, m_Page2);
 
             Log("36.    Open the invite URL shared by the Admin");
             Log("37.    Verify that the user lands on the Join project page");
@@ -2301,7 +2301,7 @@ namespace SFTests
 
             m_Page2 = m_Context2.NewPageAsync().Result;
             m_User2 = new User(m_Page2);
-            m_Task2 = new Task(m_User2);
+            m_Task2 = new Task(m_User2, m_Page2);
 
             Log("32.Open the invite URL copied by the Admin");
             Log("33.Verify that the user lands on the Join project page");
@@ -2453,7 +2453,7 @@ namespace SFTests
 
             m_Page2 = m_Context2.NewPageAsync().Result;
             m_User2 = new User(m_Page2);
-            m_Task2 = new Task(m_User2);
+            m_Task2 = new Task(m_User2, m_Page2);
 
             Log("19.Open the URL https://qa.scriptureforge.org/");
             Log("20.Click on the \"Log in\" button.");
@@ -3010,7 +3010,7 @@ namespace SFTests
 
             m_Page2 = m_Context2.NewPageAsync().Result;
             m_User2 = new User(m_Page2);
-            m_Task2 = new Task(m_User2);
+            m_Task2 = new Task(m_User2, m_Page2);
 
             Log("27.Open the invite URL copied by the Admin");
             Log("28.Verify that the user lands on the Join project page");
@@ -3284,7 +3284,7 @@ namespace SFTests
 
             m_Page2 = m_Context2.NewPageAsync().Result;
             m_User2 = new User(m_Page2);
-            m_Task2 = new Task(m_User2);
+            m_Task2 = new Task(m_User2, m_Page2);
 
             Log("Open the invite URL copied by the Admin");
             Log("Verify that the user lands on the Join project page");
@@ -3310,7 +3310,7 @@ namespace SFTests
 
             m_Page2 = m_Context2.NewPageAsync().Result;
             m_User2 = new User(m_Page2);
-            m_Task2 = new Task(m_User2);
+            m_Task2 = new Task(m_User2, m_Page2);
 
             Log("Open the invite URL copied by the Admin");
             m_User2.GoesToUrl(link);
@@ -4981,7 +4981,7 @@ namespace SFTests
 
             m_Page2 = m_Context2.NewPageAsync().Result;
             m_User2 = new User(m_Page2);
-            m_Task2 = new Task(m_User2);
+            m_Task2 = new Task(m_User2, m_Page2);
 
             Log("1.Paste the project URL received shared by the admin user and press Enter.");
             Log("2.Verify that the navigation leads to the “You've been invited to join” page.");
@@ -5259,7 +5259,7 @@ namespace SFTests
 
             m_Page2 = m_Context2.NewPageAsync().Result;
             m_User2 = new User(m_Page2);
-            m_Task2 = new Task(m_User2);
+            m_Task2 = new Task(m_User2, m_Page2);
 
             Log("30.Open the invite URL copied by the Admin");
             Log("31.Verify that the user lands on the Join project page");
@@ -6487,7 +6487,7 @@ namespace SFTests
 
             m_Page2 = m_Context2.NewPageAsync().Result;
             m_User2 = new User(m_Page2);
-            m_Task2 = new Task(m_User2);
+            m_Task2 = new Task(m_User2, m_Page2);
 
             Log("2.Verify that the user redirected to the Join page");
             Log("3.Enter the name (Checker 1)");
@@ -6851,7 +6851,7 @@ namespace SFTests
 
             m_Page2 = m_Context2.NewPageAsync().Result;
             m_User2 = new User(m_Page2);
-            m_Task2 = new Task(m_User2);
+            m_Task2 = new Task(m_User2, m_Page2);
 
             Log("32.    Paste the invitation URL copied by the Admin.");
             Log("33.    Verify that the user lands on the Join project page.");
@@ -7003,7 +7003,7 @@ namespace SFTests
 
             m_Page2 = m_Context2.NewPageAsync().Result;
             m_User2 = new User(m_Page2);
-            m_Task2 = new Task(m_User2);
+            m_Task2 = new Task(m_User2, m_Page2);
 
             Log("2.Paste the invitation URL copied by the Admin.");
             Log("3.Verify that the user lands on the Join project page.");
@@ -7204,7 +7204,7 @@ namespace SFTests
 
             m_Page2 = m_Context2.NewPageAsync().Result;
             m_User2 = new User(m_Page2);
-            m_Task2 = new Task(m_User2);
+            m_Task2 = new Task(m_User2, m_Page2);
 
             Log("29.Open the Browser(Firefox) and paste the copied URL");
             Log("30.Verify that the user redirected to the Join page");
@@ -7783,7 +7783,7 @@ namespace SFTests
 
             m_Page2 = m_Context2.NewPageAsync().Result;
             m_User2 = new User(m_Page2);
-            m_Task2 = new Task(m_User2);
+            m_Task2 = new Task(m_User2, m_Page2);
 
             Log("2.    Paste the project invitation URL shared by the SF Admin.");
             Log("3.    Verify that the page is directed to “You've been invited to join”.");
