@@ -147,9 +147,9 @@ namespace SFTests
                             if (errorText.Contains("An error occurred during login"))
                             {
                                 SFTests.Log("Login failed. Trying again.");
-                                // TODO: Click the retry button.
-                                // LogsIn(userEmail, desiredUserName, password);
-                                // return;
+                                m_User.ClicksOn(LoginPages.TryAgainButton);
+                                LogsIn(userEmail, desiredUserName, password);
+                                return;
                             }
                         }
                         throw;

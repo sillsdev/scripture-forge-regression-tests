@@ -3904,7 +3904,7 @@ namespace SFTests
 
 
 
-        /// <dokimiondate>8/22/25</dokimiondate>
+        /// <dokimiondate>3/25/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK130_TooltipsOnTabs()
@@ -8338,7 +8338,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>1/2/26</dokimiondate>
+        /// <dokimiondate>3/25/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK341_ChangeProjectOffline()
@@ -8438,7 +8438,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>3/25/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK344_BiblicalTerms()
@@ -8587,7 +8587,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>3/25/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK346_BadInternet()
@@ -8652,7 +8652,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>1/9/26</dokimiondate>
+        /// <dokimiondate>3/25/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK347_LeavingBiblicalTermsTab()
@@ -8729,7 +8729,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>3/27/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK350_SmallDisplay()
@@ -8803,7 +8803,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>1/2/26</dokimiondate>
+        /// <dokimiondate>3/27/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK351_BtWithNoBook()
@@ -8886,7 +8886,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>3/27/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK353_HistoryTabWithOtherUiLanguage()
@@ -8961,7 +8961,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>1/2/26</dokimiondate>
+        /// <dokimiondate>3/27/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK354_DeleteDuringSync()
@@ -9028,7 +9028,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>3/27/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK356_ResourceTabOnMobileUI()
@@ -9113,7 +9113,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>12/2/24</dokimiondate>
+        /// <dokimiondate>3/27/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK360_RestoreVersionWhileOffline()
@@ -9224,7 +9224,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>1/2/26</dokimiondate>
+        /// <dokimiondate>3/27/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK366_EditorHighlighting()
@@ -9419,7 +9419,7 @@ namespace SFTests
 
 
         // BROKEN: Runs at my desk, but not in VM.
-        /// <dokimiondate>12/20/24</dokimiondate>
+        /// <dokimiondate>4/2/26</dokimiondate>
         [Test]
         [Category("Broken")]
         public void DOK372_HighlightAfterRestoreHistory()
@@ -9513,7 +9513,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>1/29/25</dokimiondate>
+        /// <dokimiondate>3/27/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK373_BiblicalTermsWhenDisconnected()
@@ -9744,6 +9744,86 @@ namespace SFTests
             TryToDeleteCurrentProject();
 
             Log("DOK378_CommentIcons has completed!");
+        }
+
+
+        /// <dokimiondate>11/21/25</dokimiondate>
+        [Test]
+        [Category("New")]
+        public void DOK379_NoTrainingData()
+        {
+            // Was not in TestLodge
+            Log("In DOK379_NoTrainingData...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("Click on the ‘Generate draft’ from the navigation menu");
+            m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
+            m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
+
+            Log("Verify that the ‘Configure sources’ button appeared on the ‘Generate back translation drafts’ page");
+            m_User.WaitsForVisible(DraftGenerationPage.ConfigureSourcesButton);
+
+            Log("Click on the ‘Configure sources’ button");
+            m_User.ClicksOn(DraftGenerationPage.ConfigureSourcesButton);
+
+            Log("Verify that the page redirects to Configure Draft Sources");
+            m_User.WaitsForUrl(ConfigureSourcesPage.UrlSuffix);
+            m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.Title).Contains("Configure draft sources"));
+
+            Log("Select the DBL resource ‘DHH94’ as the source in the ‘Reference projects’ dropdown");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceProjectName(1));
+            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceProjectName(1), Settings["SourceProjectName"]);
+            m_User.ClicksOn(ConfigureSourcesPage.ChooseProject(Settings["SourceProjectName"]), first: true);
+
+            Log("Click on the ‘Next’ button");
+            Log("Select the DBL resource ‘DHH94’ as the source in the ‘Draft source’ dropdown");
+            Log("Click on the ‘All the language codes are correct’ checkbox in the language notice section");
+            Log("Click on the ‘Save & sync’ button");
+            Log("Verify that the page redirects to Saving Draft Sources and synchronization completes successfully");
+            Log("Click the ‘Close’ button");
+            Log("Verify that the page redirects to Generate Back Translation Drafts");
+            Log("Click on the ‘Generate draft’ button");
+            Log("Verify that the page redirects to ‘Review draft setup’");
+            Log("Verify that the correct ‘References’ and ‘Translation project’ appeared on the ‘Review draft setup’ page");
+            Log("Click on the ‘Next’ button");
+            Log("Select the books ‘Genesis’ and ‘Ruth’ in the ‘Drafting’ page");
+            Log("Click on the ‘Next’ button");
+            Log("Do not select any books in the ‘Training’ page");
+            Log("Click on the ‘Next’ button");
+            Log("Verify that the books selected for Drafting appeared on the Summary page");
+            Log("Verify that the the text: \"No training books selected\" is displayed in the \"Training the language model\" section");
+
+            Assert.Fail("This test is incomplete");
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK379_NoTrainingData has completed!");
         }
 
 
