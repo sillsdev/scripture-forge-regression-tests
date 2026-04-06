@@ -189,7 +189,7 @@ namespace SFTests
             Log("Launch browser");
             BrowserOptions = new BrowserTypeLaunchOptions
             {
-                Headless = true,
+                Headless = false,
                 //SlowMo = 1000, 
                 Channel = "chrome",
                 Args = [
@@ -392,6 +392,10 @@ namespace SFTests
 
             // Delete the current project if it isn't already deleted
             TryToDeleteCurrentProject();
+
+            // Clear any console errors before we run the test case
+            // I need to wait for version 1.59!
+            // m_Page.ClearConsoleMessagesAsync().Wait();
         }
 
         private void CloseErrorDialog()
@@ -540,6 +544,22 @@ namespace SFTests
             // Don't delete the current so project remains for others to look at it after test has completed.
 
             Log("Exiting TeardownAfterEachTest()");
+        }
+
+        private void CheckForConsoleError()
+        {
+            // Check for console error messages:
+            var messages = m_Page.ConsoleMessagesAsync().Result;
+            foreach (var message in messages)
+            {
+                if (message.Type == "error")
+                {
+                    if (false == message.Location.Contains("dev-sillsdev.auth0.com"))
+                    {
+                        Assert.Fail($"Console error: {message.Text} for {message.Location}");
+                    }
+                }
+            }
         }
 
         private void TryToDeleteCurrentProject()
@@ -6919,7 +6939,7 @@ namespace SFTests
             Log("10. Verify that the \"Enable Community Checking\" checkbox is checked.");
             Log("11. Click the \"Connect\" button.");
             Log("12. Verify that the project is connected successfully");
-            m_Task.SetUpTestCase(true);
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("13.Navigate to the “Settings” page.");
             m_User.ClicksOn(PageCommon.Settings);
@@ -7032,7 +7052,8 @@ namespace SFTests
 
 
             Log("Cleanup steps");
-            Log(" Done in TearDown");
+            Log("Delete the project.");
+            TryToDeleteCurrentProject();
 
             Log("DOK231_ShareFeatureCommunity has completed!");
         }
@@ -9779,7 +9800,7 @@ namespace SFTests
             Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
             Log("15.Click on the \"Connect\" button.");
             Log("16.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+            m_Task.ConnectToProject(Settings["DraftingProjectName"], Settings["SourceProjectName"]);
 
             Log("Click on the ‘Generate draft’ from the navigation menu");
             m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
@@ -9826,6 +9847,51 @@ namespace SFTests
             Log("DOK379_NoTrainingData has completed!");
         }
 
+
+        /// <dokimiondate>1/2/26</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK384_LanguageCode()
+        {
+            // Was not in TestLodge
+            Log("In DOK384_LanguageCode...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("15.In the source text drop-down menu, select “KJVAM - English-US: King James Version - ABS \r\n400th Anniversary Study Edition”");
+            Log("17.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("18.Click on the \"Connect\" button.");
+            Log("19.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, "KJVAM");
+
+            Log("13.Right - click and select \"Inspect\" or press F12 on your keyboard.");
+            Log("14.Click the \"Console\" tab in the Developer Tools.");
+            Log("16.Verify that a System.NullReferenceException error does not appear in the console.");
+            CheckForConsoleError();
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK384_LanguageCode has completed!");
+        }
 
 
 
