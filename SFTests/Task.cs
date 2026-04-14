@@ -121,8 +121,14 @@ namespace SFTests
                     Thread.Sleep(TimeSpan.FromMilliseconds(500));
                     SFTests.Log("Enter User password");
                     m_User.SetsTextOfTo(LoginPages.ParatextPasswordInput, password);
-                    Thread.Sleep(TimeSpan.FromMilliseconds(1000));
+                    SFTests.Log("Wait for Submit to be ready.");
+                    // Just do actionability checks (attempt to fix clicking not taking effect)
+                    options.Trial = true;
+                    m_User.ClicksOn(LoginPages.ParatextSubmitButton, null, options);
+                    Thread.Sleep(TimeSpan.FromMilliseconds(2000));
                     SFTests.Log("Click Submit again");
+                    // Now, do the actual click
+                    options.Trial = false;
                     m_User.ClicksOn(LoginPages.ParatextSubmitButton, null, options);
                     SFTests.Log($"Wait Paratext 'Accept' button to show.");
                     m_User.WaitsForVisible(LoginPages.ParatextAcceptButton);
