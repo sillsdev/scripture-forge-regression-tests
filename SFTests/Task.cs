@@ -158,7 +158,18 @@ namespace SFTests
                                 return;
                             }
                         }
-                        throw;
+                        // Sometimes the click doesn't seem to have an effect
+                        if (m_User.AsksIsVisible(LoginPages.ParatextAcceptButton))
+                        {
+                            SFTests.Log("It seems the click didn't take, so click again");
+                            m_User.ClicksOn(LoginPages.ParatextAcceptButton, null, options);
+                            SFTests.Log($"Wait for url to contain {ProjectsPage.UrlSuffix}");
+                        }
+                        else
+                        {
+                            // We don't know what to do, so throw
+                            throw;
+                        }
                     }
                     Thread.Sleep(TimeSpan.FromSeconds(5));
                 }

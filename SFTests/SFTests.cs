@@ -189,8 +189,7 @@ namespace SFTests
             Log("Launch browser");
             BrowserOptions = new BrowserTypeLaunchOptions
             {
-                Headless = false,
-                //SlowMo = 1000, 
+                Headless = true,
                 Channel = "chrome",
                 Args = [
                     "--disable-features=DevToolsDebuggingRestrictions",
@@ -247,47 +246,9 @@ namespace SFTests
         {
             Log("In OneTimeSetUp()");
 
-#if PLAYWRIGHT_TRACING
-            // Start new trace for setup:
-            m_Context.Tracing.StartChunkAsync().Wait();
-            m_TracingActive = true;
-#endif
-            // log in so we can do some initial cleanup
-            try
-            {
-                m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
-            }
-            catch
-            {
-                Assert.Fail("Unable to log into Scripture Forge");
-            }
+            // We do all the work in SetupForEachTest()
 
-            // Check if Scripture Forge wants us to update ourselves:
-            if (m_User.AsksIsVisible(PageCommon.UpdateMessage))
-            {
-                Log("There is an update message; we will try to do the update.");
-                m_User.ClicksOn(PageCommon.UpdateButton);
-                m_User.WaitsFor(() => false == (m_User.AsksIsVisible(PageCommon.UpdateMessage)));
-                Thread.Sleep(TimeSpan.FromSeconds(5));
-            }
-
-            // Set UI language to English, if it isn't already
-            SetUiLanguageToEnglish();
-
-            // If we have a project already open (due to failing to delete it last run), delete it
-            TryToDeleteCurrentProject();
-
-            // Save the setup trace
-#if PLAYWRIGHT_TRACING
-            if (m_TracingActive)
-            {
-                m_Context.Tracing.StopChunkAsync(new()
-                {
-                    Path = "Setup.zip"
-                }).Wait();
-                m_TracingActive = false;
-            }
-#endif
+            Log("Exiting OneTimeSetUp()");
         }
 
         [OneTimeTearDown]
@@ -305,21 +266,26 @@ namespace SFTests
                     }).Wait();
                 m_TracingActive = false;
             }
-
-            // Start new trace for teardown:
-            m_Context.Tracing.StartChunkAsync().Wait();
-            m_TracingActive = true;
-
-            // Save the teardown trace
-            if (m_TracingActive)
-            {
-                m_Context.Tracing.StopChunkAsync(new()
-                    {
-                        Path = "Teardown.zip"
-                    }).Wait();
-                m_TracingActive = false;
-            }
 #endif
+            // If second browser wasn't closed, close it now
+            if (m_Page2 != null)
+            {
+                m_Page2.CloseAsync().Wait();
+                m_Page2 = null;
+            }
+            if (m_Context2 != null)
+            {
+                m_Context2.CloseAsync().Wait();
+                m_Context2 = null;
+            }
+            if (m_Browser2 != null)
+            {
+                m_Browser2.CloseAsync().Wait();
+                m_Browser2 = null;
+            }
+            m_User2 = null;
+            m_Task2 = null;
+
             // Close the browser pages we've been using
             m_Page.CloseAsync().Wait();
             m_Context.CloseAsync().Wait();
@@ -370,6 +336,15 @@ namespace SFTests
 
             // Set UI language to English, if it isn't already
             SetUiLanguageToEnglish();
+
+            // Check if Scripture Forge wants us to update ourselves:
+            if (m_User.AsksIsVisible(PageCommon.UpdateMessage))
+            {
+                Log("There is an update message; we will try to do the update.");
+                m_User.ClicksOn(PageCommon.UpdateButton);
+                m_User.WaitsFor(() => false == (m_User.AsksIsVisible(PageCommon.UpdateMessage)));
+                Thread.Sleep(TimeSpan.FromSeconds(5));
+            }
 
             // Start new trace for this test case:
 #if PLAYWRIGHT_TRACING
