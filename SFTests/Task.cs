@@ -121,31 +121,21 @@ namespace SFTests
                     Thread.Sleep(TimeSpan.FromMilliseconds(500));
                     SFTests.Log("Enter User password");
                     m_User.SetsTextOfTo(LoginPages.ParatextPasswordInput, password);
-                    SFTests.Log("Wait for Submit to be ready.");
-                    // Just do actionability checks (attempt to fix clicking not taking effect)
-                    options.Trial = true;
-                    m_User.ClicksOn(LoginPages.ParatextSubmitButton, null, options);
-                    Thread.Sleep(TimeSpan.FromMilliseconds(2000));
-                    SFTests.Log("Click Submit again");
-                    // Now, do the actual click
-                    options.Trial = false;
-                    m_User.ClicksOn(LoginPages.ParatextSubmitButton, null, options);
-                    SFTests.Log($"Wait Paratext 'Accept' button to show.");
-                    m_User.WaitsForVisible(LoginPages.ParatextAcceptButton);
-                    SFTests.Log("Click 'Accept'");
-                    // Just do actionability checks (attempt to fix clicking not taking effect)
-                    options.Trial = true;
-                    m_User.ClicksOn(LoginPages.ParatextAcceptButton, null, options);
-                    Thread.Sleep(TimeSpan.FromSeconds(2));
-                    // Now, do the actual click
-                    options.Trial = false;
-                    m_User.ClicksOn(LoginPages.ParatextAcceptButton, null, options);
-                    SFTests.Log($"Wait for url to contain {ProjectsPage.UrlSuffix}");
-                    try
+
+                    bool worked = m_User.ClickAndWaitWithRetry(LoginPages.ParatextSubmitButton, options, 
+                        () => m_Page.Locator(LoginPages.ParatextAcceptButton).First.IsVisibleAsync().Result, 
+                        conditionName: "Paratext 'Accept' to show");
+
+                    if (false == worked)
                     {
-                        m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
+                        throw new Exception("Clicking submit for the password did not work.");
                     }
-                    catch
+
+                    worked = m_User.ClickAndWaitWithRetry(LoginPages.ParatextAcceptButton, options,
+                        () => m_User.CurrentUrl.Contains(ProjectsPage.UrlSuffix),
+                        conditionName: $"Wait for url to contain {ProjectsPage.UrlSuffix}");
+
+                    if (false == worked)
                     {
                         if (m_User.AsksIsVisible(LoginPages.ErrorMessage))
                         {
@@ -158,8 +148,7 @@ namespace SFTests
                                 return;
                             }
                         }
-                        // Sometimes the click doesn't seem to have an effect
-                        if (m_User.AsksIsVisible(LoginPages.ParatextAcceptButton))
+                        else if (m_User.AsksIsVisible(LoginPages.ParatextAcceptButton))
                         {
                             SFTests.Log("It seems the click didn't take, so click again");
                             m_User.ClicksOn(LoginPages.ParatextAcceptButton, null, options);
@@ -167,8 +156,8 @@ namespace SFTests
                         }
                         else
                         {
-                            // We don't know what to do, so throw
-                            throw;
+                            SFTests.Log("We don't know what to do, so throw an exception");
+                            throw new Exception("Unexpected state after clicking Accept on login.");
                         }
                     }
                     Thread.Sleep(TimeSpan.FromSeconds(5));

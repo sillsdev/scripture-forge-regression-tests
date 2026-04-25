@@ -155,9 +155,12 @@ namespace SFTests
             return count;
         }
 
-        public void ClearTextOf(string selector, PageLocatorOptions? locateOptions = null, LocatorClearOptions? textOptions = null) =>
+        public void ClearTextOf(string selector, PageLocatorOptions? locateOptions = null, LocatorClearOptions? textOptions = null)
+        {
+            ClicksOn(selector);
+            Thread.Sleep(TimeSpan.FromSeconds(1));
             m_Page.Locator(selector, locateOptions).ClearAsync(textOptions).Wait();
-
+        }
 
         public void SetsTextOfTo(string selector, string text, PageLocatorOptions? locateOptions=null, LocatorFillOptions? textOptions = null) =>
             m_Page.Locator(selector, locateOptions).FillAsync(text, textOptions).Wait();
@@ -254,6 +257,53 @@ namespace SFTests
                 tries++;
             }
             Assert.Fail($"Timed out waiting for {condition}");
+        }
+
+        public bool ClickAndWaitWithRetry(string button, LocatorClickOptions options, Func<bool> f, int timeoutSeconds = 30, string? conditionName = null)
+        {
+            SFTests.Log("Wait for button to be ready to click");
+            // Just do actionability checks (attempt to fix clicking not taking effect)
+            options.Trial = true;
+            ClicksOn(button, null, options);
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            options.Trial = false;
+            SFTests.Log("Do the click");
+            ClicksOn(button, null, options);
+            SFTests.Log($"Wait for {conditionName}");
+            bool tryAgain = false;
+            try
+            {
+                WaitsFor(f, timeoutSeconds, conditionName);
+            }
+            catch
+            {
+                if (AsksIsVisible(button))
+                {
+                    tryAgain = true;
+                }
+                else
+                {
+                    SFTests.Log("We don't know what happened.");
+                    return false;
+                }
+            }
+            if (tryAgain)
+            {
+                try
+                {
+                    SFTests.Log("It seems the click didn't take, so click again.");
+                    ClicksOn(button, null, options);
+                    SFTests.Log($"Wait again for {conditionName}");
+                    WaitsFor(f, timeoutSeconds, conditionName);
+                }
+                catch
+                {
+                    SFTests.Log("It seems the click didn't take the second time, so give up.");
+                    return false;
+                }
+            }
+            return true;
         }
 
         public void RefreshesPage()
