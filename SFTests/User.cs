@@ -238,7 +238,7 @@ namespace SFTests
         }
 
 
-        public void WaitsFor(Func<bool> f, int timeoutSeconds = 30, string? conditionName = null)
+        public void WaitsFor(Func<bool> f, int timeoutSeconds = 30, string? conditionName = null, bool failIfTimeout = true)
         {
             string condition = conditionName == null ? "condition to be met" : conditionName;
             DateTime start = DateTime.Now;
@@ -256,7 +256,14 @@ namespace SFTests
                 Thread.Sleep(TimeSpan.FromMilliseconds(100));
                 tries++;
             }
-            Assert.Fail($"Timed out waiting for {condition}");
+            if (failIfTimeout)
+            {
+                Assert.Fail($"Timed out waiting for {condition}");
+            }
+            else
+            {
+                throw new Exception($"Timeout waiting for {condition}");
+            }
         }
 
         public bool ClickAndWaitWithRetry(string button, LocatorClickOptions options, Func<bool> f, int timeoutSeconds = 30, string? conditionName = null)
@@ -274,7 +281,7 @@ namespace SFTests
             bool tryAgain = false;
             try
             {
-                WaitsFor(f, timeoutSeconds, conditionName);
+                WaitsFor(f, timeoutSeconds, conditionName, false);
             }
             catch
             {
@@ -284,7 +291,7 @@ namespace SFTests
                 }
                 else
                 {
-                    SFTests.Log("We don't know what happened.");
+                    SFTests.Log("Condition not met, but button is gone so we can't retry.");
                     return false;
                 }
             }

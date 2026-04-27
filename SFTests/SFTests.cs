@@ -371,6 +371,8 @@ namespace SFTests
             // Clear any console errors before we run the test case
             // I need to wait for version 1.59!
             // m_Page.ClearConsoleMessagesAsync().Wait();
+
+            Log($"Exiting SetupForEachTest() for {TestContext.CurrentContext.Test.Name}");
         }
 
         private void CloseErrorDialog()
