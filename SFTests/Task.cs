@@ -341,7 +341,12 @@ namespace SFTests
             string username = m_User.GetsTextOf(PageCommon.LoggedInAs);
             if (m_User.AsksIsVisible(PageCommon.MenuBackdrop))
             {
-                m_User.ClicksOn(PageCommon.MenuBackdrop);   // Close the menu by clicking outside it
+                SFTests.Log("   Close the menu by clicking outside it");
+                m_User.ClicksOn(PageCommon.MenuBackdrop);
+            }
+            else
+            {
+                Assert.Fail("Menu Background did not appear so we can't close menu.");
             }
             if (username == SFTests.Settings["AdminName"])
             {
@@ -358,6 +363,7 @@ namespace SFTests
                             break;
                     }
                 }
+                SFTests.Log("   Click Project Settings button");
                 m_User.ClicksOn(PageCommon.Settings);
                 SFTests.Log("   Click Delete Project button");
                 m_User.ScrollTo(SettingsPage.DeleteProjectButton);
@@ -365,7 +371,7 @@ namespace SFTests
                 options.Timeout = 5 * 60 * 1000;        // 5 minutes to allow Paratext Sync to happen if needed, in milliseconds
                 m_User.ClicksOn(SettingsPage.DeleteProjectButton, clickOptions: options);
                 SFTests.Log("   Enter project name");
-                m_User.SetsTextOfTo(SettingsPage.DeleteProjectNameInput,projectName);
+                m_User.SetsTextOfTo(SettingsPage.DeleteProjectNameInput, projectName);
                 SFTests.Log("   Click Delete button");
                 m_User.ClicksOn(SettingsPage.ReallyDeleteButton);
                 m_User.WaitsForUrl(ProjectsPage.UrlSuffix);
