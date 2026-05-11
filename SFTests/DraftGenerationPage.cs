@@ -50,6 +50,10 @@
 
         // Step 4:
         public static string SummaryTitle = "//div[contains(@class,'mat-horizontal-stepper-content-current')]//h1[contains(text(),'Summary')]";
+        public static string SummaryTrainingBooks = "//tbody//tr[1]/td[1]/div";
+        public static string SummaryDraftingBooks = "//mat-card[2]/div";
+        public static string SummaryBackButton = "//div[@role='tabpanel'][4]//button//span[contains(text(),'Back')]";
+
         // The GenerateDraftButton from the first page also works on the fourth page.
 
         // Completed page:
