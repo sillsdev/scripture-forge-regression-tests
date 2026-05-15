@@ -44,9 +44,10 @@
         public static string SelectTrainingTitle = "//div[contains(@class,'mat-horizontal-stepper-content-current')]//h1[contains(text(),'Select books to train on')]";
         public static string SelectTrainingNextButton = "//div[@role='tabpanel'][3]//button//span[contains(text(),'Next')]";
         public static string SelectTrainingBookButton(string bookName) => $"//div[@role='tabpanel'][3]//app-book-multi-select[1]//span[text()=' {bookName} ']";
-
         public static string OldTestamentTrainingCheckBox = "//app-book-multi-select[contains(@data-test-id,'draft-stepper-training-books')]//input[contains(@value,'OT')]";
         public static string NewTestamentTrainingCheckBox = "//app-book-multi-select[contains(@data-test-id,'draft-stepper-training-books')]//input[contains(@value,'NT')]";
+        public static string ReferenceBookButtonByName(string bookName) => $"//app-book-multi-select[2]//span[text()=' {bookName} ']";
+        public static string ReferenceError = "//app-notice[@type='error']//span[@class='notice-content']";
 
         // Step 4:
         public static string SummaryTitle = "//div[contains(@class,'mat-horizontal-stepper-content-current')]//h1[contains(text(),'Summary')]";
