@@ -9800,8 +9800,8 @@ namespace SFTests
             m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.Title).Contains("Configure draft sources"));
 
             Log("Select the DBL resource ‘DHH94’ as the source in the ‘Reference projects’ dropdown");
-            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput);
-            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput, Settings["SourceProjectName"]);
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(1));
+            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), Settings["SourceProjectName"]);
             m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection(Settings["SourceProjectName"]), first: true);
 
             Log("Click on the ‘Next’ button");
@@ -9916,8 +9916,8 @@ namespace SFTests
             m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.Title).Contains("Configure draft sources"));
 
             Log("21.Select the DBL resource ‘DHH94’ as the source in the ‘Reference projects’ dropdown");
-            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput);
-            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput, Settings["SourceProjectName"]);
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(1));
+            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), Settings["SourceProjectName"]);
             m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection(Settings["SourceProjectName"]), first: true);
 
             Log("22.Click on the ‘Next’ button");
@@ -10068,8 +10068,8 @@ namespace SFTests
             m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.Title).Contains("Configure draft sources"));
 
             Log("21.Select the DBL resource ‘DHH94’ as the source in the ‘Reference projects’ dropdown");
-            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput);
-            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput, Settings["SourceProjectName"]);
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(1));
+            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), Settings["SourceProjectName"]);
             m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection(Settings["SourceProjectName"]), first: true);
 
             Log("22.Click on the ‘Next’ button");
@@ -10408,25 +10408,25 @@ namespace SFTests
             m_User.ClicksOn(ConfigureSourcesPage.ReferenceSection);
 
             Log("24.Select reference project");
-            m_User.ClicksOn(ConfigureSourcesPage.ReferenceProjectName(1));
-            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceProjectName(1), sourceAName);
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(1));
+            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), sourceAName);
             m_User.ClicksOn(ConfigureSourcesPage.ChooseProject(sourceAName), first: true);
 
             Log("25.Select second reference project");
             if (sourceBName != null)
             {
                 m_User.ClicksOn(ConfigureSourcesPage.AddAnotherRefButton);
-                m_User.ClicksOn(ConfigureSourcesPage.ReferenceProjectName(2));
-                m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceProjectName(2), sourceBName);
+                m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(2));
+                m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(2), sourceBName);
                 m_User.ClicksOn(ConfigureSourcesPage.ChooseProject(sourceBName), first: true);
             }
 
-            Log("26.Open Draft Source section");
-            m_User.ClicksOn(ConfigureSourcesPage.SourceSection);
+            //Log("26.Open Draft Source section");
+            //m_User.ClicksOn(ConfigureSourcesPage.SourceSection);
 
             Log("27.Select draft source project");
-            m_User.ClicksOn(ConfigureSourcesPage.SourceProjectName);
-            m_User.SetsTextOfTo(ConfigureSourcesPage.SourceProjectName, sourceAName);
+            m_User.ClicksOn(ConfigureSourcesPage.SourceInput);
+            m_User.SetsTextOfTo(ConfigureSourcesPage.SourceInput, sourceAName);
             m_User.ClicksOn(ConfigureSourcesPage.ChooseProject(sourceAName), first: true);
 
             Log("28.Click on 'All language codes are correct' checkbox");
