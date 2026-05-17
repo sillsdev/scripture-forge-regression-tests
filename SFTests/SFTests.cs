@@ -10531,9 +10531,8 @@ namespace SFTests
             m_User.ClicksOn(DraftGenerationPage.SaveOptionsButton);
 
             Log("54.Verify that the draft is generated Successfully for PSA book");
-            m_User.WaitsForVisible(DraftGenerationPage.ShowFirstBook);
-            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ShowFirstBook).Contains(bookToDraft));
-            m_User.ClicksOn(DraftGenerationPage.ShowFirstBook);
+            m_User.WaitsForVisible(DraftGenerationPage.PreviewDraftForBook(bookToDraft));
+            m_User.ClicksOn(DraftGenerationPage.PreviewDraftForBook(bookToDraft));
             m_User.WaitsForUrl($"/translate/{draftAbbreviation}/1?draft-active=true");
 
         }

@@ -62,7 +62,7 @@
         public static string DraftReady = "//app-draft-history-list//h2";
         public static string FormattingOptionsButton = "//button//span[contains(text(),'Formatting options')]";
         public static string SaveOptionsButton = "//button//span[contains(text(),'Save')]";
-        public static string ShowFirstBook = "//mat-button-toggle[1]/button/span";
+        public static string PreviewDraftForBook(string bookName) => $"//app-draft-preview-books//span[contains(text(),'{bookName}')]";
         public static string ErrorNotice = "//h2[contains(text(), 'error')]";
     }
 }
