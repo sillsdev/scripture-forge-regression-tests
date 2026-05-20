@@ -10281,6 +10281,170 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>5/15/26</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK387_VerifyMisconfigurations()
+        {
+            // Was not in TestLodge
+            Log("In DOK387_VerifyMisconfigurations...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            TryToDeleteCurrentProject();
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("17.Click on the ‘Generate draft’ from the navigation menu");
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
+            m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
+
+            // Since we are not using a back-translation project, we need to enable drafting:
+            Log("   Verify that the \"Sign up for drafting\" button appeared");
+            m_User.WaitsForVisible(DraftGenerationPage.SignUpForDraftingButton);
+
+            Log("   Click on the “Serval Administration” dropdown.");
+            m_User.ClicksOn(DraftGenerationPage.ServalAdministrationToggle);
+
+            Log("   Verify that the “Pre - Translation Drafting Enabled” checkbox is not checked.");
+            string checkboxClass = m_User.GetsAttributeOf(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox, "class");
+            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
+
+            Log("   Click the “Pre - Translation Drafting Enabled” checkbox so it is now checked.");
+            m_User.ClicksOn(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox);
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            Log("18.Verify that the ‘Configure sources’ button appeared on the ‘Generate back translation drafts’ page");
+            Log("19.Click on the ‘Configure sources’ button");
+            m_User.ClicksOn(DraftGenerationPage.ConfigureSourcesButton);
+
+            Log("20.Verify that the page redirects to Configure Draft Sources");
+            m_User.WaitsForUrl(ConfigureSourcesPage.UrlSuffix);
+            m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.Title).Contains("Configure draft sources"));
+
+            Log("21.Select the DBL resource ‘DHH94’ as the source in the ‘Reference projects’ dropdown");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(1));
+            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), "DHH94");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection("DHH94"), first: true);
+
+            Log("22.Select the DBL resource ‘DHH94’ as the source in the ‘Source’ dropdown.");
+            m_User.ClicksOn(ConfigureSourcesPage.SourceInput);
+            m_User.SetsTextOfTo(ConfigureSourcesPage.SourceInput, "DHH94");
+            m_User.ClicksOn(ConfigureSourcesPage.SourceSelection("DHH94"), first: true);
+
+            Log("23.Verify that the warning message appears in blue, highlighted with the following text: \"Incorrect language codes will dramatically reduce draft quality. Please make sure all the language codes are correct before continuing. Language codes can be changed in Paratext by going to Project Settings > Project Properties > Language.\"");
+            string notice = m_User.GetsTextOf(ConfigureSourcesPage.WarningMessage);
+            Assert.That(notice, Contains.Substring("Incorrect language codes will dramatically reduce draft quality."), "Proper warning appears");
+            Assert.That(notice, Contains.Substring("Before continuing, please make sure all language codes accurately represent the language of each project or resource."), "Proper warning appears");
+            Assert.That(notice, Contains.Substring("Language codes can be changed in Paratext by going to Project Settings > Project Properties > Language."), "Proper warning appears");
+
+            Log("24.Click on the Reference Projects dropdown");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(1));
+
+            Log("25.Select the DBL resource ‘ESVUS11’ as the source in the ‘Reference projects’ dropdown");
+            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), "Tgg");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection("Tgg"), first: true);
+
+            Log("26.Verify that the warning message appears in red, highlighted with the following text: \"All source and reference projects must be in the same language\"");
+            notice = m_User.GetsTextOf(ConfigureSourcesPage.WarningMessage);
+            Assert.That(notice, Contains.Substring("All source and reference projects must be in the same language"), "Proper warning appears");
+
+            Log("27.Click on the Reference Projects dropdown");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(1));
+
+            Log("28.Select the DBL resource ‘GlossFR’ as the source in the ‘Reference projects’ dropdown");
+            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), "RSV");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection("RSV"), first: true);
+
+            Log("29.Select the DBL resource ‘GlossFR’ as the source in the ‘Draft source’ dropdown");
+            m_User.ClicksOn(ConfigureSourcesPage.SourceInput);
+            m_User.SetsTextOfTo(ConfigureSourcesPage.SourceInput, "RSV");
+            m_User.ClicksOn(ConfigureSourcesPage.SourceSelection("RSV"), first: true);
+
+            Log("30.Verify that the warning message appears in yellow, highlighted with the following text: \"Source and target languages are both French.”");
+            notice = m_User.GetsTextOf(ConfigureSourcesPage.WarningMessage);
+            Assert.That(notice, Contains.Substring("Source and target languages are both American English"), "Proper warning appears");
+
+            Log("   Cancel out so we can delete the project.");
+            m_User.ClicksOn(ConfigureSourcesPage.CancelButton);
+            m_User.ClicksOn(ConfigureSourcesPage.LeaveButton);
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK387_VerifyMisconfigurations has completed!");
+        }
+
+
+        /// <dokimiondate>1/1/01</dokimiondate>
+        [Test]
+        [Category("New")]
+        public void DOK393_PastingSpaces()
+        {
+            // Was not in TestLodge
+            Log("In DOK388_ConfirmationWhenCanceling...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/  ");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click on the \"Login with Paratext\" on the login page.");
+            Log("4.Enter the Paratext admin credentials and click \"Login\".");
+            Log("5.Verify that the admin user is logged in successfully.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("7.Click \"Connect\" on the project \"Project SIL\".");
+            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Select the DBL resources or any project as the Source project.");
+            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("11.Click on the “Connect” button");
+            Log("12.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("13.Click on the Edit and Review");
+            Log("14.Click on any verse");
+            Log("15.Copy the following text from notepad.");
+            Log("“line1");
+            Log("line2");
+            Log("            line3”");
+            Log("16.Verify that the text has been pasted in the verse as “line1 line2 line3”");
+
+
+            Assert.Fail("This test is incomplete");
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK388_ConfirmationWhenCanceling has completed!");
+        }
+
 
 
         /// <dokimiondate>1/1/01</dokimiondate>

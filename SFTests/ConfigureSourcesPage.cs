@@ -24,9 +24,11 @@ namespace SFTests
         public static string SourceSelection(string name) => ReferenceSelection(name);
 
 
+        public static string WarningMessage = "//app-notice";
         public static string LangCodesCorrectCheckbox = "//app-notice//input";
         public static string SaveButton = "//button//span[contains(text(),'Save')]";
         public static string CancelButton = "//button//span[contains(text(),'Cancel')]";
+        public static string LeaveButton = "//button//span[contains(text(),'Leave')]";
 
         // This appears after saving the source configurations:
         public static string SavingSourcesText = "//mat-card-title";
