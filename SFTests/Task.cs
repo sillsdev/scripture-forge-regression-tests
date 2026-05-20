@@ -417,11 +417,15 @@ namespace SFTests
 
             SFTests.Log($"Project \"{projectName}\" is not connected, so connect to it.");
             SFTests.Log("   a. Wait for \"Connect\" button to show");
-            LocatorWaitForOptions options = new();
-            m_User.WaitsForVisible(ProjectsPage.ConnectProjectButton, waitSeconds: 120);
+            string guid = SFTests.ProjectGuid;
+            if (projectName == SFTests.Settings["DraftingProjectName"])
+            {
+                guid = SFTests.Settings["DraftingProjectGuid"];
+            }
+            m_User.WaitsForVisible(ProjectsPage.ConnectOtherProjectButtonByGuid(guid), waitSeconds: 120);
 
             SFTests.Log("   b. Click the \"Connect\" button");
-            m_User.ClicksOn(ProjectsPage.ConnectProjectButton);
+            m_User.ClicksOn(ProjectsPage.ConnectOtherProjectButtonByGuid(guid));
 
             SFTests.Log("   c. Wait for Connect Paratext Project page to appear");
             m_User.WaitsForUrl(ConnectProjectPage.UrlSuffix);

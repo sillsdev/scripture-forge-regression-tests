@@ -9776,38 +9776,47 @@ namespace SFTests
             Log("9.Enter valid password and Click the Next button");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
+            Log("   Delete our project so any previous drafts are also deleted.");
+            m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
+
             Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("11.Click the \"Connect\" button on the \"Scriptureforge QA\" project.");
             Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
-            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("13.Select the DBL resource ‘DHH94’ as the source in the ‘Source text’ field");
             Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
             Log("15.Click on the \"Connect\" button.");
             Log("16.Verify that the project is connected successfully.");
             m_Task.ConnectToProject(Settings["DraftingProjectName"], Settings["SourceProjectName"]);
 
-            Log("Click on the ‘Generate draft’ from the navigation menu");
+            Log("17.Click on the ‘Generate draft’ from the navigation menu");
             m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
             m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
 
-            Log("Verify that the ‘Configure sources’ button appeared on the ‘Generate back translation drafts’ page");
+            Log("18.Verify that the ‘Configure sources’ button appeared on the ‘Generate back translation drafts’ page");
             m_User.WaitsForVisible(DraftGenerationPage.ConfigureSourcesButton);
 
-            Log("Click on the ‘Configure sources’ button");
+            Log("19.Click on the ‘Configure sources’ button");
             m_User.ClicksOn(DraftGenerationPage.ConfigureSourcesButton);
 
-            Log("Verify that the page redirects to Configure Draft Sources");
+            Log("20.Verify that the page redirects to Configure Draft Sources");
             m_User.WaitsForUrl(ConfigureSourcesPage.UrlSuffix);
             m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.Title).Contains("Configure draft sources"));
 
-            Log("Select the DBL resource ‘DHH94’ as the source in the ‘Reference projects’ dropdown");
+            Log("21.Select the DBL resource ‘DHH94’ as the source in the ‘Reference’ dropdown");
             m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(1));
             m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), Settings["SourceProjectName"]);
             m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection(Settings["SourceProjectName"]), first: true);
 
-            Log("Click on the ‘Next’ button");
-            // The is no longer a "Next" button
+            Log("22.Click on the ‘Add another reference project’ button. ");
+            m_User.ClicksOn(ConfigureSourcesPage.AddAnotherRefButton);
 
-            Log("Select the DBL resource ‘DHH94’ as the source in the ‘Draft source’ dropdown");
+            Log("23.Select the DBL resource ‘GlossSP’ as the source in the ‘Reference’ dropdown");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(2));
+            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(2), "GlossSP");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection("GlossSP"), first: true);
+
+
+            Log("24.Select the DBL resource ‘DHH94’ as the source in the ‘Source’ dropdown");
             m_User.ClicksOn(ConfigureSourcesPage.SourceInput);
             m_User.SetsTextOfTo(ConfigureSourcesPage.SourceInput, Settings["SourceProjectName"]);
             m_User.ClicksOn(ConfigureSourcesPage.SourceSelection(Settings["SourceProjectName"]), first: true);
@@ -9863,7 +9872,7 @@ namespace SFTests
             Assert.Fail("This test is incomplete");
 
             Log("     Delete the project.");
-            TryToDeleteCurrentProject();
+            m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
 
             Log("DOK379_NoTrainingData has completed!");
         }
@@ -9894,6 +9903,9 @@ namespace SFTests
             Log("9.Enter valid password and Click the Next button");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
+            // Delete the drafting project we want to use so we start clean:
+            m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
+
             Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
             Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
             Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
@@ -9904,8 +9916,24 @@ namespace SFTests
             m_Task.ConnectToProject(Settings["DraftingProjectName"], Settings["SourceProjectName"]);
 
             Log("17.Click on the ‘Generate draft’ from the navigation menu");
+            Thread.Sleep(TimeSpan.FromSeconds(2));
             m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
             m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
+
+            // Since we are not using a back-translation project, we need to enable drafting:
+            Log("   Verify that the \"Sign up for drafting\" button appeared");
+            m_User.WaitsForVisible(DraftGenerationPage.SignUpForDraftingButton);
+
+            Log("   Click on the “Serval Administration” dropdown.");
+            m_User.ClicksOn(DraftGenerationPage.ServalAdministrationToggle);
+
+            Log("   Verify that the “Pre - Translation Drafting Enabled” checkbox is not checked.");
+            string checkboxClass = m_User.GetsAttributeOf(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox, "class");
+            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
+
+            Log("   Click the “Pre - Translation Drafting Enabled” checkbox so it is now checked.");
+            m_User.ClicksOn(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox);
+            Thread.Sleep(TimeSpan.FromSeconds(2));
 
             Log("18.Verify that the ‘Configure sources’ button appeared on the ‘Generate back translation drafts’ page");
             Log("19.Click on the ‘Configure sources’ button");
@@ -10013,7 +10041,7 @@ namespace SFTests
             Assert.That(trainingBooks, Contains.Substring("Jude"));
 
             Log("     Delete the project.");
-            TryToDeleteCurrentProject();
+            m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
 
             Log("DOK380_UnselectedBooks has completed!");
         }
@@ -10021,7 +10049,7 @@ namespace SFTests
 
         /// <dokimiondate>11/21/25</dokimiondate>
         [Test]
-        [Category("New")]
+        [Category("Daily")]
         public void DOK383_MatchingReferences()
         {
             // Was not in TestLodge
@@ -10044,6 +10072,9 @@ namespace SFTests
             Log("9.Enter valid password and Click the Next button");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
+            // Delete the drafting project we want to use so we start clean:
+            m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
+
             Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
             Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
             Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
@@ -10056,6 +10087,21 @@ namespace SFTests
             Log("17.Click on the ‘Generate draft’ from the navigation menu");
             m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
             m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
+
+            // Since we are not using a back-translation project, we need to enable drafting:
+            Log("   Verify that the \"Sign up for drafting\" button appeared");
+            m_User.WaitsForVisible(DraftGenerationPage.SignUpForDraftingButton);
+
+            Log("   Click on the “Serval Administration” dropdown.");
+            m_User.ClicksOn(DraftGenerationPage.ServalAdministrationToggle);
+
+            Log("   Verify that the “Pre - Translation Drafting Enabled” checkbox is not checked.");
+            string checkboxClass = m_User.GetsAttributeOf(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox, "class");
+            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
+
+            Log("   Click the “Pre - Translation Drafting Enabled” checkbox so it is now checked.");
+            m_User.ClicksOn(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox);
+            Thread.Sleep(TimeSpan.FromSeconds(2));
 
             Log("18.Verify that the ‘Configure sources’ button appeared on the ‘Generate back translation drafts’ page");
             m_User.WaitsForVisible(DraftGenerationPage.ConfigureSourcesButton);
@@ -10151,7 +10197,7 @@ namespace SFTests
             m_User.WaitsForVisible(DraftGenerationPage.SummaryTitle);
 
             Log("     Delete the project.");
-            TryToDeleteCurrentProject();
+            m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
 
             Log("DOK383_MatchingReferences has completed!");
         }
@@ -10776,7 +10822,7 @@ namespace SFTests
         /// <dokimiondate>8/15/25</dokimiondate>
         public void DOK092_DummyTestcase() { }
 
-        /// <dokimiondate>8/15/25</dokimiondate>
+        /// <dokimiondate>5/15/26</dokimiondate>
         public void DOK093_DummyTestcase() { }
 
         // This has been deprecated.
@@ -10797,10 +10843,10 @@ namespace SFTests
         /// <dokimiondate>8/15/25</dokimiondate>
         public void DOK099_DummyTestcase() { }
 
-        /// <dokimiondate>3/13/26</dokimiondate>
+        /// <dokimiondate>5/15/26</dokimiondate>
         public void DOK100_DummyTestcase() { }
 
-        /// <dokimiondate>3/13/26</dokimiondate>
+        /// <dokimiondate>5/15/26</dokimiondate>
         public void DOK101_DummyTestcase() { }
 
         // This has been deprecated.
@@ -10811,7 +10857,7 @@ namespace SFTests
         /// <dokimiondate>8/15/25</dokimiondate>
         public void DOK103_DummyTestcase() { }
 
-        /// <dokimiondate>3/13/26</dokimiondate>
+        /// <dokimiondate>5/15/26</dokimiondate>
         public void DOK104_DummyTestcase() { }
 
         // This has been deprecated.
@@ -10829,7 +10875,7 @@ namespace SFTests
         /// <dokimiondate>1/16/26</dokimiondate>
         public void DOK111_DummyTestcase() { }
 
-        /// <dokimiondate>3/13/26</dokimiondate>
+        /// <dokimiondate>5/15/26</dokimiondate>
         public void DOK112_DummyTestcase() { }
 
         // This has been deprecated.
@@ -10876,7 +10922,7 @@ namespace SFTests
         /// <dokimiondate>3/13/26</dokimiondate>
         public void DOK133_DummyTestcase() { }
 
-        /// <dokimiondate>3/13/26</dokimiondate>
+        /// <dokimiondate>5/15/26</dokimiondate>
         public void DOK134_DummyTestcase() { }
 
         // This has been deprecated.
@@ -10887,7 +10933,7 @@ namespace SFTests
         /// <dokimiondate>8/22/25</dokimiondate>
         public void DOK136_DummyTestcase() { }
 
-        /// <dokimiondate>3/13/26</dokimiondate>
+        /// <dokimiondate>5/15/26</dokimiondate>
         public void DOK137_DummyTestcase() { }
 
         // This has been deprecated.
@@ -11055,7 +11101,7 @@ namespace SFTests
         /// <dokimiondate>12/12/25</dokimiondate>
         public void DOK200_DummyTestcase() { }
 
-        /// <dokimiondate>1/23/26</dokimiondate>
+        /// <dokimiondate>5/15/26</dokimiondate>
         public void DOK203_DummyTestcase() { }
 
         // This has been deprecated.
@@ -11419,7 +11465,7 @@ namespace SFTests
         /// <dokimiondate>4/8/25</dokimiondate>
         public void DOK340_DummyTestcase() { }
 
-        /// <dokimiondate>11/21/25</dokimiondate>
+        /// <dokimiondate>5/15/26</dokimiondate>
         public void DOK342_DummyTestcase() { }
 
         /// <dokimiondate>12/2/24</dokimiondate>
@@ -11449,13 +11495,10 @@ namespace SFTests
         /// <dokimiondate>1/2/26</dokimiondate>
         public void DOK359_DummyTestcase() { }
 
-        /// <dokimiondate>11/21/25</dokimiondate>
-        public void DOK361_DummyTestcase() { }
-
-        /// <dokimiondate>3/13/26</dokimiondate>
+        /// <dokimiondate>5/15/26</dokimiondate>
         public void DOK362_DummyTestcase() { }
 
-        /// <dokimiondate>11/21/25</dokimiondate>
+        /// <dokimiondate>5/15/26</dokimiondate>
         public void DOK363_DummyTestcase() { }
 
         // This has been deprecated.
