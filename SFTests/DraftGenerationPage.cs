@@ -18,7 +18,7 @@
 
         // Step 1:
         public static string ReviewSetupTitle = "//div[contains(@class,'mat-horizontal-stepper-content-current')]//h1[contains(text(),'Review draft setup')]";
-        public static string ReviewTrainingSourceProjectName = "//div[@class='training-data']//div[@class='sources']//span[@class='project-name']";
+        public static string ReviewTrainingSourceProjectName(int which) => $"//div[@class='training-data']//div[@class='sources']/div[{which}]/span[@class='project-name']";
         public static string ReviewTrainingTargetProjectName = "//div[@class='training-data']//div[@class='targets']//span[@class='project-name']";
         public static string ReviewTranslationSourceProjectName = "//div[@class='translation-data']//span[@class='project-name']";
         public static string ReviewNextButton = "//div[@role='tabpanel'][1]//button//span[contains(text(),'Next')]";

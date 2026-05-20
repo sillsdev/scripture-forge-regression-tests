@@ -9751,7 +9751,7 @@ namespace SFTests
 
         
         // BROKEN: At step 37 due to changes in SF.  Email sent 5/11/26
-        /// <dokimiondate>11/21/25</dokimiondate>
+        /// <dokimiondate>5/15/26</dokimiondate>
         [Test]
         [Category("BROKEN")]
         public void DOK379_NoTrainingData()
@@ -9789,8 +9789,24 @@ namespace SFTests
             m_Task.ConnectToProject(Settings["DraftingProjectName"], Settings["SourceProjectName"]);
 
             Log("17.Click on the ‘Generate draft’ from the navigation menu");
+            Thread.Sleep(TimeSpan.FromSeconds(2));
             m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
             m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
+
+            // Since we are not using a back-translation project, we need to enable drafting:
+            Log("   Verify that the \"Sign up for drafting\" button appeared");
+            m_User.WaitsForVisible(DraftGenerationPage.SignUpForDraftingButton);
+
+            Log("   Click on the “Serval Administration” dropdown.");
+            m_User.ClicksOn(DraftGenerationPage.ServalAdministrationToggle);
+
+            Log("   Verify that the “Pre - Translation Drafting Enabled” checkbox is not checked.");
+            string checkboxClass = m_User.GetsAttributeOf(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox, "class");
+            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
+
+            Log("   Click the “Pre - Translation Drafting Enabled” checkbox so it is now checked.");
+            m_User.ClicksOn(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox);
+            Thread.Sleep(TimeSpan.FromSeconds(2));
 
             Log("18.Verify that the ‘Configure sources’ button appeared on the ‘Generate back translation drafts’ page");
             m_User.WaitsForVisible(DraftGenerationPage.ConfigureSourcesButton);
@@ -9804,8 +9820,8 @@ namespace SFTests
 
             Log("21.Select the DBL resource ‘DHH94’ as the source in the ‘Reference’ dropdown");
             m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(1));
-            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), Settings["SourceProjectName"]);
-            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection(Settings["SourceProjectName"]), first: true);
+            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), "DHH94");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection("DHH94"), first: true);
 
             Log("22.Click on the ‘Add another reference project’ button. ");
             m_User.ClicksOn(ConfigureSourcesPage.AddAnotherRefButton);
@@ -9815,59 +9831,59 @@ namespace SFTests
             m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(2), "GlossSP");
             m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection("GlossSP"), first: true);
 
-
             Log("24.Select the DBL resource ‘DHH94’ as the source in the ‘Source’ dropdown");
             m_User.ClicksOn(ConfigureSourcesPage.SourceInput);
-            m_User.SetsTextOfTo(ConfigureSourcesPage.SourceInput, Settings["SourceProjectName"]);
-            m_User.ClicksOn(ConfigureSourcesPage.SourceSelection(Settings["SourceProjectName"]), first: true);
+            m_User.SetsTextOfTo(ConfigureSourcesPage.SourceInput, "DHH94");
+            m_User.ClicksOn(ConfigureSourcesPage.SourceSelection("DHH94"), first: true);
 
-            Log("Click on the ‘All the language codes are correct’ checkbox in the language notice section");
+            Log("25.Click on the ‘All the language codes are correct’ checkbox in the language notice section");
             m_User.ClicksOn(ConfigureSourcesPage.LangCodesCorrectCheckbox);
 
-            Log("Click on the ‘Save & sync’ button");
+            Log("26.Click on the ‘Save & sync’ button");
             m_User.ClicksOn(ConfigureSourcesPage.SaveButton);
 
-            Log("Verify that the page redirects to Saving Draft Sources and synchronization completes successfully");
+            Log("27.Verify that the page redirects to Saving Draft Sources and synchronization completes successfully");
             m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.SavingSourcesText).Contains("Saving draft sources"));
 
             // It may do a sync B so give it some extra time:
             m_User.WaitsForVisible(ConfigureSourcesPage.CloseButton, waitSeconds: 10 * 60);
 
-            Log("Click the ‘Close’ button");
+            Log("28.Click the ‘Close’ button");
             m_User.ClicksOn(ConfigureSourcesPage.CloseButton);
 
-            Log("Verify that the page redirects to Generate Back Translation Drafts");
+            Log("29.Verify that the page redirects to Generate Back Translation Drafts");
             m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
 
-            Log("Click on the ‘Generate draft’ button");
+            Log("30.Click on the ‘Generate draft’ button");
             m_User.ClicksOn(DraftGenerationPage.GenerateDraftButton);
 
-            Log("Verify that the page redirects to ‘Review draft setup’");
+            Log("31.Verify that the page redirects to ‘Review draft setup’");
             m_User.WaitsForVisible(DraftGenerationPage.ReviewSetupTitle);
 
-            Log("Verify that the correct ‘References’ and ‘Translation project’ appeared on the ‘Review draft setup’ page");
-            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ReviewTrainingSourceProjectName).Contains(Settings["SourceProjectName"]));
+            Log("32.Verify that the correct ‘References’ and ‘Translation project’ appeared on the ‘Review draft setup’ page");
+            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ReviewTrainingSourceProjectName(1)).Contains("DHH94"));
+            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ReviewTrainingSourceProjectName(2)).Contains("GlossSP"));
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ReviewTrainingTargetProjectName).Contains(Settings["DraftingProjectShortName"]));
-            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ReviewTranslationSourceProjectName).Contains(Settings["SourceProjectName"]));
+            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ReviewTranslationSourceProjectName).Contains("DHH94"));
 
-            Log("Click on the ‘Next’ button");
+            Log("33.Click on the ‘Next’ button");
             m_User.ClicksOn(DraftGenerationPage.ReviewNextButton);
 
-            Log("Select the books ‘Genesis’ and ‘Ruth’ in the ‘Drafting’ page");
+            Log("34.Select the books ‘Genesis’ and ‘Ruth’ in the ‘Drafting’ page");
             SelectBook(DraftGenerationPage.SelectDraftBookButton("Matthew"));
             SelectBook(DraftGenerationPage.SelectDraftBookButton("Acts"));
 
-            Log("Click on the ‘Next’ button");
+            Log("35.Click on the ‘Next’ button");
             m_User.ClicksOn(DraftGenerationPage.SelectDraftNextButton);
 
-            Log("Do not select any books in the ‘Training’ page");
-            Log("Click on the ‘Next’ button");
+            Log("36.Do not select any books in the ‘Training’ page");
+            Log("37.Click on the ‘Next’ button");
             m_User.ClicksOn(DraftGenerationPage.SelectTrainingNextButton);
 
-            Log("Verify that the books selected for Drafting appeared on the Summary page");
-            Assert.Fail("This test is BROKEN: I get a notice, not the summary page.");
+            Log("38.Verify that the books selected for Drafting appeared on the Summary page");
+            Assert.Fail("SF Does not go to the summary page if there are no training books selected");
 
-            Log("Verify that the the text: \"No training books selected\" is displayed in the \"Training the language model\" section");
+            Log("39.Verify that the the text: \"No training books selected\" is displayed in the \"Training the language model\" section");
 
             Assert.Fail("This test is incomplete");
 
@@ -9878,7 +9894,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>5/12/26</dokimiondate>
+        /// <dokimiondate>5/15/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK380_UnselectedBooks()
@@ -9945,96 +9961,102 @@ namespace SFTests
 
             Log("21.Select the DBL resource ‘DHH94’ as the source in the ‘Reference projects’ dropdown");
             m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(1));
-            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), Settings["SourceProjectName"]);
-            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection(Settings["SourceProjectName"]), first: true);
+            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), "DHH94");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection("DHH94"), first: true);
 
-            Log("22.Click on the ‘Next’ button");
-            // The is no longer a "Next" button
+            Log("22.Click on the ‘Add another reference project’ button.");
+            m_User.ClicksOn(ConfigureSourcesPage.AddAnotherRefButton);
 
-            Log("23.Select the DBL resource ‘DHH94’ as the source in the ‘Draft source’ dropdown");
+            Log("23.Select the DBL resource ‘GlossSP’ as the source in the ‘Reference’ dropdown.");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(2));
+            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(2), "GlossSP");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection("GlossSP"), first: true);
+
+            Log("24.Select the DBL resource ‘DHH94’ as the source in the ‘Source’ dropdown.");
             m_User.ClicksOn(ConfigureSourcesPage.SourceInput);
-            m_User.SetsTextOfTo(ConfigureSourcesPage.SourceInput, Settings["SourceProjectName"]);
-            m_User.ClicksOn(ConfigureSourcesPage.SourceSelection(Settings["SourceProjectName"]), first: true);
+            m_User.SetsTextOfTo(ConfigureSourcesPage.SourceInput, "DHH94");
+            m_User.ClicksOn(ConfigureSourcesPage.SourceSelection("DHH94"), first: true);
 
-            Log("24.Click on the ‘All the language codes are correct’ checkbox in the language notice section");
+            Log("25.Click on the ‘All the language codes are correct’ checkbox in the language notice section");
             m_User.ClicksOn(ConfigureSourcesPage.LangCodesCorrectCheckbox);
 
-            Log("25.Click on the ‘Save & sync’ button");
+            Log("26.Click on the ‘Save & sync’ button");
             m_User.ClicksOn(ConfigureSourcesPage.SaveButton);
 
-            Log("26.Verify that the page redirects to Saving Draft Sources and synchronization completes successfully");
+            Log("27.Verify that the page redirects to Saving Draft Sources and synchronization completes successfully");
             m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.SavingSourcesText).Contains("Saving draft sources"));
 
             // It may do a sync B so give it some extra time:
             m_User.WaitsForVisible(ConfigureSourcesPage.CloseButton, waitSeconds: 10 * 60);
 
-            Log("27.Click the ‘Close’ button");
+            Log("28.Click the ‘Close’ button");
             m_User.ClicksOn(ConfigureSourcesPage.CloseButton);
 
-            Log("28.Verify that the page redirects to Generate Back Translation Drafts");
+            Log("29.Verify that the page redirects to Generate Back Translation Drafts");
             m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
 
-            Log("29.Click on the ‘Generate draft’ button");
+            Log("30.Click on the ‘Generate draft’ button");
             m_User.ClicksOn(DraftGenerationPage.GenerateDraftButton);
 
-            Log("30.Verify that the page redirects to ‘Review draft setup’");
+            Log("31.Verify that the page redirects to ‘Review draft setup’");
             m_User.WaitsForVisible(DraftGenerationPage.ReviewSetupTitle);
 
-            Log("31.Verify that the correct ‘References’ and ‘Translation project’ appeared on the ‘Review draft setup’ page");
-            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ReviewTrainingSourceProjectName).Contains(Settings["SourceProjectName"]));
+            Log("32.Verify that the correct ‘References’ and ‘Translation project’ appeared on the ‘Review draft setup’ page");
+            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ReviewTrainingSourceProjectName(1)).Contains("DHH94"));
+            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ReviewTrainingSourceProjectName(2)).Contains("GlossSP"));
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ReviewTrainingTargetProjectName).Contains(Settings["DraftingProjectShortName"]));
-            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ReviewTranslationSourceProjectName).Contains(Settings["SourceProjectName"]));
+            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ReviewTranslationSourceProjectName).Contains("DHH94"));
 
-            Log("32.Click on the ‘Next’ button");
+            Log("33.Click on the ‘Next’ button");
             m_User.ClicksOn(DraftGenerationPage.ReviewNextButton);
 
             Log("   Verify that the page redirects to ‘Select books to draft' setup");
             m_User.WaitsForVisible(DraftGenerationPage.SelectDraftTitle);
 
-            Log("33.Select the books ‘Genesis’ and ‘Ruth’ in the ‘Drafting’ page");
+            Log("34.Select the books ‘Genesis’ and ‘Ruth’ in the ‘Drafting’ page");
             SelectBook(DraftGenerationPage.SelectDraftBookButton("Matthew"));
             SelectBook(DraftGenerationPage.SelectDraftBookButton("Acts"));
 
-            Log("34.Click on the ‘Next’ button");
+            Log("35.Click on the ‘Next’ button");
             m_User.ClicksOn(DraftGenerationPage.SelectDraftNextButton);
 
             Log("   Verify that the page redirects to ‘Select books to train on' setup");
             m_User.WaitsForVisible(DraftGenerationPage.SelectTrainingTitle);
 
-            Log("35.Select the book ‘John’ , ‘Mathew’ and ‘Jude’ in the ‘Training’ page");
+            Log("36.Select the book ‘John’ , ‘Mathew’ and ‘Jude’ in the ‘Training’ page");
             SelectBook(DraftGenerationPage.SelectTrainingBookButton("John"));
             SelectBook(DraftGenerationPage.SelectTrainingBookButton("Mark"));
             SelectBook(DraftGenerationPage.SelectTrainingBookButton("Jude"));
 
-            Log("36.Click on the ‘Next’ button");
+            Log("37.Click on the ‘Next’ button");
             m_User.ClicksOn(DraftGenerationPage.SelectTrainingNextButton);
 
             Log("   Verify that the page redirects to ‘Summary'");
             m_User.WaitsForVisible(DraftGenerationPage.SummaryTitle);
 
-            Log("37.Verify that the selected books(‘John’ , ‘Mathew’ and ‘Jude’) are displayed in the \"Training the Language Model\" section.");
+            Log("388.Verify that the selected books(‘John’ , ‘Mathew’ and ‘Jude’) are displayed in the \"Training the Language Model\" section.");
             string trainingBooks = m_User.GetsTextOf(DraftGenerationPage.SummaryTrainingBooks);
             Assert.That(trainingBooks, Contains.Substring("John"));
             Assert.That(trainingBooks, Contains.Substring("Mark"));
             Assert.That(trainingBooks, Contains.Substring("Jude"));
 
-            Log("38.Click the Back button.");
+            Log("39.Click the Back button.");
             m_User.ClicksOn(DraftGenerationPage.SummaryBackButton);
 
             Log("   Verify that the page redirects to ‘Select books to train on' setup");
             m_User.WaitsForVisible(DraftGenerationPage.SelectTrainingTitle);
 
-            Log("39.Unselect any books(e.g., ‘John’ and  ‘Mathew’) from the \"Select Books to Train On\" section.");
+            Log("40.Unselect any books(e.g., ‘John’ and  ‘Mathew’) from the \"Select Books to Train On\" section.");
             SelectBook(DraftGenerationPage.SelectTrainingBookButton("John"), false);
             SelectBook(DraftGenerationPage.SelectTrainingBookButton("Mark"), false);
 
-            Log("40.Click the Next button.");
+            Log("41.Click the Next button.");
             m_User.ClicksOn(DraftGenerationPage.SelectTrainingNextButton);
 
             Log("   Verify that the page redirects to ‘Summary'");
             m_User.WaitsForVisible(DraftGenerationPage.SummaryTitle);
 
-            Log("41.Verify that the unselected books(e.g., John’ and  ‘Mathew’ ) are not displayed in the \"Training the Language Model\" section.");
+            Log("42.Verify that the unselected books(e.g., John’ and  ‘Mathew’ ) are not displayed in the \"Training the Language Model\" section.");
             trainingBooks = m_User.GetsTextOf(DraftGenerationPage.SummaryTrainingBooks);
             Assert.That(trainingBooks, Does.Not.Contain("John"));
             Assert.That(trainingBooks, Does.Not.Contain("Mark"));
@@ -10085,6 +10107,7 @@ namespace SFTests
             m_Task.ConnectToProject(Settings["DraftingProjectName"], Settings["SourceProjectName"]);
 
             Log("17.Click on the ‘Generate draft’ from the navigation menu");
+            Thread.Sleep(TimeSpan.FromSeconds(2));
             m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
             m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
 
@@ -10151,7 +10174,7 @@ namespace SFTests
             m_User.WaitsForVisible(DraftGenerationPage.ReviewSetupTitle);
 
             Log("31.Verify that the correct ‘References’ and ‘Translation project’ appeared on the ‘Review draft setup’ page");
-            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ReviewTrainingSourceProjectName).Contains(Settings["SourceProjectName"]));
+            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ReviewTrainingSourceProjectName(1)).Contains(Settings["SourceProjectName"]));
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ReviewTrainingTargetProjectName).Contains(Settings["DraftingProjectShortName"]));
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ReviewTranslationSourceProjectName).Contains(Settings["SourceProjectName"]));
 
