@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading;
+using TextCopy;         // For ClipboardService
 
 namespace SFTests
 {
@@ -10399,7 +10400,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>1/1/01</dokimiondate>
+        /// <dokimiondate>2/28/25</dokimiondate>
         [Test]
         [Category("New")]
         public void DOK393_PastingSpaces()
@@ -10429,15 +10430,32 @@ namespace SFTests
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("13.Click on the Edit and Review");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
             Log("14.Click on any verse");
+            m_User.ClicksOn(TranslatePage.BookSelector);
+            m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
+
+            m_User.ClicksOn(TranslatePage.ChapterSelector);
+            m_User.ClicksOn(TranslatePage.SelectChapter(1));
+
+            m_User.ClicksOn(TranslatePage.TargetVerseText(1, 1));
+
             Log("15.Copy the following text from notepad.");
             Log("“line1");
             Log("line2");
             Log("            line3”");
+
+            Log("   Put text on clipboard");
+            ClipboardService.SetText("line1\r\nline2\r\n\t\tline3");
+
+            Log("Paste text into SF");
+            m_User.PressKey("v", "Control");
+
             Log("16.Verify that the text has been pasted in the verse as “line1 line2 line3”");
-
-
-            Assert.Fail("This test is incomplete");
+            string text = m_User.GetsTextOf(TranslatePage.TargetVerseText(1, 1));
+            Assert.That(text, Is.EqualTo("line1 line2 line3"), "Text has proper spacing");
 
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
@@ -11732,6 +11750,35 @@ namespace SFTests
 
         /// <dokimiondate>1/27/25</dokimiondate>
         public void DOK377_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>8/29/25</dokimiondate>
+        public void DOK381_DummyTestcase() { }
+
+        /// <dokimiondate>5/15/26</dokimiondate>
+        public void DOK382_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>5/25/25</dokimiondate>
+        public void DOK385_DummyTestcase() { }
+
+        /// <dokimiondate>1/2/26</dokimiondate>
+        public void DOK386_DummyTestcase() { }
+
+        /// <dokimiondate>5/15/26</dokimiondate>
+        public void DOK388_DummyTestcase() { }
+
+        /// <dokimiondate>2/21/25</dokimiondate>
+        public void DOK389_DummyTestcase() { }
+
+        /// <dokimiondate>5/15/26</dokimiondate>
+        public void DOK390_DummyTestcase() { }
+
+        /// <dokimiondate>5/15/26</dokimiondate>
+        public void DOK391_DummyTestcase() { }
+
+        /// <dokimiondate>2/28/25</dokimiondate>
+        public void DOK392_DummyTestcase() { }
 
 
 
