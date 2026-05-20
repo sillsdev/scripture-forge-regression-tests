@@ -10069,7 +10069,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>11/21/25</dokimiondate>
+        /// <dokimiondate>5/15/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK383_MatchingReferences()
@@ -10138,84 +10138,93 @@ namespace SFTests
 
             Log("21.Select the DBL resource ‘DHH94’ as the source in the ‘Reference projects’ dropdown");
             m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(1));
-            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), Settings["SourceProjectName"]);
-            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection(Settings["SourceProjectName"]), first: true);
+            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), "DHH94");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection("DHH94"), first: true);
 
-            Log("22.Click on the ‘Next’ button");
-            // The is no longer a "Next" button
+            Log("22.Click on the ‘Add another reference project’ button.");
+            m_User.ClicksOn(ConfigureSourcesPage.AddAnotherRefButton);
 
-            Log("23.Select the DBL resource ‘DHH94’ as the source in the ‘Draft source’ dropdown");
+            Log("23.Select the DBL resource ‘GlossSP’ as the source in the ‘Reference’ dropdown.");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(2));
+            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(2), "GlossSP");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection("GlossSP"), first: true);
+
+            Log("24.Select the DBL resource ‘DHH94’ as the source in the ‘Source’ dropdown.");
             m_User.ClicksOn(ConfigureSourcesPage.SourceInput);
-            m_User.SetsTextOfTo(ConfigureSourcesPage.SourceInput, Settings["SourceProjectName"]);
-            m_User.ClicksOn(ConfigureSourcesPage.SourceSelection(Settings["SourceProjectName"]), first: true);
+            m_User.SetsTextOfTo(ConfigureSourcesPage.SourceInput, "DHH94");
+            m_User.ClicksOn(ConfigureSourcesPage.SourceSelection("DHH94"), first: true);
 
-            Log("24.Click on the ‘All the language codes are correct’ checkbox in the language notice section");
+            Log("25.Click on the ‘All the language codes are correct’ checkbox in the language notice section");
             m_User.ClicksOn(ConfigureSourcesPage.LangCodesCorrectCheckbox);
 
-            Log("25.Click on the ‘Save & sync’ button");
+            Log("26.Click on the ‘Save & sync’ button");
             m_User.ClicksOn(ConfigureSourcesPage.SaveButton);
 
-            Log("26.Verify that the page redirects to Saving Draft Sources and synchronization completes successfully");
+            Log("27.Verify that the page redirects to Saving Draft Sources and synchronization completes successfully");
             m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.SavingSourcesText).Contains("Saving draft sources"));
 
             // It may do a sync B so give it some extra time:
             m_User.WaitsForVisible(ConfigureSourcesPage.CloseButton, waitSeconds: 10 * 60);
 
-            Log("27.Click the ‘Close’ button");
+            Log("28.Click the ‘Close’ button");
             m_User.ClicksOn(ConfigureSourcesPage.CloseButton);
 
-            Log("28.Verify that the page redirects to Generate Back Translation Drafts");
+            Log("29.Verify that the page redirects to Generate Back Translation Drafts");
             m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
 
-            Log("29.Click on the ‘Generate draft’ button");
+            Log("30.Click on the ‘Generate draft’ button");
             m_User.ClicksOn(DraftGenerationPage.GenerateDraftButton);
 
-            Log("30.Verify that the page redirects to ‘Review draft setup.’");
+            Log("31.Verify that the page redirects to ‘Review draft setup’");
             m_User.WaitsForVisible(DraftGenerationPage.ReviewSetupTitle);
 
-            Log("31.Verify that the correct ‘References’ and ‘Translation project’ appeared on the ‘Review draft setup’ page");
-            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ReviewTrainingSourceProjectName(1)).Contains(Settings["SourceProjectName"]));
+            Log("32.Verify that the correct ‘References’ and ‘Translation project’ appeared on the ‘Review draft setup’ page");
+            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ReviewTrainingSourceProjectName(1)).Contains("DHH94"));
+            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ReviewTrainingSourceProjectName(2)).Contains("GlossSP"));
             m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ReviewTrainingTargetProjectName).Contains(Settings["DraftingProjectShortName"]));
-            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ReviewTranslationSourceProjectName).Contains(Settings["SourceProjectName"]));
+            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ReviewTranslationSourceProjectName).Contains("DHH94"));
 
-            Log("32.Click on the ‘Next’ button");
+            Log("33.Click on the ‘Next’ button");
             m_User.ClicksOn(DraftGenerationPage.ReviewNextButton);
 
-            Log("33.Select the books ‘Genesis’ and ‘Ruth’ in the ‘Drafting’ page");
+            Log("   Verify that the page redirects to ‘Select books to draft' setup");
+            m_User.WaitsForVisible(DraftGenerationPage.SelectDraftTitle);
+
+            Log("34.Select the books ‘Genesis’ and ‘Ruth’ in the ‘Drafting’ page");
             SelectBook(DraftGenerationPage.SelectDraftBookButton("Matthew"));
             SelectBook(DraftGenerationPage.SelectDraftBookButton("Acts"));
 
-            Log("34.Click on the ‘Next’ button");
+            Log("35.Click on the ‘Next’ button");
             m_User.ClicksOn(DraftGenerationPage.SelectDraftNextButton);
 
             Log("   Verify that the page redirects to ‘Select books to train on' setup");
             m_User.WaitsForVisible(DraftGenerationPage.SelectTrainingTitle);
 
-            Log("35.Select the book ‘John’ , ‘Mathew,’ and ‘Jude’ in the ‘Training’ page");
+            Log("36.Select the book ‘John’ , ‘Mathew’ and ‘Jude’ in the ‘Training’ page");
             SelectBook(DraftGenerationPage.SelectTrainingBookButton("John"));
             SelectBook(DraftGenerationPage.SelectTrainingBookButton("Mark"));
             SelectBook(DraftGenerationPage.SelectTrainingBookButton("Jude"));
 
-            Log("36.Verify that the selected books appear under the “Reference Books” section.");
+            Log("37.Verify that the selected books appear under the “Reference Books” section.");
             m_User.WaitsForVisible(DraftGenerationPage.ReferenceBookButtonByName("John"));
             m_User.WaitsForVisible(DraftGenerationPage.ReferenceBookButtonByName("Mark"));
             m_User.WaitsForVisible(DraftGenerationPage.ReferenceBookButtonByName("Jude"));
 
-            Log("37.Unselect a book in the “Reference Books” section.");
+            Log("38.Unselect a book in the “Reference Books” section.");
             m_User.ClicksOn(DraftGenerationPage.ReferenceBookButtonByName("Jude"));
 
-            Log("38.Verify that the warning message “Some of the training books you selected have no matching reference books selected.Please select matching reference books.” appears.");
+            Log("39.Verify that the warning message “Some of the training books you selected have no matching reference books selected.Please select matching reference books.” appears.");
             m_User.WaitsForVisible(DraftGenerationPage.ReferenceError);
             string errorText = m_User.GetsTextOf(DraftGenerationPage.ReferenceError);
             Assert.That(errorText, Contains.Substring("Some of the training books you selected have no matching reference books selected"), "Error has correct text");
 
-            Log("39.Select the previously unselected book in the “Reference Books” section.");
+            Log("40.Select the previously unselected book in the “Reference Books” section.");
             m_User.ClicksOn(DraftGenerationPage.ReferenceBookButtonByName("Jude"));
 
-            Log("40.Verify that the warning message is removed.");
+            Log("41.Verify that the warning message is removed.");
             m_User.WaitsForNotVisible(DraftGenerationPage.ReferenceError);
 
-            Log("41.Verify that clicking the Next button moves to the “Summary” page.");
+            Log("42.Verify that clicking the Next button moves to the “Summary” page.");
             m_User.ClicksOn(DraftGenerationPage.SelectTrainingNextButton);
             m_User.WaitsForVisible(DraftGenerationPage.SummaryTitle);
 
