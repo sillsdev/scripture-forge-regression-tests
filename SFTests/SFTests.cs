@@ -10443,9 +10443,9 @@ namespace SFTests
             m_User.ClicksOn(TranslatePage.TargetVerseText(1, 1));
 
             Log("15.Copy the following text from notepad.");
-            Log("“line1");
+            Log("line1");
             Log("line2");
-            Log("            line3”");
+            Log("            line3");
 
             Log("   Put text on clipboard");
             ClipboardService.SetText("line1\r\nline2\r\n\t\tline3");
