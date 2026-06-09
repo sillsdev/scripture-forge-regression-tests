@@ -10537,6 +10537,152 @@ namespace SFTests
             Log("DOK402_PermissionBanner has completed!");
         }
 
+
+        /// <dokimiondate>5/25/25</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK403_MultipleSourceLanguages()
+        {
+            // Was not in TestLodge
+            Log("In DOK403_MultipleSourceLanguages...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+
+            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/  ");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click on the \"Login with Paratext\" on the login page.");
+            Log("4.Enter the Paratext admin credentials and click \"Login\".");
+            Log("5.Verify that the admin user is logged in successfully.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            // Delete the drafting project we want to use so we start clean:
+            m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
+
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("7.Click \"Connect\" on the project \"Project SIL\".");
+            Log("8.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("9.Click on the “Connect” button");
+            Log("10.Verify that the project is connected successfully.");
+            m_Task.ConnectToProject(Settings["DraftingProjectName"], null);
+
+            Log("11.Navigate to the \"Generate Draft\" page.");
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
+            m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
+
+            // Since we are not using a back-translation project, we need to enable drafting:
+            Log("   Verify that the \"Sign up for drafting\" button appeared");
+            m_User.WaitsForVisible(DraftGenerationPage.SignUpForDraftingButton);
+
+            Log("   Click on the “Serval Administration” dropdown.");
+            m_User.ClicksOn(DraftGenerationPage.ServalAdministrationToggle);
+
+            Log("   Verify that the “Pre - Translation Drafting Enabled” checkbox is not checked.");
+            string checkboxClass = m_User.GetsAttributeOf(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox, "class");
+            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
+
+            Log("   Click the “Pre - Translation Drafting Enabled” checkbox so it is now checked.");
+            m_User.ClicksOn(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox);
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            Log("12.Click the \"Configure Sources\" button.");
+            m_User.ClicksOn(DraftGenerationPage.ConfigureSourcesButton);
+
+            Log("13.Verify that the page redirects to \"Configure Draft Sources\".");
+            m_User.WaitsForUrl(ConfigureSourcesPage.UrlSuffix);
+            m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.Title).Contains("Configure draft sources"));
+
+            Log("14.From the Draft Source dropdown, select \"HERV - Hindi: पवित्र बाइबल\".");
+            m_User.ClicksOn(ConfigureSourcesPage.SourceInput);
+            m_User.SetsTextOfTo(ConfigureSourcesPage.SourceInput, "HERV");
+            m_User.ClicksOn(ConfigureSourcesPage.SourceSelection("HERV"), first: true);
+
+            Log("15.From the Reference Projects dropdown, select \"aau - Abau NT\".");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(1));
+            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), "aau");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection("aau"), first: true);
+
+            Log("16.Verify that a red warning message appears with the following text:");
+            Log("All source and reference projects must be in the same language. Currently, the source projects are in the following languages:");
+            Log("hi - Hindi");
+            Log("aau - Abau");
+            Log("Please select different source or reference projects.If you're not sure how to fix this problem, please contact us at help@scriptureforge.org.");
+            string notice = m_User.GetsTextOf(ConfigureSourcesPage.WarningMessage);
+            Assert.That(notice, Contains.Substring("All source and reference projects must be in the same language"), "Proper warning appears");
+            Assert.That(notice, Contains.Substring("Currently the source projects are in the following languages:"), "Proper warning appears");
+            Assert.That(notice, Contains.Substring("hi - Hindi"), "Proper warning appears");
+            Assert.That(notice, Contains.Substring("aau - aau"), "Proper warning appears");
+            Assert.That(notice, Contains.Substring("Please select different source or reference projects."), "Proper warning appears");
+            Assert.That(notice, Contains.Substring("If you're not sure how to fix this problem, please contact us at  help@scriptureforge.org"), "Proper warning appears");
+
+            Log("17.Click the \"Save & Sync\" button.");
+            m_User.ClicksOn(ConfigureSourcesPage.SaveButton);
+
+            Log("18.Verify that an alert dialog opens with the message:");
+            Log("\"All source and reference projects must be in the same language. Please select different source or reference projects.\"");
+            m_User.WaitsForVisible(PageCommon.InvalidLinkMessage);
+            string message = m_User.GetsTextOf(PageCommon.InvalidLinkMessage);
+            Assert.That(message, Contains.Substring("All source and reference projects must be in the same language"), "Proper warning appears");
+            Assert.That(message, Contains.Substring("Please select different source or reference projects"), "Proper warning appears");
+
+            Log("19.Close the dialog box.");
+            m_User.ClicksOn(PageCommon.CloseButton);
+
+            Log("20.Remove project  \"aau - Abau NT\" and Select \"HINOVBSI - Hindi OV (Re-edited) Bible (BSI)\" from the Reference Projects dropdown.");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(1));
+            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), "HINOVBSI");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection("HINOVBSI"), first: true);
+
+            Log("21.Verify that a blue warning message appears with the following text:");
+            Log("\"Incorrect language codes will dramatically reduce draft quality.");
+            Log("Before continuing, please make sure all language codes accurately represent the language of each project or resource.");
+            Log("Language codes can be changed in Paratext by going to Project Settings > Project Properties > Language.\"");
+            notice = m_User.GetsTextOf(ConfigureSourcesPage.WarningMessage);
+            Assert.That(notice, Contains.Substring("Incorrect language codes will dramatically reduce draft quality"), "Proper warning appears");
+            Assert.That(notice, Contains.Substring("Before continuing, please make sure all language codes accurately represent the language of each project or resource"), "Proper warning appears");
+            Assert.That(notice, Contains.Substring("Language codes can be changed in Paratext by going to Project Settings > Project Properties > Language"), "Proper warning appears");
+
+            Log("22.Click the \"Save & Sync\" button.");
+            m_User.ClicksOn(ConfigureSourcesPage.SaveButton);
+
+            Log("23.Verify that a confirmation dialog appears with the message:\"Please confirm that the language codes are correct before saving.\"");
+            m_User.WaitsForVisible(PageCommon.InvalidLinkMessage);
+            message = m_User.GetsTextOf(PageCommon.InvalidLinkMessage);
+            Assert.That(message, Contains.Substring("Please confirm that the language codes are correct before saving"), "Proper warning appears");
+
+            Log("24.Close the dialog box.");
+            m_User.ClicksOn(PageCommon.CloseButton);
+
+            Log("25.Check the box: \"All the language codes are correct\".");
+            m_User.ClicksOn(ConfigureSourcesPage.LangCodesCorrectCheckbox);
+
+            Log("26.Click the \"Save & Sync\" button.");
+            m_User.ClicksOn(ConfigureSourcesPage.SaveButton);
+
+            Log("27.Verify that the page is redirected to \"Saving Draft Sources\" and that synchronization completes successfully.");
+            m_User.WaitsForVisible(ConfigureSourcesPage.SavingSourcesText);
+            string title = m_User.GetsTextOf(ConfigureSourcesPage.SavingSourcesText);
+            Assert.That(title, Contains.Substring("Saving draft sources"));
+
+            Log("28.Click \"Close\".");
+            m_User.WaitsForVisible(PageCommon.CloseButton, waitSeconds: 600);
+            m_User.ClicksOn(PageCommon.CloseButton);
+
+            Log("29.Verify that the page is redirected to \"Generate Back Translation Drafts\".");
+            m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK403_MultipleSourceLanguages has completed!");
+        }
+
+
         /// <dokimiondate>1/1/01</dokimiondate>
         [Test]
         [Category("Drafting")]
