@@ -190,7 +190,7 @@ namespace SFTests
             Log("Launch browser");
             BrowserOptions = new BrowserTypeLaunchOptions
             {
-                Headless = true,
+                Headless = false,
                 Channel = "chrome",
                 Args = [
                     "--disable-features=DevToolsDebuggingRestrictions",
@@ -10449,15 +10449,14 @@ namespace SFTests
 
             Log("   Put text on clipboard");
             ClipboardService.SetText("line1\r\nline2\r\n\t\tline3");
-            Thread.Sleep(TimeSpan.FromSeconds(2));
 
             Log("Paste text into SF");
             m_User.PressKey("v", "Control");
-            Thread.Sleep(TimeSpan.FromSeconds(2));
 
             Log("16.Verify that the text has been pasted in the verse as “line1 line2 line3”");
-            string text = m_User.GetsTextOf(TranslatePage.TargetVerseText(1, 1));
-            Assert.That(text, Is.EqualTo("line1 line2 line3"), "Text has proper spacing");
+
+            m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.TargetVerseText(1, 1)) == "line1 line2 line3", 
+                    conditionName:"Text has proper spacing");
 
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
