@@ -137,9 +137,9 @@ namespace SFTests
 
                     if (false == worked)
                     {
-                        if (m_User.AsksIsVisible(LoginPages.ErrorMessage))
+                        if (m_User.AsksIsVisible(PageCommon.ErrorMessage))
                         {
-                            string errorText = m_User.GetsTextOf(LoginPages.ErrorMessage);
+                            string errorText = m_User.GetsTextOf(PageCommon.ErrorMessage);
                             if (errorText.Contains("An error occurred during login"))
                             {
                                 SFTests.Log("Login failed. Trying again.");

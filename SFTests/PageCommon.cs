@@ -74,7 +74,7 @@ namespace SFTests
         static public string ProjectErrorDialogTitle = "//*[contains(text(), 'error has occurred')]";
         static public string ProgressBar = "//mat-progress-bar";
         static public string InactiveProgressBar = "//mat-progress-bar[contains(@class, 'closed')]";
-        static public string InvalidLinkMessage = "//app-generic-dialog//h2";
+        static public string ErrorMessage = "//app-generic-dialog//h2";
 
         // These appear in various places:
         public static string OkButton = "id=ok-button";
@@ -83,6 +83,7 @@ namespace SFTests
         public static string ShowDetailsButton = "//a[text()='Show details']";
         public static string CloseErrorButton = "//ng-component//*[contains(text(), 'Close')]";
         public static string SnackBar = "//div[contains(@class, 'mdc-snackbar__label')]";
+        static public string CloseErrorDialogButton = "//app-generic-dialog//*[contains(text(),'Close')]";
 
         // "Page not found" items:
         static public string PageNotFound = "//h1[contains(text(),'Page not found')]";

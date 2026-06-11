@@ -12,11 +12,14 @@ namespace SFTests
         public static string FilterInput = "//input[@formcontrolname='filter']";
 
         public static string GuestUserRows = "//table[@id='guest']//tr";
+        public static string GuestUserName(int row) => $"//table[@id='guest']//tr[{row}]/td[2]";
         public static string OldUserName = "//tr[1]/td[2]/div[1]";
         public static string NewUserStatus = "//table[@id='guest']//tr[1]/td[2]/div[1]";
         public static string NewUserRole = "//table[@id='guest']//tr[1]/td[5]/em";
-        public static string NewUserOptions = "//table[@id='guest']//tr[1]/td[6]/button";
+        public static string GuestOptions(int row) => $"//table[@id='guest']//tr[{row}]/td[6]/button";
         public static string NewUserCancelInvite = "//button/span[contains(text(),'Cancel invite')]";
+        public static string RemoveOption = "//div[@class='mat-mdc-menu-content']/button[1]";
+        public static string ConfirmRemoveUser = "//button//span[contains(text(), 'Remove User')]";
 
         public static string EmailInput = "//input[@type='email']";
         public static string RoleSelector = "//mat-form-field[@id='invitation-role']";
@@ -37,7 +40,6 @@ namespace SFTests
         public static string ShareLinkButton = "//app-share-button";
         public static string ShareLinkButtonLabel = ShareLinkButton + "//*[contains(@class,'mdc-button__label')]";
         public static string RemoveUserButton(int row) => $"//tr[{row}]//button";
-        public static string ConfirmRemoveUserButton = "//div[@id='cdk-overlay-0']//button[2]";
         
     }
 }

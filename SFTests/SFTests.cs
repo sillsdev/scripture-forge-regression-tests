@@ -2229,7 +2229,7 @@ namespace SFTests
         [Category("Daily")]
         public void DOK075_AllowAdminsToAnswerQuestions()
         {
-            // Was TestLodge TCxxx
+            // Was TestLodge TC215
             Log("In DOK075_AllowAdminsToAnswerQuestions...");
 
             Log("Setup steps");
@@ -3171,8 +3171,8 @@ namespace SFTests
             m_User.GoesToUrl("https://qa.scriptureforge.org/join/0000/");
 
             Log("2. Verify that the warning dialog appears with message “The project link is invalid. Please contact the person who sent you the link and ask for a new one.”");
-            m_User.WaitsForVisible(PageCommon.InvalidLinkMessage);
-            Assert.That(m_User.GetsTextOf(PageCommon.InvalidLinkMessage), Contains.Substring("The project link is invalid. Please contact the person who sent you the link and ask for a new one."));
+            m_User.WaitsForVisible(PageCommon.ErrorMessage);
+            Assert.That(m_User.GetsTextOf(PageCommon.ErrorMessage), Contains.Substring("The project link is invalid. Please contact the person who sent you the link and ask for a new one."));
 
             Log("3. Click on the Close button");
             m_User.ClicksOn(PageCommon.CloseButton);
@@ -3314,8 +3314,8 @@ namespace SFTests
             m_User2.GoesToUrl(link);
 
             Log("Verify that the warning dialog appears with message “The project link has already been used by another user.Please contact the person who sent you the link and ask for a new one.”");
-            m_User2.WaitsForVisible(PageCommon.InvalidLinkMessage);
-            Assert.That(m_User2.GetsTextOf(PageCommon.InvalidLinkMessage), Contains.Substring("The project link has already been used by another user. Please contact the person who sent you the link and ask for a new one."));
+            m_User2.WaitsForVisible(PageCommon.ErrorMessage);
+            Assert.That(m_User2.GetsTextOf(PageCommon.ErrorMessage), Contains.Substring("The project link has already been used by another user. Please contact the person who sent you the link and ask for a new one."));
 
             Log("Click on the Close button");
             m_User2.ClicksOn(PageCommon.CloseButton);
@@ -6717,7 +6717,7 @@ namespace SFTests
             m_User.WaitsFor(() => m_User.GetsTextOf(UsersPage.NewUserRole).Contains("Community Checker"));
 
             Log("21.Click on the three - dot menu option");
-            m_User.ClicksOn(UsersPage.NewUserOptions);
+            m_User.ClicksOn(UsersPage.GuestOptions(1));
 
             Log("22.Verify the Cancel Invite button is displayed");
             m_User.WaitsForVisible(UsersPage.NewUserCancelInvite);
@@ -10625,8 +10625,8 @@ namespace SFTests
 
             Log("18.Verify that an alert dialog opens with the message:");
             Log("\"All source and reference projects must be in the same language. Please select different source or reference projects.\"");
-            m_User.WaitsForVisible(PageCommon.InvalidLinkMessage);
-            string message = m_User.GetsTextOf(PageCommon.InvalidLinkMessage);
+            m_User.WaitsForVisible(PageCommon.ErrorMessage);
+            string message = m_User.GetsTextOf(PageCommon.ErrorMessage);
             Assert.That(message, Contains.Substring("All source and reference projects must be in the same language"), "Proper warning appears");
             Assert.That(message, Contains.Substring("Please select different source or reference projects"), "Proper warning appears");
 
@@ -10651,8 +10651,8 @@ namespace SFTests
             m_User.ClicksOn(ConfigureSourcesPage.SaveButton);
 
             Log("23.Verify that a confirmation dialog appears with the message:\"Please confirm that the language codes are correct before saving.\"");
-            m_User.WaitsForVisible(PageCommon.InvalidLinkMessage);
-            message = m_User.GetsTextOf(PageCommon.InvalidLinkMessage);
+            m_User.WaitsForVisible(PageCommon.ErrorMessage);
+            message = m_User.GetsTextOf(PageCommon.ErrorMessage);
             Assert.That(message, Contains.Substring("Please confirm that the language codes are correct before saving"), "Proper warning appears");
 
             Log("24.Close the dialog box.");
@@ -10680,6 +10680,226 @@ namespace SFTests
             TryToDeleteCurrentProject();
 
             Log("DOK403_MultipleSourceLanguages has completed!");
+        }
+
+
+        // BROKEN: Email sent to Santhosh on 6/10/26
+        /// <dokimiondate>4/8/25</dokimiondate>
+        [Test]
+        [Category("Broken")]
+        public void DOK408_CopyrightNotice()
+        {
+            // Was not in TestLodge
+            Log("In DOK408_CopyrightNotice...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/  ");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click on the \"Login with Paratext\" on the login page.");
+            Log("4.Enter the Paratext admin credentials and click \"Login\".");
+            Log("5.Verify that the admin user is logged in successfully.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("7.Click \"Connect\" on the project \"Sample French\".");
+            Log("8.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("9.Click on the “Connect” button");
+            Log("10.Verify that the project is connected successfully.");
+            m_Task.ConnectToProject(Settings["ProjectName"], null);
+
+            Log("11.Navigate to the \"Edit & Review\" page.");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("12.Click the \"Plus\" tab and choose \"Resource.\"");
+            m_User.ClicksOn(TranslatePage.TargetAddTab);
+            Log("   Click on “Resources…” ");
+            m_User.WaitsForVisible(TranslatePage.ResourceChoice);
+            m_User.ClicksOn(TranslatePage.ResourceChoice);
+
+            Log("13.Verify that the \"Open Resource Tab\" dialog box is open.");
+            m_User.WaitsForVisible(TranslatePage.OpenResourceTabTitle);
+
+            Log("14.Select the project \"ESVUS11 - English Standard Version\" from the dropdown menu.");
+            Log("   Click on “Project or resource” input field");
+            m_User.ClicksOn(TranslatePage.OpenResourceTabDropdown);
+
+            Log("   Verify that list of Projects and DBL resources are appeared");
+            m_User.WaitsForVisible(TranslatePage.OpenResourceTabSelector(1));
+
+            Log("   Type the text ‘ESVUS11’ in the ‘Project or resource’ input field");
+            m_User.SetsTextOfTo(TranslatePage.OpenResourceTabInput, "ESVUS11");
+
+            Log("   Click on the DBL resource ‘ESVUS11’");
+            string resourceName = m_User.GetsTextOf(TranslatePage.OpenResourceTabSelector(1));
+            Assert.That(resourceName, Contains.Substring("English Standard Version"), "Right resource shows at top of list.");
+            m_User.ClicksOn(TranslatePage.OpenResourceTabSelector(1));
+
+            Log("   Verify that the resource is selected in the input field");
+            resourceName = m_User.GetsInputValueOf(TranslatePage.OpenResourceTabInput);
+            Assert.That(resourceName, Contains.Substring("English Standard Version"), "Right resource is selected.");
+
+            Log("15.Click the \"Select\" button.");
+            m_User.ClicksOn(TranslatePage.OpenResourceTabSelectButton);
+
+            Assert.Fail("SF sometimes gos to the /projects page instead of staying on the Edits page");
+
+            Log("16.Verify that the project is loaded and opened in a new tab, displaying the message:");
+            Log("17.“The English text of the ESV Bible may not be translated into any other language or used as the basis of a derivative work or as the sole base English text from which any translation of the Bible is made.More Info…”");
+            m_User.WaitsForVisible(TranslatePage.ResourceTab("ESVUS11"));
+            string notice = m_User.GetsTextOf("//app-notice");
+            Assert.That(notice, Contains.Substring("The English text of the ESV Bible may not be translated into any other language"), "Copyright notice has correct text.");
+            Assert.That(notice, Contains.Substring("or used as the basis of a derivative work"), "Copyright notice has correct text.");
+            Assert.That(notice, Contains.Substring("or as the sole base English text from which any translation of the Bible is made."), "Copyright notice has correct text.");
+            Assert.That(notice, Contains.Substring("More Info"), "Copyright notice has correct text.");
+
+            Log("     Delete the project.");
+            m_Task.DeleteCurrentProject(Settings["ProjectName"]);
+
+            Log("DOK408_CopyrightNotice has completed!");
+        }
+
+
+        /// <dokimiondate>5/16/25</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK412_LoggedInUser()
+        {
+            // Was not in TestLodge
+            Log("In DOK412_LoggedInUser...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/  ");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click on the \"Login with Paratext\" on the login page.");
+            Log("4.Enter the Paratext admin credentials and click \"Login\".");
+            Log("5.Verify that the admin user is logged in successfully.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("7.Click \"Connect\" on the project \"Project SIL\".");
+            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Select the DBL resources or any project as the Source project.");
+            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("11.Click on the “Connect” button");
+            Log("12.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("Open a second browser");
+            IPlaywright playwright = Playwright.CreateAsync().Result;
+            m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Context2 = m_Browser2.NewContextAsync(ContextOptions).Result;
+
+            m_Page2 = m_Context2.NewPageAsync().Result;
+            m_User2 = new User(m_Page2);
+            m_Task2 = new Task(m_User2, m_Page2);
+
+            Log("13.Navigate to the User Page.");
+            m_User.ClicksOn(PageCommon.Users);
+            m_User.WaitsForUrl(UsersPage.UrlSuffix);
+
+            Log("14.Click the Share button.");
+            Log("15.Verify that the Share dialog box appears");
+            Log("16.Click the change button and select the role \"Community Checker\" from the \"Anyone with the link can\" dropdown.");
+            Log("17.Click the change button and select \"Anyone with the link\" from the \"Link can be used by\" dropdown.");
+            Log("18.Click the change button and select \"7 days\" from the \"Link expires in\" dropdown.");
+            Log("19.Click the change button and select \"English (US)\" from the \"Invitation will be shared in\" dropdown.");
+            Log("20.Click the Copy link button.");
+            string link = m_Task.GetLink();
+
+            Log("21.Paste the copied link URL in another browser(Mozilla).");
+            m_User2.GoesToUrl(link);
+
+            Log("22.Verify that the page redirects to the \"You've been invited to join\" page.");
+            Log("23.Type \"Testuser1\" in the name field.");
+            Log("24.Click the Join button.");
+            Log("25.Verify that the user Joins the project successfully.");
+            m_Task2.LogsInWithLink(Settings["CheckerName"], link);
+
+            Log("26.Switch to the Admin browser(Chrome).");
+            Log("27.Navigate to the Users page.");
+            m_User.ClicksOn(PageCommon.Users);
+            m_User.WaitsForUrl(UsersPage.UrlSuffix);
+
+            Log("28.Verify that the Testuser1 appears on the users list");
+            string username = m_User.GetsTextOf(UsersPage.GuestUserName(1));
+            Assert.That(username, Contains.Substring(Settings["CheckerName"]), "User is on list of guests.");
+
+            Log("29.Click the three dots for Testuser1.");
+            m_User.ClicksOn(UsersPage.GuestOptions(1));
+
+            Log("30.Click \"Remove from the Project\".");
+            m_User.ClicksOn(UsersPage.RemoveOption);
+
+            Log("31.Verify that a dialog box appears with the message \"Are you sure you want to remove Testuser1 from the project?\" and options for Cancel and Remove User.");
+            m_User.WaitsForVisible(PageCommon.ErrorMessage);
+            Assert.That(m_User.GetsTextOf(PageCommon.ErrorMessage), Contains.Substring("Are you sure you want to remove"), "Dialog has correct text");
+            Assert.That(m_User.GetsTextOf(PageCommon.ErrorMessage), Contains.Substring("from the project?"), "Dialog has correct text");
+
+            Log("32.Click on the \"Remove User\" button.");
+            m_User.ClicksOn(UsersPage.ConfirmRemoveUser);
+
+            Log("33.Verify that Testuser1 is removed from the Users page.");
+            m_User.WaitsForNotVisible(UsersPage.GuestUserName(1));
+
+            Log("34.Switch to Testuser1's browser (Mozilla).");
+            Log("35.Verify that the \"The project has been deleted or is no longer accessible\" dialog popup is displayed.");
+            m_User2.WaitsForVisible(PageCommon.ErrorMessage);
+            Assert.That(m_User2.GetsTextOf(PageCommon.ErrorMessage), Contains.Substring("The project has been deleted or is no longer accessible"), "Dialog has correct text");
+
+            Log("36.Close the dialog.");
+            // We sometimes get an error dialog in addition to the one we want to close.
+            // We don't know which is on top, so try closing them in different orders and ignore any failures to click.
+            Thread.Sleep(TimeSpan.FromSeconds(10)); // Give second error a chance to appear.
+            try { m_User2.ClicksOn(PageCommon.CloseErrorButton); }
+            catch { }
+            try { m_User2.ClicksOn(PageCommon.CloseErrorDialogButton); }
+            catch { }
+            try { m_User2.ClicksOn(PageCommon.CloseErrorButton); }
+            catch { }
+
+            Log("37.Switch to the Admin browser.");
+            Log("38.Navigate to the Users page.");
+            m_User.ClicksOn(PageCommon.Users);
+            m_User.WaitsForUrl(UsersPage.UrlSuffix);
+
+            Log("39.Click the Share button.");
+            Log("40.Verify that the ‘Share’ dialog box opens.");
+            Log("41.Click the change button and select the role \"Community Checker\" from the \"Anyone with the link can\" dropdown.");
+            Log("42.Click the change button and select \"Anyone with the link\" from the \"Link can be used by\" dropdown.");
+            Log("43.Click the change button and select \"7 days\" from the \"Link expires in\" dropdown.");
+            Log("44.Click the change button and select \"English (US)\" from the \"Invitation will be shared in\" dropdown.");
+            Log("45.Click the Copy link button.");
+            link = m_Task.GetLink();
+
+            Log("46.Paste the copied link URL in the same browser(Mozilla).");
+            m_Task2.LogsInWithLink(Settings["CheckerName"], link);
+
+            Log("47.Verify that the \"The project has been deleted or is no longer accessible\" dialog does not appear and the user joins the project successfully.");
+            m_User2.WaitsForVisible(PageCommon.ProjectName);
+
+            Log("Shut down second browser.");
+            m_Page2.CloseAsync().Wait();
+            m_Page2 = null;
+            m_Context2.CloseAsync().Wait();
+            m_Context2 = null;
+            m_Browser2.CloseAsync().Wait();
+            m_Browser2 = null;
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK412_LoggedInUser has completed!");
         }
 
 
@@ -12023,6 +12243,30 @@ namespace SFTests
 
         /// <dokimiondate>1/2/26</dokimiondate>
         public void DOK401_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>8/29/25</dokimiondate>
+        public void DOK404_DummyTestcase() { }
+
+        /// <dokimiondate>12/5/25</dokimiondate>
+        public void DOK405_DummyTestcase() { }
+
+        /// <dokimiondate>3/28/25</dokimiondate>
+        public void DOK406_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>8/29/25</dokimiondate>
+        public void DOK407_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>4/8/25</dokimiondate>
+        public void DOK409_DummyTestcase() { }
+
+        /// <dokimiondate>4/7/25</dokimiondate>
+        public void DOK410_DummyTestcase() { }
+
+        /// <dokimiondate>9/30/25</dokimiondate>
+        public void DOK411_DummyTestcase() { }
 
 
 
