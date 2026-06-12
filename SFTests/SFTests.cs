@@ -11090,6 +11090,166 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>5/15/26</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK413_ClearingFirstReference()
+        {
+            // Was not in TestLodge
+            Log("In DOK413_ClearingFirstReference...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("Delete the drafting project we want to use so we start clean");
+            m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.ConnectToProject(Settings["DraftingProjectName"], Settings["SourceProjectName"]);
+
+            Log("17.Navigate to the \"Generate draft\" page.");
+            m_User.WaitsForVisible(PageCommon.TranslateGenerateDraft);
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
+            m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
+
+            // See if this project is set up for drafting:
+            Thread.Sleep(TimeSpan.FromSeconds(5));
+            if (false == m_User.AsksIsVisible(DraftGenerationPage.ConfigureSourcesButton))
+            {
+                // Since we are not using a back-translation project, we need to enable drafting:
+                Log("   Verify that the \"Sign up for drafting\" button appeared");
+                m_User.WaitsForVisible(DraftGenerationPage.SignUpForDraftingButton);
+
+                Log("   Click on the “Serval Administration” dropdown.");
+                m_User.ClicksOn(DraftGenerationPage.ServalAdministrationToggle);
+
+                Log("   Verify that the “Pre - Translation Drafting Enabled” checkbox is not checked.");
+                string checkboxClass = m_User.GetsAttributeOf(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox, "class");
+                Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
+
+                Log("   Click the “Pre - Translation Drafting Enabled” checkbox so it is now checked.");
+                m_User.ClicksOn(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox);
+                Thread.Sleep(TimeSpan.FromSeconds(2));
+            }
+
+            Log("18.Verify that the ‘Configure sources’ button appeared on the ‘Generate back translation drafts’ page");
+            m_User.WaitsForVisible(DraftGenerationPage.ConfigureSourcesButton);
+
+            Log("19.Click on the ‘Configure sources’ button");
+            m_User.ClicksOn(DraftGenerationPage.ConfigureSourcesButton);
+
+            Log("20.Verify that the page redirects to Configure Draft Sources");
+            m_User.WaitsForUrl(ConfigureSourcesPage.UrlSuffix);
+            m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.Title).Contains("Configure draft sources"));
+
+            Log("21.Select the DBL resource ‘DHH94’ as the source in the ‘Reference’ dropdown.");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(1));
+            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), "DHH94");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection("DHH94"), first: true);
+
+            Log("22.Click on the ‘Add another reference project’ button.");
+            m_User.ClicksOn(ConfigureSourcesPage.AddAnotherRefButton);
+
+            Log("23.Select the DBL resource ‘GlossSP’ as the source in the ‘Reference’ dropdown.");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(2));
+            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(2), "GlossSP");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection("GlossSP"), first: true);
+
+            Log("24.Select the DBL resource ‘DHH94’ as the source in the ‘Source’ dropdown.");
+            m_User.ClicksOn(ConfigureSourcesPage.SourceInput);
+            m_User.SetsTextOfTo(ConfigureSourcesPage.SourceInput, "DHH94");
+            m_User.ClicksOn(ConfigureSourcesPage.SourceSelection("DHH94"), first: true);
+
+            Log("25.Click on the ‘All the language codes are correct’ checkbox in the language notice section");
+            m_User.ClicksOn(ConfigureSourcesPage.LangCodesCorrectCheckbox);
+
+            Log("26.Click on the ‘Save & sync’ button");
+            m_User.ClicksOn(ConfigureSourcesPage.SaveButton);
+
+            Log("27.Verify that the page redirects to Saving Draft Sources and synchronization completes successfully");
+            m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.SavingSourcesText).Contains("Saving draft sources"));
+
+            // It may do a sync B so give it some extra time:
+            m_User.WaitsForVisible(ConfigureSourcesPage.CloseButton, waitSeconds: 10 * 60);
+
+            Log("28.Click the ‘Close’ button");
+            m_User.ClicksOn(ConfigureSourcesPage.CloseButton);
+
+            Log("29.Verify that the page redirects to Generate Back Translation Drafts");
+            m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
+
+            Log("30.Click on the ‘Configure sources’ button");
+            m_User.ClicksOn(DraftGenerationPage.ConfigureSourcesButton);
+
+            Log("31.Verify that the page redirects to Configure Draft Sources");
+            m_User.WaitsForUrl(ConfigureSourcesPage.UrlSuffix);
+            m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.Title).Contains("Configure draft sources"));
+
+            Log("32.Remove the DBL resource ‘DHH94’ as the source in the first ‘Reference projects’ dropdown");
+            m_User.WaitsForVisible(PageCommon.InactiveProgressBar);
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(1));
+            m_User.PressKey("Delete");
+
+            Log("33.Click on the ‘All the language codes are correct’ checkbox in the language notice section");
+            m_User.ClicksOn(ConfigureSourcesPage.LangCodesCorrectCheckbox);
+
+            Log("34.Click on the ‘Save & sync’ button");
+            m_User.ClicksOn(ConfigureSourcesPage.SaveButton);
+
+            Log("35.Verify that the page redirects to Saving Draft Sources and synchronization completes successfully");
+            m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.SavingSourcesText).Contains("Saving draft sources"));
+
+            // It may do a sync B so give it some extra time:
+            m_User.WaitsForVisible(ConfigureSourcesPage.CloseButton, waitSeconds: 10 * 60);
+
+            Log("36.Click the ‘Close’ button.");
+            m_User.ClicksOn(ConfigureSourcesPage.CloseButton);
+
+            Log("37.Click on the ‘Configure sources’ button");
+            m_User.ClicksOn(DraftGenerationPage.ConfigureSourcesButton);
+
+            Log("38.Verify that the page redirects to Configure Draft Sources");
+            m_User.WaitsForUrl(ConfigureSourcesPage.UrlSuffix);
+            m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.Title).Contains("Configure draft sources"));
+
+            Log("39.Verify that the ‘DHH94’ should not appear in the first ‘Reference projects’ dropdown.");
+            string projectName = m_User.GetsInputValueOf(ConfigureSourcesPage.ReferenceInput(1));
+            Assert.That(projectName, Does.Not.Contain("DHH94"), "DHH94 does not appear in project list");
+
+            Log("40.Verify that the ‘GlossSP’ should appear in the first ‘Reference projects’ dropdown.");
+            m_User.WaitsFor(() => m_User.GetsInputValueOf(ConfigureSourcesPage.ReferenceInput(1)).Contains("GlossSP"));
+
+            Log("41.Verify that the “Add another reference project” button should appear.");
+            m_User.WaitsForVisible(ConfigureSourcesPage.AddAnotherRefButton);
+
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK413_ClearingFirstReference has completed!");
+        }
+
+
         /// <dokimiondate>1/1/01</dokimiondate>
         [Test]
         [Category("Drafting")]
@@ -12515,6 +12675,59 @@ namespace SFTests
             Log("11.Click on the “Connect” button");
             Log("12.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("Delete the drafting project we want to use so we start clean");
+            m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.ConnectToProject(Settings["DraftingProjectName"], Settings["SourceProjectName"]);
+
+            Log("17.Navigate to the \"Generate draft\" page.");
+            m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
+            m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
+
+            // See if this project is set up for drafting:
+            Thread.Sleep(TimeSpan.FromSeconds(5));
+            if (false == m_User.AsksIsVisible(DraftGenerationPage.ConfigureSourcesButton))
+            {
+                // Since we are not using a back-translation project, we need to enable drafting:
+                Log("   Verify that the \"Sign up for drafting\" button appeared");
+                m_User.WaitsForVisible(DraftGenerationPage.SignUpForDraftingButton);
+
+                Log("   Click on the “Serval Administration” dropdown.");
+                m_User.ClicksOn(DraftGenerationPage.ServalAdministrationToggle);
+
+                Log("   Verify that the “Pre - Translation Drafting Enabled” checkbox is not checked.");
+                string checkboxClass = m_User.GetsAttributeOf(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox, "class");
+                Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
+
+                Log("   Click the “Pre - Translation Drafting Enabled” checkbox so it is now checked.");
+                m_User.ClicksOn(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox);
+                Thread.Sleep(TimeSpan.FromSeconds(2));
+            }
+
+            Log("18.Verify that the ‘Configure sources’ button appeared on the ‘Generate back translation drafts’ page");
+            m_User.WaitsForVisible(DraftGenerationPage.ConfigureSourcesButton);
+
 
 
             Assert.Fail("This test is incomplete");
