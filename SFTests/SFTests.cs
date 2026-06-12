@@ -3676,7 +3676,34 @@ namespace SFTests
             m_User.WaitsForVisible(TranslatePage.ResourceTab("EASY"));
 
             Log("Verify that the user is able to open a resource tab in Mobile UI");
-            // TODO: Mobile?
+            Log("    Close resource tab so we can open it in Mobile UI");
+            m_User.ClicksOn(TranslatePage.TargetCloseTab(2));
+
+            Log("    Set the ViewPort to emulate a mobile device.");
+            m_Page.SetViewportSizeAsync(MobileWidth, MobileHeight).Wait();
+
+            Log("    Click on the “Add tab” (+) button in the target pane");
+            m_User.ClicksOn(TranslatePage.TargetAddTab);
+
+            Log("    Click on the “Resources…” ");
+            m_User.ClicksOn(TranslatePage.ResourceChoice);
+
+            Log("    Click on “Project or resource” input field");
+            m_User.ClicksOn(TranslatePage.OpenResourceTabDropdown);
+            m_User.WaitsForVisible(TranslatePage.OpenResourceTabSelector(1));
+
+            Log("    Select a project ‘EASY’ that is already loaded before");
+            m_User.SetsTextOfTo(TranslatePage.OpenResourceTabInput, "EASY");
+            resourceName = m_User.GetsTextOf(TranslatePage.OpenResourceTabSelector(1));
+            Assert.That(resourceName, Contains.Substring("EasyEnglish Bible"), "Right resource shows at top of list.");
+            m_User.ClicksOn(TranslatePage.OpenResourceTabSelector(1));
+            m_User.ClicksOn(TranslatePage.OpenResourceTabSelectButton);
+
+            Log("    Verify that Resource tab should open immediately without taking much time");
+            m_User.WaitsForVisible(TranslatePage.ResourceTab("EASY"));
+
+            Log("    Restore the ViewPort to desktop dimensions.");
+            m_Page.SetViewportSizeAsync(DesktopWidth, DesktopHeight).Wait();
 
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
@@ -9224,6 +9251,165 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>5/15/26</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK361_BooksLoad()
+        {
+            // Was not in TestLodge
+            Log("In DOK361_BooksLoad...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("Delete the drafting project we want to use so we start clean");
+            m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.ConnectToProject(Settings["DraftingProjectName"], Settings["SourceProjectName"]);
+
+            Log("17.Navigate to the \"Generate draft\" page.");
+            m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
+            m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
+
+            // See if this project is set up for drafting:
+            Thread.Sleep(TimeSpan.FromSeconds(5));
+            if (false == m_User.AsksIsVisible(DraftGenerationPage.ConfigureSourcesButton))
+            {
+                // Since we are not using a back-translation project, we need to enable drafting:
+                Log("   Verify that the \"Sign up for drafting\" button appeared");
+                m_User.WaitsForVisible(DraftGenerationPage.SignUpForDraftingButton);
+
+                Log("   Click on the “Serval Administration” dropdown.");
+                m_User.ClicksOn(DraftGenerationPage.ServalAdministrationToggle);
+
+                Log("   Verify that the “Pre - Translation Drafting Enabled” checkbox is not checked.");
+                string checkboxClass = m_User.GetsAttributeOf(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox, "class");
+                Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
+
+                Log("   Click the “Pre - Translation Drafting Enabled” checkbox so it is now checked.");
+                m_User.ClicksOn(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox);
+                Thread.Sleep(TimeSpan.FromSeconds(2));
+            }
+
+            Log("18.Verify that the ‘Configure sources’ button appeared on the ‘Generate back translation drafts’ page");
+            m_User.WaitsForVisible(DraftGenerationPage.ConfigureSourcesButton);
+
+            Log("19.Click on the ‘Configure sources’ button");
+            m_User.ClicksOn(DraftGenerationPage.ConfigureSourcesButton);
+
+            Log("20.Verify that the page redirects to Configure Draft Sources");
+            m_User.WaitsForUrl(ConfigureSourcesPage.UrlSuffix);
+            m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.Title).Contains("Configure draft sources"));
+
+            Log("21.Select the DBL resource ‘DHH94’ as the source in the ‘Reference’ dropdown.");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(1));
+            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), "DHH94");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection("DHH94"), first: true);
+
+            Log("22.Click on the ‘Add another reference project’ button.");
+            m_User.ClicksOn(ConfigureSourcesPage.AddAnotherRefButton);
+
+            Log("23.Select the DBL resource ‘GlossSP’ as the source in the ‘Reference’ dropdown.");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(2));
+            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(2), "GlossSP");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection("GlossSP"), first: true);
+
+            Log("24.Select the DBL resource ‘DHH94’ as the source in the ‘Source’ dropdown.");
+            m_User.ClicksOn(ConfigureSourcesPage.SourceInput);
+            m_User.SetsTextOfTo(ConfigureSourcesPage.SourceInput, "DHH94");
+            m_User.ClicksOn(ConfigureSourcesPage.SourceSelection("DHH94"), first: true);
+
+            Log("25.Click on the ‘All the language codes are correct’ checkbox in the language notice section");
+            m_User.ClicksOn(ConfigureSourcesPage.LangCodesCorrectCheckbox);
+
+            Log("26.Click on the ‘Save & sync’ button");
+            m_User.ClicksOn(ConfigureSourcesPage.SaveButton);
+
+            Log("27.Verify that the page redirects to Saving Draft Sources and synchronization completed successfully");
+            m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.SavingSourcesText).Contains("Saving draft sources"));
+
+            // It may do a sync B so give it some extra time:
+            m_User.WaitsForVisible(ConfigureSourcesPage.CloseButton, waitSeconds: 10 * 60);
+
+            Log("28.Click the ‘Close’ button");
+            m_User.ClicksOn(ConfigureSourcesPage.CloseButton);
+
+            Log("29.Verify that the page redirects to Generate Back Translation Drafts");
+            m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
+
+            Log("30.Click on the ‘Generate draft’ button");
+            m_User.ClicksOn(DraftGenerationPage.GenerateDraftButton);
+            m_User.WaitsForVisible(DraftGenerationPage.ReviewSetupTitle);
+
+            Log("31.Verify that the given references, Translation and “draft from” projects appear on the Overview page.");
+            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ReviewTrainingSourceProjectName(1)).Contains("DHH94"));
+            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ReviewTrainingSourceProjectName(2)).Contains("GlossSP"));
+            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ReviewTrainingTargetProjectName).Contains(Settings["DraftingProjectShortName"]));
+            m_User.WaitsFor(() => m_User.GetsTextOf(DraftGenerationPage.ReviewTranslationSourceProjectName).Contains("DHH94"));
+
+            Log("32.Click on the ‘Next’ button");
+            m_User.ClicksOn(DraftGenerationPage.ReviewNextButton);
+
+            Log("33.Verify that a “Loading available books” indication is displayed while the books are loading, or verify that the list of books is displayed once loading is complete..");
+            m_User.WaitsForVisible(DraftGenerationPage.SelectDraftBookButton("Matthew"));
+            m_User.WaitsForVisible(DraftGenerationPage.SelectDraftBookButton("Acts"));
+
+            Log("34.Verify that the user is redirected to Draft book selection page");
+            m_User.WaitsForVisible(DraftGenerationPage.SelectDraftTitle);
+
+            Log("35.Select the books ‘Genesis’ and ‘Ruth’ in the ‘Drafting’ page");
+            SelectBook(DraftGenerationPage.SelectDraftBookButton("Matthew"));
+            SelectBook(DraftGenerationPage.SelectDraftBookButton("Acts"));
+
+            Log("36.Click on the ‘Next’ button");
+            m_User.ClicksOn(DraftGenerationPage.SelectDraftNextButton);
+
+            Log("37.Verify that a “Loading available books” indication is displayed while the books are loading, or verify that the list of books is displayed once loading is complete.");
+            Log("38.Verify that the user is redirected to the training book selection page");
+            m_User.WaitsForVisible(DraftGenerationPage.SelectTrainingTitle);
+
+            Log("39.Select the book ‘John’ in the ‘Training’ page");
+            SelectBook(DraftGenerationPage.SelectTrainingBookButton("John"));
+
+            Log("40.Click on the ‘Next’ button");
+            m_User.ClicksOn(DraftGenerationPage.SelectTrainingNextButton);
+
+            Log("41.Verify that the books selected for Drafting and Training appeared on the Summary page");
+            string trainingBooks = m_User.GetsTextOf(DraftGenerationPage.SummaryTrainingBooks);
+            Assert.That(trainingBooks, Contains.Substring("John"));
+            
+            string draftingBooks = m_User.GetsTextOf(DraftGenerationPage.SummaryDraftingBooks);
+            Assert.That(draftingBooks, Contains.Substring("Matthew"));
+            Assert.That(draftingBooks, Contains.Substring("Acts"));
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK361_BooksLoad has completed!");
+        }
+
+
         /// <dokimiondate>3/27/26</dokimiondate>
         [Test]
         [Category("Daily")]
@@ -9777,7 +9963,7 @@ namespace SFTests
             Log("9.Enter valid password and Click the Next button");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
-            Log("   Delete our project so any previous drafts are also deleted.");
+            Log("Delete our project so any previous drafts are also deleted.");
             m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
 
             Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
@@ -9920,7 +10106,7 @@ namespace SFTests
             Log("9.Enter valid password and Click the Next button");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
-            // Delete the drafting project we want to use so we start clean:
+            Log("Delete the drafting project we want to use so we start clean");
             m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
 
             Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
@@ -10095,7 +10281,7 @@ namespace SFTests
             Log("9.Enter valid password and Click the Next button");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
-            // Delete the drafting project we want to use so we start clean:
+            Log("Delete the drafting project we want to use so we start clean");
             m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
 
             Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
@@ -10307,7 +10493,8 @@ namespace SFTests
             Log("9.Enter valid password and Click the Next button");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
-            TryToDeleteCurrentProject();
+            Log("Delete the drafting project we want to use so we start clean");
+            m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
 
             Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
             Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
@@ -10538,7 +10725,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>5/25/25</dokimiondate>
+        /// <dokimiondate>6/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK403_MultipleSourceLanguages()
@@ -10560,7 +10747,7 @@ namespace SFTests
             Log("5.Verify that the admin user is logged in successfully.");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
-            // Delete the drafting project we want to use so we start clean:
+            Log("Delete the drafting project we want to use so we start clean");
             m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
@@ -10765,7 +10952,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>5/16/25</dokimiondate>
+        /// <dokimiondate>6/11/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK412_LoggedInUser()
