@@ -29,6 +29,7 @@ namespace SFTests
         public static string SaveButton = "//button//span[contains(text(),'Save')]";
         public static string CancelButton = "//button//span[contains(text(),'Cancel')]";
         public static string LeaveButton = "//button//span[contains(text(),'Leave')]";
+        public static string ErrorMessage = "//mat-error";
 
         // This appears after saving the source configurations:
         public static string SavingSourcesText = "//mat-card-title";

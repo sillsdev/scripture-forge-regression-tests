@@ -9251,7 +9251,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>5/15/26</dokimiondate>
+        /// <dokimiondate>6/16/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK361_BooksLoad()
@@ -11090,7 +11090,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>5/15/26</dokimiondate>
+        /// <dokimiondate>6/16/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK413_ClearingFirstReference()
@@ -11247,6 +11247,64 @@ namespace SFTests
             TryToDeleteCurrentProject();
 
             Log("DOK413_ClearingFirstReference has completed!");
+        }
+
+
+        /// <dokimiondate>5/15/26</dokimiondate>
+        [Test]
+        [Category("New")]
+        public void DOK414_ConfigureSourcesWithNoInternet()
+        {
+            // Was not in TestLodge
+            Log("In DOK414_ConfigureSourcesWithNoInternet...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("Delete the drafting project we want to use so we start clean");
+            m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
+
+            Log("     Setup Drafting Project...");
+            m_Task.SetupDraftingProject(Settings["DraftingProjectName"], null, "DHH94", "GlossSP", "DHH94");
+
+            Log("25.Disable the internet connection");
+            m_Context.SetOfflineAsync(true).Wait();
+
+            Log("26.Verify that the \"Save & Sync\" button is disabled and the following message is displayed: \"You are offline. Please connect to the internet to save and sync your draft sources.\"");
+            m_User.WaitsFor(()=> false == m_User.AsksIsEnabled(ConfigureSourcesPage.SaveButton));
+            string error = m_User.GetsTextOf(ConfigureSourcesPage.ErrorMessage);
+            Assert.That(error, Contains.Substring("You are offline. Please connect to the internet to save and sync your draft sources"), "Right error message appears.");
+
+            Log("27.Enable the internet connection.");
+            m_Context.SetOfflineAsync(false).Wait();
+
+            Log("28.Check the box that says \"All the language codes are correct.\"");
+            m_User.ClicksOn(ConfigureSourcesPage.LangCodesCorrectCheckbox);
+
+            Log("29.Click the \"Save & Sync\" button.");
+            m_User.ClicksOn(ConfigureSourcesPage.SaveButton);
+
+            Log("30.Verify that the page is redirected to \"Saving Draft Sources\" without any errors.");
+            m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.SavingSourcesText).Contains("Saving draft sources"));
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK414_ConfigureSourcesWithNoInternet has completed!");
         }
 
 
@@ -12692,42 +12750,8 @@ namespace SFTests
             Log("Delete the drafting project we want to use so we start clean");
             m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
 
-            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
-            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
-            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
-            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
-            Log("15.Click on the \"Connect\" button.");
-            Log("16.Verify that the project is connected successfully.");
-            m_Task.ConnectToProject(Settings["DraftingProjectName"], Settings["SourceProjectName"]);
-
-            Log("17.Navigate to the \"Generate draft\" page.");
-            m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
-            m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
-
-            // See if this project is set up for drafting:
-            Thread.Sleep(TimeSpan.FromSeconds(5));
-            if (false == m_User.AsksIsVisible(DraftGenerationPage.ConfigureSourcesButton))
-            {
-                // Since we are not using a back-translation project, we need to enable drafting:
-                Log("   Verify that the \"Sign up for drafting\" button appeared");
-                m_User.WaitsForVisible(DraftGenerationPage.SignUpForDraftingButton);
-
-                Log("   Click on the “Serval Administration” dropdown.");
-                m_User.ClicksOn(DraftGenerationPage.ServalAdministrationToggle);
-
-                Log("   Verify that the “Pre - Translation Drafting Enabled” checkbox is not checked.");
-                string checkboxClass = m_User.GetsAttributeOf(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox, "class");
-                Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
-
-                Log("   Click the “Pre - Translation Drafting Enabled” checkbox so it is now checked.");
-                m_User.ClicksOn(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox);
-                Thread.Sleep(TimeSpan.FromSeconds(2));
-            }
-
-            Log("18.Verify that the ‘Configure sources’ button appeared on the ‘Generate back translation drafts’ page");
-            m_User.WaitsForVisible(DraftGenerationPage.ConfigureSourcesButton);
-
+            Log("     Setup Drafting Project...");
+            m_Task.SetupDraftingProject(Settings["DraftingProjectName"], null, "DHH94", "GlossSP", "DHH94");
 
 
             Assert.Fail("This test is incomplete");

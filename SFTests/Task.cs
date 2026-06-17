@@ -615,5 +615,74 @@ namespace SFTests
             return link;
         }
 
+
+        public void SetupDraftingProject(string projectName, string? sourceProjectName, string firstRefProject, string? secondRefProject, string draftSourceProject)
+        {
+            SFTests.Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            SFTests.Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            SFTests.Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            SFTests.Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            SFTests.Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            SFTests.Log("15.Click on the \"Connect\" button.");
+            SFTests.Log("16.Verify that the project is connected successfully.");
+            ConnectToProject(projectName,sourceProjectName);
+
+            SFTests.Log("17.Navigate to the \"Generate draft\" page.");
+            m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
+            m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
+
+            // See if this project is set up for drafting:
+            Thread.Sleep(TimeSpan.FromSeconds(5));
+            if (false == m_User.AsksIsVisible(DraftGenerationPage.ConfigureSourcesButton))
+            {
+                // Since we are not using a back-translation project, we need to enable drafting:
+                SFTests.Log("   Verify that the \"Sign up for drafting\" button appeared");
+                m_User.WaitsForVisible(DraftGenerationPage.SignUpForDraftingButton);
+
+                SFTests.Log("   Click on the “Serval Administration” dropdown.");
+                m_User.ClicksOn(DraftGenerationPage.ServalAdministrationToggle);
+
+                SFTests.Log("   Verify that the “Pre - Translation Drafting Enabled” checkbox is not checked.");
+                string checkboxClass = m_User.GetsAttributeOf(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox, "class");
+                Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
+
+                SFTests.Log("   Click the “Pre - Translation Drafting Enabled” checkbox so it is now checked.");
+                m_User.ClicksOn(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox);
+                Thread.Sleep(TimeSpan.FromSeconds(2));
+            }
+
+            SFTests.Log("18.Verify that the ‘Configure sources’ button appeared on the ‘Generate back translation drafts’ page");
+            m_User.WaitsForVisible(DraftGenerationPage.ConfigureSourcesButton);
+
+            SFTests.Log("19.Click on the ‘Configure sources’ button");
+            m_User.ClicksOn(DraftGenerationPage.ConfigureSourcesButton);
+
+            SFTests.Log("20.Verify that the page redirects to Configure Draft Sources");
+            m_User.WaitsForUrl(ConfigureSourcesPage.UrlSuffix);
+            m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.Title).Contains("Configure draft sources"));
+
+            SFTests.Log("21.Select the DBL resource ‘DHH94’ as the source in the ‘Reference’ dropdown.");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(1));
+            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), firstRefProject);
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection(firstRefProject), first: true);
+
+            SFTests.Log("22.Click on the ‘Add another reference project’ button.");
+            m_User.ClicksOn(ConfigureSourcesPage.AddAnotherRefButton);
+
+            if (secondRefProject != null)
+            {
+                SFTests.Log("23.Select the DBL resource ‘GlossSP’ as the source in the ‘Reference’ dropdown.");
+                m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(2));
+                m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(2), secondRefProject);
+                m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection(secondRefProject), first: true);
+
+            }
+            SFTests.Log("24.Select the DBL resource ‘DHH94’ as the source in the ‘Source’ dropdown.");
+            m_User.ClicksOn(ConfigureSourcesPage.SourceInput);
+            m_User.SetsTextOfTo(ConfigureSourcesPage.SourceInput, draftSourceProject);
+            m_User.ClicksOn(ConfigureSourcesPage.SourceSelection(draftSourceProject), first: true);
+
+        }
+
     }
 }
