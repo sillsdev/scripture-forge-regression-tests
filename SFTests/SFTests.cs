@@ -9276,69 +9276,11 @@ namespace SFTests
             Log("9.Enter valid password and Click the Next button");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
-            Log("Delete the drafting project we want to use so we start clean");
+            Log("     Delete the drafting project we want to use so we start clean");
             m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
 
-            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
-            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
-            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
-            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
-            Log("15.Click on the \"Connect\" button.");
-            Log("16.Verify that the project is connected successfully.");
-            m_Task.ConnectToProject(Settings["DraftingProjectName"], Settings["SourceProjectName"]);
-
-            Log("17.Navigate to the \"Generate draft\" page.");
-            m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
-            m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
-
-            // See if this project is set up for drafting:
-            Thread.Sleep(TimeSpan.FromSeconds(5));
-            if (false == m_User.AsksIsVisible(DraftGenerationPage.ConfigureSourcesButton))
-            {
-                // Since we are not using a back-translation project, we need to enable drafting:
-                Log("   Verify that the \"Sign up for drafting\" button appeared");
-                m_User.WaitsForVisible(DraftGenerationPage.SignUpForDraftingButton);
-
-                Log("   Click on the “Serval Administration” dropdown.");
-                m_User.ClicksOn(DraftGenerationPage.ServalAdministrationToggle);
-
-                Log("   Verify that the “Pre - Translation Drafting Enabled” checkbox is not checked.");
-                string checkboxClass = m_User.GetsAttributeOf(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox, "class");
-                Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
-
-                Log("   Click the “Pre - Translation Drafting Enabled” checkbox so it is now checked.");
-                m_User.ClicksOn(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox);
-                Thread.Sleep(TimeSpan.FromSeconds(2));
-            }
-
-            Log("18.Verify that the ‘Configure sources’ button appeared on the ‘Generate back translation drafts’ page");
-            m_User.WaitsForVisible(DraftGenerationPage.ConfigureSourcesButton);
-
-            Log("19.Click on the ‘Configure sources’ button");
-            m_User.ClicksOn(DraftGenerationPage.ConfigureSourcesButton);
-
-            Log("20.Verify that the page redirects to Configure Draft Sources");
-            m_User.WaitsForUrl(ConfigureSourcesPage.UrlSuffix);
-            m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.Title).Contains("Configure draft sources"));
-
-            Log("21.Select the DBL resource ‘DHH94’ as the source in the ‘Reference’ dropdown.");
-            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(1));
-            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), "DHH94");
-            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection("DHH94"), first: true);
-
-            Log("22.Click on the ‘Add another reference project’ button.");
-            m_User.ClicksOn(ConfigureSourcesPage.AddAnotherRefButton);
-
-            Log("23.Select the DBL resource ‘GlossSP’ as the source in the ‘Reference’ dropdown.");
-            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(2));
-            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(2), "GlossSP");
-            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection("GlossSP"), first: true);
-
-            Log("24.Select the DBL resource ‘DHH94’ as the source in the ‘Source’ dropdown.");
-            m_User.ClicksOn(ConfigureSourcesPage.SourceInput);
-            m_User.SetsTextOfTo(ConfigureSourcesPage.SourceInput, "DHH94");
-            m_User.ClicksOn(ConfigureSourcesPage.SourceSelection("DHH94"), first: true);
+            Log("     Setup Drafting Project...");
+            m_Task.SetupDraftingProject(Settings["DraftingProjectName"], Settings["SourceProjectName"], "DHH94", "GlossSP", "DHH94");
 
             Log("25.Click on the ‘All the language codes are correct’ checkbox in the language notice section");
             m_User.ClicksOn(ConfigureSourcesPage.LangCodesCorrectCheckbox);
@@ -9963,65 +9905,11 @@ namespace SFTests
             Log("9.Enter valid password and Click the Next button");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
-            Log("Delete our project so any previous drafts are also deleted.");
+            Log("     Delete our project so any previous drafts are also deleted.");
             m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
 
-            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            Log("11.Click the \"Connect\" button on the \"Scriptureforge QA\" project.");
-            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
-            Log("13.Select the DBL resource ‘DHH94’ as the source in the ‘Source text’ field");
-            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
-            Log("15.Click on the \"Connect\" button.");
-            Log("16.Verify that the project is connected successfully.");
-            m_Task.ConnectToProject(Settings["DraftingProjectName"], Settings["SourceProjectName"]);
-
-            Log("17.Click on the ‘Generate draft’ from the navigation menu");
-            Thread.Sleep(TimeSpan.FromSeconds(2));
-            m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
-            m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
-
-            // Since we are not using a back-translation project, we need to enable drafting:
-            Log("   Verify that the \"Sign up for drafting\" button appeared");
-            m_User.WaitsForVisible(DraftGenerationPage.SignUpForDraftingButton);
-
-            Log("   Click on the “Serval Administration” dropdown.");
-            m_User.ClicksOn(DraftGenerationPage.ServalAdministrationToggle);
-
-            Log("   Verify that the “Pre - Translation Drafting Enabled” checkbox is not checked.");
-            string checkboxClass = m_User.GetsAttributeOf(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox, "class");
-            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
-
-            Log("   Click the “Pre - Translation Drafting Enabled” checkbox so it is now checked.");
-            m_User.ClicksOn(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox);
-            Thread.Sleep(TimeSpan.FromSeconds(2));
-
-            Log("18.Verify that the ‘Configure sources’ button appeared on the ‘Generate back translation drafts’ page");
-            m_User.WaitsForVisible(DraftGenerationPage.ConfigureSourcesButton);
-
-            Log("19.Click on the ‘Configure sources’ button");
-            m_User.ClicksOn(DraftGenerationPage.ConfigureSourcesButton);
-
-            Log("20.Verify that the page redirects to Configure Draft Sources");
-            m_User.WaitsForUrl(ConfigureSourcesPage.UrlSuffix);
-            m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.Title).Contains("Configure draft sources"));
-
-            Log("21.Select the DBL resource ‘DHH94’ as the source in the ‘Reference’ dropdown");
-            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(1));
-            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), "DHH94");
-            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection("DHH94"), first: true);
-
-            Log("22.Click on the ‘Add another reference project’ button. ");
-            m_User.ClicksOn(ConfigureSourcesPage.AddAnotherRefButton);
-
-            Log("23.Select the DBL resource ‘GlossSP’ as the source in the ‘Reference’ dropdown");
-            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(2));
-            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(2), "GlossSP");
-            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection("GlossSP"), first: true);
-
-            Log("24.Select the DBL resource ‘DHH94’ as the source in the ‘Source’ dropdown");
-            m_User.ClicksOn(ConfigureSourcesPage.SourceInput);
-            m_User.SetsTextOfTo(ConfigureSourcesPage.SourceInput, "DHH94");
-            m_User.ClicksOn(ConfigureSourcesPage.SourceSelection("DHH94"), first: true);
+            Log("     Setup Drafting Project...");
+            m_Task.SetupDraftingProject(Settings["DraftingProjectName"], Settings["SourceProjectName"], "DHH94", "GlossSP", "DHH94");
 
             Log("25.Click on the ‘All the language codes are correct’ checkbox in the language notice section");
             m_User.ClicksOn(ConfigureSourcesPage.LangCodesCorrectCheckbox);
@@ -10106,63 +9994,11 @@ namespace SFTests
             Log("9.Enter valid password and Click the Next button");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
-            Log("Delete the drafting project we want to use so we start clean");
+            Log("     Delete the drafting project we want to use so we start clean");
             m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
 
-            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
-            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
-            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
-            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
-            Log("15.Click on the \"Connect\" button.");
-            Log("16.Verify that the project is connected successfully.");
-            m_Task.ConnectToProject(Settings["DraftingProjectName"], Settings["SourceProjectName"]);
-
-            Log("17.Click on the ‘Generate draft’ from the navigation menu");
-            Thread.Sleep(TimeSpan.FromSeconds(2));
-            m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
-            m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
-
-            // Since we are not using a back-translation project, we need to enable drafting:
-            Log("   Verify that the \"Sign up for drafting\" button appeared");
-            m_User.WaitsForVisible(DraftGenerationPage.SignUpForDraftingButton);
-
-            Log("   Click on the “Serval Administration” dropdown.");
-            m_User.ClicksOn(DraftGenerationPage.ServalAdministrationToggle);
-
-            Log("   Verify that the “Pre - Translation Drafting Enabled” checkbox is not checked.");
-            string checkboxClass = m_User.GetsAttributeOf(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox, "class");
-            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
-
-            Log("   Click the “Pre - Translation Drafting Enabled” checkbox so it is now checked.");
-            m_User.ClicksOn(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox);
-            Thread.Sleep(TimeSpan.FromSeconds(2));
-
-            Log("18.Verify that the ‘Configure sources’ button appeared on the ‘Generate back translation drafts’ page");
-            Log("19.Click on the ‘Configure sources’ button");
-            m_User.ClicksOn(DraftGenerationPage.ConfigureSourcesButton);
-
-            Log("20.Verify that the page redirects to Configure Draft Sources");
-            m_User.WaitsForUrl(ConfigureSourcesPage.UrlSuffix);
-            m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.Title).Contains("Configure draft sources"));
-
-            Log("21.Select the DBL resource ‘DHH94’ as the source in the ‘Reference projects’ dropdown");
-            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(1));
-            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), "DHH94");
-            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection("DHH94"), first: true);
-
-            Log("22.Click on the ‘Add another reference project’ button.");
-            m_User.ClicksOn(ConfigureSourcesPage.AddAnotherRefButton);
-
-            Log("23.Select the DBL resource ‘GlossSP’ as the source in the ‘Reference’ dropdown.");
-            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(2));
-            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(2), "GlossSP");
-            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection("GlossSP"), first: true);
-
-            Log("24.Select the DBL resource ‘DHH94’ as the source in the ‘Source’ dropdown.");
-            m_User.ClicksOn(ConfigureSourcesPage.SourceInput);
-            m_User.SetsTextOfTo(ConfigureSourcesPage.SourceInput, "DHH94");
-            m_User.ClicksOn(ConfigureSourcesPage.SourceSelection("DHH94"), first: true);
+            Log("     Setup Drafting Project...");
+            m_Task.SetupDraftingProject(Settings["DraftingProjectName"], Settings["SourceProjectName"], "DHH94", "GlossSP", "DHH94");
 
             Log("25.Click on the ‘All the language codes are correct’ checkbox in the language notice section");
             m_User.ClicksOn(ConfigureSourcesPage.LangCodesCorrectCheckbox);
@@ -10281,65 +10117,11 @@ namespace SFTests
             Log("9.Enter valid password and Click the Next button");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
-            Log("Delete the drafting project we want to use so we start clean");
+            Log("     Delete the drafting project we want to use so we start clean");
             m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
 
-            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
-            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
-            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
-            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
-            Log("15.Click on the \"Connect\" button.");
-            Log("16.Verify that the project is connected successfully.");
-            m_Task.ConnectToProject(Settings["DraftingProjectName"], Settings["SourceProjectName"]);
-
-            Log("17.Click on the ‘Generate draft’ from the navigation menu");
-            Thread.Sleep(TimeSpan.FromSeconds(2));
-            m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
-            m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
-
-            // Since we are not using a back-translation project, we need to enable drafting:
-            Log("   Verify that the \"Sign up for drafting\" button appeared");
-            m_User.WaitsForVisible(DraftGenerationPage.SignUpForDraftingButton);
-
-            Log("   Click on the “Serval Administration” dropdown.");
-            m_User.ClicksOn(DraftGenerationPage.ServalAdministrationToggle);
-
-            Log("   Verify that the “Pre - Translation Drafting Enabled” checkbox is not checked.");
-            string checkboxClass = m_User.GetsAttributeOf(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox, "class");
-            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
-
-            Log("   Click the “Pre - Translation Drafting Enabled” checkbox so it is now checked.");
-            m_User.ClicksOn(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox);
-            Thread.Sleep(TimeSpan.FromSeconds(2));
-
-            Log("18.Verify that the ‘Configure sources’ button appeared on the ‘Generate back translation drafts’ page");
-            m_User.WaitsForVisible(DraftGenerationPage.ConfigureSourcesButton);
-
-            Log("19.Click on the ‘Configure sources’ button");
-            m_User.ClicksOn(DraftGenerationPage.ConfigureSourcesButton);
-
-            Log("20.Verify that the page redirects to Configure Draft Sources");
-            m_User.WaitsForUrl(ConfigureSourcesPage.UrlSuffix);
-            m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.Title).Contains("Configure draft sources"));
-
-            Log("21.Select the DBL resource ‘DHH94’ as the source in the ‘Reference’ dropdown");
-            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(1));
-            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), "DHH94");
-            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection("DHH94"), first: true);
-
-            Log("22.Click on the ‘Add another reference project’ button.");
-            m_User.ClicksOn(ConfigureSourcesPage.AddAnotherRefButton);
-
-            Log("23.Select the DBL resource ‘GlossSP’ as the source in the ‘Reference’ dropdown.");
-            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(2));
-            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(2), "GlossSP");
-            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection("GlossSP"), first: true);
-
-            Log("24.Select the DBL resource ‘DHH94’ as the source in the ‘Source’ dropdown.");
-            m_User.ClicksOn(ConfigureSourcesPage.SourceInput);
-            m_User.SetsTextOfTo(ConfigureSourcesPage.SourceInput, "DHH94");
-            m_User.ClicksOn(ConfigureSourcesPage.SourceSelection("DHH94"), first: true);
+            Log("     Setup Drafting Project...");
+            m_Task.SetupDraftingProject(Settings["DraftingProjectName"], Settings["SourceProjectName"], "DHH94", "GlossSP", "DHH94");
 
             Log("25.Click on the ‘All the language codes are correct’ checkbox in the language notice section");
             m_User.ClicksOn(ConfigureSourcesPage.LangCodesCorrectCheckbox);
@@ -10747,7 +10529,7 @@ namespace SFTests
             Log("5.Verify that the admin user is logged in successfully.");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
-            Log("Delete the drafting project we want to use so we start clean");
+            Log("     Delete the drafting project we want to use so we start clean");
             m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
 
             Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
@@ -11114,71 +10896,11 @@ namespace SFTests
             Log("9.Enter valid password and Click the Next button");
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
-            Log("Delete the drafting project we want to use so we start clean");
+            Log("     Delete the drafting project we want to use so we start clean");
             m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
 
-            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
-            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
-            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
-            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
-            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
-            Log("15.Click on the \"Connect\" button.");
-            Log("16.Verify that the project is connected successfully.");
-            m_Task.ConnectToProject(Settings["DraftingProjectName"], Settings["SourceProjectName"]);
-
-            Log("17.Navigate to the \"Generate draft\" page.");
-            m_User.WaitsForVisible(PageCommon.TranslateGenerateDraft);
-            Thread.Sleep(TimeSpan.FromSeconds(2));
-            m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
-            m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
-
-            // See if this project is set up for drafting:
-            Thread.Sleep(TimeSpan.FromSeconds(5));
-            if (false == m_User.AsksIsVisible(DraftGenerationPage.ConfigureSourcesButton))
-            {
-                // Since we are not using a back-translation project, we need to enable drafting:
-                Log("   Verify that the \"Sign up for drafting\" button appeared");
-                m_User.WaitsForVisible(DraftGenerationPage.SignUpForDraftingButton);
-
-                Log("   Click on the “Serval Administration” dropdown.");
-                m_User.ClicksOn(DraftGenerationPage.ServalAdministrationToggle);
-
-                Log("   Verify that the “Pre - Translation Drafting Enabled” checkbox is not checked.");
-                string checkboxClass = m_User.GetsAttributeOf(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox, "class");
-                Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
-
-                Log("   Click the “Pre - Translation Drafting Enabled” checkbox so it is now checked.");
-                m_User.ClicksOn(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox);
-                Thread.Sleep(TimeSpan.FromSeconds(2));
-            }
-
-            Log("18.Verify that the ‘Configure sources’ button appeared on the ‘Generate back translation drafts’ page");
-            m_User.WaitsForVisible(DraftGenerationPage.ConfigureSourcesButton);
-
-            Log("19.Click on the ‘Configure sources’ button");
-            m_User.ClicksOn(DraftGenerationPage.ConfigureSourcesButton);
-
-            Log("20.Verify that the page redirects to Configure Draft Sources");
-            m_User.WaitsForUrl(ConfigureSourcesPage.UrlSuffix);
-            m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.Title).Contains("Configure draft sources"));
-
-            Log("21.Select the DBL resource ‘DHH94’ as the source in the ‘Reference’ dropdown.");
-            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(1));
-            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), "DHH94");
-            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection("DHH94"), first: true);
-
-            Log("22.Click on the ‘Add another reference project’ button.");
-            m_User.ClicksOn(ConfigureSourcesPage.AddAnotherRefButton);
-
-            Log("23.Select the DBL resource ‘GlossSP’ as the source in the ‘Reference’ dropdown.");
-            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(2));
-            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(2), "GlossSP");
-            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection("GlossSP"), first: true);
-
-            Log("24.Select the DBL resource ‘DHH94’ as the source in the ‘Source’ dropdown.");
-            m_User.ClicksOn(ConfigureSourcesPage.SourceInput);
-            m_User.SetsTextOfTo(ConfigureSourcesPage.SourceInput, "DHH94");
-            m_User.ClicksOn(ConfigureSourcesPage.SourceSelection("DHH94"), first: true);
+            Log("     Setup Drafting Project...");
+            m_Task.SetupDraftingProject(Settings["DraftingProjectName"], Settings["SourceProjectName"], "DHH94", "GlossSP", "DHH94");
 
             Log("25.Click on the ‘All the language codes are correct’ checkbox in the language notice section");
             m_User.ClicksOn(ConfigureSourcesPage.LangCodesCorrectCheckbox);
@@ -11279,7 +11001,7 @@ namespace SFTests
             m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
 
             Log("     Setup Drafting Project...");
-            m_Task.SetupDraftingProject(Settings["DraftingProjectName"], null, "DHH94", "GlossSP", "DHH94");
+            m_Task.SetupDraftingProject(Settings["DraftingProjectName"], Settings["SourceProjectName"], "DHH94", "GlossSP", "DHH94");
 
             Log("25.Disable the internet connection");
             m_Context.SetOfflineAsync(true).Wait();
@@ -12751,7 +12473,7 @@ namespace SFTests
             m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
 
             Log("     Setup Drafting Project...");
-            m_Task.SetupDraftingProject(Settings["DraftingProjectName"], null, "DHH94", "GlossSP", "DHH94");
+            m_Task.SetupDraftingProject(Settings["DraftingProjectName"], Settings["SourceProjectName"], "DHH94", "GlossSP", "DHH94");
 
 
             Assert.Fail("This test is incomplete");

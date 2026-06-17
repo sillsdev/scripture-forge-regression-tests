@@ -628,6 +628,7 @@ namespace SFTests
             ConnectToProject(projectName,sourceProjectName);
 
             SFTests.Log("17.Navigate to the \"Generate draft\" page.");
+            Thread.Sleep(TimeSpan.FromSeconds(2));
             m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
             m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
 
