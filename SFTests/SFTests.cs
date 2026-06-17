@@ -10974,7 +10974,7 @@ namespace SFTests
 
         /// <dokimiondate>5/15/26</dokimiondate>
         [Test]
-        [Category("New")]
+        [Category("Daily")]
         public void DOK414_ConfigureSourcesWithNoInternet()
         {
             // Was not in TestLodge
@@ -11027,6 +11027,105 @@ namespace SFTests
             TryToDeleteCurrentProject();
 
             Log("DOK414_ConfigureSourcesWithNoInternet has completed!");
+        }
+
+
+        /// <dokimiondate>5/15/26</dokimiondate>
+        [Test]
+        [Category("Incomplete")]
+        public void DOK417_NoChanges()
+        {
+            // Was not in TestLodge
+            Log("In DOK417_NoChanges...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("Delete the drafting project we want to use so we start clean");
+            m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
+
+            Log("     Setup Drafting Project...");
+            m_Task.SetupDraftingProject(Settings["DraftingProjectName"], Settings["SourceProjectName"], "DHH94", "GlossSP", "DHH94");
+
+            Log("23.Click on the ‘All the language codes are correct’ checkbox in the language notice section");
+            m_User.ClicksOn(ConfigureSourcesPage.LangCodesCorrectCheckbox);
+
+            Log("24.Click on the ‘Save & sync’ button");
+            m_User.ClicksOn(ConfigureSourcesPage.SaveButton);
+
+            Log("25.Verify that the page redirects to Saving Draft Sources and synchronization completed successfully");
+            m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.SavingSourcesText).Contains("Saving draft sources"));
+
+            // It may do a sync B so give it some extra time:
+            m_User.WaitsForVisible(ConfigureSourcesPage.CloseButton, waitSeconds: 10 * 60);
+
+            Log("26.Click the ‘Close’ button");
+            m_User.ClicksOn(ConfigureSourcesPage.CloseButton);
+
+            Log("27.Verify that the page redirects to Generate Back Translation Drafts");
+            m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
+
+            Log("28.Click on the ‘Configure sources’ button");
+            m_User.ClicksOn(DraftGenerationPage.ConfigureSourcesButton);
+            m_User.WaitsForUrl(ConfigureSourcesPage.UrlSuffix);
+            m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.Title).Contains("Configure draft sources"));
+
+            Log("29.Click on the 'Cancel’ button without changing any sources");
+            m_User.ClicksOn(ConfigureSourcesPage.CancelButton);
+
+            Log("30.Verify that the ‘Are you sure you want to leave the page with unsaved changes?’ prompt does not appear");
+            // TODO
+
+            Log("31.Verify that the page redirects to Generate Back Translation Drafts");
+            m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
+
+            Log("32.Click on the ‘Configure sources’ button");
+            m_User.ClicksOn(DraftGenerationPage.ConfigureSourcesButton);
+
+            Log("33.Verify that the page redirects to Configure Draft Sources");
+            m_User.WaitsForUrl(ConfigureSourcesPage.UrlSuffix);
+            m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.Title).Contains("Configure draft sources"));
+
+            Log("34.Select the DBL resource ‘‘engEMTV’ as the source in the ‘Reference projects’ dropdown");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(1));
+            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), "DHH94");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection("DHH94"), first: true);
+
+            Log("35.Click on the cancel button");
+            m_User.ClicksOn(ConfigureSourcesPage.CancelButton);
+
+            Log("36.Verify that the ‘Are you sure you want to leave the page with unsaved changes?’ prompt appeared");
+            // TODO
+
+            Log("37.Click on ‘Leave and Discard changes’ button");
+            // TODO
+
+            Log("38.Verify that the changes are discarded.");
+            // TODO
+
+            Log("39.Verify that the page redirects to Generate Back Translation Drafts");
+            m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
+
+
+            Assert.Fail("This test is incomplete");
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK417_NoChanges has completed!");
         }
 
 
@@ -12394,6 +12493,15 @@ namespace SFTests
 
         /// <dokimiondate>9/30/25</dokimiondate>
         public void DOK411_DummyTestcase() { }
+
+        /// <dokimiondate>5/15/26</dokimiondate>
+        public void DOK416_DummyTestcase() { }
+        6
+        /// <dokimiondate>12/5/25</dokimiondate>
+        public void DOK418_DummyTestcase() { }
+
+        /// <dokimiondate>4/24/26</dokimiondate>
+        public void DOK419_DummyTestcase() { }
 
 
 
