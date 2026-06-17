@@ -84,6 +84,7 @@ namespace SFTests
         public static string CloseErrorButton = "//ng-component//*[contains(text(), 'Close')]";
         public static string SnackBar = "//div[contains(@class, 'mdc-snackbar__label')]";
         static public string CloseErrorDialogButton = "//app-generic-dialog//*[contains(text(),'Close')]";
+        static public string LeavePageButton = "//app-generic-dialog//*[contains(text(),'Leave')]";
 
         // "Page not found" items:
         static public string PageNotFound = "//h1[contains(text(),'Page not found')]";

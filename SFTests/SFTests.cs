@@ -11032,7 +11032,7 @@ namespace SFTests
 
         /// <dokimiondate>5/15/26</dokimiondate>
         [Test]
-        [Category("Incomplete")]
+        [Category("Daily")]
         public void DOK417_NoChanges()
         {
             // Was not in TestLodge
@@ -11087,7 +11087,10 @@ namespace SFTests
             m_User.ClicksOn(ConfigureSourcesPage.CancelButton);
 
             Log("30.Verify that the ‘Are you sure you want to leave the page with unsaved changes?’ prompt does not appear");
-            // TODO
+            // Give prompt a chance to show up.
+            Thread.Sleep(TimeSpan.FromSeconds(5));
+            bool visible = m_User.AsksIsVisible(PageCommon.ErrorMessage);
+            Assert.That(visible, Is.False, "Prompt should not appear");
 
             Log("31.Verify that the page redirects to Generate Back Translation Drafts");
             m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
@@ -11101,26 +11104,35 @@ namespace SFTests
 
             Log("34.Select the DBL resource ‘‘engEMTV’ as the source in the ‘Reference projects’ dropdown");
             m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(1));
-            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), "DHH94");
-            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection("DHH94"), first: true);
+            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), "Tgg");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceSelection("Tgg"), first: true);
 
             Log("35.Click on the cancel button");
             m_User.ClicksOn(ConfigureSourcesPage.CancelButton);
 
             Log("36.Verify that the ‘Are you sure you want to leave the page with unsaved changes?’ prompt appeared");
-            // TODO
+            m_User.WaitsForVisible(PageCommon.ErrorMessage);
+            string errorMessage = m_User.GetsTextOf(PageCommon.ErrorMessage);
+            Assert.That(errorMessage, Contains.Substring("Are you sure you want to leave the page with unsaved changes?"), "Prompt appears");
 
             Log("37.Click on ‘Leave and Discard changes’ button");
-            // TODO
-
-            Log("38.Verify that the changes are discarded.");
-            // TODO
+            m_User.ClicksOn(PageCommon.LeavePageButton);
 
             Log("39.Verify that the page redirects to Generate Back Translation Drafts");
             m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
 
+            Log("38.Verify that the changes are discarded.");
+            Log("   Click on the ‘Configure sources’ button");
+            m_User.ClicksOn(DraftGenerationPage.ConfigureSourcesButton);
 
-            Assert.Fail("This test is incomplete");
+            Log("   Verify that the page redirects to Configure Draft Sources");
+            m_User.WaitsForUrl(ConfigureSourcesPage.UrlSuffix);
+            m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.Title).Contains("Configure draft sources"));
+
+            Log("   Verify that the reference is what we initially set.");
+            string reference = m_User.GetsInputValueOf(ConfigureSourcesPage.ReferenceInput(1));
+            Assert.That(reference, Contains.Substring("DHH94"), "Reference is correct.");
+
 
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
@@ -12496,7 +12508,7 @@ namespace SFTests
 
         /// <dokimiondate>5/15/26</dokimiondate>
         public void DOK416_DummyTestcase() { }
-        6
+        
         /// <dokimiondate>12/5/25</dokimiondate>
         public void DOK418_DummyTestcase() { }
 
