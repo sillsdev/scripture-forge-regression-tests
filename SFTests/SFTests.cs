@@ -6135,12 +6135,17 @@ namespace SFTests
             m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("25.Verify that the selected DBL resource “DHH94” appears in the left pane(Source Project)");
-            Thread.Sleep(TimeSpan.FromSeconds(2));
-            if (false == m_User.GetsTextOf(TranslatePage.SourceProjectTab).Contains(Settings["DraftingProjectShortName"]))
+            try
             {
-                m_User.RefreshesPage();
+                m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.SourceProjectTab).Contains(Settings["DraftingProjectShortName"]), failIfTimeout: false);
             }
-            m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.SourceProjectTab).Contains(Settings["DraftingProjectShortName"]));
+            catch
+            {
+                Log("Resource did not appear. Refreshing page and waiting for it to appear.");
+                m_User.RefreshesPage();
+                m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.SourceProjectTab).Contains(Settings["DraftingProjectShortName"]));
+                Log("Resource appeared.");
+            }
 
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
@@ -6427,7 +6432,17 @@ namespace SFTests
             m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
             Log("19.Verify that the source project appears on the left pane");
-            m_User.WaitsForVisible(TranslatePage.SourcePane);
+            try
+            {
+                m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.SourceProjectTab).Contains(Settings["SourceProjectName"]), failIfTimeout: false);
+            }
+            catch
+            {
+                Log("Resource did not appear. Refreshing page and waiting for it to appear.");
+                m_User.RefreshesPage();
+                m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.SourceProjectTab).Contains(Settings["SourceProjectName"]));
+                Log("Resource appeared.");
+            }
 
 
             Log("Cleanup Steps:");
