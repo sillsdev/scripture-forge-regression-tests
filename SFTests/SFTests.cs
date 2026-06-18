@@ -6411,7 +6411,7 @@ namespace SFTests
             Log("12.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
             Log("13.Click on the “Connect” button");
             Log("14.Verify that the project is connected successfully.");
-            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+            m_Task.SetUpTestCase(true);
 
             Log("15.Navigate to the “Settings” page");
             m_User.ClicksOn(PageCommon.Settings);
@@ -9306,7 +9306,7 @@ namespace SFTests
             Log("27.Verify that the page redirects to Saving Draft Sources and synchronization completed successfully");
             m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.SavingSourcesText).Contains("Saving draft sources"));
 
-            // It may do a sync B so give it some extra time:
+            // It may do a sync with Source B so give it some extra time:
             m_User.WaitsForVisible(ConfigureSourcesPage.CloseButton, waitSeconds: 10 * 60);
 
             Log("28.Click the ‘Close’ button");
@@ -9897,7 +9897,7 @@ namespace SFTests
         // BROKEN: At step 37 due to changes in SF.  Email sent 5/11/26
         /// <dokimiondate>5/15/26</dokimiondate>
         [Test]
-        [Category("BROKEN")]
+        [Category("Broken")]
         public void DOK379_NoTrainingData()
         {
             // Was not in TestLodge
@@ -9935,7 +9935,7 @@ namespace SFTests
             Log("27.Verify that the page redirects to Saving Draft Sources and synchronization completes successfully");
             m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.SavingSourcesText).Contains("Saving draft sources"));
 
-            // It may do a sync B so give it some extra time:
+            // It may do a sync with Source B so give it some extra time:
             m_User.WaitsForVisible(ConfigureSourcesPage.CloseButton, waitSeconds: 10 * 60);
 
             Log("28.Click the ‘Close’ button");
@@ -9967,6 +9967,7 @@ namespace SFTests
             m_User.ClicksOn(DraftGenerationPage.SelectDraftNextButton);
 
             Log("36.Do not select any books in the ‘Training’ page");
+
             Log("37.Click on the ‘Next’ button");
             m_User.ClicksOn(DraftGenerationPage.SelectTrainingNextButton);
 
@@ -10024,7 +10025,7 @@ namespace SFTests
             Log("27.Verify that the page redirects to Saving Draft Sources and synchronization completes successfully");
             m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.SavingSourcesText).Contains("Saving draft sources"));
 
-            // It may do a sync B so give it some extra time:
+            // It may do a sync with Source B so give it some extra time:
             m_User.WaitsForVisible(ConfigureSourcesPage.CloseButton, waitSeconds: 10 * 60);
 
             Log("28.Click the ‘Close’ button");
@@ -10147,7 +10148,7 @@ namespace SFTests
             Log("27.Verify that the page redirects to Saving Draft Sources and synchronization completes successfully");
             m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.SavingSourcesText).Contains("Saving draft sources"));
 
-            // It may do a sync B so give it some extra time:
+            // It may do a sync with Source B so give it some extra time:
             m_User.WaitsForVisible(ConfigureSourcesPage.CloseButton, waitSeconds: 10 * 60);
 
             Log("28.Click the ‘Close’ button");
@@ -10926,7 +10927,7 @@ namespace SFTests
             Log("27.Verify that the page redirects to Saving Draft Sources and synchronization completes successfully");
             m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.SavingSourcesText).Contains("Saving draft sources"));
 
-            // It may do a sync B so give it some extra time:
+            // It may do a sync with Source B so give it some extra time:
             m_User.WaitsForVisible(ConfigureSourcesPage.CloseButton, waitSeconds: 10 * 60);
 
             Log("28.Click the ‘Close’ button");
@@ -10956,7 +10957,7 @@ namespace SFTests
             Log("35.Verify that the page redirects to Saving Draft Sources and synchronization completes successfully");
             m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.SavingSourcesText).Contains("Saving draft sources"));
 
-            // It may do a sync B so give it some extra time:
+            // It may do a sync with Source B so give it some extra time:
             m_User.WaitsForVisible(ConfigureSourcesPage.CloseButton, waitSeconds: 10 * 60);
 
             Log("36.Click the ‘Close’ button.");
@@ -11048,6 +11049,93 @@ namespace SFTests
         /// <dokimiondate>5/15/26</dokimiondate>
         [Test]
         [Category("Daily")]
+        public void DOK415_NoTrainingBooks()
+        {
+            // Was not in TestLodge
+            Log("In DOK415_NoTrainingBooks...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("Delete the drafting project we want to use so we start clean");
+            m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
+
+            Log("     Setup Drafting Project...");
+            m_Task.SetupDraftingProject(Settings["DraftingProjectName"], Settings["SourceProjectName"], "DHH94", null, "DHH94");
+
+            Log("23.Click on the ‘All the language codes are correct’ checkbox in the language notice section.");
+            m_User.ClicksOn(ConfigureSourcesPage.LangCodesCorrectCheckbox);
+
+            Log("24.Click on the ‘Save & sync’ button.");
+            m_User.ClicksOn(ConfigureSourcesPage.SaveButton);
+
+            Log("25.Verify that the page redirects to Saving Draft Sources and synchronization completes successfully.");
+            m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.SavingSourcesText).Contains("Saving draft sources"));
+
+            // It may do a sync with Source B so give it some extra time:
+            m_User.WaitsForVisible(ConfigureSourcesPage.CloseButton, waitSeconds: 10 * 60);
+
+            Log("26.Click the ‘Close’ button.");
+            m_User.ClicksOn(ConfigureSourcesPage.CloseButton);
+
+            Log("27.Verify that the page redirects to Generate Back Translation Drafts.");
+            m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
+
+            Log("28.Click the Generate Draft button.");
+            m_User.ClicksOn(DraftGenerationPage.GenerateDraftButton);
+            m_User.WaitsForVisible(DraftGenerationPage.ReviewSetupTitle);
+
+            Log("29.Verify that the page redirects to the Review Draft Setup page.");
+            m_User.WaitsForVisible(DraftGenerationPage.ReviewSetupTitle);
+
+            Log("30.Click the \"Next\" button in the Review Draft Setup section.");
+            m_User.ClicksOn(DraftGenerationPage.ReviewNextButton);
+
+            Log("31.Verify that the page redirects to the Select Books to Draft page.");
+            m_User.WaitsForVisible(DraftGenerationPage.SelectDraftTitle);
+
+            Log("32.Select the books(Genesis, Matthew, Ruth, and John) to draft.");
+            SelectBook(DraftGenerationPage.SelectDraftBookButton("Matthew"));
+            SelectBook(DraftGenerationPage.SelectDraftBookButton("Acts"));
+
+            Log("33.Click the \"Next\" button.");
+            m_User.ClicksOn(DraftGenerationPage.SelectDraftNextButton);
+
+            Log("34.Verify that the page redirects to the Select Books to Train On page.");
+            m_User.WaitsForVisible(DraftGenerationPage.SelectTrainingTitle);
+
+            Log("35.Click the \"Next\" button on the Select Books to Train On page.");
+            m_User.ClicksOn(DraftGenerationPage.SelectTrainingNextButton);
+
+            Log("36.Verify that a red alert message is displayed: \"No books are available for training. Your project must have at least one translated book to use for training.\"");
+            m_User.WaitsForVisible(DraftGenerationPage.ReferenceError);
+            string error = m_User.GetsTextOf(DraftGenerationPage.ReferenceError);
+            Assert.That(error, Contains.Substring("No books selected. Select training books to continue."), "Error message is correct.");
+
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK415_NoTrainingBooks has completed!");
+        }
+
+        /// <dokimiondate>5/15/26</dokimiondate>
+        [Test]
+        [Category("Daily")]
         public void DOK417_NoChanges()
         {
             // Was not in TestLodge
@@ -11084,7 +11172,7 @@ namespace SFTests
             Log("25.Verify that the page redirects to Saving Draft Sources and synchronization completed successfully");
             m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.SavingSourcesText).Contains("Saving draft sources"));
 
-            // It may do a sync B so give it some extra time:
+            // It may do a sync with Source B so give it some extra time:
             m_User.WaitsForVisible(ConfigureSourcesPage.CloseButton, waitSeconds: 10 * 60);
 
             Log("26.Click the ‘Close’ button");
