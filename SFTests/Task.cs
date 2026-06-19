@@ -190,7 +190,7 @@ namespace SFTests
                 return;
             }
 
-            SFTests.Log($"  c. Enter user name");
+            SFTests.Log($"  c. Enter user name: {userName}");
             m_User.SetsTextOfTo(JoinProjectPage.NameInput, userName);
 
             SFTests.Log($"  d. Click on Join button");

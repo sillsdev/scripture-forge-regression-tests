@@ -432,6 +432,10 @@ namespace SFTests
         {
             Log("In TeardownAfterEachTest()");
             Log("URL at end of test case: " + m_User.CurrentUrl);
+            if (m_User2 != null)
+            {
+                Log("URL in second browser: " + m_User2.CurrentUrl);
+            }
 
             // Make sure we are online in case a test failed while offline
             m_Context.SetOfflineAsync(false).Wait();
@@ -10988,7 +10992,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>5/15/26</dokimiondate>
+        /// <dokimiondate>6/19/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK414_ConfigureSourcesWithNoInternet()
@@ -11046,7 +11050,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>5/15/26</dokimiondate>
+        /// <dokimiondate>6/19/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK415_NoTrainingBooks()
@@ -11133,7 +11137,7 @@ namespace SFTests
             Log("DOK415_NoTrainingBooks has completed!");
         }
 
-        /// <dokimiondate>5/15/26</dokimiondate>
+        /// <dokimiondate>6/18/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK417_NoChanges()
@@ -11243,6 +11247,109 @@ namespace SFTests
             Log("DOK417_NoChanges has completed!");
         }
 
+
+        /// <dokimiondate>4/25/25</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK420_OpenProjectInSourceList()
+        {
+            // Was not in TestLodge
+            Log("In DOK420_OpenProjectInSourceList...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+
+
+            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/  ");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click on the \"Login with Paratext\" on the login page.");
+            Log("4.Enter the Paratext admin credentials and click \"Login\".");
+            Log("5.Verify that the admin user is logged in successfully.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("   Delete the drafting project we want to use so we start clean");
+            m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
+
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("7.Click \"Connect\" on the project \"Project SIL\".");
+            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Select the DBL resources or any project as the Source project.");
+            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("11.Click on the “Connect” button");
+            Log("12.Verify that the project is connected successfully.");
+            m_Task.ConnectToProject(Settings["DraftingProjectName"], Settings["SourceProjectName"]);
+
+            Log("13.Click the Generate draft.");
+            m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
+
+            Log("14.Verify that the page redirected to Generate back translation drafts.");
+            m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
+
+            Log("   See if this project is set up for drafting:");
+            Thread.Sleep(TimeSpan.FromSeconds(5));
+            if (false == m_User.AsksIsVisible(DraftGenerationPage.ConfigureSourcesButton))
+            {
+                // Since we are not using a back-translation project, we need to enable drafting:
+                SFTests.Log("   Verify that the \"Sign up for drafting\" button appeared");
+                m_User.WaitsForVisible(DraftGenerationPage.SignUpForDraftingButton);
+
+                SFTests.Log("   Click on the “Serval Administration” dropdown.");
+                m_User.ClicksOn(DraftGenerationPage.ServalAdministrationToggle);
+
+                SFTests.Log("   Verify that the “Pre - Translation Drafting Enabled” checkbox is not checked.");
+                string checkboxClass = m_User.GetsAttributeOf(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox, "class");
+                Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
+
+                SFTests.Log("   Click the “Pre - Translation Drafting Enabled” checkbox so it is now checked.");
+                m_User.ClicksOn(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox);
+                Thread.Sleep(TimeSpan.FromSeconds(2));
+            }
+
+            Log("15.Click Configure source.");
+            m_User.ClicksOn(DraftGenerationPage.ConfigureSourcesButton);
+
+            Log("16.Verify that the page redirected to Configure draft sources");
+            m_User.WaitsForUrl(ConfigureSourcesPage.UrlSuffix);
+            m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.Title).Contains("Configure draft sources"));
+
+            Log("17.Type the current project name \"Sample French\" in Select the project to translate(Draft source).");
+            m_User.ClicksOn(ConfigureSourcesPage.SourceInput);
+            m_User.SetsTextOfTo(ConfigureSourcesPage.SourceInput, Settings["DraftingProjectName"]);
+            // Need to type a Tab for message to show:
+            m_User.PressKey("Tab");
+
+            Log("18.Verify that the red alert message displayed with this message \"Please select a valid project or resource\"");
+            m_User.WaitsForVisible(ConfigureSourcesPage.ErrorMessage);
+            string errorMessage = m_User.GetsTextOf(ConfigureSourcesPage.ErrorMessage);
+            Assert.That(errorMessage, Contains.Substring("Please select a valid project or resource"), "Error message is correct.");
+
+            Log("   Remove the Source input");
+            m_User.ClicksOn(ConfigureSourcesPage.SourceInput);
+            m_User.SetsTextOfTo(ConfigureSourcesPage.SourceInput, "");
+
+            Log("   Wait for error to go away");
+            m_User.WaitsForNotVisible(ConfigureSourcesPage.ErrorMessage);
+
+            Log("19.Type the current project name \"Sample French\" in the Reference projects.");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(1));
+            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), Settings["DraftingProjectName"]);
+            // Need to type a Tab for message to show:
+            m_User.PressKey("Tab");
+
+            Log("20.Verify that the red alert message displayed with this message \"Please select a valid project or resource\"");
+            m_User.WaitsForVisible(ConfigureSourcesPage.ErrorMessage);
+            errorMessage = m_User.GetsTextOf(ConfigureSourcesPage.ErrorMessage);
+            Assert.That(errorMessage, Contains.Substring("Please select a valid project or resource"), "Error message is correct.");
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK420_OpenProjectInSourceList has completed!");
+        }
 
         /// <dokimiondate>1/1/01</dokimiondate>
         [Test]
@@ -12606,7 +12713,7 @@ namespace SFTests
         /// <dokimiondate>4/7/25</dokimiondate>
         public void DOK410_DummyTestcase() { }
 
-        /// <dokimiondate>9/30/25</dokimiondate>
+        /// <dokimiondate>6/19/26</dokimiondate>
         public void DOK411_DummyTestcase() { }
 
         /// <dokimiondate>5/15/26</dokimiondate>
