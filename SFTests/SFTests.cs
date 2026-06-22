@@ -11225,17 +11225,17 @@ namespace SFTests
             Log("37.Click on ‘Leave and Discard changes’ button");
             m_User.ClicksOn(PageCommon.LeavePageButton);
 
-            Log("39.Verify that the page redirects to Generate Back Translation Drafts");
+            Log("38.Verify that the page redirects to Generate Back Translation Drafts");
             m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
 
-            Log("38.Verify that the changes are discarded.");
-            Log("   Click on the ‘Configure sources’ button");
+            Log("39.Click on the ‘Configure sources’ button");
             m_User.ClicksOn(DraftGenerationPage.ConfigureSourcesButton);
 
             Log("   Verify that the page redirects to Configure Draft Sources");
             m_User.WaitsForUrl(ConfigureSourcesPage.UrlSuffix);
             m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.Title).Contains("Configure draft sources"));
 
+            Log("40.Verify that the changes are discarded.");
             Log("   Verify that the reference is what we initially set.");
             string reference = m_User.GetsInputValueOf(ConfigureSourcesPage.ReferenceInput(1));
             Assert.That(reference, Contains.Substring("DHH94"), "Reference is correct.");
@@ -11317,31 +11317,33 @@ namespace SFTests
             m_User.WaitsForUrl(ConfigureSourcesPage.UrlSuffix);
             m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.Title).Contains("Configure draft sources"));
 
-            Log("17.Type the current project name \"Sample French\" in Select the project to translate(Draft source).");
-            m_User.ClicksOn(ConfigureSourcesPage.SourceInput);
-            m_User.SetsTextOfTo(ConfigureSourcesPage.SourceInput, Settings["DraftingProjectName"]);
-            // Need to type a Tab for message to show:
+            Log("17.Type the current project name \"Sample French\" in the Reference section.");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(1));
+            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), Settings["DraftingProjectName"]);
+
+            Log("18.Move the focus outside the “Primary reference project”.(Click outside list box)");
             m_User.PressKey("Tab");
 
-            Log("18.Verify that the red alert message displayed with this message \"Please select a valid project or resource\"");
+            Log("19.Verify that the red alert message displayed with this message \"Please select a valid project or resource\"");
             m_User.WaitsForVisible(ConfigureSourcesPage.ErrorMessage);
             string errorMessage = m_User.GetsTextOf(ConfigureSourcesPage.ErrorMessage);
             Assert.That(errorMessage, Contains.Substring("Please select a valid project or resource"), "Error message is correct.");
 
-            Log("   Remove the Source input");
-            m_User.ClicksOn(ConfigureSourcesPage.SourceInput);
-            m_User.SetsTextOfTo(ConfigureSourcesPage.SourceInput, "");
+            Log("   Remove the Reference input");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(1));
+            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), Settings["DraftingProjectName"]);
 
             Log("   Wait for error to go away");
             m_User.WaitsForNotVisible(ConfigureSourcesPage.ErrorMessage);
 
-            Log("19.Type the current project name \"Sample French\" in the Reference projects.");
-            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(1));
-            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), Settings["DraftingProjectName"]);
-            // Need to type a Tab for message to show:
+            Log("20.Type the current project name \"Sample French\" in the Source section..");
+            m_User.ClicksOn(ConfigureSourcesPage.SourceInput);
+            m_User.SetsTextOfTo(ConfigureSourcesPage.SourceInput, Settings["DraftingProjectName"]);
+
+            Log("21.Move the focus outside the “Primary reference project”.(Click outside list box)");
             m_User.PressKey("Tab");
 
-            Log("20.Verify that the red alert message displayed with this message \"Please select a valid project or resource\"");
+            Log("22.Verify that the red alert message displayed with this message \"Please select a valid project or resource\"");
             m_User.WaitsForVisible(ConfigureSourcesPage.ErrorMessage);
             errorMessage = m_User.GetsTextOf(ConfigureSourcesPage.ErrorMessage);
             Assert.That(errorMessage, Contains.Substring("Please select a valid project or resource"), "Error message is correct.");
