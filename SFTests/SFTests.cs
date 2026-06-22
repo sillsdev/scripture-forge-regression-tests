@@ -11137,7 +11137,7 @@ namespace SFTests
             Log("DOK415_NoTrainingBooks has completed!");
         }
 
-        /// <dokimiondate>6/18/26</dokimiondate>
+        /// <dokimiondate>6/19/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK417_NoChanges()
@@ -11248,7 +11248,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>4/25/25</dokimiondate>
+        /// <dokimiondate>6/19/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK420_OpenProjectInSourceList()
@@ -11284,6 +11284,7 @@ namespace SFTests
             m_Task.ConnectToProject(Settings["DraftingProjectName"], Settings["SourceProjectName"]);
 
             Log("13.Click the Generate draft.");
+            Thread.Sleep(TimeSpan.FromSeconds(2));
             m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
 
             Log("14.Verify that the page redirected to Generate back translation drafts.");
@@ -11350,6 +11351,189 @@ namespace SFTests
 
             Log("DOK420_OpenProjectInSourceList has completed!");
         }
+
+
+        /// <dokimiondate>5/15/26</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK422_PromptToSave()
+        {
+            // Was not in TestLodge
+            Log("In DOK422_PromptToSave...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Login\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter the Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter the password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("Delete the drafting project we want to use so we start clean");
+            m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button on the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Click on the \"Connect\" button.");
+            Log("14.Verify that the project is connected successfully.");
+            Log("15.Click on the Generate draft");
+            Log("16.Verify that the user is navigated to “Generate back translation drafts” page");
+            Log("17.Click on the ‘configure sources’ button");
+            Log("18.Verify that the user is redirected to ‘Configure draft sources’ page");
+            Log("19.Select the DBL resource ‘DHH94’ as the source in the ‘Reference’ dropdown.");
+            Log("20.Select the DBL resource ‘DHH94’ as the source in the ‘Source’ dropdown.");
+            m_Task.SetupDraftingProject(Settings["DraftingProjectName"], Settings["SourceProjectName"], "DHH94", null, "DHH94");
+
+            Log("21.Click on the ‘All the language codes are correct’ checkbox in the language notice section");
+            m_User.ClicksOn(ConfigureSourcesPage.LangCodesCorrectCheckbox);
+
+            Log("22.Click on the ‘Save & sync’ button");
+            m_User.ClicksOn(ConfigureSourcesPage.SaveButton);
+
+            Log("23.Verify that the page redirects to Saving Draft Sources and synchronization completed successfully");
+            m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.SavingSourcesText).Contains("Saving draft sources"));
+
+            // It may do a sync with Source B so give it some extra time:
+            m_User.WaitsForVisible(ConfigureSourcesPage.CloseButton, waitSeconds: 10 * 60);
+
+            Log("24.Click the ‘Close’ button");
+            m_User.ClicksOn(ConfigureSourcesPage.CloseButton);
+
+            Log("25.Verify that the page redirects to Generate Back Translation Drafts");
+            m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
+
+            Log("26.Click on the ‘configure sources’ button");
+            m_User.ClicksOn(DraftGenerationPage.ConfigureSourcesButton);
+
+            Log("27.Verify that the user is redirected to ‘Configure draft sources’ page");
+            m_User.WaitsForUrl(ConfigureSourcesPage.UrlSuffix);
+            m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.Title).Contains("Configure draft sources"));
+
+            Log("28.Remove the source ‘DHH94’ from the ‘Reference’ dropdown");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(1));
+            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), "");
+            // Need to type a Tab for message to show:
+            m_User.PressKey("Tab");
+
+            Log("29.Click on the Cancel button at the bottom of the page");
+            m_User.ClicksOn(ConfigureSourcesPage.CancelButton);
+
+            Log("30.Verify that the ‘Are you sure you want to leave the page with unsaved changes?’ dialog box appears with two buttons, ‘Stay on page’ and ‘Leave and discard changes’");
+            m_User.WaitsForVisible(PageCommon.ErrorMessage);
+            string errorMessage = m_User.GetsTextOf(PageCommon.ErrorMessage);
+            Assert.That(errorMessage, Contains.Substring("Are you sure you want to leave the page with unsaved changes?"), "Prompt appears");
+
+            Log("31.Click on the ‘Stay on page’ button");
+            m_User.ClicksOn(PageCommon.StayOnPageButton);
+
+            Log("32.Verify that the dialog box is closed and the user stays on the page");
+            m_User.WaitsForNotVisible(PageCommon.ErrorMessage);
+
+            Log("33.Click on the ‘Edit and Review’ or ‘Overview’ or other pages from the navigation menu on the left");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+
+            Log("34.Verify that the ‘Are you sure you want to leave the page with unsaved changes?’ dialog box appears with two buttons ‘Stay on page’ and ‘Leave and discard changes’");
+            m_User.WaitsForVisible(PageCommon.ErrorMessage);
+            errorMessage = m_User.GetsTextOf(PageCommon.ErrorMessage);
+            Assert.That(errorMessage, Contains.Substring("Are you sure you want to leave the page with unsaved changes?"), "Prompt appears");
+
+            Log("35.Click on the ‘Stay on page’ button");
+            m_User.ClicksOn(PageCommon.StayOnPageButton);
+
+            Log("36.Verify that the dialog box is closed and the user stays on the page");
+            m_User.WaitsForNotVisible(PageCommon.ErrorMessage);
+
+            Log("37.Reload the page");
+            m_User.RefreshesPage();
+
+            Log("38.Verify that the dialog box does not appear and the changes made in the page are discarded");
+            Thread.Sleep(TimeSpan.FromSeconds(5));
+            bool visible = m_User.AsksIsVisible(PageCommon.ErrorMessage);
+            Assert.That(visible, Is.False, "Dialog should not be visible");
+            string reference = m_User.GetsInputValueOf(ConfigureSourcesPage.ReferenceInput(1));
+            Assert.That(reference, Contains.Substring("DHH94"), "Reference is restored.");
+
+            Log("39.Remove the source ‘DHH94’ from the ‘Source’ dropdown");
+            m_User.ClicksOn(ConfigureSourcesPage.SourceInput);
+            m_User.SetsTextOfTo(ConfigureSourcesPage.SourceInput, "");
+            // Need to type a Tab for message to show:
+            m_User.PressKey("Tab");
+
+            Log("40.Click on the navigate back button in the browser");
+            m_User.GoesBack();
+
+            Log("41.Verify that the ‘Are you sure you want to leave the page with unsaved changes?’ dialog box appears with two buttons ‘Stay on page’ and ‘Leave and discard changes’");
+            m_User.WaitsForVisible(PageCommon.ErrorMessage);
+            errorMessage = m_User.GetsTextOf(PageCommon.ErrorMessage);
+            Assert.That(errorMessage, Contains.Substring("Are you sure you want to leave the page with unsaved changes?"), "Prompt appears");
+
+            Log("42.Click on the ‘Stay on page’ button");
+            m_User.ClicksOn(PageCommon.StayOnPageButton);
+
+            Log("43.Verify that the dialog box is closed and the user stays on the page");
+            m_User.WaitsForNotVisible(PageCommon.ErrorMessage);
+
+            Log("44.Click on the ‘Edit and Review’ from the navigation menu on the left");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+
+            Log("45.Verify that the ‘Are you sure you want to leave the page with unsaved changes?’ dialog box appears with two buttons ‘Stay on page’ and ‘Leave and discard changes’");
+            m_User.WaitsForVisible(PageCommon.ErrorMessage);
+            errorMessage = m_User.GetsTextOf(PageCommon.ErrorMessage);
+            Assert.That(errorMessage, Contains.Substring("Are you sure you want to leave the page with unsaved changes?"), "Prompt appears");
+
+            Log("46.Click on the ‘Leave and discard changes’ button");
+            m_User.ClicksOn(PageCommon.LeavePageButton);
+
+            Log("47.Verify that the Dialog box is closed and user navigated to the ‘Edit and Review’ page");
+            m_User.WaitsForNotVisible(PageCommon.ErrorMessage);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("48.Click on the Generate draft page");
+            m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
+
+            Log("49.Verify that the user is navigated to “Generate back translation drafts” page");
+            m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
+
+            Log("50.Click on the ‘configure sources’ button");
+            m_User.ClicksOn(DraftGenerationPage.ConfigureSourcesButton);
+
+            Log("51.Verify that the user is redirected to ‘Configure draft sources’ page");
+            m_User.WaitsForUrl(ConfigureSourcesPage.UrlSuffix);
+            m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.Title).Contains("Configure draft sources"));
+
+            Log("52.Check the ‘All the language codes are correct’ checkbox at the bottom of the page(above ‘Save and sync’ button)");
+            m_User.ClicksOn(ConfigureSourcesPage.LangCodesCorrectCheckbox);
+
+            Log("53.Click on the ‘Save and Sync’ button");
+            m_User.ClicksOn(ConfigureSourcesPage.SaveButton);
+
+            Log("54.Verify that the page redirects to Saving Draft Sources and synchronization completed successfully");
+            m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.SavingSourcesText).Contains("Saving draft sources"));
+
+            // It may do a sync with Source B so give it some extra time:
+            m_User.WaitsForVisible(ConfigureSourcesPage.CloseButton, waitSeconds: 10 * 60);
+
+            Log("55.Click the ‘Close’ button");
+            m_User.ClicksOn(ConfigureSourcesPage.CloseButton);
+
+            Log("56.Verify that the page redirects to Generate Back Translation Drafts");
+            m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
+
+            Log("     Delete the project.");
+            m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
+
+            Log("DOK422_PromptToSave has completed!");
+        }
+
+
 
         /// <dokimiondate>1/1/01</dokimiondate>
         [Test]
@@ -12019,7 +12203,7 @@ namespace SFTests
         /// <dokimiondate>8/22/25</dokimiondate>
         public void DOK132_DummyTestcase() { }
 
-        /// <dokimiondate>3/13/26</dokimiondate>
+        /// <dokimiondate>6/19/26</dokimiondate>
         public void DOK133_DummyTestcase() { }
 
         /// <dokimiondate>5/15/26</dokimiondate>
@@ -12583,7 +12767,7 @@ namespace SFTests
         /// <dokimiondate>1/2/26</dokimiondate>
         public void DOK352_DummyTestcase() { }
 
-        /// <dokimiondate>1/2/26</dokimiondate>
+        /// <dokimiondate>6/19/26</dokimiondate>
         public void DOK355_DummyTestcase() { }
 
         /// <dokimiondate>1/2/26</dokimiondate>
@@ -12616,7 +12800,7 @@ namespace SFTests
         /// <dokimiondate>12/8/24</dokimiondate>
         public void DOK368_DummyTestcase() { }
 
-        /// <dokimiondate>12/8/24</dokimiondate>
+        /// <dokimiondate>6/19/26</dokimiondate>
         public void DOK369_DummyTestcase() { }
 
         /// <dokimiondate>1/2/26</dokimiondate>
@@ -12660,7 +12844,7 @@ namespace SFTests
         /// <dokimiondate>5/15/26</dokimiondate>
         public void DOK390_DummyTestcase() { }
 
-        /// <dokimiondate>5/15/26</dokimiondate>
+        /// <dokimiondate>6/19/26</dokimiondate>
         public void DOK391_DummyTestcase() { }
 
         /// <dokimiondate>2/28/25</dokimiondate>
@@ -12724,6 +12908,9 @@ namespace SFTests
 
         /// <dokimiondate>4/24/26</dokimiondate>
         public void DOK419_DummyTestcase() { }
+
+        /// <dokimiondate>6/19/26</dokimiondate>
+        public void DOK421_DummyTestcase() { }
 
 
 
