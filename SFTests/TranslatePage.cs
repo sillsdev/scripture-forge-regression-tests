@@ -28,6 +28,8 @@ namespace SFTests
         public static string TranslatorSettings = "//button[@id='settings-btn']";
         public static string ShareButton = "//button[@id='share-btn']";
 
+        // Insight indicator
+        public static string InsightStatusIndicator = "app-lynx-insight-status-indicator";
         // The major panes:
         public static string SourcePane = "//*[@id='source-text-area']";
         public static string TargetPane = "//*[@id='target-text-area']";

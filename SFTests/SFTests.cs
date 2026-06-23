@@ -11536,6 +11536,138 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>9/19/25</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK425_InsightStatusIndicator()
+        {
+            // Was not in TestLodge
+            Log("In DOK425_InsightStatusIndicator...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("11.Click the \"Connect\" button for the \"Scriptureforge QA\" project.");
+            Log("12.Verify that the page is redirected to the \"Connect Paratext Project\" page.");
+            Log("13.Select the DBL resource ‘FRC97’ as the source in the ‘Source text’ field");
+            Log("14.Verify that the \"Enable Community Checking\" checkbox is checked.");
+            Log("15.Click on the \"Connect\" button.");
+            Log("16.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+
+            Log("17.Click on the “Settings” page");
+            m_User.ClicksOn(PageCommon.Settings);
+
+            Log("18.Check the “Enable auto-corrections” and “Enable assessments” options in the “Insights” section");
+            m_User.SetCheckedState(SettingsPage.AutoCorrectionsCheckBox, true);
+            m_User.SetCheckedState(SettingsPage.AssessmentsCheckBox, true);
+
+            Log("19.Click on the “Edit & review” page");
+            m_User.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("20.Verify that the ‘insight status indicator’ appears on the top right corner of the target pane");
+            m_User.WaitsForVisible(TranslatePage.InsightStatusIndicator);
+
+            Log("21.Click on the Share button");
+            m_User.ClicksOn(TranslatePage.ShareButton);
+
+            Log("22.Verify that the Share dialog appeared");
+            m_User.WaitsForVisible(ShareDialog.DialogTitle);
+            // If I fly through these steps, sometimes the link can't be used by multiple people
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+
+            Log("23.Select Change in the “Anyone with the link...” option and choose “Commenter”.");
+            m_User.ClicksOn(ShareDialog.ChangeRoleButton);
+            m_User.WaitsForVisible(ShareDialog.CommenterChoice);
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            m_User.ClicksOn(ShareDialog.CommenterChoice);
+
+            Log("24.Select Change in the “Invitation will be shared...” option and choose “English UK”.");
+            m_User.WaitsForVisible(ShareDialog.ChangeLanguageButton);
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            m_User.ClicksOn(ShareDialog.ChangeLanguageButton);
+
+            m_User.WaitsForVisible(ShareDialog.EnglishUSChoice);
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            m_User.ClicksOn(ShareDialog.EnglishUSChoice);
+
+            Log("25.Click on the Copy link button");
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            m_User.ClicksOn(ShareDialog.CopyLinkButton);
+
+            Log("26.Verify that the snackbar message “Link copied to clipboard” is appeared");
+            m_User.WaitsForVisible(PageCommon.SnackBar);
+            Thread.Sleep(TimeSpan.FromMilliseconds(500));
+            string text = m_User.GetsTextOf(PageCommon.SnackBar);
+            Assert.That(text.Contains("Link copied to clipboard"));
+
+            string? link = m_Page.EvaluateAsync<string>("navigator.clipboard.readText()").Result;
+            Assert.That(string.IsNullOrEmpty(link), Is.False, "We got a valid link");
+
+            SFTests.Log("   Click the Share dialog close button");
+            m_User.ClicksOn(ShareDialog.CloseButton);
+
+            SFTests.Log("   Wait for dialog to close");
+            m_User.WaitsFor(() => false == m_User.AsksIsVisible(ShareDialog.DialogTitle));
+
+            Log("Commenter");
+            Log("27.Open the Firefox browser");
+            IPlaywright playwright = Playwright.CreateAsync().Result;
+            m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Context2 = m_Browser2.NewContextAsync(ContextOptions).Result;
+
+            m_Page2 = m_Context2.NewPageAsync().Result;
+            m_User2 = new User(m_Page2);
+            m_Task2 = new Task(m_User2, m_Page2);
+
+            Log("28.Paste the copied link and hit Enter");
+            Log("29.Verify that the page landed on the “Join a project” page");
+            Log("30.Type the name and Click join button");
+            m_Task2.LogsInWithLink(Settings["CheckerName"], link, urlSuffix: TranslatePage.UrlSuffix);
+
+            Log("31.Verify that the user is joined to  ‘Scriptureforge QA’  project’ successfully");
+            m_User2.WaitsForVisible(PageCommon.ProjectName);
+            m_User2.WaitsFor(() => m_User2.GetsTextOf(PageCommon.ProjectName) == Settings["ProjectName"]);
+
+            Log("32.Click on the Edit and Review from navigation drawer");
+            m_User2.ClicksOn(PageCommon.TranslateEditAndReview);
+            m_User2.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            Log("33.Verify that the ‘insight status indicator’ is not available on the target pane for non - PT user.");
+            // Give the indicator a chance to appear:
+            Thread.Sleep(TimeSpan.FromSeconds(5));
+            Assert.That(m_User2.AsksIsVisible(TranslatePage.InsightStatusIndicator), Is.False, "Indicator should not appear.");
+
+            Log("Shut down second browser.");
+            m_Page2.CloseAsync().Wait();
+            m_Context2.CloseAsync().Wait();
+            m_Browser2.CloseAsync().Wait();
+
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK425_InsightStatusIndicator has completed!");
+        }
+
+
 
         /// <dokimiondate>1/1/01</dokimiondate>
         [Test]
@@ -12913,6 +13045,12 @@ namespace SFTests
 
         /// <dokimiondate>6/19/26</dokimiondate>
         public void DOK421_DummyTestcase() { }
+
+        /// <dokimiondate>5/16/25</dokimiondate>
+        public void DOK423_DummyTestcase() { }
+
+        /// <dokimiondate>12/5/25</dokimiondate>
+        public void DOK424_DummyTestcase() { }
 
 
 
