@@ -11868,6 +11868,101 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>5/15/26</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK428_DeleteReference()
+        {
+            // Was not in TestLodge
+            Log("In DOK428_DeleteReference...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open a web browser");
+            Log("2.Open the URL https://qa.scriptureforge.org/");
+            Log("3.Click on the \"Log in\" button.");
+            Log("4.Click \"Log in with Paratext\" on the login page.");
+            Log("5.Verify that the page redirected to the “Authorise Application” page");
+            Log("6.Enter valid Paratext email id and hit \"Enter\"");
+            Log("7.Verify that the page redirected to the “Google sign in” page");
+            Log("8.Click the Next button on the “Google sign in” page");
+            Log("9.Enter valid password and Click the Next button");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("Delete the drafting project we want to use so we start clean");
+            m_Task.DeleteCurrentProject(Settings["DraftingProjectName"]);
+
+            Log("     Setup Drafting Project...");
+            m_Task.SetupDraftingProject(Settings["DraftingProjectName"], Settings["SourceProjectName"], "DHH94", "GlossSP", "DHH94");
+
+            Log("24.Check the checkbox labeled \"All the language codes are correct\".");
+            m_User.ClicksOn(ConfigureSourcesPage.LangCodesCorrectCheckbox);
+
+            Log("25.Click the \"Save & Sync\" button.");
+            m_User.ClicksOn(ConfigureSourcesPage.SaveButton);
+
+            Log("26.Verify that the page redirects to \"Saving draft sources\" and synchronization is successful.");
+            m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.SavingSourcesText).Contains("Saving draft sources"));
+
+            // It may do a sync with Source B so give it some extra time:
+            m_User.WaitsForVisible(ConfigureSourcesPage.CloseButton, waitSeconds: 10 * 60);
+
+            Log("27.Click the \"Close\" button.");
+            m_User.ClicksOn(ConfigureSourcesPage.CloseButton);
+
+            Log("28.Verify that the page redirects to \"Generate Back Translation Drafts\".");
+            m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
+
+            Log("29.Click the Configure Sources button.");
+            m_User.ClicksOn(DraftGenerationPage.ConfigureSourcesButton);
+
+            Log("30.Verify that the page is redirected to the Configure Draft Sources page.");
+            m_User.WaitsForUrl(ConfigureSourcesPage.UrlSuffix);
+            m_User.WaitsFor(() => m_User.GetsTextOf(ConfigureSourcesPage.Title).Contains("Configure draft sources"));
+
+            Log("31.In the Reference Project field, remove \"DHH94\" from the first field.");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(1));
+            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), "");
+            // Need to type a Tab for message to show:
+            m_User.PressKey("Tab");
+
+            Log("32.Verify that the first Reference Project field is empty.");
+            string reference = m_User.GetsInputValueOf(ConfigureSourcesPage.ReferenceInput(1));
+            Assert.That(string.IsNullOrEmpty(reference), Is.True, "Reference input is clear");
+
+            Log("33.In the second Reference Project field, type any character and click outside");
+            m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(2));
+            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(2), "X");
+            // Need to type a Tab for message to show:
+            m_User.PressKey("Tab");
+
+            Log("34.Verify that the alert message displays: \"Please select a valid project or resource\".");
+            m_User.WaitsForVisible(ConfigureSourcesPage.ErrorMessage);
+            string errorMessage = m_User.GetsTextOf(ConfigureSourcesPage.ErrorMessage);
+            Assert.That(errorMessage, Contains.Substring("Please select a valid project or resource"), "Message has correct contents");
+
+            Log("35.Verify that the first Reference Project field still appears.");
+            reference = m_User.GetsInputValueOf(ConfigureSourcesPage.ReferenceInput(1));
+            Assert.That(string.IsNullOrEmpty(reference), Is.True, "Reference input is clear");
+            reference = m_User.GetsInputValueOf(ConfigureSourcesPage.ReferenceInput(2));
+            Assert.That(string.IsNullOrEmpty(reference), Is.False, "Reference input is not clear");
+
+            Log("    Cancel changes on page");
+            m_User.ClicksOn(ConfigureSourcesPage.CancelButton);
+            m_User.WaitsForVisible(ConfigureSourcesPage.LeaveButton);
+            m_User.ClicksOn(ConfigureSourcesPage.LeaveButton);
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK428_DeleteReference has completed!");
+        }
+
+
         /// <dokimiondate>1/1/01</dokimiondate>
         [Test]
         [Category("Drafting")]
@@ -13250,6 +13345,9 @@ namespace SFTests
 
         /// <dokimiondate>12/5/25</dokimiondate>
         public void DOK424_DummyTestcase() { }
+
+        /// <dokimiondate>5/15/26</dokimiondate>
+        public void DOK427_DummyTestcase() { }
 
 
 
