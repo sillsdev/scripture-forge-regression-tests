@@ -28,8 +28,26 @@ namespace SFTests
         public static string TranslatorSettings = "//button[@id='settings-btn']";
         public static string ShareButton = "//button[@id='share-btn']";
 
-        // Insight indicator
+        // Insights
         public static string InsightStatusIndicator = "app-lynx-insight-status-indicator";
+        public static string InsightsPanel = "//app-lynx-insights-panel";
+        public static string InsightsChapterTab = "//div[@role='tab']//span[contains(text(),'Chapter')]";
+        public static string InsightsBookTab = "//div[@role='tab']//span[contains(text(),'Book')]";
+        public static string InsightsProjectTab = "//div[@role='tab']//span[contains(text(),'Project')]";
+        public static string VisibilityButton = "//app-lynx-insights-panel//button";
+        public static string VisibilityOptions = "//div[@class='mat-mdc-menu-content']";
+        public static string VisibilityNoticesOption = "//div[@class='mat-mdc-menu-content']";
+        public static string VisibilityWarningsOption = "//div[@class='mat-mdc-menu-content']//span[contains(text(),'Warnings')]";
+        public static string VisibilityErrorsOption = "//div[@class='mat-mdc-menu-content']//span[contains(text(),'Errors')]";
+        public static string VisibilitySeverityOption = "//div[@class='mat-mdc-menu-content']//span[contains(text(),'Severity')]";
+        public static string VisibilityAppearanceOption = "//div[@class='mat-mdc-menu-content']//span[contains(text(),'Appearance')]";
+        public static string ProblemTypes = "//mat-tree-node";
+        public static string ProblemType(int n) => $"//mat-tree-node[{n}]";
+        public static string ErrorGroup = "//mat-icon[contains(@class,'error')]";
+        public static string WarningGroup = "//mat-icon[contains(@class,'warning')]";
+        public static string ProblemGroups = "//mat-tree//div/mat-icon";
+        public static string ProblemGroup(int n) => $"//mat-tree-node[{n}]//div/mat-icon";
+
         // The major panes:
         public static string SourcePane = "//*[@id='source-text-area']";
         public static string TargetPane = "//*[@id='target-text-area']";
