@@ -11963,6 +11963,123 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>5/15/26</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK431_QuestionVerseRange()
+        {
+            // Was not in TestLodge
+            Log("In DOK431_QuestionVerseRange...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/  ");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click on the \"Login with Paratext\" on the login page.");
+            Log("4.Enter the Paratext admin credentials and click \"Login\".");
+            Log("5.Verify that the admin user is logged in successfully.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("7.Click \"Connect\" on the project \"Project SIL\".");
+            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Select the DBL resources or any project as the Source project.");
+            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("11.Click on the “Connect” button");
+            Log("12.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+
+            Log("13.Navigate to the “Manage Questions” page under Community Checking.");
+            m_User.ClicksOn(PageCommon.CommunityCheckingManageQuestions);
+            m_User.WaitsForUrl(ManageQuestionsPage.UrlSuffix);
+
+            Log("14.Click on the “Add Question” button.");
+            // We need to wait some time or else the dialog doesn't know what books are in the project.
+            Thread.Sleep(System.TimeSpan.FromMilliseconds(3000));
+            m_User.ClicksOn(ManageQuestionsPage.AddQuestionButton);
+
+            Log("15.Verify that the New Question dialog appeared");
+            m_User.WaitsForVisible(AddQuestionDialog.StartReferenceInput);
+
+            Log("16.Click on the dropdown in the Scripture reference");
+            m_User.ClicksOn(AddQuestionDialog.StartReferenceDropdown);
+
+            Log("17.Verify that the “Choose book” dialog box appeared");
+            m_User.WaitsForVisible(AddQuestionDialog.ChooseBookTitle);
+
+            Log("18.Select the Ruth book");
+            m_User.ClicksOn(AddQuestionDialog.BookButton("Mark"));
+
+            Log("19.Verify that the “Choose chapter” dialog box appeared");
+            m_User.WaitsForVisible(AddQuestionDialog.ChooseChapterTitle);
+
+            Log("20.Select the number 1");
+            m_User.ClicksOn(AddQuestionDialog.ChapterButton(1));
+
+            Log("21.Verify that the “Choose verse” dialog box appeared");
+            m_User.WaitsForVisible(AddQuestionDialog.ChooseVerseTitle);
+
+            Log("22.Select the number 2");
+            m_User.ClicksOn(AddQuestionDialog.VerseButton(2));
+
+            Log("23.Verify that the Scripture reference box updated with “RUT 1:2”");
+            string reference = m_User.GetsInputValueOf(AddQuestionDialog.StartReferenceInput);
+            Assert.That(reference, Is.EqualTo("MRK 1:2"), "Start reference is what we selected.");
+
+            Log("24.Click on the dropdown in the End reference");
+            m_User.ClicksOn(AddQuestionDialog.EndReferenceDropdown);
+
+            Log("25.Verify that the “Choose end verse” dialog box appeared");
+            m_User.WaitsForVisible(AddQuestionDialog.ChooseEndVerseTitle);
+
+            Log("26.Select the number 6");
+            m_User.ClicksOn(AddQuestionDialog.VerseButton(6));
+
+            Log("27.Verify that the End reference box updated with “RUT 1:6”");
+            reference = m_User.GetsInputValueOf(AddQuestionDialog.EndReferenceInput);
+            Assert.That(reference, Is.EqualTo("MRK 1:6"), "End reference is what we selected.");
+
+            Log("28.Add a text question by clicking on the Question text box");
+            string question = "What should I ask?";
+            m_User.SetsTextOfTo(AddQuestionDialog.QuestionText, question);
+
+            Log("29.Click on the Save button");
+            m_User.ClicksOn(AddQuestionDialog.SaveButton);
+            m_User.WaitsFor(() => m_User.AsksIsVisible(AddQuestionDialog.QuestionText) == false);
+
+            Log("30.Verify that the Ruth book name appeared in the Manage Questions page");
+            m_User.WaitsForVisible(ManageQuestionsPage.BookIcon("Mark"));
+
+            Log("31.Click on the Ruth book name");
+            m_User.ClicksOn(ManageQuestionsPage.BookIcon("Mark"));
+
+            Log("32.Verify that the book name appeared along with the chapter number(Eg: Ruth 1 )");
+            m_User.WaitsForVisible(ManageQuestionsPage.ChapterIcon("Mark", 1));
+
+            Log("33.Click on the book name with chapter number");
+            m_User.ClicksOn(ManageQuestionsPage.ChapterIcon("Mark", 1));
+
+            Log("34.Verify that the question, verse range appeared along with the edit icon");
+            m_User.WaitsForVisible(ManageQuestionsPage.QuestionText("Mark", 1, 1));
+            string text = m_User.GetsTextOf(ManageQuestionsPage.QuestionText("Mark", 1, 1));
+            Assert.That(text, Contains.Substring(question), "Question text is correct.");
+
+            Log("35.Verify that the selected Scripture and End reference appeared in the verse range(Eg: v2 - 6)");
+            text = m_User.GetsTextOf(ManageQuestionsPage.QuestionVerse("Mark", 1, 1));
+            Assert.That(text, Contains.Substring("v2-6"), "Verse range is correct.");
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK431_QuestionVerseRange has completed!");
+        }
+
+
         /// <dokimiondate>1/1/01</dokimiondate>
         [Test]
         [Category("Drafting")]
@@ -13348,6 +13465,13 @@ namespace SFTests
 
         /// <dokimiondate>5/15/26</dokimiondate>
         public void DOK427_DummyTestcase() { }
+
+        // This has been deprecated.
+        /// <dokimiondate>12/12/25</dokimiondate>
+        public void DOK429_DummyTestcase() { }
+
+        /// <dokimiondate>6/1/25</dokimiondate>
+        public void DOK430_DummyTestcase() { }
 
 
 
