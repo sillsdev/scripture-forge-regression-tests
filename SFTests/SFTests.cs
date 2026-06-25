@@ -11331,7 +11331,7 @@ namespace SFTests
 
             Log("   Remove the Reference input");
             m_User.ClicksOn(ConfigureSourcesPage.ReferenceInput(1));
-            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), Settings["DraftingProjectName"]);
+            m_User.SetsTextOfTo(ConfigureSourcesPage.ReferenceInput(1), "");
 
             Log("   Wait for error to go away");
             m_User.WaitsForNotVisible(ConfigureSourcesPage.ErrorMessage);
