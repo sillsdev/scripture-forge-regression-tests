@@ -35,7 +35,7 @@ namespace SFTests
 
         public void LogsIn(string userEmail, string desiredUserName, string password)
         {
-            SFTests.Log("Trying to log in: "+ desiredUserName);
+            SFTests.Log("Trying to log in: " + desiredUserName);
 
             m_User.GoesToUrl(SFTests.UrlBase);
 
@@ -43,25 +43,7 @@ namespace SFTests
             Thread.Sleep(TimeSpan.FromSeconds(5));
 
             // If there is a progress bar, wait for it to go away
-            if (m_User.AsksIsVisible(PageCommon.ProgressBar))
-            {
-                SFTests.Log("There is a progress bar; wait for it to go away");
-                bool closed = false;
-                for (double timeToGoAway=0.0; timeToGoAway < 3000; timeToGoAway++)   // Give progress bar 5 minutes (5*60*10 0.1 seconds) to go away
-                {
-                    if (m_User.AsksIsVisible(PageCommon.InactiveProgressBar))
-                    {
-                        SFTests.Log($"It took {timeToGoAway / 10.0} seconds for the progress bar to go away.");
-                        closed = true;
-                        break;
-                    }
-                    Thread.Sleep(TimeSpan.FromMilliseconds(100));
-                }
-                if (!closed)
-                {
-                    Assert.Fail("Progress bar did not go away");
-                }
-            }
+            WaitForProgressToFinish();
 
             SFTests.Log($"Determine what to do next.  We are at {m_User.CurrentUrl}");
             if (m_User.CurrentUrl.ToLower().Contains("/project"))
@@ -74,7 +56,7 @@ namespace SFTests
                 if (username != desiredUserName)
                 {
                     // Log that person out and log in the right person
-                    SFTests.Log("First logging out: "+ username);
+                    SFTests.Log("First logging out: " + username);
                     LogsOut();
                     LogsIn(userEmail, desiredUserName, password);
                 }
@@ -115,15 +97,15 @@ namespace SFTests
                     Thread.Sleep(TimeSpan.FromMilliseconds(1000));
                     SFTests.Log("Click Submit");
                     LocatorClickOptions options = new LocatorClickOptions();
-                    options.Timeout = 120*1000;
+                    options.Timeout = 120 * 1000;
                     m_User.ClicksOn(LoginPages.ParatextSubmitButton, null, options);
                     m_User.WaitsForVisible(LoginPages.ParatextPasswordInput);
                     Thread.Sleep(TimeSpan.FromMilliseconds(500));
                     SFTests.Log("Enter User password");
                     m_User.SetsTextOfTo(LoginPages.ParatextPasswordInput, password);
 
-                    bool worked = m_User.ClickAndWaitWithRetry(LoginPages.ParatextSubmitButton, options, 
-                        () => m_Page.Locator(LoginPages.ParatextAcceptButton).First.IsVisibleAsync().Result, 
+                    bool worked = m_User.ClickAndWaitWithRetry(LoginPages.ParatextSubmitButton, options,
+                        () => m_Page.Locator(LoginPages.ParatextAcceptButton).First.IsVisibleAsync().Result,
                         conditionName: "Paratext 'Accept' to show");
 
                     if (false == worked)
@@ -172,6 +154,29 @@ namespace SFTests
                 Assert.Fail($"Don't know how to log in from {m_User.CurrentUrl}");
             }
 
+        }
+
+        public void WaitForProgressToFinish()
+        {
+            if (m_User.AsksIsVisible(PageCommon.ProgressBar))
+            {
+                SFTests.Log("There is a progress bar; wait for it to go away");
+                bool closed = false;
+                for (double timeToGoAway = 0.0; timeToGoAway < 3000; timeToGoAway++)   // Give progress bar 5 minutes (5*60*10 0.1 seconds) to go away
+                {
+                    if (m_User.AsksIsVisible(PageCommon.InactiveProgressBar))
+                    {
+                        SFTests.Log($"It took {timeToGoAway / 10.0} seconds for the progress bar to go away.");
+                        closed = true;
+                        break;
+                    }
+                    Thread.Sleep(TimeSpan.FromMilliseconds(100));
+                }
+                if (!closed)
+                {
+                    Assert.Fail("Progress bar did not go away");
+                }
+            }
         }
 
         public void LogsInWithLink(string userName, string link, string? urlSuffix = null)

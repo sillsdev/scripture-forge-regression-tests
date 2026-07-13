@@ -970,6 +970,9 @@ namespace SFTests
             m_User.ClicksOn(PageCommon.Settings);
             m_User.WaitsForUrl(SettingsPage.UrlSuffix);
 
+            // If there is a progress bar, wait for it to go away before we go offline
+            m_Task.WaitForProgressToFinish();
+
             Log("18.Turn off the internet connection.");
             m_Context.SetOfflineAsync(true).Wait();
 
@@ -1036,6 +1039,9 @@ namespace SFTests
             Log("15.Click on the \"Connect\" button.");
             Log("16.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            // If there is a progress bar, wait for it to go away before we go offline
+            m_Task.WaitForProgressToFinish();
 
             Log("17.Turn off the network connection.");
             m_Context.SetOfflineAsync(true).Wait();
@@ -1612,6 +1618,9 @@ namespace SFTests
             Log("22.Verify that the snackbar appeared with the message “Link copied to clipboard”");
             Log("23.Close the Share dialog by clicking on the “X” button");
             string link = m_Task.GetLink();
+
+            // If there is a progress bar, wait for it to go away before we go offline
+            m_Task.WaitForProgressToFinish();
 
             Log("24.Turn off the internet connection");
             m_Context.SetOfflineAsync(true).Wait();
@@ -2730,6 +2739,9 @@ namespace SFTests
             Log("   Close the note");
             m_User.ClicksOn(TranslatePage.NoteCloseButton);
 
+            // If there is a progress bar, wait for it to go away before we go offline
+            m_Task.WaitForProgressToFinish();
+
             Log("26.Turn off the Internet connection");
             m_Context.SetOfflineAsync(true).Wait();
 
@@ -3564,10 +3576,12 @@ namespace SFTests
             Log("16.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
-
             Log("Click on the \"Edit & Review\" from the navigation menu.");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
             m_User.WaitsForUrl(TranslatePage.UrlSuffix);
+
+            // If there is a progress bar, wait for it to go away before we go offline
+            m_Task.WaitForProgressToFinish();
 
             Log("Turn off the internet connection");
             m_Context.SetOfflineAsync(true).Wait();
@@ -3749,6 +3763,9 @@ namespace SFTests
             Log("16.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
+            // If there is a progress bar, wait for it to go away before we go offline
+            m_Task.WaitForProgressToFinish();
+
             Log("Turn off the internet connection");
             m_Context.SetOfflineAsync(true).Wait();
 
@@ -3906,6 +3923,9 @@ namespace SFTests
 
             Log("  Close the add tab");
             m_User.ClicksOn(TranslatePage.AddTabBackdrop);
+
+            // If there is a progress bar, wait for it to go away before we go offline
+            m_Task.WaitForProgressToFinish();
 
             Log("Turn off the internet connection");
             m_Context.SetOfflineAsync(true).Wait();
@@ -6221,8 +6241,11 @@ namespace SFTests
 
             Log("25.Verify that the source project “FRC97” is not displayed.");
             bool visible = m_User.AsksIsVisible(TranslatePage.SourcePane);
-            Assert.That(visible, Is.False, "Source pane should not be visible.");
-			
+            Assert.That(visible, Is.True, "Source pane should be visible.");
+            string tabName = m_User.GetsTextOf(TranslatePage.SourceProjectTab);
+            Assert.That(tabName, Does.Not.Contain("FRC97"), "Source project “FRC97” is not displayed");
+            Assert.That(tabName, Contains.Substring("New Tab"), "Source pane is a new tab");
+
 
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
@@ -6665,6 +6688,9 @@ namespace SFTests
 
             m_User.ClicksOn(TranslatePage.ChapterSelector);
             m_User.ClicksOn(TranslatePage.SelectChapter(4));
+
+            // If there is a progress bar, wait for it to go away before we go offline
+            m_Task.WaitForProgressToFinish();
 
             Log("17.Turn off the internet connection in the system");
             m_Context.SetOfflineAsync(true).Wait();
@@ -7967,8 +7993,8 @@ namespace SFTests
                 m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.ChapterNumberText) == $"{chapter}");
                 // Verify message
                 string desired = "You don't have permission to edit this chapter, even though you have the Administrator role. Permissions can only be changed in Paratext";
-                m_User.WaitsForVisible(TranslatePage.WarningNotice);
-                string actual = m_User.GetsTextOf(TranslatePage.WarningNotice);
+                m_User.WaitsForVisible(TranslatePage.TargetPane + TranslatePage.WarningNotice);
+                string actual = m_User.GetsTextOf(TranslatePage.TargetPane + TranslatePage.WarningNotice);
                 Assert.That(actual, Contains.Substring(desired), "Warning matches expected.");
                 // Verify can't edit
                 string originalText = m_User.GetsTextOf(TranslatePage.TargetVerseText(chapter, 1));
@@ -8027,8 +8053,8 @@ namespace SFTests
 
             Log("15.    Verify that “You don't have permission to edit this chapter, even though you have the Administrator role. Permissions can only be changed in Paratext.” message appears");
             string desired = "You don't have permission to edit this chapter, even though you have the Administrator role. Permissions can only be changed in Paratext";
-            m_User.WaitsForVisible(TranslatePage.WarningNotice);
-            string actual = m_User.GetsTextOf(TranslatePage.WarningNotice);
+            m_User.WaitsForVisible(TranslatePage.TargetPane + TranslatePage.WarningNotice);
+            string actual = m_User.GetsTextOf(TranslatePage.TargetPane + TranslatePage.WarningNotice);
             Assert.That(actual, Contains.Substring(desired), "Warning matches expected.");
 
             // Verify you can't edit:
@@ -8042,7 +8068,7 @@ namespace SFTests
             m_User.ClicksOn(TranslatePage.ChapterSelector);
             m_User.ClicksOn(TranslatePage.SelectChapter(2));
             m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.ChapterNumberText) == "2");
-            m_User.WaitsFor(() => m_User.AsksIsVisible(TranslatePage.WarningNotice) == false);
+            m_User.WaitsFor(() => m_User.AsksIsVisible(TranslatePage.TargetPane + TranslatePage.WarningNotice) == false);
 
             Log("17.    Verify that the user can add/edit the text in the verse");
             m_User.ClearTextOf(TranslatePage.TargetVerseText(2, 1));
@@ -8162,6 +8188,9 @@ namespace SFTests
             Log("13.    Click on the Questions & Answers from Navigation bar");
             m_User.ClicksOn(PageCommon.CommunityQandA);
             m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
+
+            // If there is a progress bar, wait for it to go away before we go offline
+            m_Task.WaitForProgressToFinish();
 
             Log("14.    Turn off the internet connection");
             m_Context.SetOfflineAsync(true).Wait();
@@ -8435,6 +8464,9 @@ namespace SFTests
             Log("20.Verify that the page redirects to My projects page.");
             m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
 
+            // If there is a progress bar, wait for it to go away before we go offline
+            m_Task.WaitForProgressToFinish();
+
             Log("21.Disable the Internet in the machine.");
             m_Context.SetOfflineAsync(true).Wait();
 
@@ -8666,6 +8698,9 @@ namespace SFTests
             Log("13.Navigate to My projects page");
             m_User.ClicksOn(PageCommon.SFLogo);
             m_User.WaitsForUrl(ProjectsPage.UrlSuffix, false, 120);
+
+            // If there is a progress bar, wait for it to go away before we go offline
+            m_Task.WaitForProgressToFinish();
 
             Log("14.Turn off the internet connection");
             m_Context.SetOfflineAsync(true).Wait();
@@ -9245,6 +9280,9 @@ namespace SFTests
             m_User.WaitsForVisible(TranslatePage.HistoryShowDiffButtonLabel);
             m_User.WaitsForVisible(TranslatePage.HistoryRestoreThisButtonLabel);
 
+            // If there is a progress bar, wait for it to go away before we go offline
+            m_Task.WaitForProgressToFinish();
+
             Log("20.Turn off the internet connection");
             m_Context.SetOfflineAsync(true).Wait();
 
@@ -9705,6 +9743,10 @@ namespace SFTests
             Log("16.Disable the Internet connection");
             // Wait a few seconds for the app to figure out there are Biblical Terms
             Thread.Sleep(TimeSpan.FromSeconds(5));
+
+            // If there is a progress bar, wait for it to go away before we go offline
+            m_Task.WaitForProgressToFinish();
+
             m_Context.SetOfflineAsync(true).Wait();
             Log("   Verify that the offline symbol appears on the ‘Avatar’ icon in the header");
             m_User.WaitsForVisible(PageCommon.OfflineIcon);
@@ -9731,6 +9773,9 @@ namespace SFTests
             Log("20.Verify that the Biblical terms data is loaded.");
             int rows = m_User.GetsCountOf(TranslatePage.Rows);
             Assert.That(rows, Is.GreaterThan(0), "There is some data in Biblical Terms");
+
+            // If there is a progress bar, wait for it to go away before we go offline
+            m_Task.WaitForProgressToFinish();
 
             Log("21.Disable the Internet connection.");
             m_Context.SetOfflineAsync(true).Wait();
@@ -11023,6 +11068,9 @@ namespace SFTests
             Log("     Setup Drafting Project...");
             m_Task.SetupDraftingProject(Settings["DraftingProjectName"], Settings["SourceProjectName"], "DHH94", "GlossSP", "DHH94");
 
+            // If there is a progress bar, wait for it to go away before we go offline
+            m_Task.WaitForProgressToFinish();
+
             Log("25.Disable the internet connection");
             m_Context.SetOfflineAsync(true).Wait();
 
@@ -11248,7 +11296,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>6/19/26</dokimiondate>
+        /// <dokimiondate>6/25/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK420_OpenProjectInSourceList()
@@ -11355,7 +11403,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>5/15/26</dokimiondate>
+        /// <dokimiondate>6/25/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK422_PromptToSave()
@@ -11536,7 +11584,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>9/19/25</dokimiondate>
+        /// <dokimiondate>6/26/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK425_InsightStatusIndicator()
@@ -11868,7 +11916,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>5/15/26</dokimiondate>
+        /// <dokimiondate>6/25/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK428_DeleteReference()
@@ -11963,7 +12011,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>5/15/26</dokimiondate>
+        /// <dokimiondate>6/25/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK431_QuestionVerseRange()
@@ -13072,7 +13120,8 @@ namespace SFTests
         /// <dokimiondate>2/7/25</dokimiondate>
         public void DOK268_DummyTestcase() { }
 
-        /// <dokimiondate>2/7/25</dokimiondate>
+        // This has been deprecated.
+        /// <dokimiondate>6/26/26</dokimiondate>
         public void DOK269_DummyTestcase() { }
 
         /// <dokimiondate>2/7/25</dokimiondate>
@@ -13324,7 +13373,8 @@ namespace SFTests
         /// <dokimiondate>1/2/26</dokimiondate>
         public void DOK359_DummyTestcase() { }
 
-        /// <dokimiondate>5/15/26</dokimiondate>
+        // This has been deprecated.
+        /// <dokimiondate>6/26/26</dokimiondate>
         public void DOK362_DummyTestcase() { }
 
         /// <dokimiondate>5/15/26</dokimiondate>
