@@ -30,13 +30,15 @@ namespace SFTests
 
         // Insights
         public static string InsightStatusIndicator = "app-lynx-insight-status-indicator";
+        public static string InsightWarningCount = "//span[@class='warning']";
+        public static string InsightErrorCount = "//span[@class='error']";
         public static string InsightsPanel = "//app-lynx-insights-panel";
         public static string InsightsChapterTab = "//div[@role='tab']//span[contains(text(),'Chapter')]";
         public static string InsightsBookTab = "//div[@role='tab']//span[contains(text(),'Book')]";
         public static string InsightsProjectTab = "//div[@role='tab']//span[contains(text(),'Project')]";
-        public static string VisibilityButton = "//app-lynx-insights-panel//button";
+        public static string VisibilityButton = "//app-lynx-insights-panel-header//button";
         public static string VisibilityOptions = "//div[@class='mat-mdc-menu-content']";
-        public static string VisibilityNoticesOption = "//div[@class='mat-mdc-menu-content']";
+        public static string VisibilityNoticesOption = "//div[@class='mat-mdc-menu-content']//span[contains(text(),'Notices')]";
         public static string VisibilityWarningsOption = "//div[@class='mat-mdc-menu-content']//span[contains(text(),'Warnings')]";
         public static string VisibilityErrorsOption = "//div[@class='mat-mdc-menu-content']//span[contains(text(),'Errors')]";
         public static string VisibilitySeverityOption = "//div[@class='mat-mdc-menu-content']//span[contains(text(),'Severity')]";
@@ -47,6 +49,10 @@ namespace SFTests
         public static string WarningGroup = "//mat-icon[contains(@class,'warning')]";
         public static string ProblemGroups = "//mat-tree//div/mat-icon";
         public static string ProblemGroup(int n) => $"//mat-tree-node[{n}]//div/mat-icon";
+        public static string Problem(int n) => $"//mat-tree-node[@aria-level='2'][{n}]";
+
+        // QuickFix
+        public static string QuickFixWarningDialog = "app-lynx-insight-overlay";
 
         // The major panes:
         public static string SourcePane = "//*[@id='source-text-area']";
@@ -241,6 +247,27 @@ namespace SFTests
             }
         }
 
+        public static void SetVisibilityOption(User user, string option, bool desiredState)
+        {
+            string selector = $"//div[@class='mat-mdc-menu-content']//span[contains(text(),'{option}')]//ancestor::button";
+            bool currentState = user.GetsAttributeOf(selector, "class").Contains("selected");
+            if (currentState != desiredState)
+            {
+                SFTests.Log($"Visibility option {option} is not in the desired state, so clicking it.");
+                user.ClicksOn(selector);
+            }
+        }
 
+
+        public static void ExpandProblemType(User user, int number, bool desiredState)
+        {
+            string selector = $"//mat-tree-node[@aria-level='1'][{number}]";
+            bool currentState = user.GetsAttributeOf(selector, "aria-expanded").Contains("true");
+            if (currentState != desiredState)
+            {
+                SFTests.Log($"Expanded state is not in the desired state, so clicking it.");
+                user.ClicksOn(selector);
+            }
+        }
     }
 }

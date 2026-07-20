@@ -1684,6 +1684,7 @@ namespace SFTests
             m_User.WaitsForVisible(LoginPages.HelpButton);
 
             Log("5.Click on the ‘Help’ link");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.ClicksOn(LoginPages.HelpButton);
 
             Log("6.Verify that the user redirected to https://help.scriptureforge.org/ ");
@@ -1692,6 +1693,7 @@ namespace SFTests
             Assert.That(found, "The correct page was opened.");
 
             Log("7.Click on the ‘Privacy’ link");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.ClicksOn(LoginPages.PrivacyButton);
 
             Log("8.Verify that the user redirected to https://qa.scriptureforge.org/Privacy ");
@@ -1701,6 +1703,7 @@ namespace SFTests
             m_Page.GoBackAsync().Wait();
 
             Log("9.Click on the ‘Terms’ link");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.ClicksOn(LoginPages.TermsButton);
 
             Log("10.Verify that the user redirected to https://qa.scriptureforge.org/Terms ");
@@ -1710,6 +1713,7 @@ namespace SFTests
             m_Page.GoBackAsync().Wait();
 
             Log("11.Click on the ‘Learn more’ link");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.ClicksOn(LoginPages.LearnMoreButton);
 
             Log("12.Verify that the user redirected to https://qa.scriptureforge.org/learn-more ");
@@ -1719,6 +1723,7 @@ namespace SFTests
             m_Page.GoBackAsync().Wait();
 
             Log("13.Click on the ‘Community support’ link");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.ClicksOn(LoginPages.CommunitySupportButton);
 
             Log("14.Verify that the user redirected to https://community.scripture.software.sil.org/c/scripture-forge/ ");
@@ -1727,6 +1732,7 @@ namespace SFTests
             Assert.That(found, "The correct page was opened.");
 
             Log("15.Click on the ‘SIL International’");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
             m_User.ClicksOn(LoginPages.Copyright);
 
             Log("16.Verify that the user is redirected to https://global.sil.org/ ");
@@ -3482,7 +3488,7 @@ namespace SFTests
             Thread.Sleep(TimeSpan.FromSeconds(2));
 
             Log("Click on the Add tab(‘+’) button on the source pane");
-            m_User.ClicksOn(TranslatePage.TargetAddTab);
+            m_User.ClicksOn(TranslatePage.SourceAddTab);
 
             Log("Verify that the History option is listed in the tab list");
             m_User.WaitsForVisible(TranslatePage.HistoryChoice);
@@ -4022,9 +4028,11 @@ namespace SFTests
             Log("26.Select the resource “DHH94” from the “Project or resource” dropdown");
             m_User.ClicksOn(TranslatePage.OpenResourceTabDropdown);
             m_User.WaitsForVisible(TranslatePage.OpenResourceTabSelector(1));
+            Log("   Set text with resource name");
             m_User.SetsTextOfTo(TranslatePage.OpenResourceTabInput, "EASY");
             string resourceName = m_User.GetsTextOf(TranslatePage.OpenResourceTabSelector(1));
             Assert.That(resourceName, Contains.Substring("EasyEnglish Bible"), "Right resource shows at top of list.");
+            Log("   Click on first resource with name");
             m_User.ClicksOn(TranslatePage.OpenResourceTabSelector(1));
 
             Log("27.Click on the Select button");
@@ -11584,7 +11592,7 @@ namespace SFTests
         }
 
 
-        /// <dokimiondate>6/26/26</dokimiondate>
+        /// <dokimiondate>6/25/26</dokimiondate>
         [Test]
         [Category("Daily")]
         public void DOK425_InsightStatusIndicator()
@@ -11717,11 +11725,9 @@ namespace SFTests
         }
 
 
-        // BROKEN: The sort by severity and sort by appearance show the same thing.
-        // ALSO: I have NOT tested that using "setCheckedState" works with these items.
-        /// <dokimiondate>9/19/25</dokimiondate>
+        /// <dokimiondate>6/26/26</dokimiondate>
         [Test]
-        [Category("Broken")]
+        [Category("Daily")]
         public void DOK426_InsightPanel()
         {
             // Was not in TestLodge
@@ -11753,15 +11759,15 @@ namespace SFTests
             Log("16.Verify that the project is connected successfully.");
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
-            Log("17.Click on the “Settings” page");
+            Log("17.Navigate to the Settings page.");
             m_User.ClicksOn(PageCommon.Settings);
             m_User.WaitsForUrl(SettingsPage.UrlSuffix);
 
-            Log("18.Check the “Enable auto-corrections” and “Enable assessments” options in the “Insights” section");
+            Log("18.In the Insights section, check the options “Enable auto-corrections” and “Enable assessments”.");
             m_User.SetCheckedState(SettingsPage.AutoCorrectionsCheckBox, true);
             m_User.SetCheckedState(SettingsPage.AssessmentsCheckBox, true);
 
-            Log("19.Click on the “Edit & review” page");
+            Log("19.Navigate to the Edit & Review page.");
             m_User.ClicksOn(PageCommon.TranslateEditAndReview);
             m_User.WaitsForUrl(TranslatePage.UrlSuffix);
 
@@ -11770,144 +11776,148 @@ namespace SFTests
 
             Log("21.Select the book Genesis");
             m_User.ClicksOn(TranslatePage.SelectBook("Matthew"));
-            // Chapter 6 has some issues to display
+            // Chapter 9 has some issues to display
             m_User.ClicksOn(TranslatePage.ChapterSelector);
-            m_User.ClicksOn(TranslatePage.SelectChapter(6));
-            m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.TargetChapterNumber) == "6");
+            m_User.ClicksOn(TranslatePage.SelectChapter(9));
+            m_User.WaitsFor(() => m_User.GetsTextOf(TranslatePage.TargetChapterNumber) == "9");
 
-            Log("22.Verify that the ‘insight status indicator’ appears on the top right corner of the target pane");
+            Log("22.Verify that the insight status indicator appears on the top-right corner of the target pane.");
             m_User.WaitsForVisible(TranslatePage.InsightStatusIndicator);
 
-            Log("23.Click on the ‘insight status indicator’");
+            Log("23.Click on the insight status indicator");
             m_User.ClicksOn(TranslatePage.InsightStatusIndicator);
 
-            Log("24.Verify that the ‘insight panel’ opens on the bottom of the target pane");
+            Log("24.Verify that the insight panel opens on the bottom of the target pane");
             m_User.WaitsForVisible(TranslatePage.InsightsPanel);
 
-            Log("25.Verify that the clickable tabs ‘Chapter’, ‘Book’, ‘Project’ appears on the insight panel");
+            Log("25.Verify that clickable tabs Chapter, Book, and Project appear on the insight panel.");
             m_User.WaitsForVisible(TranslatePage.InsightsChapterTab);
             m_User.WaitsForVisible(TranslatePage.InsightsBookTab);
             m_User.WaitsForVisible(TranslatePage.InsightsProjectTab);
 
-            Log("26.Verify that the ‘Visibility’ button appears on the insight panel");
+            Log("26.Click the Visibility (eye icon) in the Insights tab.");
             m_User.WaitsForVisible(TranslatePage.VisibilityButton);
-
-            Log("27.Click on the insights ‘Visibility’ button");
             m_User.ClicksOn(TranslatePage.VisibilityButton);
 
-            Log("28.Verify that the tab opens with the options to show ‘Notices’ or ‘warnings’ or ‘Errors’ 25.");
+            Log("27.Verify that the options appear: Show (Notices, Warnings, Errors) and Order by (Severity, Appearance in text).");
             m_User.WaitsForVisible(TranslatePage.VisibilityNoticesOption);
             m_User.WaitsForVisible(TranslatePage.VisibilityWarningsOption);
             m_User.WaitsForVisible(TranslatePage.VisibilityErrorsOption);
-
-            Log("29.Verify that the tab also has the option to choose order by ‘Severity’ or ‘Appearance in text’.");
             m_User.WaitsForVisible(TranslatePage.VisibilitySeverityOption);
             m_User.WaitsForVisible(TranslatePage.VisibilityAppearanceOption);
 
-            Log("30.Click on the ‘Chapter’ tab on the ‘Insights panel’");
+            Log("   Press Escape key to close the Insights panel.");
+            m_User.PressKey("Escape");
+
+            Log("28.Click on the Chapter tab in the Insights panel.");
             m_User.ClicksOn(TranslatePage.InsightsChapterTab);
 
-            Log("31.Verify that all the problems in the current chapter are shown");
+            Log("29.Verify that all problems in the current chapter are shown.");
             int problems = m_User.GetsCountOf(TranslatePage.ProblemTypes);
-            Assert.That(problems, Is.EqualTo(3), "The correct number of problem types is shown.");
+            Assert.That(problems, Is.EqualTo(2), "The correct number of problem types is shown.");
 
-            Log("32.Click on the ‘Book’ tab on the ‘Insights panel’");
+            Log("30.Click on the Book tab in the Insights panel.");
             m_User.ClicksOn(TranslatePage.InsightsBookTab);
 
-            Log("33.Verify that all the problems in the current Book are shown");
+            Log("31.Verify that all problems in the current book are shown.");
             problems = m_User.GetsCountOf(TranslatePage.ProblemTypes);
             Assert.That(problems, Is.EqualTo(3), "The correct number of problem types is shown.");
 
-            Log("34.Click on the ‘Project’ tab on the ‘Insights panel’");
+            Log("32.Click on the Project tab in the Insights panel.");
             m_User.ClicksOn(TranslatePage.InsightsProjectTab);
 
-            Log("35.Verify that all the problems in the current Project are shown");
+            Log("33.Verify that all problems in the current project are shown.");
             problems = m_User.GetsCountOf(TranslatePage.ProblemTypes);
             Assert.That(problems, Is.EqualTo(3), "The correct number of problem types is shown.");
 
-            Log("36.Click on the insights ‘Visibility’ button");
+            Log("   Go back to the Chapter tab in the Insights panel.");
+            m_User.ClicksOn(TranslatePage.InsightsChapterTab);
+
+            Log("34.Click on the  Visibility (eye icon) button.");
             m_User.ClicksOn(TranslatePage.VisibilityButton);
 
-            Log("37.Deselect all options in the Show Options section and select only Warnings in the opened Visibility tab.");
-            m_User.SetCheckedState(TranslatePage.VisibilityNoticesOption, false);
-            m_User.SetCheckedState(TranslatePage.VisibilityWarningsOption, true);
-            m_User.SetCheckedState(TranslatePage.VisibilityErrorsOption, false);
+            Log("35.Select only Warnings and uncheck all other options in Show Options.");
+            TranslatePage.SetVisibilityOption(m_User, "Notices", false);
+            TranslatePage.SetVisibilityOption(m_User, "Warnings", true);
+            TranslatePage.SetVisibilityOption(m_User, "Errors", false);
 
-            Log("38.Verify that only the warnings are displayed in the ‘insight panel’");
+            Log("36.Verify that only warnings are displayed in the insight panel across all tabs (Chapter, Book, Project).");
             int warnings = m_User.GetsCountOf(TranslatePage.WarningGroup);
             Assert.That(warnings, Is.GreaterThan(0), "The correct number of warnings is shown.");
 
-            int errors = m_User.GetsCountOf(TranslatePage.WarningGroup);
+            int errors = m_User.GetsCountOf(TranslatePage.ErrorGroup);
             Assert.That(errors, Is.EqualTo(0), "The correct number of errors is shown.");
 
-            Log("39.Deselect all options in the Show Options section and select only “Errors” in the opened Visibility tab.");
-            m_User.SetCheckedState(TranslatePage.VisibilityNoticesOption, false);
-            m_User.SetCheckedState(TranslatePage.VisibilityWarningsOption, false);
-            m_User.SetCheckedState(TranslatePage.VisibilityErrorsOption, true);
+            Log("37.Select only Errors and uncheck all other options.");
+            TranslatePage.SetVisibilityOption(m_User, "Notices", false);
+            TranslatePage.SetVisibilityOption(m_User, "Warnings", false);
+            TranslatePage.SetVisibilityOption(m_User, "Errors", true);
 
-            Log("40.Verify that only the ‘Errors’ are displayed in the ‘insight panel’");
+            Log("38.Verify that only errors are displayed in the insight panel across all tabs.");
             warnings = m_User.GetsCountOf(TranslatePage.WarningGroup);
             Assert.That(warnings, Is.EqualTo(0), "The correct number of warnings is shown.");
 
-            errors = m_User.GetsCountOf(TranslatePage.WarningGroup);
+            errors = m_User.GetsCountOf(TranslatePage.ErrorGroup);
             Assert.That(errors, Is.GreaterThan(0), "The correct number of errors is shown.");
 
-            Log("41.Deselect all options in the Show Options section and select both ‘Warnings’ and “Errors” in the opened Visibility tab.");
-            m_User.SetCheckedState(TranslatePage.VisibilityNoticesOption, false);
-            m_User.SetCheckedState(TranslatePage.VisibilityWarningsOption, true);
-            m_User.SetCheckedState(TranslatePage.VisibilityErrorsOption, true);
+            Log("39.Select both Warnings and Errors, unchecking other options.");
+            TranslatePage.SetVisibilityOption(m_User, "Notices", false);
+            TranslatePage.SetVisibilityOption(m_User, "Warnings", true);
+            TranslatePage.SetVisibilityOption(m_User, "Errors", true);
 
-            Log("42.Verify that only the warnings and errors are displayed in the ‘insight panel’");
+            Log("40.Verify that only warnings and errors are displayed in the insight panel across all tabs.");
             warnings = m_User.GetsCountOf(TranslatePage.WarningGroup);
             Assert.That(warnings, Is.GreaterThan(0), "The correct number of warnings is shown.");
 
-            errors = m_User.GetsCountOf(TranslatePage.WarningGroup);
+            errors = m_User.GetsCountOf(TranslatePage.ErrorGroup);
             Assert.That(errors, Is.GreaterThan(0), "The correct number of errors is shown.");
 
-            Log("43.Click on the show ‘Warnings’ and ‘Errors’, ordered by ‘Severity’ in the visibility tab. [Severity refers to notices, warnings and errors. (Low to High)]");
-            m_User.SetCheckedState(TranslatePage.VisibilitySeverityOption, true);
+            Log("41.In the Visibility  (eye icon)options, choose ordered by Severity.");
+            TranslatePage.SetVisibilityOption(m_User, "Severity", true);
 
-            Log("44.Verify that only the warnings and errors are displayed in the severity order in the ‘insight panel’");
-            // This project contains 1 error and 2 warnings.
+            Log("42.Verify that errors appear first, followed by warnings. ");
+            // This project contains 1 error and 1 warning.
             string severity = m_User.GetsAttributeOf(TranslatePage.ProblemGroup(1), "class");
             Assert.That(severity, Contains.Substring("error"));
             severity = m_User.GetsAttributeOf(TranslatePage.ProblemGroup(2), "class");
             Assert.That(severity, Contains.Substring("warning"));
-            severity = m_User.GetsAttributeOf(TranslatePage.ProblemGroup(3), "class");
+
+            Log("43.In the Visibility (eye icon)options , choose ordered by Appearance in text.");
+            TranslatePage.SetVisibilityOption(m_User, "Appearance", true);
+
+            Log("44.Verify that the text is arranged by book, based on verse number");
+            // The warning is on an earlier verse than the error.
+            severity = m_User.GetsAttributeOf(TranslatePage.ProblemGroup(1), "class");
             Assert.That(severity, Contains.Substring("warning"));
+            severity = m_User.GetsAttributeOf(TranslatePage.ProblemGroup(2), "class");
+            Assert.That(severity, Contains.Substring("error"));
 
-            Log("45.Click on the show ‘Warnings’ and ‘Errors’, order by ‘Appearance in text’ in the visibility tab");
-            m_User.SetCheckedState(TranslatePage.VisibilityAppearanceOption, true);
+            Log("45.Click on any warning shown in the insight panel.");
+            TranslatePage.ExpandProblemType(m_User, 1, true);
+            m_User.WaitsForVisible(TranslatePage.Problem(1));
+            m_User.ClicksOn(TranslatePage.Problem(1));
 
-            Log("46.Verify that only the warnings and errors are displayed in the order of appearance of text in the chapter, book, project in the ‘insight panel’");
-            Assert.Fail("Appearance doesn't work!");
+            Log("46.Verify that the user is taken to the respective verse and the Quick Fix Warning dialog opens.");
+            // The scripture text is "hidden" by the Quick Fix dialog, so I can't tell if the right verse shows up.
+            m_User.WaitsForVisible(TranslatePage.QuickFixWarningDialog);
 
-            Log("47.Click on any of the warning shown in the insight panel");
-            // TODO
+            Log("Close the quick fix dialog so we can get to the other stuff.");
+            m_User.ClicksOn(TranslatePage.ProblemGroup(1));
 
-            Log("48.Verify that the user is taken to the respective verse where warning is triggered");
-            // TODO
+            Log("47.Verify that the number of warnings and errors is displayed in the top-right corner of the target pane.");
+            string warningCount = m_User.GetsTextOf(TranslatePage.InsightWarningCount);
+            Assert.That(int.TryParse(warningCount, out warnings), Is.True, $"We can parse {warningCount} as an integer.");
+            Assert.That(warnings, Is.GreaterThan(0), "The warnings are actually displayed");
 
-            Log("49.Verify that the quick fix is opened on the respective warning");
-            // TODO
+            string errorCount = m_User.GetsTextOf(TranslatePage.InsightErrorCount);
+            Assert.That(int.TryParse(errorCount, out errors), Is.True, $"We can parse {errorCount} as an integer.");
+            Assert.That(errors, Is.GreaterThan(0), "The errors are actually displayed");
 
-            Log("50.Click on the quick fix shown");
-            // TODO
-
-            Log("51.Verify that the warning is fixed with a quick fix option given.");
-            // TODO
-
-            Log("52.Verify that the number of warnings and Errors are shown in the top right corner of the target pane");
-            // TODO
-
-            Log("53.Click on the ‘insight status indicator’ on the top right corner of the target pane");
+            Log("48.Click on the insight status indicator on the top-right corner of the target pane.");
             m_User.ClicksOn(TranslatePage.InsightStatusIndicator);
 
-            Log("54.Verify that the ‘insight panel’ is close");
+            Log("49.Verify that the insight panel closes.");
             m_User.WaitsForNotVisible(TranslatePage.InsightsPanel);
-
-
-            Assert.Fail("This test is incomplete");
 
             Log("     Delete the project.");
             TryToDeleteCurrentProject();
