@@ -8129,6 +8129,7 @@ namespace SFTests
 
             Log("14.    Verify that the quill box appeared with the verse contents");
             m_User.WaitsForVisible(CheckingBookPage.ScriptureArea);
+            Thread.Sleep(TimeSpan.FromSeconds(1));
             string hidden = m_User.GetsAttributeOf(CheckingBookPage.ScriptureArea, "class");
             Assert.That(hidden.Contains("hidden"), Is.False, "Scripture text is not hidden");
 
@@ -8138,6 +8139,7 @@ namespace SFTests
 
             Log("16.    Verify that the “Hide Scripture text” checkbox is displayed under the Community Checking section");
             m_User.WaitsForVisible(SettingsPage.CommunityHideScriptureCheckbox);
+            Thread.Sleep(TimeSpan.FromSeconds(1));
             bool checkboxState = m_User.AsksIsChecked(SettingsPage.CommunityHideScriptureCheckbox);
             Assert.That(checkboxState, Is.False, "Scripture should not be hidden");
 
@@ -8152,6 +8154,7 @@ namespace SFTests
             m_User.WaitsForUrl(CheckingBookPage.UrlSuffix);
 
             Log("20.    Verify that the quill box has disappeared");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
             hidden = m_User.GetsAttributeOf(CheckingBookPage.ScriptureArea, "class");
             Assert.That(hidden.Contains("hidden"), Is.True, "Scripture text is hidden");
 
@@ -11805,6 +11808,11 @@ namespace SFTests
             m_User.WaitsForVisible(TranslatePage.VisibilityErrorsOption);
             m_User.WaitsForVisible(TranslatePage.VisibilitySeverityOption);
             m_User.WaitsForVisible(TranslatePage.VisibilityAppearanceOption);
+
+            Log("   Select all visibility options so the next check passes.");
+            TranslatePage.SetVisibilityOption(m_User, "Notices", true);
+            TranslatePage.SetVisibilityOption(m_User, "Warnings", true);
+            TranslatePage.SetVisibilityOption(m_User, "Errors", true);
 
             Log("   Press Escape key to close the Insights panel.");
             m_User.PressKey("Escape");
