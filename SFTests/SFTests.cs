@@ -11821,6 +11821,9 @@ namespace SFTests
             m_User.ClicksOn(TranslatePage.InsightsChapterTab);
 
             Log("29.Verify that all problems in the current chapter are shown.");
+            // Give SF a chance to respond to the changes in Visibility
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+            
             int problems = m_User.GetsCountOf(TranslatePage.ProblemTypes);
             Assert.That(problems, Is.EqualTo(2), "The correct number of problem types is shown.");
 
