@@ -12149,6 +12149,68 @@ namespace SFTests
         }
 
 
+        /// <dokimiondate>6/1/25</dokimiondate>
+        [Test]
+        [Category("Daily")]
+        public void DOK433_InvalidEmail()
+        {
+            // Was TestLodge TCxxx
+            // Was not in TestLodge
+            Log("In DOK433_InvalidEmail...");
+
+            Log("Setup steps");
+            Log("... many steps ...");
+            Log("   Automation does none of the above; it uses an existing Paratext project.");
+
+
+            Log("Action Steps:");
+            Log("1.Open the browser and navigate to https://qa.scriptureforge.org/  ");
+            Log("2.Click the \"Login\" button.");
+            Log("3.Click on the \"Login with Paratext\" on the login page.");
+            Log("4.Enter the Paratext admin credentials and click \"Login\".");
+            Log("5.Verify that the admin user is logged in successfully.");
+            m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
+
+            Log("6.Verify that the user lands on the \"My Projects\" page upon successful login.");
+            Log("7.Click \"Connect\" on the project \"Project SIL\".");
+            Log("8.Verify that the user is redirected to the \"Connect Paratext Project\" page.");
+            Log("9.Select the DBL resources or any project as the Source project.");
+            Log("10.Verify that the \"Community Checking\" checkbox is checked.");
+            Log("11.Click on the “Connect” button");
+            Log("12.Verify that the project is connected successfully.");
+            m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
+
+            Log("13.Navigate to the Users page.");
+            m_User.ClicksOn(PageCommon.Users);
+            m_User.WaitsForUrl(UsersPage.UrlSuffix);
+
+            Log("14.Enter \"@test@test.com\" in the Email field under Invite People.");
+            m_User.SetsTextOfTo(UsersPage.EmailInput, "@test@test.com");
+
+            Log("15.Select \"Community Checker\" from the Role dropdown list.");
+            m_User.ClicksOn(UsersPage.RoleSelector);
+            m_User.ClicksOn(UsersPage.ChooseCommChecker);
+
+            Log("16.Select \"English(US)\" from the Invitation Language dropdown list.");
+            m_User.ClicksOn(UsersPage.InviteLanguage);
+            m_User.ClicksOn(UsersPage.ChooseEnglish);
+
+            Log("17.Click the Send button.");
+            m_User.ClicksOn(UsersPage.SendButton);
+
+            Log("18.Verify that the system displays a snackbar message: \"Not inviting: Invalid email address.\"");
+            m_User.WaitsForVisible(PageCommon.SnackBar);
+            Assert.That(m_User.GetsTextOf(PageCommon.SnackBar), Contains.Substring("Not inviting: Invalid email address"), 
+                "Should display 'Not inviting'.");
+
+
+            Log("     Delete the project.");
+            TryToDeleteCurrentProject();
+
+            Log("DOK433_InvalidEmail has completed!");
+        }
+
+
         /// <dokimiondate>1/1/01</dokimiondate>
         [Test]
         [Category("Drafting")]
@@ -13544,6 +13606,9 @@ namespace SFTests
         /// <dokimiondate>6/1/25</dokimiondate>
         public void DOK430_DummyTestcase() { }
 
+        // This has been deprecated.
+        /// <dokimiondate>5/15/26</dokimiondate>
+        public void DOK432_DummyTestcase() { }
 
 
 
