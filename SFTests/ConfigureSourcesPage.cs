@@ -30,6 +30,7 @@ namespace SFTests
         public static string CancelButton = "//button//span[contains(text(),'Cancel')]";
         public static string LeaveButton = "//button//span[contains(text(),'Leave')]";
         public static string ErrorMessage = "//mat-error";
+        public static string OfflineMessage = "//span[@id='offline-message']";
 
         // This appears after saving the source configurations:
         public static string SavingSourcesText = "//mat-card-title";

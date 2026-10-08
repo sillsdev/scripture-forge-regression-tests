@@ -187,6 +187,9 @@ namespace SFTests
             m_User.WaitsFor(() => (m_User.CurrentUrl.Contains(JoinProjectPage.UrlSuffix) || 
                 (m_User.CurrentUrl.Contains("/project") && false == m_User.CurrentUrl.Contains("sharing")) ||
                 (m_User.CurrentUrl.Contains("/translate"))));
+            // A user who is already logged in is sent from the join page straight into the project,
+            // so wait to see whether that happens or the name field appears.
+            m_User.WaitsFor(() => false == m_User.CurrentUrl.Contains("/join/") || m_User.AsksIsVisible(JoinProjectPage.NameInput, first: true));
             string currentUrl = m_User.CurrentUrl;
             SFTests.Log($"  b. Went to {currentUrl}");
             if ((currentUrl.Contains("/project")) || (currentUrl.Contains("/translate")))
@@ -438,6 +441,8 @@ namespace SFTests
             if (sourceProjectShortName != null)
             {
                 SFTests.Log("   d. Enter Source Project short name");
+                // The input stays disabled until SF has loaded the user's Paratext projects, which can take a while:
+                m_User.WaitsFor(() => m_User.AsksIsEnabled(ConnectProjectPage.SourceTextInput), 120, "Source text input to be enabled");
                 m_User.ClicksOn(ConnectProjectPage.SourceTextInput);
                 // Give SF time to load list of resources:
                 Thread.Sleep(TimeSpan.FromMilliseconds(5000));
@@ -621,6 +626,38 @@ namespace SFTests
         }
 
 
+        /// <summary>
+        /// Turns on pre-translation drafting from the project's Serval Administration page, optionally saving a Serval configuration.
+        /// Assumes a project is open; leaves the browser on the Generate draft page.
+        /// </summary>
+        public void EnableDrafting(string? servalConfig = null)
+        {
+            SFTests.Log("   Click on \"Serval Administration\" in the navigation menu.");
+            m_User.ClicksOn(DraftGenerationPage.ServalAdministrationNavItem);
+            m_User.WaitsForUrl(DraftGenerationPage.ServalAdministrationUrlSuffix);
+            m_User.WaitsForVisible(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox);
+
+            SFTests.Log("   Verify that the \"Pre-Translation Drafting Enabled\" checkbox is not checked.");
+            Assert.That(m_User.AsksIsChecked(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox), Is.False);
+
+            SFTests.Log("   Click the \"Pre-Translation Drafting Enabled\" checkbox so it is now checked.");
+            m_User.ClicksOn(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox);
+            m_User.WaitsFor(() => m_User.AsksIsChecked(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox), conditionName: "Pre-Translation Drafting Enabled to be checked");
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+
+            if (false == string.IsNullOrEmpty(servalConfig))
+            {
+                SFTests.Log("   Set Serval Configuration");
+                m_User.SetsTextOfTo(DraftGenerationPage.ServalConfiguration, servalConfig);
+                m_User.ClicksOn(DraftGenerationPage.SaveServalConfigButton);
+                Thread.Sleep(TimeSpan.FromSeconds(2));
+            }
+
+            SFTests.Log("   Go back to the Generate draft page.");
+            m_User.ClicksOn(PageCommon.TranslateGenerateDraft);
+            m_User.WaitsForUrl(DraftGenerationPage.UrlSuffix);
+        }
+
         public void SetupDraftingProject(string projectName, string? sourceProjectName, string firstRefProject, string? secondRefProject, string draftSourceProject)
         {
             SFTests.Log("10.Verify that the user lands on the \"My Projects\" page upon successful login.");
@@ -645,16 +682,7 @@ namespace SFTests
                 SFTests.Log("   Verify that the \"Sign up for drafting\" button appeared");
                 m_User.WaitsForVisible(DraftGenerationPage.SignUpForDraftingButton);
 
-                SFTests.Log("   Click on the “Serval Administration” dropdown.");
-                m_User.ClicksOn(DraftGenerationPage.ServalAdministrationToggle);
-
-                SFTests.Log("   Verify that the “Pre - Translation Drafting Enabled” checkbox is not checked.");
-                string checkboxClass = m_User.GetsAttributeOf(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox, "class");
-                Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
-
-                SFTests.Log("   Click the “Pre - Translation Drafting Enabled” checkbox so it is now checked.");
-                m_User.ClicksOn(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox);
-                Thread.Sleep(TimeSpan.FromSeconds(2));
+                EnableDrafting();
             }
 
             SFTests.Log("18.Verify that the ‘Configure sources’ button appeared on the ‘Generate back translation drafts’ page");

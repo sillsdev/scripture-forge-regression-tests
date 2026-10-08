@@ -3788,7 +3788,7 @@ namespace SFTests
             Log("Verify that the ‘Import from Transcelerator’ button is disabled offline");
             m_User.WaitsFor(() => m_User.AsksIsEnabled(ImportDialog.ImportFromTransceleratorButton) == false);
 
-            Log("Verify that the message \"Importing from Transcelerator is not available offline” appeared in red colour without overlapping");
+            Log("Verify that the message \"Importing from Transcelerator is not available offline” appeared without overlapping");
             m_User.WaitsForVisible(ImportDialog.TransceleratorError);
             string message = m_User.GetsTextOf(ImportDialog.TransceleratorError);
             Assert.That(message, Contains.Substring("Importing from Transcelerator is not available offline"), "Message should have correct text.");
@@ -10255,16 +10255,21 @@ namespace SFTests
             m_User.WaitsForVisible(DraftGenerationPage.ReferenceBookButtonByName("Mark"));
             m_User.WaitsForVisible(DraftGenerationPage.ReferenceBookButtonByName("Jude"));
 
-            Log("38.Unselect a book in the “Reference Books” section.");
-            m_User.ClicksOn(DraftGenerationPage.ReferenceBookButtonByName("Jude"));
+            Log("38.Unselect a book in the “Reference Books” section (in every reference project, so it has no match).");
+            int referenceCount = m_User.GetsCountOf(DraftGenerationPage.ReferenceBookButtonsByName("Jude"));
+            for (int i = 1; i <= referenceCount; i++)
+            {
+                SelectBook($"({DraftGenerationPage.ReferenceBookButtonsByName("Jude")})[{i}]", false);
+            }
 
-            Log("39.Verify that the warning message “Some of the training books you selected have no matching reference books selected.Please select matching reference books.” appears.");
+            Log("39.Click Next and verify that the warning message “Some of the books you selected to train on don't have a matching reference book selected.” appears.");
+            m_User.ClicksOn(DraftGenerationPage.SelectTrainingNextButton);
             m_User.WaitsForVisible(DraftGenerationPage.ReferenceError);
             string errorText = m_User.GetsTextOf(DraftGenerationPage.ReferenceError);
-            Assert.That(errorText, Contains.Substring("Some of the training books you selected have no matching reference books selected"), "Error has correct text");
+            Assert.That(errorText, Contains.Substring("Some of the books you selected to train on don't have a matching reference book selected"), "Error has correct text");
 
             Log("40.Select the previously unselected book in the “Reference Books” section.");
-            m_User.ClicksOn(DraftGenerationPage.ReferenceBookButtonByName("Jude"));
+            SelectBook(DraftGenerationPage.ReferenceBookButtonByName("Jude"));
 
             Log("41.Verify that the warning message is removed.");
             m_User.WaitsForNotVisible(DraftGenerationPage.ReferenceError);
@@ -10372,16 +10377,7 @@ namespace SFTests
             Log("   Verify that the \"Sign up for drafting\" button appeared");
             m_User.WaitsForVisible(DraftGenerationPage.SignUpForDraftingButton);
 
-            Log("   Click on the “Serval Administration” dropdown.");
-            m_User.ClicksOn(DraftGenerationPage.ServalAdministrationToggle);
-
-            Log("   Verify that the “Pre - Translation Drafting Enabled” checkbox is not checked.");
-            string checkboxClass = m_User.GetsAttributeOf(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox, "class");
-            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
-
-            Log("   Click the “Pre - Translation Drafting Enabled” checkbox so it is now checked.");
-            m_User.ClicksOn(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox);
-            Thread.Sleep(TimeSpan.FromSeconds(2));
+            m_Task.EnableDrafting();
 
             Log("18.Verify that the ‘Configure sources’ button appeared on the ‘Generate back translation drafts’ page");
             Log("19.Click on the ‘Configure sources’ button");
@@ -10624,16 +10620,7 @@ namespace SFTests
             Log("   Verify that the \"Sign up for drafting\" button appeared");
             m_User.WaitsForVisible(DraftGenerationPage.SignUpForDraftingButton);
 
-            Log("   Click on the “Serval Administration” dropdown.");
-            m_User.ClicksOn(DraftGenerationPage.ServalAdministrationToggle);
-
-            Log("   Verify that the “Pre - Translation Drafting Enabled” checkbox is not checked.");
-            string checkboxClass = m_User.GetsAttributeOf(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox, "class");
-            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
-
-            Log("   Click the “Pre - Translation Drafting Enabled” checkbox so it is now checked.");
-            m_User.ClicksOn(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox);
-            Thread.Sleep(TimeSpan.FromSeconds(2));
+            m_Task.EnableDrafting();
 
             Log("12.Click the \"Configure Sources\" button.");
             m_User.ClicksOn(DraftGenerationPage.ConfigureSourcesButton);
@@ -11087,7 +11074,7 @@ namespace SFTests
 
             Log("26.Verify that the \"Save & Sync\" button is disabled and the following message is displayed: \"You are offline. Please connect to the internet to save and sync your draft sources.\"");
             m_User.WaitsFor(()=> false == m_User.AsksIsEnabled(ConfigureSourcesPage.SaveButton));
-            string error = m_User.GetsTextOf(ConfigureSourcesPage.ErrorMessage);
+            string error = m_User.GetsTextOf(ConfigureSourcesPage.OfflineMessage);
             Assert.That(error, Contains.Substring("You are offline. Please connect to the internet to save and sync your draft sources"), "Right error message appears.");
 
             Log("27.Enable the internet connection.");
@@ -11184,10 +11171,10 @@ namespace SFTests
             Log("35.Click the \"Next\" button on the Select Books to Train On page.");
             m_User.ClicksOn(DraftGenerationPage.SelectTrainingNextButton);
 
-            Log("36.Verify that a red alert message is displayed: \"No books are available for training. Your project must have at least one translated book to use for training.\"");
+            Log("36.Verify that an error message is displayed: \"Select training books from your project and at least one source project before continuing.\"");
             m_User.WaitsForVisible(DraftGenerationPage.ReferenceError);
             string error = m_User.GetsTextOf(DraftGenerationPage.ReferenceError);
-            Assert.That(error, Contains.Substring("No books selected. Select training books to continue."), "Error message is correct.");
+            Assert.That(error, Contains.Substring("Select training books from your project and at least one source project before continuing."), "Error message is correct.");
 
 
             Log("     Delete the project.");
@@ -11357,16 +11344,7 @@ namespace SFTests
                 SFTests.Log("   Verify that the \"Sign up for drafting\" button appeared");
                 m_User.WaitsForVisible(DraftGenerationPage.SignUpForDraftingButton);
 
-                SFTests.Log("   Click on the “Serval Administration” dropdown.");
-                m_User.ClicksOn(DraftGenerationPage.ServalAdministrationToggle);
-
-                SFTests.Log("   Verify that the “Pre - Translation Drafting Enabled” checkbox is not checked.");
-                string checkboxClass = m_User.GetsAttributeOf(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox, "class");
-                Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
-
-                SFTests.Log("   Click the “Pre - Translation Drafting Enabled” checkbox so it is now checked.");
-                m_User.ClicksOn(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox);
-                Thread.Sleep(TimeSpan.FromSeconds(2));
+                m_Task.EnableDrafting();
             }
 
             Log("15.Click Configure source.");
@@ -11821,24 +11799,22 @@ namespace SFTests
             m_User.ClicksOn(TranslatePage.InsightsChapterTab);
 
             Log("29.Verify that all problems in the current chapter are shown.");
-            // Give SF a chance to respond to the changes in Visibility
-            Thread.Sleep(TimeSpan.FromSeconds(2));
-            
-            int problems = m_User.GetsCountOf(TranslatePage.ProblemTypes);
+            // The list rebuilds after the Visibility changes, so wait for it.
+            int problems = WaitForProblemTypeCount(2);
             Assert.That(problems, Is.EqualTo(2), "The correct number of problem types is shown.");
 
             Log("30.Click on the Book tab in the Insights panel.");
             m_User.ClicksOn(TranslatePage.InsightsBookTab);
 
             Log("31.Verify that all problems in the current book are shown.");
-            problems = m_User.GetsCountOf(TranslatePage.ProblemTypes);
+            problems = WaitForProblemTypeCount(3);
             Assert.That(problems, Is.EqualTo(3), "The correct number of problem types is shown.");
 
             Log("32.Click on the Project tab in the Insights panel.");
             m_User.ClicksOn(TranslatePage.InsightsProjectTab);
 
             Log("33.Verify that all problems in the current project are shown.");
-            problems = m_User.GetsCountOf(TranslatePage.ProblemTypes);
+            problems = WaitForProblemTypeCount(3);
             Assert.That(problems, Is.EqualTo(3), "The correct number of problem types is shown.");
 
             Log("   Go back to the Chapter tab in the Insights panel.");
@@ -12299,6 +12275,13 @@ namespace SFTests
             }
         }
 
+        // The Insights list fills in asynchronously, so give it time to reach the expected count before reading it.
+        public int WaitForProblemTypeCount(int expected)
+        {
+            m_User.WaitsFor(() => m_User.GetsCountOf(TranslatePage.ProblemTypes) == expected, 15, $"{expected} problem types", failIfTimeout: false);
+            return m_User.GetsCountOf(TranslatePage.ProblemTypes);
+        }
+
         public void UseCase_nnn(string[] projectsToDelete,
             string targetName, string sourceAName, string? sourceBName,
             string[] booksInSourceA,
@@ -12374,18 +12357,8 @@ namespace SFTests
             Log("16.Verify that the \"Sign up for drafting\" button appeared");
             m_User.WaitsForVisible(DraftGenerationPage.SignUpForDraftingButton);
 
-            Log("17.Click on the “Serval Administration” dropdown.");
-            m_User.ClicksOn(DraftGenerationPage.ServalAdministrationToggle);
-
-            Log("18.Verify that the “Pre - Translation Drafting Enabled” checkbox is not checked.");
-            checkboxClass = m_User.GetsAttributeOf(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox, "class");
-            Assert.That(checkboxClass.Contains("checkbox-checked"), Is.False);
-
-            Log("19.Click the “Pre - Translation Drafting Enabled” checkbox so it is now checked.");
-            m_User.ClicksOn(DraftGenerationPage.PreTranslationDraftingEnabledCheckbox);
-            Thread.Sleep(TimeSpan.FromSeconds(2));
-
-            Log("20.Set Serval Configuration if provided");
+            Log("17.Enable drafting on the Serval Administration page");
+            Log("18.Set Serval Configuration if provided");
             string? servalConfig = "";
             try
             {
@@ -12395,13 +12368,7 @@ namespace SFTests
             {
                 // Ignore error if options aren't specified
             }
-
-            if (false == string.IsNullOrEmpty(servalConfig))
-            {
-                Log("20a.Set Serval Configuration");
-                m_User.SetsTextOfTo(SettingsPage.ServalConfiguration, servalConfig);
-                m_User.ClicksOn(DraftGenerationPage.SaveServalConfigButton);
-            }
+            m_Task.EnableDrafting(servalConfig);
 
             Log("21.Click on the Configure Sources button");
             m_User.ClicksOn(DraftGenerationPage.ConfigureSourcesButton);
@@ -12513,7 +12480,7 @@ namespace SFTests
             Thread.Sleep(TimeSpan.FromSeconds(1));
 
             Log("48.Click on the “Generate draft” button");
-            m_User.ClicksOn(DraftGenerationPage.GenerateDraftButton);
+            m_User.ClicksOn(DraftGenerationPage.SummaryGenerateDraftButton);
 
             Log("49.Verify that the progress dialog with a Cancel button appears");
             m_User.WaitsForVisible(DraftGenerationPage.ProgressDialog);
