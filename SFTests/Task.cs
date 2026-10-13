@@ -40,7 +40,12 @@ namespace SFTests
             m_User.GoesToUrl(SFTests.UrlBase);
 
             // Wait for Scripture Forge to decide where to go.
-            Thread.Sleep(TimeSpan.FromSeconds(5));
+            // The home page only sends someone on to their projects if it finds Auth0 tokens in local storage,
+            // so a fresh browser has nothing to wait for.
+            if (HasAuth0Tokens())
+            {
+                Thread.Sleep(TimeSpan.FromSeconds(5));
+            }
 
             // If there is a progress bar, wait for it to go away
             WaitForProgressToFinish();
@@ -71,11 +76,13 @@ namespace SFTests
                 SFTests.Log($"Click home page's Login button");
                 m_User.ClicksOn(LoginPages.LoginButton);
                 // Wait for Scripture Forge to decide where to go.
-                Thread.Sleep(TimeSpan.FromSeconds(5));
+                WaitsUpTo(30, () => m_User.CurrentUrl.ToLower().Contains(ProjectsPage.UrlSuffix) || m_User.AsksIsVisible(LoginPages.WithParatextButton),
+                    "Auth0 login page or projects page");
                 string url = m_User.CurrentUrl;
                 if (url.ToLower().Contains(ProjectsPage.UrlSuffix))
                 {
                     SFTests.Log("Somebody is already logged in");
+                    Thread.Sleep(TimeSpan.FromSeconds(5));
                 }
                 else if (url.ToLower().Contains("auth0.com"))
                 {
@@ -142,7 +149,9 @@ namespace SFTests
                             throw new Exception("Unexpected state after clicking Accept on login.");
                         }
                     }
-                    Thread.Sleep(TimeSpan.FromSeconds(5));
+                    // Wait for Scripture Forge to show the logged-in user, then give it a moment to settle.
+                    WaitsUpTo(30, () => m_User.AsksIsVisible(PageCommon.UserMenu), "user menu to show");
+                    Thread.Sleep(TimeSpan.FromSeconds(2));
                 }
                 else
                 {
@@ -154,6 +163,41 @@ namespace SFTests
                 Assert.Fail($"Don't know how to log in from {m_User.CurrentUrl}");
             }
 
+        }
+
+        /// <summary>
+        /// Whether this browser has Auth0 tokens in local storage, which the home page uses to send a logged-in user to their projects.
+        /// </summary>
+        private bool HasAuth0Tokens()
+        {
+            try
+            {
+                return m_Page.EvaluateAsync<bool>("() => Object.keys(localStorage).some(k => k.startsWith('@@auth0spajs@@'))").Result;
+            }
+            catch
+            {
+                // If we can't tell, assume there are tokens so we wait as before.
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// Waits for a condition like WaitsFor, but carries on (as a fixed sleep would) if it isn't met in time.
+        /// </summary>
+        private void WaitsUpTo(int timeoutSeconds, Func<bool> f, string conditionName)
+        {
+            try
+            {
+                m_User.WaitsFor(() =>
+                {
+                    try { return f(); }
+                    catch { return false; }
+                }, timeoutSeconds, conditionName, failIfTimeout: false);
+            }
+            catch
+            {
+                SFTests.Log($"     Gave up waiting for {conditionName}; carrying on.");
+            }
         }
 
         public void WaitForProgressToFinish()
@@ -444,15 +488,19 @@ namespace SFTests
                 // The input stays disabled until SF has loaded the user's Paratext projects, which can take a while:
                 m_User.WaitsFor(() => m_User.AsksIsEnabled(ConnectProjectPage.SourceTextInput), 120, "Source text input to be enabled");
                 m_User.ClicksOn(ConnectProjectPage.SourceTextInput);
-                // Give SF time to load list of resources:
-                Thread.Sleep(TimeSpan.FromMilliseconds(5000));
+                // Give SF time to show the list of projects and resources:
+                WaitsUpTo(30, () => m_User.AsksIsVisible(ConnectProjectPage.SourceTextSelector(1)), "source list to show");
 
                 foreach (char c in sourceProjectShortName)
                 {
                     m_User.PressKey(c);
-                    Thread.Sleep(TimeSpan.FromMilliseconds(500));
+                    Thread.Sleep(TimeSpan.FromMilliseconds(200));
                 }
-                Thread.Sleep(TimeSpan.FromSeconds(3));
+                // The list filters as we type (and fills in when the resources arrive), so wait for the first choice to be ours:
+                WaitsUpTo(30, () => m_User.AsksIsVisible(ConnectProjectPage.SourceTextSelector(1)) &&
+                    m_User.GetsTextOf(ConnectProjectPage.SourceTextSelector(1)).Contains(sourceProjectShortName, StringComparison.OrdinalIgnoreCase),
+                    $"{sourceProjectShortName} to be the first choice");
+                Thread.Sleep(TimeSpan.FromSeconds(1));
                 m_User.ClicksOn(ConnectProjectPage.SourceTextSelector(1));
             }
 
