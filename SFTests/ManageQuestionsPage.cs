@@ -69,8 +69,6 @@ namespace SFTests
         public static void AddQuestion(User user, string book, int chapter, int verse, string question)
         {
             SFTests.Log("    Click on the Add Question Button");
-            // We need to wait some time or else the dialog doesn't know what books are in the project.
-            Thread.Sleep(System.TimeSpan.FromMilliseconds(3000));
             user.ClicksOn(ManageQuestionsPage.AddQuestionButton);
 
             SFTests.Log("    Verify the New Question dialog box appeared");

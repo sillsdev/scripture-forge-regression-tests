@@ -335,8 +335,16 @@ namespace SFTests
             // Log in so we can do the rest of the setup
             m_Task.LogsIn(Settings["AdminEmail"], Settings["AdminName"], Settings["AdminPassword"]);
 
-            // Set UI language to English, if it isn't already
-            SetUiLanguageToEnglish();
+            // Set UI language to English, if it isn't already.
+            // LogsIn has given SF a moment to apply the user's saved language, so its cookie tells us the current language.
+            if (UiLanguageIsEnglish())
+            {
+                Log("UI language is already English");
+            }
+            else
+            {
+                SetUiLanguageToEnglish();
+            }
 
             // Check if Scripture Forge wants us to update ourselves:
             if (m_User.AsksIsVisible(PageCommon.UpdateMessage))
@@ -367,7 +375,8 @@ namespace SFTests
             }
 
             // Delete the current project if it isn't already deleted
-            TryToDeleteCurrentProject();
+            // We just logged in the admin, so there's no need to check who is logged in.
+            TryToDeleteCurrentProject(adminJustLoggedIn: true);
 
             // Clear any console errors before we run the test case
             m_Page.ClearConsoleMessagesAsync().Wait();
@@ -410,6 +419,29 @@ namespace SFTests
                     m_User.ClicksOn(PageCommon.TryAgainButton);
                     // Give dialog time to close before we continue
                     Thread.Sleep(TimeSpan.FromSeconds(2));
+            }
+        }
+
+        /// <summary>
+        /// Whether SF's UI language cookie says English (US). Without the cookie, SF uses English.
+        /// </summary>
+        private bool UiLanguageIsEnglish()
+        {
+            try
+            {
+                BrowserContextCookiesResult? cookie = m_Context.CookiesAsync(new[] { UrlBase }).Result.FirstOrDefault(c => c.Name == ".AspNetCore.Culture");
+                if (cookie == null)
+                {
+                    return true;
+                }
+                // The value looks like "c=en|uic=en".
+                string uic = Uri.UnescapeDataString(cookie.Value).Split('|').FirstOrDefault(part => part.StartsWith("uic="))?.Substring("uic=".Length) ?? "";
+                return uic.Equals("en", StringComparison.OrdinalIgnoreCase) || uic.Equals("en-US", StringComparison.OrdinalIgnoreCase);
+            }
+            catch
+            {
+                // If we can't tell, say it isn't so the language gets reset as before.
+                return false;
             }
         }
 
@@ -507,8 +539,11 @@ namespace SFTests
             // If there is an error dialog showing, close it
             CloseErrorDialog();
 
-            // Restore language to English if it wasn't already.
-            SetUiLanguageToEnglish();
+            // Restore language to English if the test changed it.
+            if (false == UiLanguageIsEnglish())
+            {
+                SetUiLanguageToEnglish();
+            }
 
             // Save the trace for this test case
 #if PLAYWRIGHT_TRACING
@@ -545,25 +580,28 @@ namespace SFTests
             }
         }
 
-        private void TryToDeleteCurrentProject()
+        private void TryToDeleteCurrentProject(bool adminJustLoggedIn = false)
         {
             // If we are logged in...
             if ((m_User.CurrentUrl.Contains(ProjectsPage.UrlSuffix)) ||
                 (m_User.CurrentUrl.Contains(ConnectProjectPage.UrlSuffix)))
             {
-                if (false == m_User.AsksIsVisible(PageCommon.LoggedInAs))
+                if (false == adminJustLoggedIn)
                 {
-                    m_User.ClicksOn(PageCommon.UserMenu);
-                    Thread.Sleep(TimeSpan.FromMilliseconds(500));
-                }
-                string username = m_User.GetsTextOf(PageCommon.LoggedInAs);
-                m_User.ClicksOn(PageCommon.MenuBackdrop);   // Close the menu by clicking outside it
-                string adminName = Settings["AdminName"];
-                if (username != adminName)
-                {
-                    Log($"{username} is not the admin ({adminName}) so we are logging them out.");
-                    m_Task.LogsOut();
-                    m_Task.LogsIn(Settings["AdminEmail"], adminName, Settings["AdminPassword"]);
+                    if (false == m_User.AsksIsVisible(PageCommon.LoggedInAs))
+                    {
+                        m_User.ClicksOn(PageCommon.UserMenu);
+                        Thread.Sleep(TimeSpan.FromMilliseconds(500));
+                    }
+                    string username = m_User.GetsTextOf(PageCommon.LoggedInAs);
+                    m_User.ClicksOn(PageCommon.MenuBackdrop);   // Close the menu by clicking outside it
+                    string adminName = Settings["AdminName"];
+                    if (username != adminName)
+                    {
+                        Log($"{username} is not the admin ({adminName}) so we are logging them out.");
+                        m_Task.LogsOut();
+                        m_Task.LogsIn(Settings["AdminEmail"], adminName, Settings["AdminPassword"]);
+                    }
                 }
 
                 // Delete the current project
@@ -3844,8 +3882,6 @@ namespace SFTests
             m_User.WaitsForUrl(ManageQuestionsPage.UrlSuffix);
 
             Log("Click on the Add Question button");
-            // We need to wait some time or else the dialog doesn't know what books are in the project.
-            Thread.Sleep(TimeSpan.FromMilliseconds(3000));
             m_User.ClicksOn(ManageQuestionsPage.AddQuestionButton);
 
             Log("Verify that the “New Question” dialog appeared");
@@ -4753,8 +4789,6 @@ namespace SFTests
             m_User.WaitsForUrl(ManageQuestionsPage.UrlSuffix);
 
             Log("18. Click on the Add Question Button");
-            // We need to wait some time or else the dialog doesn't know what books are in the project.
-            Thread.Sleep(TimeSpan.FromMilliseconds(3000));
             m_User.ClicksOn(ManageQuestionsPage.AddQuestionButton);
 
             Log("19. Verify the New Question dialog box appeared");
@@ -4867,8 +4901,6 @@ namespace SFTests
             m_User.WaitsForUrl(ManageQuestionsPage.UrlSuffix);
 
             Log("18. Click on the Add Question Button");
-            // We need to wait some time or else the dialog doesn't know what books are in the project.
-            Thread.Sleep(TimeSpan.FromMilliseconds(3000));
             m_User.ClicksOn(ManageQuestionsPage.AddQuestionButton);
 
             Log("19. Verify the New Question dialog box appeared");
@@ -4972,8 +5004,6 @@ namespace SFTests
             m_User.WaitsForUrl(ManageQuestionsPage.UrlSuffix);
 
             Log("18.Click on the Add Question Button");
-            // We need to wait some time or else the dialog doesn't know what books are in the project.
-            Thread.Sleep(TimeSpan.FromMilliseconds(3000));
             m_User.ClicksOn(ManageQuestionsPage.AddQuestionButton);
 
             Log("19.Verify the New Question dialog box appeared");
@@ -4991,8 +5021,6 @@ namespace SFTests
             m_User.WaitsFor(() => m_User.GetsCountOf(ManageQuestionsPage.QuestionsAreaQuestions("Matthew", 5)) == 1);
 
             Log("24.Click on the Add Question Button again.");
-            // We need to wait some time or else the dialog doesn't know what books are in the project.
-            Thread.Sleep(TimeSpan.FromMilliseconds(3000));
             m_User.ClicksOn(ManageQuestionsPage.AddQuestionButton);
 
             Log("25.Verify the New Question dialog box appeared");
@@ -12044,8 +12072,6 @@ namespace SFTests
             m_User.WaitsForUrl(ManageQuestionsPage.UrlSuffix);
 
             Log("14.Click on the “Add Question” button.");
-            // We need to wait some time or else the dialog doesn't know what books are in the project.
-            Thread.Sleep(System.TimeSpan.FromMilliseconds(3000));
             m_User.ClicksOn(ManageQuestionsPage.AddQuestionButton);
 
             Log("15.Verify that the New Question dialog appeared");
