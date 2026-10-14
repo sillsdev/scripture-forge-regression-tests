@@ -6,6 +6,9 @@ namespace SFTests
     public static class ProjectsPage
     {
         public const string UrlSuffix = "/projects";
+        public static string Page = "//app-my-projects";
+        // Shown until SF has loaded the user's connected projects:
+        public static string LoadingCard = "//mat-card[@id='sf-loading-card']";
         
         public static string ConnectProjectButton = $"//div[@data-pt-project-id='{SFTests.ProjectGuid}']//span[contains(text(),'Connect')]";
         public static string ConnectOtherProjectButtonByGuid(string guid) => $"//div[@data-pt-project-id='{guid}']//span[contains(text(),'Connect')]";

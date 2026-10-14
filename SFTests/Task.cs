@@ -44,7 +44,12 @@ namespace SFTests
             // so a fresh browser has nothing to wait for.
             if (HasAuth0Tokens())
             {
-                Thread.Sleep(TimeSpan.FromSeconds(5));
+                // If the tokens are no good, there is no redirect and we log in as usual.
+                WaitsUpTo(10, () => m_User.CurrentUrl.ToLower().Contains("/project"), "logged-in user to be sent to their projects");
+                if (m_User.CurrentUrl.ToLower().Contains("/project"))
+                {
+                    WaitsUpTo(30, () => m_User.AsksIsVisible(PageCommon.UserMenu), "user menu to show");
+                }
             }
 
             // If there is a progress bar, wait for it to go away
@@ -291,7 +296,8 @@ namespace SFTests
                 m_User.ClicksOn(LoginPages.LogoutConfirmButton);
             }
             m_User.WaitsForUrl(SFTests.UrlBase, true);
-            Thread.Sleep(TimeSpan.FromMilliseconds(5000));
+            WaitsUpTo(30, () => m_User.AsksIsVisible(LoginPages.LoginButton), "home page's Login button");
+            Thread.Sleep(TimeSpan.FromSeconds(1));
         }
 
 
@@ -307,9 +313,17 @@ namespace SFTests
                 projectName = SFTests.Settings["ProjectName"];
             }
 
-            Thread.Sleep(TimeSpan.FromSeconds(2));  // Give app a chance to settle down before getting text.
-
             string currentUrl = m_User.CurrentUrl;
+            if (currentUrl.EndsWith(ProjectsPage.UrlSuffix))
+            {
+                // Wait for SF to finish loading the connected projects before we look through them.
+                WaitsUpTo(30, () => m_User.GetsCountOf(ProjectsPage.Page) > 0 && false == m_User.AsksIsVisible(ProjectsPage.LoadingCard), "connected projects to load");
+            }
+            else
+            {
+                Thread.Sleep(TimeSpan.FromSeconds(2));  // Give app a chance to settle down before getting text.
+                currentUrl = m_User.CurrentUrl;
+            }
             if (currentUrl.EndsWith(ConnectProjectPage.UrlSuffix))
             {
                 // If we are on the "connect to a project" page, just go to the list of projects and continue.
