@@ -15,8 +15,8 @@ namespace SFTests
         public static string GuestUserName(int row) => $"//table[@id='guest']//tr[{row}]/td[2]";
         public static string OldUserName = "//tr[1]/td[2]/div[1]";
         public static string NewUserStatus = "//table[@id='guest']//tr[1]/td[2]/div[1]";
-        public static string NewUserRole = "//table[@id='guest']//tr[1]/td[5]/em";
-        public static string GuestOptions(int row) => $"//table[@id='guest']//tr[{row}]/td[6]/button";
+        public static string NewUserRole = "//table[@id='guest']//tr[1]/td[contains(@class,'mat-column-role')]/em";
+        public static string GuestOptions(int row) => $"//table[@id='guest']//tr[{row}]/td[contains(@class,'mat-column-more')]/button";
         public static string NewUserCancelInvite = "//button/span[contains(text(),'Cancel invite')]";
         public static string RemoveOption = "//div[@class='mat-mdc-menu-content']/button[1]";
         public static string ConfirmRemoveUser = "//button//span[contains(text(), 'Remove User')]";
