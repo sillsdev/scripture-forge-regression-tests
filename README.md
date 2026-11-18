@@ -162,6 +162,17 @@ From the terminal you can run one test by giving its name (or use the tilda to i
 
 Use `Console.WriteLine()` to see what is going on.
 
+## Viewing Results
+
+`dotnet test -s <file>.runsettings` writes NUnit results to `SFTests/SFTests.xml`.
+To read them as a web page, run
+
+`python3 nunit_report.py --open`
+
+from the `SFTests` folder. It writes `SFTests/TestReport.html` (self-contained, no dependencies beyond Python 3)
+and opens it in your browser. Rows expand to show the failure message, stack trace, and the step log for each test.
+Pass a path to convert a different results file, or `-o` to choose where the HTML goes.
+
 # Problems I ran into
 
 I would have prefered to develop the testware in Visual Studio in Windows instead of Visual Studio Code in Linux.

@@ -1,0 +1,86 @@
+name: Daily tests
+
+on:
+  schedule:
+    # 02:00 UTC, half an hour after web-xforge's "Release to QA" workflow starts (01:30 UTC, every day but
+    # Tuesday), so the tests run against the new QA build. Its release tag lands around 01:39, and the deploy follows.
+    # A full run takes about 2.5 hours. The other automated run starts at 06:00 UTC, and two runs at once fail
+    # each other because they connect and delete the same QA projects.
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+    inputs:
+      tests:
+        description: "A suite (daily, quick, drafting) or part of a test name, as for run-tests.sh"
+        default: daily
+
+# Never run two at once, for the same reason as above.
+concurrency:
+  group: qa-tests
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    # Holds the QA_TEST_SETUP secret
+    environment: Automated test runs
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Write the test settings
+        env:
+          QA_TEST_SETUP: ${{ secrets.QA_TEST_SETUP }}
+        run: |
+          if [ -z "$QA_TEST_SETUP" ]; then
+            echo "::error::Add the contents of QaTestSetup.json as the QA_TEST_SETUP secret of the \"Automated test runs\" environment."
+            exit 1
+          fi
+          printf '%s' "$QA_TEST_SETUP" > QaTestSetup.json
+
+      - name: Install the browser and a virtual display
+        run: |
+          dotnet build SFTests
+          out=SFTests/bin/Debug/net8.0/.playwright
+          "$out/node/linux-x64/node" "$out/package/cli.js" install --with-deps chromium
+          sudo apt-get install -y xvfb
+
+      - name: Run tests
+        env:
+          TESTS: ${{ inputs.tests || 'daily' }}
+        run: ./run-tests.sh "$TESTS"
+
+      - name: Summarize
+        if: always()
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import os
+          import xml.etree.ElementTree as ET
+
+          if not os.path.exists("SFTests/SFTests.xml"):
+              print("No results file was written.")
+              raise SystemExit
+          run = ET.parse("SFTests/SFTests.xml").getroot()
+          version = open("Version.txt").read().strip() if os.path.exists("Version.txt") else "unknown"
+          print(f"**{run.get('passed')} of {run.get('total')} passed** in {float(run.get('duration')) / 60:.0f} minutes")
+          print(f"against {version}\n")
+          for case in run.iter("test-case"):
+              if case.get("result") != "Passed":
+                  message = (case.findtext("failure/message") or "").strip().splitlines()
+                  print(f"- **{case.get('name')}**: {message[0] if message else case.get('result')}")
+          EOF
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: |
+            SFTests/SFTests.xml
+            SFTests/TestReport.html
+            SFTests/Screenshots/
+          if-no-files-found: ignore
+          retention-days: 30
