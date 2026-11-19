@@ -20,6 +20,9 @@ namespace SFTests
         public static string ProjectGuid = "";
         public static Dictionary<string, string> Settings = new();
 
+        // One Playwright for all the tests. Each Playwright runs its own driver process until it is disposed.
+        private IPlaywright m_Playwright;
+
         // Our main browser"
         private BrowserTypeLaunchOptions BrowserOptions;
         private BrowserNewContextOptions ContextOptions;
@@ -185,7 +188,7 @@ namespace SFTests
             }
 
             Log("Start up Playwright");
-            IPlaywright playwright = Playwright.CreateAsync().Result;
+            m_Playwright = Playwright.CreateAsync().Result;
 
             Log("Launch browser");
             BrowserOptions = new BrowserTypeLaunchOptions
@@ -201,7 +204,7 @@ namespace SFTests
                     ]
             };
 
-            m_Browser = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Browser = m_Playwright.Chromium.LaunchAsync(BrowserOptions).Result;
 
             ContextOptions = new BrowserNewContextOptions();
             ContextOptions.Permissions = new[] { "clipboard-write", "clipboard-read" };
@@ -291,6 +294,7 @@ namespace SFTests
             m_Page.CloseAsync().Wait();
             m_Context.CloseAsync().Wait();
             m_Browser.CloseAsync().Wait();
+            m_Playwright.Dispose();
             Log("Exiting OneTimeTearDown()");
         }
 
@@ -307,11 +311,8 @@ namespace SFTests
             m_Context.CloseAsync().Wait();
             m_Browser.CloseAsync().Wait();
 
-            Log("Start up Playwright");
-            IPlaywright playwright = Playwright.CreateAsync().Result;
-
             Log("Launch browser");
-            m_Browser = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Browser = m_Playwright.Chromium.LaunchAsync(BrowserOptions).Result;
             m_Context = m_Browser.NewContextAsync(ContextOptions).Result;
 
             // Set up our user
@@ -1945,8 +1946,7 @@ namespace SFTests
             string link = m_Task.GetLink();
 
             Log("24.Open a web browser");
-            IPlaywright playwright = Playwright.CreateAsync().Result;
-            m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Browser2 = m_Playwright.Chromium.LaunchAsync(BrowserOptions).Result;
             m_Context2 = m_Browser2.NewContextAsync(ContextOptions).Result;
 
             m_Page2 = m_Context2.NewPageAsync().Result;
@@ -2208,8 +2208,7 @@ namespace SFTests
 
             Log("Commenter");
             Log("35.    Open a web browser");
-            IPlaywright playwright = Playwright.CreateAsync().Result;
-            m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Browser2 = m_Playwright.Chromium.LaunchAsync(BrowserOptions).Result;
             m_Context2 = m_Browser2.NewContextAsync(ContextOptions).Result;
 
             m_Page2 = m_Context2.NewPageAsync().Result;
@@ -2350,8 +2349,7 @@ namespace SFTests
 
             Log("Community checker");
             Log("31.Open a web browser");
-            IPlaywright playwright = Playwright.CreateAsync().Result;
-            m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Browser2 = m_Playwright.Chromium.LaunchAsync(BrowserOptions).Result;
             m_Context2 = m_Browser2.NewContextAsync(ContextOptions).Result;
 
             m_Page2 = m_Context2.NewPageAsync().Result;
@@ -2502,8 +2500,7 @@ namespace SFTests
 
             Log("Browser 2");
             Log("18.Open a web browser");
-            IPlaywright playwright = Playwright.CreateAsync().Result;
-            m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Browser2 = m_Playwright.Chromium.LaunchAsync(BrowserOptions).Result;
             m_Context2 = m_Browser2.NewContextAsync(ContextOptions).Result;
 
             m_Page2 = m_Context2.NewPageAsync().Result;
@@ -3062,8 +3059,7 @@ namespace SFTests
 
             Log("Commenter");
             Log("26.Open a web browser");
-            IPlaywright playwright = Playwright.CreateAsync().Result;
-            m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Browser2 = m_Playwright.Chromium.LaunchAsync(BrowserOptions).Result;
             m_Context2 = m_Browser2.NewContextAsync(ContextOptions).Result;
 
             m_Page2 = m_Context2.NewPageAsync().Result;
@@ -3335,8 +3331,7 @@ namespace SFTests
 
             Log("Viewer 1(Browser 2)");
             Log("Open a web browser");
-            IPlaywright playwright = Playwright.CreateAsync().Result;
-            m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Browser2 = m_Playwright.Chromium.LaunchAsync(BrowserOptions).Result;
             m_Context2 = m_Browser2.NewContextAsync(ContextOptions).Result;
 
             m_Page2 = m_Context2.NewPageAsync().Result;
@@ -3362,7 +3357,7 @@ namespace SFTests
 
             Log("Viewer 2(Browser 3)");
             Log("Open a web browser");
-            m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Browser2 = m_Playwright.Chromium.LaunchAsync(BrowserOptions).Result;
             m_Context2 = m_Browser2.NewContextAsync(ContextOptions).Result;
 
             m_Page2 = m_Context2.NewPageAsync().Result;
@@ -5059,8 +5054,7 @@ namespace SFTests
 
             Log("Community Checker:");
             Log("Open a second browser window.");
-            IPlaywright playwright = Playwright.CreateAsync().Result;
-            m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Browser2 = m_Playwright.Chromium.LaunchAsync(BrowserOptions).Result;
             m_Context2 = m_Browser2.NewContextAsync(ContextOptions).Result;
 
             m_Page2 = m_Context2.NewPageAsync().Result;
@@ -5337,8 +5331,7 @@ namespace SFTests
 
             Log("Community checker");
             Log("29.Open a web browser");
-            IPlaywright playwright = Playwright.CreateAsync().Result;
-            m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Browser2 = m_Playwright.Chromium.LaunchAsync(BrowserOptions).Result;
             m_Context2 = m_Browser2.NewContextAsync(ContextOptions).Result;
 
             m_Page2 = m_Context2.NewPageAsync().Result;
@@ -6583,8 +6576,7 @@ namespace SFTests
 
             Log("As a Community checker 1...");
             Log("1.Open the Browser (Firefox) and paste URL from clipboard");
-            IPlaywright playwright = Playwright.CreateAsync().Result;
-            m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Browser2 = m_Playwright.Chromium.LaunchAsync(BrowserOptions).Result;
             m_Context2 = m_Browser2.NewContextAsync(ContextOptions).Result;
 
             m_Page2 = m_Context2.NewPageAsync().Result;
@@ -6947,8 +6939,7 @@ namespace SFTests
 
             Log("As a viewer user.");
             Log("31.    Open a web browser");
-            IPlaywright playwright = Playwright.CreateAsync().Result;
-            m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Browser2 = m_Playwright.Chromium.LaunchAsync(BrowserOptions).Result;
             m_Context2 = m_Browser2.NewContextAsync(ContextOptions).Result;
 
             m_Page2 = m_Context2.NewPageAsync().Result;
@@ -7096,8 +7087,7 @@ namespace SFTests
 
             Log("As a Community checker User.");
             Log("1.Open a web browser");
-            IPlaywright playwright = Playwright.CreateAsync().Result;
-            m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Browser2 = m_Playwright.Chromium.LaunchAsync(BrowserOptions).Result;
             m_Context2 = m_Browser2.NewContextAsync(ContextOptions).Result;
 
             m_Page2 = m_Context2.NewPageAsync().Result;
@@ -7298,8 +7288,7 @@ namespace SFTests
             string link = m_Task.GetLink(shareLinkButton: CheckingBookPage.ShareButton);
 
             Log("As a Community checker 1");
-            IPlaywright playwright = Playwright.CreateAsync().Result;
-            m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Browser2 = m_Playwright.Chromium.LaunchAsync(BrowserOptions).Result;
             m_Context2 = m_Browser2.NewContextAsync(ContextOptions).Result;
 
             m_Page2 = m_Context2.NewPageAsync().Result;
@@ -7877,8 +7866,7 @@ namespace SFTests
 
             Log("As Community checker user:");
             Log("1.    Launch the Firefox browser.");
-            IPlaywright playwright = Playwright.CreateAsync().Result;
-            m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Browser2 = m_Playwright.Chromium.LaunchAsync(BrowserOptions).Result;
             m_Context2 = m_Browser2.NewContextAsync(ContextOptions).Result;
 
             m_Page2 = m_Context2.NewPageAsync().Result;
@@ -10849,8 +10837,7 @@ namespace SFTests
             m_Task.SetUpTestCase(true, Settings["SourceProjectName"]);
 
             Log("Open a second browser");
-            IPlaywright playwright = Playwright.CreateAsync().Result;
-            m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Browser2 = m_Playwright.Chromium.LaunchAsync(BrowserOptions).Result;
             m_Context2 = m_Browser2.NewContextAsync(ContextOptions).Result;
 
             m_Page2 = m_Context2.NewPageAsync().Result;
@@ -11685,8 +11672,7 @@ namespace SFTests
 
             Log("Commenter");
             Log("27.Open the Firefox browser");
-            IPlaywright playwright = Playwright.CreateAsync().Result;
-            m_Browser2 = playwright.Chromium.LaunchAsync(BrowserOptions).Result;
+            m_Browser2 = m_Playwright.Chromium.LaunchAsync(BrowserOptions).Result;
             m_Context2 = m_Browser2.NewContextAsync(ContextOptions).Result;
 
             m_Page2 = m_Context2.NewPageAsync().Result;
