@@ -440,10 +440,10 @@ namespace SFTests
                 m_User.SetsTextOfTo(SettingsPage.DeleteProjectNameInput, projectName);
                 SFTests.Log("   Click Delete button");
                 m_User.ClicksOn(SettingsPage.ReallyDeleteButton);
-                m_User.WaitsForUrl(ProjectsPage.UrlSuffix);
+                // SF goes to the list of projects once the project is deleted. (Project URLs also contain "/projects", so check the end.)
+                WaitsUpTo(60, () => m_User.CurrentUrl.EndsWith(ProjectsPage.UrlSuffix) && m_User.GetsCountOf(ProjectsPage.Page) > 0 && false == m_User.AsksIsVisible(ProjectsPage.LoadingCard), "list of projects after deleting");
 
                 // Sometimes we get an error dialog, so see if we did and close it
-                Thread.Sleep(TimeSpan.FromSeconds(5));
                 bool seeError = m_User.AsksIsVisible(PageCommon.ProjectErrorDialogTitle);
                 if (seeError)
                 {
