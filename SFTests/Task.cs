@@ -621,8 +621,6 @@ namespace SFTests
 
             SFTests.Log("  b. Wait for dialog to show");
             m_User.WaitsForVisible(ShareDialog.DialogTitle);
-            // If I fly through these steps, sometimes the link can't be used by multiple people
-            Thread.Sleep(TimeSpan.FromMilliseconds(500));
 
             // We need to make sure we can use this link more than once for some test cases:
             SFTests.Log("  c. Click on change number of users button");
@@ -662,7 +660,6 @@ namespace SFTests
             m_User.ClicksOn(ShareDialog.EnglishUSChoice);
 
             SFTests.Log("  i. Click on Copy Link button");
-            Thread.Sleep(TimeSpan.FromMilliseconds(500));
             m_User.ClicksOn(ShareDialog.CopyLinkButton);
 
             SFTests.Log("  j. Verify that the snackbar message appears: \"Link copied to clipboard\"");

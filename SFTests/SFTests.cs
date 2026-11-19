@@ -3309,7 +3309,6 @@ namespace SFTests
             m_User.ClicksOn(ShareDialog.EnglishUSChoice);
 
             Log("Click on the Copy button");
-            Thread.Sleep(TimeSpan.FromMilliseconds(500));
             m_User.ClicksOn(ShareDialog.CopyLinkButton);
 
             Log("Verify that the ‘Link Copied to the clipboard’ message appeared in the snackbar");
@@ -6895,8 +6894,6 @@ namespace SFTests
             Log("21.Open the Share dialog by clicking the \"Share\" button.");
             m_User.ClicksOn(UsersPage.ShareLinkButton);
             m_User.WaitsForVisible(ShareDialog.DialogTitle);
-            // If I fly through these steps, sometimes the link can't be used by multiple people
-            Thread.Sleep(TimeSpan.FromMilliseconds(500));
 
             Log("22.Click the \"Change\" button and then select \"Viewer\" in the Public.");
             m_User.ClicksOn(ShareDialog.ChangeRoleButton);
@@ -6932,7 +6929,6 @@ namespace SFTests
             m_User.ClicksOn(ShareDialog.EnglishUSChoice);
 
             Log("28.Copy the link by clicking on the ‘Copy Link’ button");
-            Thread.Sleep(TimeSpan.FromMilliseconds(500));
             m_User.ClicksOn(ShareDialog.CopyLinkButton);
 
             Log("29.Verify that ‘Link copied to clipboard’ snackbar message appeared");
@@ -7045,8 +7041,6 @@ namespace SFTests
             Log("17.Open the Share dialog by clicking the \"Share\" button.");
             m_User.ClicksOn(UsersPage.ShareLinkButton);
             m_User.WaitsForVisible(ShareDialog.DialogTitle);
-            // If I fly through these steps, sometimes the link can't be used by multiple people
-            Thread.Sleep(TimeSpan.FromMilliseconds(500));
 
             Log("18.Click the \"Change\" button and then select \"Community checker\" in the Public.");
             m_User.ClicksOn(ShareDialog.ChangeRoleButton);
@@ -7091,7 +7085,6 @@ namespace SFTests
             m_User.ClicksOn(ShareDialog.EnglishUSChoice);
 
             Log("25.Copy the share URL by clicking the “Copy Link” button.");
-            Thread.Sleep(TimeSpan.FromMilliseconds(500));
             m_User.ClicksOn(ShareDialog.CopyLinkButton);
 
             Thread.Sleep(TimeSpan.FromMilliseconds(500));
@@ -11656,8 +11649,6 @@ namespace SFTests
 
             Log("22.Verify that the Share dialog appeared");
             m_User.WaitsForVisible(ShareDialog.DialogTitle);
-            // If I fly through these steps, sometimes the link can't be used by multiple people
-            Thread.Sleep(TimeSpan.FromMilliseconds(500));
 
             Log("23.Select Change in the “Anyone with the link...” option and choose “Commenter”.");
             m_User.ClicksOn(ShareDialog.ChangeRoleButton);
@@ -11675,7 +11666,6 @@ namespace SFTests
             m_User.ClicksOn(ShareDialog.EnglishUSChoice);
 
             Log("25.Click on the Copy link button");
-            Thread.Sleep(TimeSpan.FromMilliseconds(500));
             m_User.ClicksOn(ShareDialog.CopyLinkButton);
 
             Log("26.Verify that the snackbar message “Link copied to clipboard” is appeared");
