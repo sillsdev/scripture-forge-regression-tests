@@ -41,12 +41,13 @@ jobs:
           fi
           printf '%s' "$QA_TEST_SETUP" > QaTestSetup.json
 
-      - name: Install the browser and a virtual display
+      - name: Install the browser, a virtual display and clipboard support
         run: |
           dotnet build SFTests
           out=SFTests/bin/Debug/net8.0/.playwright
           "$out/node/linux-x64/node" "$out/package/cli.js" install --with-deps chromium
-          sudo apt-get install -y xvfb
+          # TextCopy, which DOK393 uses to put text on the clipboard, runs xsel on Linux.
+          sudo apt-get install -y xvfb xsel
 
       - name: Run tests
         env:
