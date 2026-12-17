@@ -165,6 +165,23 @@ namespace SFTests
         public void SetsTextOfTo(string selector, string text, PageLocatorOptions? locateOptions=null, LocatorFillOptions? textOptions = null) =>
             m_Page.Locator(selector, locateOptions).FillAsync(text, textOptions).Wait();
 
+        /// <summary>
+        /// Fills in a value that must stay out of the logs and test results, such as a password.
+        /// Playwright's error for a failed fill quotes the value, so the error is rethrown without it.
+        /// </summary>
+        public void SetsSecretTextOfTo(string selector, string secret, LocatorFillOptions? textOptions = null)
+        {
+            try
+            {
+                m_Page.Locator(selector).FillAsync(secret, textOptions).Wait();
+            }
+            catch (Exception e)
+            {
+                // Not passed as the inner exception, because NUnit reports those too.
+                throw new Exception($"Could not fill in {selector}: {e.GetBaseException().Message.Replace(secret, "***")}");
+            }
+        }
+
 
         // For some reason, the FillAsync quit working when entering scripture verse content,
         // so this approach is being used.

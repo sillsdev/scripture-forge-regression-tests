@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Threading;
 using TextCopy;         // For ClipboardService
 
@@ -239,6 +240,8 @@ namespace SFTests
 
         public static void Log(string line)
         {
+            // The logs are public, and a share link lets anyone join the project, so hide its key.
+            line = Regex.Replace(line, "(/join/)[A-Za-z0-9_-]+", "$1***");
             string timestamp = DateTime.Now.ToUniversalTime().ToString("u");
             TestContext.Out.WriteLine($"{timestamp} {line}");
             TestContext.Progress.WriteLine($"{timestamp} {line}");

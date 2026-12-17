@@ -114,7 +114,7 @@ namespace SFTests
                     m_User.WaitsForVisible(LoginPages.ParatextPasswordInput);
                     Thread.Sleep(TimeSpan.FromMilliseconds(500));
                     SFTests.Log("Enter User password");
-                    m_User.SetsTextOfTo(LoginPages.ParatextPasswordInput, password);
+                    m_User.SetsSecretTextOfTo(LoginPages.ParatextPasswordInput, password);
 
                     bool worked = m_User.ClickAndWaitWithRetry(LoginPages.ParatextSubmitButton, options,
                         () => m_Page.Locator(LoginPages.ParatextAcceptButton).First.IsVisibleAsync().Result,
