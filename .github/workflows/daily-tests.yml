@@ -6,7 +6,7 @@ on:
     # Tuesday), so the tests run against the new QA build. Its release tag lands around 01:39, and the deploy follows.
     # A full run takes about 2.5 hours. The other automated run starts at 06:00 UTC, and two runs at once fail
     # each other because they connect and delete the same QA projects.
-    - cron: "0 2 * * 1"
+    - cron: "0 2 * * *"
   workflow_dispatch:
     inputs:
       tests:
