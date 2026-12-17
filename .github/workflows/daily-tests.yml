@@ -13,6 +13,9 @@ on:
         description: "A suite (daily, quick, drafting) or part of a test name, as for run-tests.sh"
         default: daily
 
+permissions:
+  contents: read
+
 # Never run two at once, for the same reason as above.
 concurrency:
   group: qa-tests
@@ -40,6 +43,9 @@ jobs:
             exit 1
           fi
           printf '%s' "$QA_TEST_SETUP" > QaTestSetup.json
+          # GitHub masks the secret only as a whole. The logs are public, so mask each sensitive value in it too.
+          jq -r 'to_entries[] | select(.key | test("Password|Key|Email")) | .value | select(length > 0)' QaTestSetup.json |
+            while IFS= read -r value; do echo "::add-mask::$value"; done
 
       - name: Install the browser, a virtual display and clipboard support
         run: |
@@ -53,6 +59,36 @@ jobs:
         env:
           TESTS: ${{ inputs.tests || 'daily' }}
         run: ./run-tests.sh "$TESTS"
+
+      # Masking only covers the logs, and the uploaded results are public too. A failure message can quote a value
+      # a test was typing or a link it was visiting.
+      - name: Remove sensitive values from the results
+        if: always()
+        run: |
+          python3 - <<'EOF'
+          import html
+          import json
+          import os
+          import re
+          from xml.sax.saxutils import escape
+
+          settings = json.load(open("QaTestSetup.json"))
+          sensitive = set()
+          for key, value in settings.items():
+              if re.search("Password|Key|Email", key) and value:
+                  # XML and HTML write characters like & and " as entities.
+                  sensitive |= {value, html.escape(value), html.escape(value, quote=False)}
+                  sensitive.add(escape(value, {'"': "&quot;", "'": "&apos;"}))
+          for path in ["SFTests/SFTests.xml", "SFTests/TestReport.html"]:
+              if not os.path.exists(path):
+                  continue
+              text = open(path, encoding="utf-8").read()
+              for value in sorted(sensitive, key=len, reverse=True):
+                  text = text.replace(value, "***")
+              # A share link lets anyone join the project.
+              text = re.sub(r"(/join/)[A-Za-z0-9_-]+", r"\1***", text)
+              open(path, "w", encoding="utf-8").write(text)
+          EOF
 
       - name: Summarize
         if: always()
